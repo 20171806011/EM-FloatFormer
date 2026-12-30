@@ -22,7 +22,7 @@ Aggregates `UMT1.Basic` and all 12 chapter modules (`UMT1.Ch01_Master_Transfer` 
 Sections §1–§6l of `UMT_ACCEPTANCE_MATRIX.md`, plus the explicit Section §7 refutations
 (`DR4a`, `ED0`).
 
-The `#print axioms` audit block below verifies `313` exported theorems, lemmas, and
+The `#print axioms` audit block below verifies `319` exported theorems, lemmas, and
 constructive refutations spanning `UMT1.Basic` and every chapter module `UMT1.Ch01`–`UMT1.Ch12`,
 enforcing zero `sorry`, zero custom axioms, and strict dependence on Lean standard axioms
 `[propext, Classical.choice, Quot.sound]` (or `[]`).
@@ -392,3 +392,13 @@ enforcing zero `sorry`, zero custom axioms, and strict dependence on Lean standa
 #print axioms UMT1.Ch12.um3a_fixed_allocation_tangency_and_e4_coeff
 #print axioms UMT1.Ch12.um3b_converse_second_order_residual_bounds
 #print axioms UMT1.Ch12.um3c_heterogeneous_trace_identity_and_mean_bound
+
+-- ============================================================================
+-- Kernel Axiom Audit: Gate 2 Anti-Toy & Tail-Discharge Kernels (6 theorems)
+-- ============================================================================
+#print axioms UMT1.Ch03.gr2b_middle_b_U_gt
+#print axioms UMT1.Ch03.gr2c_sample_box_decide_cert
+#print axioms UMT1.Ch07.iv1_majorant_tail_bound
+#print axioms UMT1.Ch07.iv1_bessel_series_direct_bounds
+#print axioms UMT1.Ch12.sf1_all_other_18_profiles_exceed_two
+#print axioms UMT1.Ch12.sf1_private_coin_convexity_bound

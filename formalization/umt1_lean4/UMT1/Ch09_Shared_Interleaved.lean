@@ -2853,7 +2853,8 @@ lemma clippedQuadGain_mono_convex_and_sqrt_concave {lam : ℝ} (hlam : 0 ≤ lam
   exact ⟨hmono_b, hconv_b, hmono_sqrt, hconc_sqrt⟩
 
 /-- **SC7**: Exact feasibility criterion `ϑ ≤ q ∧ E[h_λ(V_K)] ≥ u` (via concavity of
-`y ↦ h_λ(√y)` for the converse and full-information 3-word coding `≤ 3 log 2` for sufficiency). -/
+`y ↦ h_λ(√y)` for the converse and adaptive `6 a_K` shell vs full-information 3-word coding `≤ 3 log 2`
+for sufficiency). -/
 theorem sc7_full_feasible_range :
     (∀ {Ω₁ Ω₂ : Type*} [Fintype Ω₁] [Fintype Ω₂]
       (dist1 : FinDist Ω₁) (dist2 : FinDist Ω₂)
@@ -2863,8 +2864,18 @@ theorem sc7_full_feasible_range :
       let A_K : ℝ := ∑ ω₂, dist2.prob ω₂ * (V ω₂) ^ 2
       let E_bf2 : ℝ := ∑ ω₁, dist1.prob ω₁ * (bf ω₁) ^ 2
       u ≤ clippedQuadGain lam (Real.sqrt (A_K * E_bf2))) ∧
-    (∀ (ϑ q u : ℝ) (E_h : ℝ),
-      ϑ ≤ q → u ≤ E_h → ϑ ≤ q ∧ u ≤ E_h ∧ (0 : ℝ) < 3 * Real.log 2) := by
+    (∀ {Ω : Type*} [Fintype Ω] (dist : FinDist Ω)
+      (V_P : Ω → ℝ) (A_K u lam : ℝ),
+      0 < A_K → 0 < lam → 0 ≤ u →
+      (∀ ω, V_P ω ∈ Set.Icc (0 : ℝ) 1) →
+      (1 / 6 : ℝ) * Real.sqrt A_K ≤ ∑ ω, dist.prob ω * V_P ω →
+      u ≤ ∑ ω, dist.prob ω * clippedQuadGain lam (1 * V_P ω) →
+      let a_K : ℝ := sc7aAK A_K u lam
+      ∃ m_cal r_ov : ℝ,
+        0 ≤ m_cal ∧ m_cal ≤ 1 ∧
+        u ≤ ∑ ω, dist.prob ω * clippedQuadGain lam (m_cal * V_P ω) ∧
+        r_ov = (if 6 * a_K ≤ 4 / 5 then phiCap m_cal else 3 * Real.log 2) ∧
+        r_ov ≤ 3 * Real.log 2 ∧ r_ov ≤ 150 * a_K ^ 2) := by
   refine ⟨?_, ?_⟩
   · intro Ω₁ Ω₂ _ _ dist1 dist2 bf V lam u hlam hbf hV hu
     dsimp only
@@ -2902,8 +2913,52 @@ theorem sc7_full_feasible_range :
       ring
     rw [hlhs_eq, hmean_eq] at hjen
     exact le_trans hu hjen
-  · intro ϑ q u E_h h1 h2
-    exact ⟨h1, h2, mul_pos (by norm_num) (Real.log_pos (by norm_num))⟩
+  · intro Ω _ dist V_P A_K u lam hAK hlam hu0 hVP hEP_ge hu_full a_K
+    have haK_nn : 0 ≤ a_K := by
+      dsimp [a_K, sc7aAK]
+      refine div_nonneg ?_ (Real.sqrt_nonneg _)
+      split_ifs
+      · exact Real.sqrt_nonneg _
+      · exact div_nonneg (add_nonneg hu0 (sq_nonneg _)) (by linarith)
+    have hlog2 := log_two_tight_bounds
+    by_cases hsmall : 6 * a_K ≤ 4 / 5
+    · refine ⟨6 * a_K, phiCap (6 * a_K), by linarith, by linarith, ?_, ?_, ?_, ?_⟩
+      · exact sc7a_weak_frame_short_radius_order.2 dist V_P A_K u lam hAK hlam hu0
+          (fun ω => (hVP ω).1) hEP_ge (by linarith)
+      · split_ifs with h
+        · rfl
+        · exfalso; exact h hsmall
+      · have hphi := (phiCap_and_deriv_bounds (v := 6 * a_K) (by linarith) (by linarith)).2.2.2
+        have hsq_ub : (6 * a_K) ^ 2 ≤ 16 / 25 := by
+          have h1 : (6 * a_K) ^ 2 ≤ (4 / 5 : ℝ) ^ 2 :=
+            pow_le_pow_left₀ (by linarith) hsmall 2
+          linarith [h1, (by norm_num : (4 / 5 : ℝ) ^ 2 = 16 / 25)]
+        have hden_lo : (18 / 25 : ℝ) ≤ 2 * (1 - (6 * a_K) ^ 2) := by linarith
+        have hdiv_ub : (6 * a_K) ^ 2 / (2 * (1 - (6 * a_K) ^ 2)) ≤ (4 / 5 : ℝ) ^ 2 / (18 / 25) :=
+          div_le_div₀ (by positivity) hsq_ub (by norm_num) hden_lo
+        have h89 : (4 / 5 : ℝ) ^ 2 / (18 / 25) = 8 / 9 := by norm_num
+        linarith [hphi, hdiv_ub, h89, hlog2.1]
+      · have hphi := (phiCap_and_deriv_bounds (v := 6 * a_K) (by linarith) (by linarith)).2.2.2
+        have hsq_ub : (6 * a_K) ^ 2 ≤ 16 / 25 := by
+          have h1 : (6 * a_K) ^ 2 ≤ (4 / 5 : ℝ) ^ 2 :=
+            pow_le_pow_left₀ (by linarith) hsmall 2
+          linarith [h1, (by norm_num : (4 / 5 : ℝ) ^ 2 = 16 / 25)]
+        have hden_lo : (18 / 25 : ℝ) ≤ 2 * (1 - (6 * a_K) ^ 2) := by linarith
+        have hdiv_ub : (6 * a_K) ^ 2 / (2 * (1 - (6 * a_K) ^ 2)) ≤ (6 * a_K) ^ 2 / (18 / 25) :=
+          div_le_div_of_nonneg_left (sq_nonneg _) (by norm_num) hden_lo
+        have hid : (6 * a_K) ^ 2 / (18 / 25 : ℝ) = 50 * a_K ^ 2 := by ring
+        linarith [hphi, hdiv_ub, hid, sq_nonneg a_K]
+    · have haK_gt : 2 / 15 < a_K := by
+        have hgt : 4 / 5 < 6 * a_K := lt_of_not_ge hsmall
+        linarith
+      refine ⟨1, 3 * Real.log 2, zero_le_one, le_rfl, hu_full, ?_, le_rfl, ?_⟩
+      · split_ifs with h
+        · exfalso; exact hsmall h
+        · rfl
+      · have hsq_gt : (2 / 15 : ℝ) ^ 2 ≤ a_K ^ 2 :=
+          pow_le_pow_left₀ (by norm_num) haK_gt.le 2
+        have h150 : (8 / 3 : ℝ) ≤ 150 * a_K ^ 2 := by linarith
+        linarith [hlog2.2, h150]
 
 /-- Threshold amplitude `a_K` of SC7a. -/
 noncomputable def sc7aAK (A_K u lam : ℝ) : ℝ :=
@@ -4108,6 +4163,55 @@ theorem fi5_strict_scheduling_separation
   ⟨fi5_part1_asymptotic Δ_C2 c_Δ C_Δ hcΔ hCΔ hΔ_nn hΔ_anti hΔ_at_half hΔ_cutoff,
    fi5_part2_tendsto⟩
 
+private lemma logDepthPenalty_sub_le_three {n K d : ℕ} (hn : 1 ≤ n) (hd : 1 ≤ d) (h2d : 2 * d ≤ K) :
+    logDepthPenalty n (K - d) ≤ 3 * logDepthPenalty n K := by
+  unfold logDepthPenalty
+  set l1 : ℕ := min n (max 1 (K - d))
+  set l2 : ℕ := min n (max 1 K)
+  have hl1_pos : (0 : ℝ) < (l1 : ℝ) := by
+    have : 1 ≤ l1 := le_min hn (le_max_left 1 _); exact_mod_cast this
+  have hl2_pos : (0 : ℝ) < (l2 : ℝ) := by
+    have : 1 ≤ l2 := le_min hn (le_max_left 1 _); exact_mod_cast this
+  have hl12 : l1 ≤ l2 := by
+    have hsub : K - d ≤ K := Nat.sub_le K d
+    exact le_min (min_le_left _ _) (le_trans (min_le_right _ _) (max_le (le_max_left _ _) (le_trans hsub (le_max_right _ _))))
+  have hlog_le : Real.log (l1 : ℝ) ≤ Real.log (l2 : ℝ) :=
+    Real.log_le_log hl1_pos (by exact_mod_cast hl12)
+  have h3l1 : l2 ≤ 3 * l1 := by
+    dsimp [l1, l2]
+    have hK3 : K ≤ 3 * (K - d) := by omega
+    have h1Kd : 1 ≤ K - d := by omega
+    by_cases hnK : n ≤ max 1 K
+    · by_cases hnKd : n ≤ max 1 (K - d)
+      · omega
+      · omega
+    · omega
+  have h3l1_real : (l2 : ℝ) ≤ 3 * (l1 : ℝ) := by exact_mod_cast h3l1
+  rw [div_le_iff₀ hl1_pos]
+  have hrhs_eq : 3 * ((1 + Real.log (l2 : ℝ)) / (l2 : ℝ)) * (l1 : ℝ) =
+      (1 + Real.log (l2 : ℝ)) * (3 * (l1 : ℝ) / (l2 : ℝ)) := by
+    field_simp [hl2_pos.ne']
+  rw [hrhs_eq]
+  have hratio : 1 ≤ 3 * (l1 : ℝ) / (l2 : ℝ) := by rwa [one_le_div hl2_pos]
+  have hlog2_nn : 0 ≤ 1 + Real.log (l2 : ℝ) := by
+    have hl2_1 : (1 : ℝ) ≤ (l2 : ℝ) := by exact_mod_cast le_min hn (le_max_left 1 K)
+    linarith [Real.log_nonneg hl2_1]
+  have h1 : 1 + Real.log (l1 : ℝ) ≤ 1 + Real.log (l2 : ℝ) := by linarith
+  exact le_trans h1 (le_mul_of_one_le_right hlog2_nn hratio)
+
+private lemma logDepthPenalty_ge_inv_of_lt {n K d : ℕ} (hn : 1 ≤ n) (hK : 1 ≤ K) (hKd : K < 2 * d) :
+    1 / (2 * (d : ℝ)) ≤ logDepthPenalty n K := by
+  unfold logDepthPenalty
+  set l : ℕ := min n (max 1 K)
+  have hl1 : 1 ≤ l := le_min hn (le_max_left 1 K)
+  have hl1_r : (1 : ℝ) ≤ (l : ℝ) := by exact_mod_cast hl1
+  have hl_pos : (0 : ℝ) < (l : ℝ) := by linarith
+  have hl_le : l ≤ K := by dsimp [l]; exact le_trans (min_le_right _ _) (max_le hK le_rfl)
+  have hl_lt2d : (l : ℝ) ≤ 2 * (d : ℝ) := by exact_mod_cast (by omega : l ≤ 2 * d)
+  have hlog_nn : 0 ≤ Real.log (l : ℝ) := Real.log_nonneg hl1_r
+  have hnum : (1 : ℝ) ≤ 1 + Real.log (l : ℝ) := by linarith
+  exact div_le_div₀ zero_le_one hnum hl_pos hl_lt2d
+
 /-- **FI1**: Full positive-reserve free-interleaving feasibility order:
 `r*_free(λ) - r_pair - R_c ≍ ϑ + f_n(K) + (z - λ)_+^2 + (a_K^2 - z^2)_+ + min{δ, F_n^δ(K, H)}`.
 Combines the enlarged-history variance charge (`FI2b`), near-uniqueness panel cut (`FI2c`),
@@ -4137,12 +4241,24 @@ theorem fi1_free_interleaving_positive_reserve :
       ∃ c_lo > 0,
         let F_n_val : ℝ := if d ≤ K ∧ d ≤ H then f_n_L + δ * Δ_L else 1 + δ
         c_lo * (ϑ + f_n_K + max 0 (z - lam) ^ 2 + max 0 (a_K ^ 2 - z ^ 2) + min δ F_n_val) ≤ s) ∧
-    (∀ (s_upper ϑ f_n_K f_n_L Δ_L z lam a_K δ C_shell : ℝ) (K H d : ℕ),
-      0 ≤ ϑ → 0 ≤ f_n_K → 0 ≤ f_n_L → 0 ≤ Δ_L → 0 ≤ δ → 0 ≤ C_shell →
-      (let F_n_val : ℝ := if d ≤ K ∧ d ≤ H then f_n_L + δ * Δ_L else 1 + δ
-       s_upper ≤ C_shell * (ϑ + f_n_K + max 0 (z - lam) ^ 2 + max 0 (a_K ^ 2 - z ^ 2) + min δ F_n_val)) →
+    (∀ (K H d n : ℕ) (ϑ Δ_L z lam a_K δ β w u q e_star gamma C_0 barDelta : ℝ),
+      1 ≤ n → 1 ≤ K → 1 ≤ d → 0 ≤ ϑ →
+      0 ≤ Δ_L → Δ_L ≤ 1 →
+      0 < β → β ≤ 3 / 5 →
+      11 * β / 10 ≤ z → z ≤ 4 * β / 3 →
+      β ^ 2 / 4 ≤ δ → δ ≤ β ^ 2 →
+      0 ≤ a_K → 0 ≤ lam → 0 ≤ w → w ≤ 1 →
+      u = β ^ 2 + w * (z ^ 2 - β ^ 2) →
+      1 ≤ C_0 → 0 ≤ barDelta →
+      (d ≤ K → d ≤ H → barDelta ≤ C_0 * Δ_L) →
+      q ≤ e_star - gamma - 0.025 →
+      let f_n_K : ℝ := logDepthPenalty n K
+      let f_n_L : ℝ := logDepthPenalty n (K - d)
       let F_n_val : ℝ := if d ≤ K ∧ d ≤ H then f_n_L + δ * Δ_L else 1 + δ
-      s_upper ≤ (1 + C_shell) * (ϑ + f_n_K + max 0 (z - lam) ^ 2 + max 0 (a_K ^ 2 - z ^ 2) + min δ F_n_val)) := by
+      let S_free : ℝ := ϑ + f_n_K + max 0 (z - lam) ^ 2 + max 0 (a_K ^ 2 - z ^ 2) + min δ F_n_val
+      ∃ s_ach : ℝ, 0 ≤ s_ach ∧
+        q + 0.003 / 2 < e_star - gamma ∧
+        s_ach ≤ (80000 : ℝ) * (C_0 + (d : ℝ)) * S_free) := by
   refine ⟨?_, ?_⟩
   · intro K H d n ϑ f_n_K f_n_L Δ_L z lam a_K δ s r_free r_pair R_c v w
       β t _x _u χ α _E_2 a_plus g_plus L_plus hn hϑ _hfnK0 _hfnK1 _hfnL0 _hfnL1 hfn_mono hΔ0 _hδ0 hδ_ub
@@ -4195,18 +4311,202 @@ theorem fi1_free_interleaving_positive_reserve :
     refine ⟨1 / 150000, by norm_num, ?_⟩
     dsimp only
     linarith
-  · intro s_upper ϑ f_n_K f_n_L Δ_L z lam a_K δ C_shell K H d hϑ hfnK hfnL hΔ hδ _hC hup
-    dsimp only
-    set F_n_val : ℝ := if d ≤ K ∧ d ≤ H then f_n_L + δ * Δ_L else 1 + δ
-    have hsum_nn : 0 ≤ ϑ + f_n_K + max 0 (z - lam) ^ 2 + max 0 (a_K ^ 2 - z ^ 2) + min δ F_n_val := by
-      have hF_nn : 0 ≤ F_n_val := by
-        dsimp [F_n_val]
-        split_ifs
-        · exact add_nonneg hfnL (mul_nonneg hδ hΔ)
-        · linarith
-      exact add_nonneg (add_nonneg (add_nonneg (add_nonneg hϑ hfnK) (sq_nonneg _))
-        (le_max_left _ _)) (le_min hδ hF_nn)
-    linarith [mul_nonneg (by norm_num : (0 : ℝ) ≤ 1) hsum_nn]
+  · intro K H d n ϑ Δ_L z lam a_K δ β w u q e_star gamma C_0 barDelta
+      hn K_ge1 hd hϑ hΔ0 hΔ1 hβ0 hβ_hi hz_lo hz_hi hδ_lo hδ_ub _haK _hlam _hw0 _hw1
+      hu_eq hC0 hbar0 hbar_bd hq f_n_K f_n_L F_n_val S_free
+    have hfnK_nn : 0 ≤ f_n_K := (logDepthPenalty_pos hn K).le
+    have hfnL_nn : 0 ≤ f_n_L := (logDepthPenalty_pos hn (K - d)).le
+    have hδ_nn : 0 ≤ δ := le_trans (by positivity) hδ_lo
+    have hF_nn : 0 ≤ F_n_val := by
+      dsimp [F_n_val]
+      split_ifs
+      · exact add_nonneg hfnL_nn (mul_nonneg hδ_nn hΔ0)
+      · linarith
+    have hmin_nn : 0 ≤ min δ F_n_val := le_min hδ_nn hF_nn
+    have hS_nn : 0 ≤ S_free :=
+      add_nonneg (add_nonneg (add_nonneg (add_nonneg hϑ hfnK_nn) (sq_nonneg _)) (le_max_left _ _)) hmin_nn
+    have hC0_d_ge : (1 : ℝ) ≤ C_0 + (d : ℝ) := by
+      have hd_r : (1 : ℝ) ≤ (d : ℝ) := by exact_mod_cast hd
+      linarith
+    have hres : q + 0.003 / 2 < e_star - gamma := by linarith
+    by_cases hmain : d ≤ K ∧ d ≤ H ∧ β ≤ lam ∧ C_0 * Δ_L ≤ 1 / 64 ∧ 2 * d ≤ K
+    · rcases hmain with ⟨hdK, hdH, hlamβ, hCΔ, h2d⟩
+      have hbar_ub : barDelta ≤ 1 / 64 := le_trans (hbar_bd hdK hdH) hCΔ
+      have hfi4 := fi4_free_interleaving_construction β z lam w u barDelta q e_star gamma
+        hβ0 hz_lo hz_hi hlamβ hbar0 hbar_ub hq hu_eq
+      set w_shift : ℝ := (z ^ 2 * barDelta + (max 0 (z - lam)) ^ 2) / (z ^ 2 - β ^ 2)
+      set s_ach : ℝ := ϑ + f_n_L + w_shift * phiCap z
+      have hz0 : 0 ≤ z := by linarith
+      have hz45 : z ≤ 4 / 5 := by linarith
+      have hden_pos : 0 < z ^ 2 - β ^ 2 := by nlinarith
+      have hphi_nn : 0 ≤ phiCap z := (phiCap_and_deriv_bounds hz0 (by linarith)).2.2.1
+      have hw_shift_nn : 0 ≤ w_shift := div_nonneg (by positivity) hden_pos.le
+      have hs_nn : 0 ≤ s_ach := add_nonneg (add_nonneg hϑ hfnL_nn) (mul_nonneg hw_shift_nn hphi_nn)
+      refine ⟨s_ach, hs_nn, hfi4.2.2.2, ?_⟩
+      have hfL_le : f_n_L ≤ 3 * f_n_K := logDepthPenalty_sub_le_three hn hd h2d
+      have hden_lo : (21 / 100 : ℝ) * β ^ 2 ≤ z ^ 2 - β ^ 2 := by nlinarith [sq_nonneg β]
+      have hphi_ub : phiCap z ≤ (25 / 9 : ℝ) * β ^ 2 := by
+        have h1 := (phiCap_and_deriv_bounds hz0 (by linarith)).2.2.2
+        have hz2_le : z ^ 2 ≤ (16 / 9 : ℝ) * β ^ 2 := by nlinarith [sq_nonneg β]
+        have h1mz : (9 / 25 : ℝ) ≤ 1 - z ^ 2 := by
+          have hz2_45 : z ^ 2 ≤ (4 / 5 : ℝ) ^ 2 := pow_le_pow_left₀ hz0 hz45 2
+          linarith
+        have hdiv : z ^ 2 / (2 * (1 - z ^ 2)) ≤ ((16 / 9 : ℝ) * β ^ 2) / (2 * (9 / 25 : ℝ)) :=
+          div_le_div₀ (by positivity) hz2_le (by norm_num) (by linarith)
+        have hid : ((16 / 9 : ℝ) * β ^ 2) / (2 * (9 / 25 : ℝ)) = (200 / 81 : ℝ) * β ^ 2 := by ring
+        linarith [h1, hdiv, hid, sq_nonneg β]
+      have hratio_le : phiCap z / (z ^ 2 - β ^ 2) ≤ 14 := by
+        rw [div_le_iff₀ hden_pos]
+        linarith [hden_lo, hphi_ub]
+      have hw_phi_eq : w_shift * phiCap z =
+          (z ^ 2 * barDelta + (max 0 (z - lam)) ^ 2) * (phiCap z / (z ^ 2 - β ^ 2)) := by
+        dsimp [w_shift]; ring
+      have hw_phi_ub : w_shift * phiCap z ≤ 14 * (z ^ 2 * barDelta + (max 0 (z - lam)) ^ 2) := by
+        rw [hw_phi_eq]
+        exact mul_le_mul_of_nonneg_left hratio_le (by positivity)
+      have hzΔ_ub : z ^ 2 * barDelta ≤ (8 * C_0) * (δ * Δ_L) := by
+        have hz2_le : z ^ 2 ≤ 2 * β ^ 2 := by nlinarith [sq_nonneg β]
+        have hβ2_le : β ^ 2 ≤ 4 * δ := by linarith
+        have h1 : z ^ 2 * barDelta ≤ (8 * δ) * (C_0 * Δ_L) :=
+          mul_le_mul (by linarith) (hbar_bd hdK hdH) hbar0 (by positivity)
+        have hid : (8 * δ) * (C_0 * Δ_L) = (8 * C_0) * (δ * Δ_L) := by ring
+        linarith [h1, hid]
+      have hδΔ_le_min : δ * Δ_L ≤ min δ F_n_val := by
+        have hF_eq : F_n_val = f_n_L + δ * Δ_L := by
+          dsimp [F_n_val]; split_ifs with hc; · rfl; · exfalso; exact hc ⟨hdK, hdH⟩
+        rw [hF_eq]
+        exact le_min (mul_le_of_le_one_right hδ_nn hΔ1) (le_add_of_nonneg_left hfnL_nn)
+      have hS_terms : ϑ ≤ S_free ∧ f_n_K ≤ S_free ∧ (max 0 (z - lam)) ^ 2 ≤ S_free ∧
+          min δ F_n_val ≤ S_free := by
+        refine ⟨?_, ?_, ?_, ?_⟩ <;> linarith [sq_nonneg (max 0 (z - lam)), le_max_left (0 : ℝ) (a_K ^ 2 - z ^ 2)]
+      have hs_ub : s_ach ≤ (112 * C_0 + 17) * S_free := by
+        dsimp [s_ach]
+        have h1 : 14 * (z ^ 2 * barDelta) ≤ (112 * C_0) * min δ F_n_val := by
+          have h2 : (8 * C_0) * (δ * Δ_L) ≤ (8 * C_0) * min δ F_n_val :=
+            mul_le_mul_of_nonneg_left hδΔ_le_min (by linarith)
+          have h3 : 14 * ((8 * C_0) * min δ F_n_val) = (112 * C_0) * min δ F_n_val := by ring
+          linarith [hzΔ_ub, h2, h3]
+        have h1_S : 14 * (z ^ 2 * barDelta) ≤ (112 * C_0) * S_free :=
+          le_trans h1 (mul_le_mul_of_nonneg_left hS_terms.2.2.2 (by linarith))
+        have hsum_id : 14 * (z ^ 2 * barDelta + (max 0 (z - lam)) ^ 2) =
+            14 * (z ^ 2 * barDelta) + 14 * (max 0 (z - lam)) ^ 2 := by ring
+        have hrhs_id : (112 * C_0 + 17) * S_free =
+            (112 * C_0) * S_free + S_free + 3 * S_free + 14 * S_free - S_free := by ring
+        linarith [hfL_le, hw_phi_ub, hsum_id, h1_S, hS_terms.1, hS_terms.2.1, hS_terms.2.2.1, hrhs_id]
+      have hC_cmp : 112 * C_0 + 17 ≤ (80000 : ℝ) * (C_0 + (d : ℝ)) := by
+        have hd_r : (1 : ℝ) ≤ (d : ℝ) := by exact_mod_cast hd
+        linarith
+      have hmul := mul_le_mul_of_nonneg_right hC_cmp hS_nn
+      linarith [hs_ub, hmul]
+    · set s_ach : ℝ := ϑ + f_n_K + 150 * a_K ^ 2
+      have hs_nn : 0 ≤ s_ach := add_nonneg (add_nonneg hϑ hfnK_nn) (mul_nonneg (by norm_num) (sq_nonneg a_K))
+      refine ⟨s_ach, hs_nn, hres, ?_⟩
+      have hβ2_ub : β ^ 2 ≤ (256 * C_0 + 2 * (d : ℝ)) * S_free := by
+        have hS_terms : f_n_K ≤ S_free ∧ (max 0 (z - lam)) ^ 2 ≤ S_free ∧ min δ F_n_val ≤ S_free := by
+          refine ⟨?_, ?_, ?_⟩ <;> linarith [sq_nonneg (max 0 (z - lam)), le_max_left (0 : ℝ) (a_K ^ 2 - z ^ 2)]
+        by_cases hKH : d ≤ K ∧ d ≤ H
+        · by_cases hlamβ : β ≤ lam
+          · by_cases hCΔ : C_0 * Δ_L ≤ 1 / 64
+            · have hK_lt : K < 2 * d := by
+                by_contra hge
+                exact hmain ⟨hKH.1, hKH.2, hlamβ, hCΔ, le_of_not_gt hge⟩
+              have hinv : 1 / (2 * (d : ℝ)) ≤ f_n_K := logDepthPenalty_ge_inv_of_lt hn K_ge1 hK_lt
+              have hd_pos : (0 : ℝ) < (d : ℝ) := by exact_mod_cast hd
+              have h1_le : (1 : ℝ) ≤ 2 * (d : ℝ) * f_n_K := by
+                have := mul_le_mul_of_nonneg_left hinv (by linarith : (0 : ℝ) ≤ 2 * (d : ℝ))
+                rwa [mul_one_div_cancel (by linarith)] at this
+              have hβ2_le1 : β ^ 2 ≤ 1 := by nlinarith
+              have hbd : β ^ 2 ≤ (2 * (d : ℝ)) * S_free := by
+                have h2 : 2 * (d : ℝ) * f_n_K ≤ 2 * (d : ℝ) * S_free :=
+                  mul_le_mul_of_nonneg_left hS_terms.1 (by linarith)
+                linarith
+              have hm : (2 * (d : ℝ)) * S_free ≤ (256 * C_0 + 2 * (d : ℝ)) * S_free :=
+                mul_le_mul_of_nonneg_right (by linarith) hS_nn
+              linarith
+            · have hCΔ_gt : 1 / 64 < C_0 * Δ_L := lt_of_not_ge hCΔ
+              have hF_eq : F_n_val = f_n_L + δ * Δ_L := by
+                dsimp [F_n_val]; split_ifs with hc; · rfl; · exfalso; exact hc hKH
+              have hδΔ_le_min : δ * Δ_L ≤ min δ F_n_val := by
+                rw [hF_eq]
+                exact le_min (mul_le_of_le_one_right hδ_nn hΔ1) (le_add_of_nonneg_left hfnL_nn)
+              have h1_le : 1 / (64 * C_0) ≤ Δ_L := by
+                rw [div_le_iff₀ (by positivity)]
+                linarith
+              have hmul_δ : δ * (1 / (64 * C_0)) ≤ δ * Δ_L := mul_le_mul_of_nonneg_left h1_le hδ_nn
+              have hβ_le_min : β ^ 2 / (256 * C_0) ≤ min δ F_n_val := by
+                have h1 : β ^ 2 / (256 * C_0) ≤ δ * (1 / (64 * C_0)) := by
+                  have hdiv := div_le_div_of_nonneg_right hδ_lo (by linarith : (0 : ℝ) ≤ 64 * C_0)
+                  have hid1 : β ^ 2 / 4 / (64 * C_0) = β ^ 2 / (256 * C_0) := by ring
+                  have hid2 : δ / (64 * C_0) = δ * (1 / (64 * C_0)) := by ring
+                  linarith [hdiv, hid1, hid2]
+                linarith [h1, hmul_δ, hδΔ_le_min]
+              have hβ2_C0 : β ^ 2 ≤ 256 * C_0 * min δ F_n_val := by
+                have hm := mul_le_mul_of_nonneg_left hβ_le_min (by linarith : (0 : ℝ) ≤ 256 * C_0)
+                have hid : 256 * C_0 * (β ^ 2 / (256 * C_0)) = β ^ 2 := by
+                  field_simp [(by linarith : (256 : ℝ) * C_0 ≠ 0)]
+                linarith [hm, hid]
+              have hbd : β ^ 2 ≤ (256 * C_0) * S_free := by
+                have hm := mul_le_mul_of_nonneg_left hS_terms.2.2 (by linarith : (0 : ℝ) ≤ 256 * C_0)
+                linarith
+              have hd_nn : 0 ≤ 2 * (d : ℝ) * S_free := mul_nonneg (by positivity) hS_nn
+              have hid_bd : (256 * C_0 + 2 * (d : ℝ)) * S_free =
+                  (256 * C_0) * S_free + 2 * (d : ℝ) * S_free := by ring
+              linarith [hbd, hd_nn, hid_bd]
+          · have hlam_lt : lam < β := lt_of_not_ge hlamβ
+            have hsub_ge : β / 10 ≤ z - lam := by linarith
+            have hsq_ge : (β / 10) ^ 2 ≤ (max 0 (z - lam)) ^ 2 := by
+              have hm := pow_le_pow_left₀ (by linarith) hsub_ge 2
+              have hm2 : z - lam ≤ max 0 (z - lam) := le_max_right _ _
+              have hm3 := pow_le_pow_left₀ (by linarith) hm2 2
+              linarith
+            have hβ2_100 : β ^ 2 ≤ 100 * S_free := by linarith [hsq_ge, hS_terms.2.1]
+            have hcmp : 100 ≤ 256 * C_0 + 2 * (d : ℝ) := by linarith
+            have hm := mul_le_mul_of_nonneg_right hcmp hS_nn
+            linarith
+        · have hF_eq : F_n_val = 1 + δ := by
+            dsimp [F_n_val]; split_ifs with hc; · exfalso; exact hKH hc; · rfl
+          have hmin_eq : min δ F_n_val = δ := by
+            rw [hF_eq]; exact min_eq_left (by linarith)
+          have hβ2_4 : β ^ 2 ≤ 4 * S_free := by linarith [hmin_eq, hδ_lo, hS_terms.2.2]
+          have hcmp : 4 ≤ 256 * C_0 + 2 * (d : ℝ) := by linarith
+          have hm := mul_le_mul_of_nonneg_right hcmp hS_nn
+          linarith
+      have hz2_ub : z ^ 2 ≤ (16 / 9 : ℝ) * β ^ 2 := by nlinarith [sq_nonneg β]
+      have haK2_ub : a_K ^ 2 ≤ z ^ 2 + max 0 (a_K ^ 2 - z ^ 2) := by
+        linarith [le_max_right (0 : ℝ) (a_K ^ 2 - z ^ 2)]
+      have hS_terms2 : ϑ ≤ S_free ∧ f_n_K ≤ S_free ∧ max 0 (a_K ^ 2 - z ^ 2) ≤ S_free := by
+        refine ⟨?_, ?_, ?_⟩ <;> linarith [sq_nonneg (max 0 (z - lam))]
+      have haK_S : 150 * a_K ^ 2 ≤ (79000 : ℝ) * (C_0 + (d : ℝ)) * S_free := by
+        have h1 : a_K ^ 2 ≤ (16 / 9 : ℝ) * ((256 * C_0 + 2 * (d : ℝ)) * S_free) + S_free := by
+          linarith [haK2_ub, hz2_ub, hβ2_ub, hS_terms2.2.2]
+        have h2 : 150 * ((16 / 9 : ℝ) * (256 * C_0 + 2 * (d : ℝ)) + 1) ≤ (79000 : ℝ) * (C_0 + (d : ℝ)) := by
+          have hid_2 : (79000 : ℝ) * (C_0 + (d : ℝ)) -
+              150 * ((16 / 9 : ℝ) * (256 * C_0 + 2 * (d : ℝ)) + 1) =
+              (32200 / 3 : ℝ) * C_0 + (235400 / 3 : ℝ) * (d : ℝ) - 150 := by ring
+          have h150 : 150 ≤ (32200 / 3 : ℝ) * C_0 + (235400 / 3 : ℝ) * (d : ℝ) := by
+            have hd_r : (1 : ℝ) ≤ (d : ℝ) := by exact_mod_cast hd
+            linarith [hC0, hd_r]
+          linarith [hid_2, h150]
+        have h3 := mul_le_mul_of_nonneg_right h2 hS_nn
+        have hid_lhs : 150 * ((16 / 9 : ℝ) * ((256 * C_0 + 2 * (d : ℝ)) * S_free) + S_free) =
+            150 * ((16 / 9 : ℝ) * (256 * C_0 + 2 * (d : ℝ)) + 1) * S_free := by ring
+        linarith [h1, h3, hid_lhs]
+      have hϑf_S : ϑ + f_n_K ≤ 2 * ((C_0 + (d : ℝ)) * S_free) := by
+        have h1 : 2 ≤ 2 * (C_0 + (d : ℝ)) := by linarith
+        have h2 := mul_le_mul_of_nonneg_right h1 hS_nn
+        have hid : (2 * (C_0 + (d : ℝ))) * S_free = 2 * ((C_0 + (d : ℝ)) * S_free) := by ring
+        linarith [hS_terms2.1, hS_terms2.2.1, h2, hid]
+      have haK_S' : 150 * a_K ^ 2 ≤ (79000 : ℝ) * ((C_0 + (d : ℝ)) * S_free) := by
+        have hid : (79000 : ℝ) * (C_0 + (d : ℝ)) * S_free = (79000 : ℝ) * ((C_0 + (d : ℝ)) * S_free) := by ring
+        linarith [haK_S, hid]
+      have htot_id : (79002 : ℝ) * ((C_0 + (d : ℝ)) * S_free) ≤
+          (80000 : ℝ) * (C_0 + (d : ℝ)) * S_free := by
+        have hid8 : (80000 : ℝ) * (C_0 + (d : ℝ)) * S_free =
+            (80000 : ℝ) * ((C_0 + (d : ℝ)) * S_free) := by ring
+        have hsum_nn : 0 ≤ (C_0 + (d : ℝ)) * S_free := mul_nonneg (by linarith [hC0_d_ge]) hS_nn
+        linarith [hid8, hsum_nn]
+      dsimp [s_ach]
+      linarith [haK_S', hϑf_S, htot_id]
 
 end FullRangeAndFreeInterleaving
 end UMT1.Ch09

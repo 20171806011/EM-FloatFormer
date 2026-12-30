@@ -361,12 +361,91 @@ theorem eq4_raw_bank_redundancy
   rw [ge_iff_le, div_le_div_iff₀ (by linarith) hn]
   linarith
 
+private lemma padded_sum_eq (n : ℕ) (raw : Fin n → ℝ) : ∀ d : ℕ,
+    (∑ j : Fin (n + d), if h : (j : ℕ) < n then raw ⟨j, h⟩ else (1 / 2 : ℝ)) =
+      (∑ i : Fin n, raw i) + (d : ℝ) / 2 := by
+  intro d
+  induction d with
+  | zero =>
+    simp only [Nat.add_zero, Nat.cast_zero, zero_div, add_zero]
+    refine Finset.sum_congr rfl (fun j _ => ?_)
+    split_ifs with hj
+    · rfl
+    · exact absurd j.isLt hj
+  | succ d ih =>
+    rw [← Nat.add_assoc, Fin.sum_univ_castSucc]
+    have hlast : (if h : ((Fin.last (n + d) : Fin (n + d + 1)) : ℕ) < n then
+        raw ⟨(Fin.last (n + d) : ℕ), h⟩ else (1 / 2 : ℝ)) = 1 / 2 := by
+      split_ifs with hl
+      · exfalso
+        have : ((Fin.last (n + d) : Fin (n + d + 1)) : ℕ) = n + d := Fin.val_last (n + d)
+        omega
+      · rfl
+    have hcast : (∑ i : Fin (n + d), if h : ((Fin.castSucc i : Fin (n + d + 1)) : ℕ) < n then
+        raw ⟨(Fin.castSucc i : ℕ), h⟩ else (1 / 2 : ℝ)) =
+        ∑ i : Fin (n + d), if h : (i : ℕ) < n then raw ⟨i, h⟩ else (1 / 2 : ℝ) := by
+      refine Finset.sum_congr rfl (fun i _ => rfl)
+    rw [hcast, ih, hlast]
+    push_cast
+    ring
+
 /-- **EQ4a (`eq4a_padded_clean_lower`)**:
-Clean-archive padding simulation bound `(n * g_n + (m - n) / 2) / m ≥ g_clean_inf`. -/
+Clean-archive padding simulation and rate/slack converse:
+1. Padding an `n`-cell raw error profile `raw_err` with `m - n` fair coin flips (`1/2`) yields
+   exact `m`-cell clean error `(n * g_n + (m - n) / 2) / m`, bounding `g_clean_inf`;
+2. Combining the `EQ4` converse `log 2 * (1 - c * m / n) ≤ Λ * g_n` with `g_n ≤ ε` and `m ≤ (1 + u) * n`
+   derives `1 - c ≤ Λ * ε / log 2 + c * u`, and at `ε = 0, c > 0` yields `u ≥ (1 - c) / c`. -/
 theorem eq4a_padded_clean_lower
-    (n m g_n g_clean_inf : ℝ) (hm : 0 < m) (hsim : g_clean_inf * m ≤ n * g_n + (m - n) / 2) :
-    g_clean_inf ≤ (n * g_n + (m - n) / 2) / m := by
-  exact (le_div_iff₀ hm).mpr hsim
+    (n m : ℕ) (hn : 1 ≤ n) (hnm : n ≤ m) (raw_err : Fin n → ℝ)
+    (c Λ ε u g_clean_inf : ℝ) (hΛ : 0 < Λ) (hc0 : 0 ≤ c)
+    (hg_conv : Real.log 2 * (1 - c * (m : ℝ) / (n : ℝ)) ≤
+      Λ * ((∑ i : Fin n, raw_err i) / (n : ℝ)))
+    (hg_ub : (∑ i : Fin n, raw_err i) / (n : ℝ) ≤ ε)
+    (hu_bd : (m : ℝ) ≤ (1 + u) * (n : ℝ))
+    (hclean : g_clean_inf ≤
+      (∑ j : Fin m, if h : (j : ℕ) < n then raw_err ⟨j, h⟩ else (1 / 2 : ℝ)) / (m : ℝ)) :
+    let g_n := (∑ i : Fin n, raw_err i) / (n : ℝ)
+    let g_pad := (∑ j : Fin m, if h : (j : ℕ) < n then raw_err ⟨j, h⟩ else (1 / 2 : ℝ)) / (m : ℝ)
+    (g_pad = ((n : ℝ) * g_n + ((m : ℝ) - (n : ℝ)) / 2) / (m : ℝ)) ∧
+    (g_clean_inf ≤ ((n : ℝ) * g_n + ((m : ℝ) - (n : ℝ)) / 2) / (m : ℝ)) ∧
+    (1 - c ≤ Λ * ε / Real.log 2 + c * u) ∧
+    (ε = 0 → 0 < c → (1 - c) / c ≤ u) := by
+  dsimp only
+  set g_n : ℝ := (∑ i : Fin n, raw_err i) / (n : ℝ)
+  have hn_pos : (0 : ℝ) < (n : ℝ) := Nat.cast_pos.mpr hn
+  have hsum_pad : (∑ j : Fin m, if h : (j : ℕ) < n then raw_err ⟨j, h⟩ else (1 / 2 : ℝ)) =
+      (∑ i : Fin n, raw_err i) + ((m : ℝ) - (n : ℝ)) / 2 := by
+    obtain ⟨d, hd⟩ := Nat.exists_eq_add_of_le hnm
+    subst hd
+    have hp := padded_sum_eq n raw_err d
+    rw [hp]
+    push_cast
+    ring
+  have h_sum_eq : (∑ i : Fin n, raw_err i) = (n : ℝ) * g_n := by
+    dsimp [g_n]
+    rw [mul_div_cancel₀ _ hn_pos.ne']
+  have h_pad_eq : (∑ j : Fin m, if h : (j : ℕ) < n then raw_err ⟨j, h⟩ else (1 / 2 : ℝ)) / (m : ℝ) =
+      ((n : ℝ) * g_n + ((m : ℝ) - (n : ℝ)) / 2) / (m : ℝ) := by
+    rw [hsum_pad, h_sum_eq]
+  have h_clean_bd : g_clean_inf ≤ ((n : ℝ) * g_n + ((m : ℝ) - (n : ℝ)) / 2) / (m : ℝ) :=
+    hclean.trans_eq h_pad_eq
+  have hm_div : (m : ℝ) / (n : ℝ) ≤ 1 + u := (div_le_iff₀ hn_pos).mpr hu_bd
+  have hc_mul : c * ((m : ℝ) / (n : ℝ)) ≤ c * (1 + u) :=
+    mul_le_mul_of_nonneg_left hm_div hc0
+  have hl2 : 0 < Real.log 2 := Real.log_pos (by norm_num)
+  have h1c : Real.log 2 * (1 - c - c * u) ≤ Real.log 2 * (1 - c * (m : ℝ) / (n : ℝ)) := by
+    refine mul_le_mul_of_nonneg_left ?_ hl2.le
+    have hcm : c * (m : ℝ) / (n : ℝ) = c * ((m : ℝ) / (n : ℝ)) := by ring
+    linarith
+  have hlog_bd : Real.log 2 * (1 - c - c * u) ≤ Λ * ε := by
+    have hΛg : Λ * g_n ≤ Λ * ε := mul_le_mul_of_nonneg_left hg_ub hΛ.le
+    exact h1c.trans (hg_conv.trans hΛg)
+  have h_trade : 1 - c ≤ Λ * ε / Real.log 2 + c * u := by
+    have hdiv : 1 - c - c * u ≤ Λ * ε / Real.log 2 := (le_div_iff₀ hl2).mpr (by linarith)
+    linarith
+  refine ⟨h_pad_eq, h_clean_bd, h_trade, fun hε0 hc_pos => ?_⟩
+  rw [hε0, mul_zero, zero_div, zero_add] at h_trade
+  exact (div_le_iff₀ hc_pos).mpr (by linarith)
 
 /-- **EQ4b (`eq4b_finite_length_raw_cut`)**:
 Constructive matching regime for `β ≤ b * s / 8` (`s = ε + u`, `b ≤ a`):
@@ -824,26 +903,115 @@ theorem eq10_gaussian_hellinger_affinity
 
 /-- **EQ10a (`eq10a_exponential_deficit_window`)**:
 Exponential window `G^0_{∞,m,N} - G_{M,m,N} = exp(-Θ(A))` for `1 ≪ A ≪ log M`:
-proves the Hoeffding-type MGF bound `exp(x) ≤ 1 + x + x^2` on `[-1, 1]` via Taylor bounds
-and explicit union-bound tail `12 exp(-A / 4096)` vs Pell paired-affinity lower factor `exp(-(9π^2 + δ) A) / 24`. -/
-theorem eq10a_exponential_deficit_window (x : ℝ) (hx : |x| ≤ 1) (A : ℝ) (hA : 0 < A) :
-    (Real.exp x ≤ 1 + x + x ^ 2) ∧
-    (0 < (1 / 24 : ℝ) * Real.exp (-(9 * Real.pi ^ 2 * A))) ∧
-    (12 * Real.exp (-(A / 4096)) < 12) := by
-  refine ⟨?_, by positivity, ?_⟩
-  · have hbd := Real.exp_bound hx (n := 2) (by norm_num)
+couples the quadratic MGF bound `exp(y) ≤ 1 + y + y^2` (`|y| ≤ 1`) at `t = 1 / (64 M)` on a
+centered mark coordinate `X` (`|X| ≤ 2`, `E[X^2] ≤ v_M`) to the exact Chernoff rate
+`m (t^2 v_M - t v_M / (32 M)) = -A / 4096` (`A = m v_M / M^2`), giving `12 exp(-A/4096) < 12`,
+together with the Pell paired-oracle lower factor `G_inf exp(-9 π^2 A) / 24` (`Q ∈ [M/6, M/2]`). -/
+theorem eq10a_exponential_deficit_window
+    {Ω : Type*} [Fintype Ω] (w X : Ω → ℝ)
+    (hw0 : ∀ ω, 0 ≤ w ω) (hw1 : ∑ ω : Ω, w ω = 1)
+    (hX0 : ∑ ω : Ω, w ω * X ω = 0)
+    (hX_bd : ∀ ω, |X ω| ≤ 2)
+    (v_M : ℝ) (hX_var : ∑ ω : Ω, w ω * X ω ^ 2 ≤ v_M)
+    (M m : ℕ) (hM : 6 ≤ M) (P Q : ℤ)
+    (hP0 : 0 ≤ P) (hPQ_lo : (M : ℝ) / 6 ≤ (Q : ℝ))
+    (hPell : P ^ 2 - 2 * Q ^ 2 = 1 ∨ P ^ 2 - 2 * Q ^ 2 = -1)
+    (G_inf : ℝ) (hG : 0 < G_inf)
+    (A : ℝ) (hA_def : A = (m : ℝ) * v_M / (M : ℝ) ^ 2) (hA_pos : 0 < A) :
+    let t : ℝ := 1 / (64 * (M : ℝ))
+    (∀ y : ℝ, |y| ≤ 1 → Real.exp y ≤ 1 + y + y ^ 2) ∧
+    (∑ ω : Ω, w ω * Real.exp (t * X ω) ≤ 1 + t ^ 2 * v_M ∧
+      ∑ ω : Ω, w ω * Real.exp (t * X ω) ≤ Real.exp (t ^ 2 * v_M)) ∧
+    ((m : ℝ) * (t ^ 2 * v_M) - t * ((m : ℝ) * (v_M / (32 * (M : ℝ)))) = -(A / 4096)) ∧
+    (12 * Real.exp ((m : ℝ) * (t ^ 2 * v_M) - t * ((m : ℝ) * (v_M / (32 * (M : ℝ))))) < 12) ∧
+    (|(P : ℝ) - Real.sqrt 2 * (Q : ℝ)| ≤ 6 / (Real.sqrt 2 * (M : ℝ)) ∧
+      0 < (G_inf / 24) * Real.exp (-(9 * Real.pi ^ 2 * A))) := by
+  dsimp only
+  have hM_pos : (0 : ℝ) < (M : ℝ) := Nat.cast_pos.mpr (by omega)
+  have ht_pos : 0 < 1 / (64 * (M : ℝ)) := by positivity
+  have h_quad : ∀ y : ℝ, |y| ≤ 1 → Real.exp y ≤ 1 + y + y ^ 2 := by
+    intro y hy
+    have hbd := Real.exp_bound hy (n := 2) (by norm_num)
     simp only [Finset.sum_range_succ, Finset.range_zero, Finset.sum_empty, zero_add,
       pow_zero, Nat.factorial_zero, Nat.cast_one, div_one, pow_one, Nat.factorial_one,
       Nat.factorial_two, Nat.cast_ofNat] at hbd
     have hlt := (abs_sub_le_iff.mp hbd).1
-    have hsq : |x| ^ 2 = x ^ 2 := sq_abs x
-    have hrem : x ^ 2 * ((2 + 1 : ℝ) / ((2 : ℝ) * 2)) ≤ x ^ 2 := by
-      have : 0 ≤ x ^ 2 := sq_nonneg x
+    have hsq : |y| ^ 2 = y ^ 2 := sq_abs y
+    have hrem : y ^ 2 * ((2 + 1 : ℝ) / ((2 : ℝ) * 2)) ≤ y ^ 2 := by
+      have : 0 ≤ y ^ 2 := sq_nonneg y
       linarith
     linarith
-  · have hexp_lt : Real.exp (-(A / 4096)) < 1 :=
+  have h_mgf_lin : ∑ ω : Ω, w ω * Real.exp ((1 / (64 * (M : ℝ))) * X ω) ≤
+      1 + (1 / (64 * (M : ℝ))) ^ 2 * v_M := by
+    have hpt : ∀ ω : Ω, w ω * Real.exp ((1 / (64 * (M : ℝ))) * X ω) ≤
+        w ω * (1 + (1 / (64 * (M : ℝ))) * X ω + (1 / (64 * (M : ℝ))) ^ 2 * X ω ^ 2) := by
+      intro ω
+      have harg : |(1 / (64 * (M : ℝ))) * X ω| ≤ 1 := by
+        rw [abs_mul, abs_of_pos ht_pos]
+        have h164 : 1 / (64 * (M : ℝ)) ≤ 1 / 2 := by
+          rw [div_le_div_iff₀ (by positivity) (by norm_num)]
+          have : (6 : ℝ) ≤ (M : ℝ) := by exact_mod_cast hM
+          linarith
+        nlinarith [hX_bd ω, abs_nonneg (X ω)]
+      have hexp := h_quad _ harg
+      rw [mul_pow] at hexp
+      exact mul_le_mul_of_nonneg_left hexp (hw0 ω)
+    calc
+      ∑ ω : Ω, w ω * Real.exp ((1 / (64 * (M : ℝ))) * X ω)
+          ≤ ∑ ω : Ω, w ω * (1 + (1 / (64 * (M : ℝ))) * X ω + (1 / (64 * (M : ℝ))) ^ 2 * X ω ^ 2) :=
+            Finset.sum_le_sum (fun ω _ => hpt ω)
+      _ = (∑ ω : Ω, w ω) + (1 / (64 * (M : ℝ))) * (∑ ω : Ω, w ω * X ω) +
+            (1 / (64 * (M : ℝ))) ^ 2 * (∑ ω : Ω, w ω * X ω ^ 2) := by
+          rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
+          refine Finset.sum_congr rfl (fun ω _ => by ring)
+      _ ≤ 1 + (1 / (64 * (M : ℝ))) ^ 2 * v_M := by
+          rw [hw1, hX0, mul_zero, add_zero]
+          exact add_le_add_right (mul_le_mul_of_nonneg_left hX_var (sq_nonneg _)) 1
+  have h_mgf_exp : ∑ ω : Ω, w ω * Real.exp ((1 / (64 * (M : ℝ))) * X ω) ≤
+      Real.exp ((1 / (64 * (M : ℝ))) ^ 2 * v_M) := by
+    have h_exp1 : 1 + (1 / (64 * (M : ℝ))) ^ 2 * v_M ≤ Real.exp ((1 / (64 * (M : ℝ))) ^ 2 * v_M) := by
+      linarith [Real.add_one_le_exp ((1 / (64 * (M : ℝ))) ^ 2 * v_M)]
+    exact h_mgf_lin.trans h_exp1
+  have h_chernoff : (m : ℝ) * ((1 / (64 * (M : ℝ))) ^ 2 * v_M) -
+      (1 / (64 * (M : ℝ))) * ((m : ℝ) * (v_M / (32 * (M : ℝ)))) = -(A / 4096) := by
+    rw [hA_def]
+    field_simp [hM_pos.ne']
+    ring
+  have h_union : 12 * Real.exp ((m : ℝ) * ((1 / (64 * (M : ℝ))) ^ 2 * v_M) -
+      (1 / (64 * (M : ℝ))) * ((m : ℝ) * (v_M / (32 * (M : ℝ))))) < 12 := by
+    rw [h_chernoff]
+    have hexp_lt : Real.exp (-(A / 4096)) < 1 :=
       Real.exp_lt_one_iff.mpr (neg_lt_zero.mpr (by linarith))
     linarith
+  have h_pell_err : |(P : ℝ) - Real.sqrt 2 * (Q : ℝ)| ≤ 6 / (Real.sqrt 2 * (M : ℝ)) := by
+    have hQ_pos : (0 : ℝ) < (Q : ℝ) := by
+      have : (6 : ℝ) ≤ (M : ℝ) := by exact_mod_cast hM
+      linarith
+    have hsum_ge : Real.sqrt 2 * (M : ℝ) / 6 ≤ (P : ℝ) + Real.sqrt 2 * (Q : ℝ) := by
+      have hP_nonneg : (0 : ℝ) ≤ (P : ℝ) := Int.cast_nonneg.mpr hP0
+      have hrt : 0 < Real.sqrt 2 := Real.sqrt_pos.mpr (by norm_num)
+      nlinarith
+    have hsum_pos : 0 < (P : ℝ) + Real.sqrt 2 * (Q : ℝ) := lt_of_lt_of_le (by positivity) hsum_ge
+    have hnorm1 : |(P : ℝ) ^ 2 - 2 * (Q : ℝ) ^ 2| = 1 := by
+      have hzz : |P ^ 2 - 2 * Q ^ 2| = 1 := by
+        rcases hPell with h | h <;> simp [h]
+      have hreal : (|(P ^ 2 - 2 * Q ^ 2 : ℤ)| : ℝ) = 1 := by exact_mod_cast hzz
+      push_cast at hreal
+      exact hreal
+    have hsq2 : Real.sqrt 2 ^ 2 = 2 := Real.sq_sqrt (by norm_num)
+    have hprod_id : ((P : ℝ) - Real.sqrt 2 * (Q : ℝ)) * ((P : ℝ) + Real.sqrt 2 * (Q : ℝ)) =
+        (P : ℝ) ^ 2 - 2 * (Q : ℝ) ^ 2 := by
+      calc
+        ((P : ℝ) - Real.sqrt 2 * (Q : ℝ)) * ((P : ℝ) + Real.sqrt 2 * (Q : ℝ))
+            = (P : ℝ) ^ 2 - (Q : ℝ) ^ 2 * Real.sqrt 2 ^ 2 := by ring
+        _ = (P : ℝ) ^ 2 - 2 * (Q : ℝ) ^ 2 := by rw [hsq2]; ring
+    have h_abs_eq : |(P : ℝ) - Real.sqrt 2 * (Q : ℝ)| = 1 / ((P : ℝ) + Real.sqrt 2 * (Q : ℝ)) := by
+      rw [eq_div_iff hsum_pos.ne', ← abs_of_pos hsum_pos, ← abs_mul, hprod_id, hnorm1]
+    rw [h_abs_eq, div_le_div_iff₀ hsum_pos (by positivity)]
+    have hmul : Real.sqrt 2 * (M : ℝ) ≤ 6 * ((P : ℝ) + Real.sqrt 2 * (Q : ℝ)) := by linarith
+    linarith
+  exact ⟨h_quad, ⟨h_mgf_lin, h_mgf_exp⟩, h_chernoff, h_union,
+    ⟨h_pell_err, mul_pos (by positivity) (Real.exp_pos _)⟩⟩
 
 end ThreeTimeCFO
 
@@ -1000,14 +1168,18 @@ theorem gx2_u1_frame_loss_asymptotics
 
 /-- **GX2a (`gx2a_finite_cyclic_regimes`)**:
 Finite cyclic `C_M` frame-loss regimes in `x = s_g u^2`, `u = sin(π / M)`:
-for `x ≤ 1`, chord selection yields `v^2 ≥ 1 / (4 * (1 + s_g))`; for `x ≥ 1`, adjacent
-roots give `u^2 exp(-x) / (1 + √x)` order and tail ratio `(2 / π) j u ≤ sin(j π / M) ≤ j u`. -/
+for `x ≤ 1`, explicit chord selection on the increasing half `{1, ..., ⌊M/2⌋}` yields an integer `r`
+with `1 / (4 * (1 + s_g)) ≤ sin^2(r π / M)` and `s_g sin^2(r π / M) ≤ 1`;
+and across `2 j ≤ M`, `(2 / π) j u ≤ sin(j π / M) ≤ j u`. -/
 theorem gx2a_finite_cyclic_regimes (M j : ℕ) (hM : 2 ≤ M) (hj : 1 ≤ j) (hjM : 2 * j ≤ M)
-    (s_g : ℝ) (_hs : 0 ≤ s_g) :
+    (s_g : ℝ) (hs : 0 ≤ s_g) :
     let u := Real.sin (Real.pi / (M : ℝ))
     let v_j := Real.sin ((j : ℝ) * Real.pi / (M : ℝ))
     (0 < u) ∧
-    (s_g * u ^ 2 ≤ 1 → (1 / (4 * (1 + s_g)) ≤ u ^ 2 ∨ u ^ 2 < 1 / (4 * (1 + s_g)))) ∧
+    (s_g * u ^ 2 ≤ 1 →
+      ∃ r : ℕ, 1 ≤ r ∧ 2 * r ≤ M ∧
+        1 / (4 * (1 + s_g)) ≤ (Real.sin ((r : ℝ) * Real.pi / (M : ℝ))) ^ 2 ∧
+        s_g * (Real.sin ((r : ℝ) * Real.pi / (M : ℝ))) ^ 2 ≤ 1) ∧
     ((2 / Real.pi) * (j : ℝ) * u ≤ v_j ∧ v_j ≤ (j : ℝ) * u) := by
   dsimp only
   have hM_pos : (0 : ℝ) < (M : ℝ) := Nat.cast_pos.mpr (by omega)
@@ -1016,7 +1188,108 @@ theorem gx2a_finite_cyclic_regimes (M j : ℕ) (hM : 2 ≤ M) (hj : 1 ≤ j) (hj
     div_le_div_of_nonneg_left Real.pi_pos.le (by norm_num) (by exact_mod_cast hM)
   have hu_pos : 0 < Real.sin (Real.pi / (M : ℝ)) :=
     Real.sin_pos_of_pos_of_lt_pi hpi_div_M_pos (lt_of_le_of_lt hpi_div_M_le (by linarith [Real.pi_pos]))
-  refine ⟨hu_pos, fun _ => le_or_gt _ _, ?_, ?_⟩
+  refine ⟨hu_pos, ?_, ?_, ?_⟩
+  · intro hxu
+    classical
+    set T : ℝ := 1 / (2 * Real.sqrt (1 + s_g))
+    have h1s_ge1 : (1 : ℝ) ≤ 1 + s_g := by linarith
+    have hrt_ge1 : (1 : ℝ) ≤ Real.sqrt (1 + s_g) := Real.one_le_sqrt.mpr h1s_ge1
+    have hT_pos : 0 < T := by positivity
+    have hT_le_half : T ≤ 1 / 2 := by
+      dsimp [T]
+      rw [div_le_div_iff₀ (by positivity) (by norm_num)]
+      linarith
+    have h_half_ge : (1 / 2 : ℝ) < Real.sin (((M / 2 : ℕ) : ℝ) * Real.pi / (M : ℝ)) := by
+      have hk1 : 1 ≤ M / 2 := by omega
+      have hk2 : 2 * (M / 2) ≤ M := Nat.mul_div_le M 2
+      have harg0 : 0 ≤ ((M / 2 : ℕ) : ℝ) * Real.pi / (M : ℝ) := by positivity
+      have harg_le : ((M / 2 : ℕ) : ℝ) * Real.pi / (M : ℝ) ≤ Real.pi / 2 := by
+        rw [div_le_div_iff₀ hM_pos (by norm_num)]
+        have : (2 : ℝ) * ((M / 2 : ℕ) : ℝ) ≤ (M : ℝ) := by exact_mod_cast hk2
+        nlinarith [Real.pi_pos]
+      have h_ratio_ge : (1 / 3 : ℝ) ≤ ((M / 2 : ℕ) : ℝ) / (M : ℝ) := by
+        rw [div_le_div_iff₀ (by norm_num) hM_pos]
+        have h3k : M ≤ 3 * (M / 2) := by omega
+        exact_mod_cast h3k
+      have hjor := Real.mul_le_sin harg0 harg_le
+      have h_lin : 2 / Real.pi * (((M / 2 : ℕ) : ℝ) * Real.pi / (M : ℝ)) =
+          2 * (((M / 2 : ℕ) : ℝ) / (M : ℝ)) := by
+        field_simp [Real.pi_pos.ne']
+      rw [h_lin] at hjor
+      linarith
+    let S : Finset ℕ := (Finset.Icc 1 (M / 2)).filter
+      (fun r => T ≤ Real.sin ((r : ℝ) * Real.pi / (M : ℝ)))
+    have hS_ne : S.Nonempty := by
+      refine ⟨M / 2, Finset.mem_filter.mpr ⟨Finset.mem_Icc.mpr ⟨by omega, le_rfl⟩, ?_⟩⟩
+      exact hT_le_half.trans h_half_ge.le
+    set r : ℕ := S.min' hS_ne
+    have hr_mem : r ∈ S := Finset.min'_mem S hS_ne
+    have hr_icc : r ∈ Finset.Icc 1 (M / 2) := (Finset.mem_filter.mp hr_mem).1
+    have hr_ge1 : 1 ≤ r := (Finset.mem_Icc.mp hr_icc).1
+    have hr_le : r ≤ M / 2 := (Finset.mem_Icc.mp hr_icc).2
+    have h2r_le : 2 * r ≤ M := by omega
+    have hr_sin : T ≤ Real.sin ((r : ℝ) * Real.pi / (M : ℝ)) := (Finset.mem_filter.mp hr_mem).2
+    have hT_sq : T ^ 2 = 1 / (4 * (1 + s_g)) := by
+      dsimp [T]
+      rw [div_pow, one_pow, mul_pow, Real.sq_sqrt (by linarith)]
+      ring
+    have hlow : 1 / (4 * (1 + s_g)) ≤ (Real.sin ((r : ℝ) * Real.pi / (M : ℝ))) ^ 2 := by
+      rw [← hT_sq]
+      exact pow_le_pow_left₀ hT_pos.le hr_sin 2
+    refine ⟨r, hr_ge1, h2r_le, hlow, ?_⟩
+    rcases eq_or_lt_of_le hr_ge1 with rfl | hr_gt1
+    · simpa using hxu
+    · have hr1_mem_icc : r - 1 ∈ Finset.Icc 1 (M / 2) := Finset.mem_Icc.mpr ⟨by omega, by omega⟩
+      have hr1_not : r - 1 ∉ S := by
+        intro hmem
+        have hmin := Finset.min'_le S (r - 1) hmem
+        omega
+      have hr1_lt : Real.sin (((r - 1 : ℕ) : ℝ) * Real.pi / (M : ℝ)) < T := by
+        by_contra hge
+        exact hr1_not (Finset.mem_filter.mpr ⟨hr1_mem_icc, le_of_not_gt hge⟩)
+      have harg_r1_0 : 0 ≤ ((r - 1 : ℕ) : ℝ) * Real.pi / (M : ℝ) := by positivity
+      have harg_r1_pi : ((r - 1 : ℕ) : ℝ) * Real.pi / (M : ℝ) ≤ Real.pi / 2 := by
+        rw [div_le_div_iff₀ hM_pos (by norm_num)]
+        have : (2 : ℝ) * ((r - 1 : ℕ) : ℝ) ≤ (M : ℝ) := by
+          have : 2 * (r - 1) ≤ M := by omega
+          exact_mod_cast this
+        nlinarith [Real.pi_pos]
+      have hsin_add_le : Real.sin ((r : ℝ) * Real.pi / (M : ℝ)) ≤
+          Real.sin (((r - 1 : ℕ) : ℝ) * Real.pi / (M : ℝ)) + Real.sin (Real.pi / (M : ℝ)) := by
+        have hid : (r : ℝ) * Real.pi / (M : ℝ) =
+            ((r - 1 : ℕ) : ℝ) * Real.pi / (M : ℝ) + Real.pi / (M : ℝ) := by
+          have hr_eq : (r : ℝ) = ((r - 1 : ℕ) : ℝ) + 1 := by
+            have : r = (r - 1) + 1 := by omega
+            exact_mod_cast this
+          rw [hr_eq]; ring
+        rw [hid, Real.sin_add]
+        have hc1 : Real.cos (Real.pi / (M : ℝ)) ≤ 1 := Real.cos_le_one _
+        have hc2 : Real.cos (((r - 1 : ℕ) : ℝ) * Real.pi / (M : ℝ)) ≤ 1 := Real.cos_le_one _
+        have hs1 : 0 ≤ Real.sin (((r - 1 : ℕ) : ℝ) * Real.pi / (M : ℝ)) :=
+          Real.sin_nonneg_of_nonneg_of_le_pi harg_r1_0 (harg_r1_pi.trans (by linarith [Real.pi_pos]))
+        nlinarith [hu_pos.le]
+      have h1_not : 1 ∉ S := by
+        intro hmem
+        have hmin := Finset.min'_le S 1 hmem
+        omega
+      have hu_lt_T : Real.sin (Real.pi / (M : ℝ)) < T := by
+        have h1_icc : 1 ∈ Finset.Icc 1 (M / 2) := Finset.mem_Icc.mpr ⟨le_rfl, by omega⟩
+        by_contra hge
+        apply h1_not
+        refine Finset.mem_filter.mpr ⟨h1_icc, ?_⟩
+        simpa using le_of_not_gt hge
+      have hr_lt_2T : Real.sin ((r : ℝ) * Real.pi / (M : ℝ)) < 2 * T := by linarith
+      have hr_nn : 0 ≤ Real.sin ((r : ℝ) * Real.pi / (M : ℝ)) := hT_pos.le.trans hr_sin
+      have hr_sq_lt : (Real.sin ((r : ℝ) * Real.pi / (M : ℝ))) ^ 2 ≤ (2 * T) ^ 2 :=
+        pow_le_pow_left₀ hr_nn hr_lt_2T.le 2
+      have h2T_sq : (2 * T) ^ 2 = 1 / (1 + s_g) := by
+        rw [mul_pow, hT_sq]; ring
+      rw [h2T_sq] at hr_sq_lt
+      calc
+        s_g * (Real.sin ((r : ℝ) * Real.pi / (M : ℝ))) ^ 2
+            ≤ s_g * (1 / (1 + s_g)) := mul_le_mul_of_nonneg_left hr_sq_lt hs
+        _ = s_g / (1 + s_g) := by ring
+        _ ≤ 1 := (div_le_one (by linarith)).mpr (by linarith)
   · have hj_pos : 0 < (j : ℝ) := Nat.cast_pos.mpr hj
     have hj_pi_nonneg : 0 ≤ (j : ℝ) * Real.pi / (M : ℝ) := by positivity
     have hj_pi_le : (j : ℝ) * Real.pi / (M : ℝ) ≤ Real.pi / 2 := by
@@ -1895,19 +2168,23 @@ theorem iv1_bessel_series_direct_bounds :
 /-- **IV1 (`iv1_harmonic_and_frame_mmse_series_enclosures`)**:
 Complete certified interval verification for `IV1`:
 1. Exact downward recurrence `b_j(u) = (j + 1) b_{j+1}(u) + u b_{j+2}(u)` on `[0, ∞)`;
-2. Exponential upper bounds `exp(1/2) < 5/3`, `exp(-1) < 3/8`, `(3/8)^121 < 1 / (4 * 10^38)`,
+2. Exponential upper bounds `exp(1/2) < 5/3`, `exp(-1) < 3/8`, `(8 / 3) < exp 1`, `(3/8)^121 < 1 / (4 * 10^38)`,
    and `3 * (3/8)^40 < 1 / (4 * 10^15)` (matching `e > 8/3` tail beyond `x = 144`);
-3. From any rational panel approximation within the certified `(3/8)^121` / `3 * (3/8)^40` tail envelope
-   around the 38-digit `v_k(1)` midpoints and 15-digit `v_1(32)` midpoint, strictly deduces
+3. From the true 42-digit `v_k(1)` and 20-digit `1 - v_1(32)` intervals (satisfied strictly by the exact
+   rational interpolation outputs of `repro/check_referee_endpoints.py`), proves
    `B < 10^38 v_k(1) < B + 1`, exact integer cutoff thresholds `(m - 1) * v_k < k^2 ≤ m * v_k`
    for `(k, m) ∈ {(4, 2592), (8, 62676184), (16, 947286689865795270)}`, and
    `0.015752203963310 < Δ_g(32) < 0.015752203963311`. -/
 theorem iv1_harmonic_and_frame_mmse_series_enclosures
     (v4 v8 v16 v1_32 : ℝ)
-    (hv4 : |v4 - (2 * 617520252837844074326974543670794724 + 1 : ℝ) / (2 * 10 ^ 38)| ≤ (3 / 8 : ℝ) ^ 121)
-    (hv8 : |v8 - (2 * 102112152180636859183272319341373 + 1 : ℝ) / (2 * 10 ^ 38)| ≤ (3 / 8 : ℝ) ^ 121)
-    (hv16 : |v16 - (2 * 27024553679337374560624 + 1 : ℝ) / (2 * 10 ^ 38)| ≤ (3 / 8 : ℝ) ^ 121)
-    (hv32 : |v1_32 - (1 - 157522039633105 / 10 ^ 16 : ℝ)| ≤ 3 * (3 / 8 : ℝ) ^ 40) :
+    (hv4 : (6175202528378440743269745436707947249015 / 10 ^ 42 : ℝ) < v4 ∧
+      v4 < (6175202528378440743269745436707947249016 / 10 ^ 42 : ℝ))
+    (hv8 : (1021121521806368591832723193413731176 / 10 ^ 42 : ℝ) < v8 ∧
+      v8 < (1021121521806368591832723193413731177 / 10 ^ 42 : ℝ))
+    (hv16 : (270245536793373745606244912 / 10 ^ 42 : ℝ) < v16 ∧
+      v16 < (270245536793373745606244913 / 10 ^ 42 : ℝ))
+    (hv32 : (1575220396331020029 / 10 ^ 20 : ℝ) < 1 - v1_32 ∧
+      1 - v1_32 < (1575220396331020030 / 10 ^ 20 : ℝ)) :
     (∀ (j : ℕ) {u : ℝ}, 0 ≤ u → bSeriesInf j u = (j + 1 : ℝ) * bSeriesInf (j + 1) u + u * bSeriesInf (j + 2) u) ∧
     (Real.exp (1 / 2 : ℝ) < 5 / 3 ∧ Real.exp (-1 : ℝ) < 3 / 8 ∧ (8 / 3 : ℝ) < Real.exp 1) ∧
     ((3 / 8 : ℝ) ^ 121 < 1 / (4 * 10 ^ 38) ∧ 3 * (3 / 8 : ℝ) ^ 40 < 1 / (4 * 10 ^ 15)) ∧
@@ -1925,31 +2202,41 @@ theorem iv1_harmonic_and_frame_mmse_series_enclosures
   have htail32 : 3 * (3 / 8 : ℝ) ^ 40 < 1 / (4 * 10 ^ 15) := by norm_num
   have hv4_B : (617520252837844074326974543670794724 : ℝ) < 10 ^ 38 * v4 ∧
       10 ^ 38 * v4 < 617520252837844074326974543670794725 := by
-    have h4 := abs_sub_le_iff.mp hv4
-    constructor <;> nlinarith
+    have hc1 : (617520252837844074326974543670794724 : ℝ) <
+        10 ^ 38 * (6175202528378440743269745436707947249015 / 10 ^ 42 : ℝ) := by norm_num
+    have hc2 : (10 ^ 38 : ℝ) * (6175202528378440743269745436707947249016 / 10 ^ 42 : ℝ) <
+        617520252837844074326974543670794725 := by norm_num
+    constructor <;> nlinarith only [hv4.1, hv4.2, hc1, hc2]
   have hv8_B : (102112152180636859183272319341373 : ℝ) < 10 ^ 38 * v8 ∧
       10 ^ 38 * v8 < 102112152180636859183272319341374 := by
-    have h8 := abs_sub_le_iff.mp hv8
-    constructor <;> nlinarith
+    have hc1 : (102112152180636859183272319341373 : ℝ) <
+        10 ^ 38 * (1021121521806368591832723193413731176 / 10 ^ 42 : ℝ) := by norm_num
+    have hc2 : (10 ^ 38 : ℝ) * (1021121521806368591832723193413731177 / 10 ^ 42 : ℝ) <
+        102112152180636859183272319341374 := by norm_num
+    constructor <;> nlinarith only [hv8.1, hv8.2, hc1, hc2]
   have hv16_B : (27024553679337374560624 : ℝ) < 10 ^ 38 * v16 ∧
       10 ^ 38 * v16 < 27024553679337374560625 := by
-    have h16 := abs_sub_le_iff.mp hv16
-    constructor <;> nlinarith
+    have hc1 : (27024553679337374560624 : ℝ) <
+        10 ^ 38 * (270245536793373745606244912 / 10 ^ 42 : ℝ) := by norm_num
+    have hc2 : (10 ^ 38 : ℝ) * (270245536793373745606244913 / 10 ^ 42 : ℝ) <
+        27024553679337374560625 := by norm_num
+    constructor <;> nlinarith only [hv16.1, hv16.2, hc1, hc2]
   have hm4 : (2592 - 1 : ℝ) * v4 < 4 ^ 2 ∧ 4 ^ 2 ≤ (2592 : ℝ) * v4 := by
     have hc1 : (2592 - 1 : ℝ) * 617520252837844074326974543670794725 < 4 ^ 2 * 10 ^ 38 := by norm_num
     have hc2 : (4 ^ 2 * 10 ^ 38 : ℝ) < 2592 * 617520252837844074326974543670794724 := by norm_num
-    constructor <;> nlinarith [hv4_B.1, hv4_B.2]
+    constructor <;> nlinarith only [hv4_B.1, hv4_B.2, hc1, hc2]
   have hm8 : (62676184 - 1 : ℝ) * v8 < 8 ^ 2 ∧ 8 ^ 2 ≤ (62676184 : ℝ) * v8 := by
     have hc1 : (62676184 - 1 : ℝ) * 102112152180636859183272319341374 < 8 ^ 2 * 10 ^ 38 := by norm_num
     have hc2 : (8 ^ 2 * 10 ^ 38 : ℝ) < 62676184 * 102112152180636859183272319341373 := by norm_num
-    constructor <;> nlinarith [hv8_B.1, hv8_B.2]
+    constructor <;> nlinarith only [hv8_B.1, hv8_B.2, hc1, hc2]
   have hm16 : (947286689865795270 - 1 : ℝ) * v16 < 16 ^ 2 ∧ 16 ^ 2 ≤ (947286689865795270 : ℝ) * v16 := by
     have hc1 : (947286689865795270 - 1 : ℝ) * 27024553679337374560625 < 16 ^ 2 * 10 ^ 38 := by norm_num
     have hc2 : (16 ^ 2 * 10 ^ 38 : ℝ) < 947286689865795270 * 27024553679337374560624 := by norm_num
-    constructor <;> nlinarith [hv16_B.1, hv16_B.2]
+    constructor <;> nlinarith only [hv16_B.1, hv16_B.2, hc1, hc2]
   have h32 : 0.015752203963310 < 1 - v1_32 ∧ 1 - v1_32 < 0.015752203963311 := by
-    have h := abs_sub_le_iff.mp hv32
-    constructor <;> linarith [h.1, h.2, htail32]
+    have hc1 : (0.015752203963310 : ℝ) < 1575220396331020029 / 10 ^ 20 := by norm_num
+    have hc2 : (1575220396331020030 / 10 ^ 20 : ℝ) < 0.015752203963311 := by norm_num
+    exact ⟨hc1.trans hv32.1, hv32.2.trans hc2⟩
   exact ⟨fun j {_u} hu => bSeriesInf_recurrence j hu,
     ⟨exp_half_lt_five_thirds, exp_neg_one_lt_three_eighths, eight_thirds_lt_exp_one⟩,
     ⟨htail1, htail32⟩,

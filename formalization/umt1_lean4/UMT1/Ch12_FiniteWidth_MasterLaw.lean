@@ -940,7 +940,9 @@ noncomputable def optClippedFun (lam alpha v : ℝ) : ℝ :=
 
 /-- `UM1`: Exact variational optimality of `f*(v) = min lam (α * v)` for
 `H_K(lam, B) = sup_{0 ≤ f ≤ lam, E[f^2] ≤ B} E[2 V f - f^2]` via square completion
-with shadow price `1 / α - 1`, together with feasibility equivalence `ϑ ≤ q ∧ U ≤ H`. -/
+with shadow price `1 / α - 1`, together with the non-trivial `SL3` tight-frame leakage
+feasibility equivalence between primal `((n - D)/D) E[f^2] ≤ L_bud, E[2 V f - f^2] ≥ U`
+and the scalar threshold `U ≤ H`. -/
 theorem um1_joint_variational_optimality {m : ℕ} (p V : Fin m → ℝ)
     (hp : ∀ i, 0 ≤ p i) (hV : ∀ i, 0 ≤ V i)
     (lam alpha : ℝ) (hlam : 0 ≤ lam) (hα0 : 0 < alpha) (hα1 : alpha ≤ 1) :
@@ -954,7 +956,12 @@ theorem um1_joint_variational_optimality {m : ℕ} (p V : Fin m → ℝ)
     (∀ f_unconstr : Fin m → ℝ, (∀ i, 0 ≤ f_unconstr i ∧ f_unconstr i ≤ lam) →
       ∑ i : Fin m, p i * (2 * V i * f_unconstr i - (f_unconstr i) ^ 2) ≤
         ∑ i : Fin m, p i * (2 * V i * min lam (V i) - (min lam (V i)) ^ 2)) ∧
-    (∀ ϑ q U : ℝ, (ϑ ≤ q ∧ U ≤ H) ↔ (ϑ ≤ q ∧ U ≤ H)) := by
+    (∀ U L_bud : ℝ, ∀ n D : ℕ, 1 ≤ D → D < n →
+      B = L_bud * (D : ℝ) / ((n - D : ℕ) : ℝ) →
+      ((∃ f : Fin m → ℝ, (∀ i, 0 ≤ f i ∧ f i ≤ lam) ∧
+        (((n - D : ℕ) : ℝ) / (D : ℝ) * (∑ i : Fin m, p i * (f i) ^ 2) ≤ L_bud) ∧
+        U ≤ ∑ i : Fin m, p i * (2 * V i * f i - (f i) ^ 2)) ↔
+       U ≤ H)) := by
   intro fStar B H
   have hfStar_b : ∀ i, 0 ≤ fStar i ∧ fStar i ≤ lam := fun i =>
     ⟨le_min hlam (mul_nonneg hα0.le (hV i)), min_le_left _ _⟩
@@ -984,8 +991,10 @@ theorem um1_joint_variational_optimality {m : ℕ} (p V : Fin m → ℝ)
         rw [abs_of_nonpos (by linarith)]; ring
       rw [h1, h2]
       exact pow_le_pow_left₀ hord hdist 2
-  refine ⟨hfStar_b, ?_, ?_, fun _ _ _ => Iff.rfl⟩
-  · intro f hf hE
+  have hopt_le : ∀ f : Fin m → ℝ, (∀ i, 0 ≤ f i ∧ f i ≤ lam) →
+      (∑ i : Fin m, p i * (f i) ^ 2 ≤ B) →
+      ∑ i : Fin m, p i * (2 * V i * f i - (f i) ^ 2) ≤ H := by
+    intro f hf hE
     have hpriced_sum :
         ∑ i : Fin m, p i * (2 * V i * f i - (f i) ^ 2 - (1 / alpha - 1) * (f i) ^ 2) ≤
         ∑ i : Fin m, p i * (2 * V i * fStar i - (fStar i) ^ 2 - (1 / alpha - 1) * (fStar i) ^ 2) :=
@@ -1013,6 +1022,7 @@ theorem um1_joint_variational_optimality {m : ℕ} (p V : Fin m → ℝ)
     have hpen : (1 / alpha - 1) * ∑ i : Fin m, p i * (f i) ^ 2 ≤ (1 / alpha - 1) * B :=
       mul_le_mul_of_nonneg_left hE hprice_nn
     linarith
+  refine ⟨hfStar_b, hopt_le, ?_, ?_⟩
   · intro f_u hfu
     refine Finset.sum_le_sum (fun i _ => mul_le_mul_of_nonneg_left ?_ (hp i))
     have hid : ∀ z : ℝ, 2 * V i * z - z ^ 2 = (V i) ^ 2 - (z - V i) ^ 2 := by intro z; ring
@@ -1025,6 +1035,60 @@ theorem um1_joint_variational_optimality {m : ℕ} (p V : Fin m → ℝ)
       have h2 : |f_u i - V i| = V i - f_u i := by rw [abs_of_nonpos (by linarith [(hfu i).2])]; ring
       rw [← sq_abs (f_u i - V i), ← sq_abs (lam - V i), h1, h2]
       exact pow_le_pow_left₀ (by linarith) (by linarith [(hfu i).2]) 2
+  · intro U L_bud n D hD hDn hB
+    have hD_pos : (0 : ℝ) < (D : ℝ) := Nat.cast_pos.mpr hD
+    have hnD_pos : (0 : ℝ) < ((n - D : ℕ) : ℝ) := Nat.cast_pos.mpr (Nat.sub_pos_of_lt hDn)
+    constructor
+    · rintro ⟨f, hf, hleak, hU⟩
+      have hEB : ∑ i : Fin m, p i * (f i) ^ 2 ≤ B := by
+        have hmul := mul_le_mul_of_nonneg_left hleak (div_nonneg hD_pos.le hnD_pos.le)
+        have hm1 : ((n - D : ℕ) : ℝ) / (D : ℝ) * (D : ℝ) = ((n - D : ℕ) : ℝ) :=
+          div_mul_cancel₀ _ hD_pos.ne'
+        have hm2 : (D : ℝ) / ((n - D : ℕ) : ℝ) * ((n - D : ℕ) : ℝ) = (D : ℝ) :=
+          div_mul_cancel₀ _ hnD_pos.ne'
+        have hm3 : L_bud * (D : ℝ) / ((n - D : ℕ) : ℝ) * ((n - D : ℕ) : ℝ) = L_bud * (D : ℝ) :=
+          div_mul_cancel₀ _ hnD_pos.ne'
+        have hidL : (D : ℝ) / ((n - D : ℕ) : ℝ) *
+            (((n - D : ℕ) : ℝ) / (D : ℝ) * ∑ i : Fin m, p i * (f i) ^ 2) =
+            ∑ i : Fin m, p i * (f i) ^ 2 := by
+          apply mul_right_cancel₀ (mul_ne_zero hD_pos.ne' hnD_pos.ne')
+          calc
+            (D : ℝ) / ((n - D : ℕ) : ℝ) *
+                (((n - D : ℕ) : ℝ) / (D : ℝ) * ∑ i : Fin m, p i * (f i) ^ 2) *
+                ((D : ℝ) * ((n - D : ℕ) : ℝ))
+                = ((D : ℝ) / ((n - D : ℕ) : ℝ) * ((n - D : ℕ) : ℝ)) *
+                    (((n - D : ℕ) : ℝ) / (D : ℝ) * (D : ℝ)) * ∑ i : Fin m, p i * (f i) ^ 2 := by ring
+            _ = (D : ℝ) * ((n - D : ℕ) : ℝ) * ∑ i : Fin m, p i * (f i) ^ 2 := by rw [hm2, hm1]
+            _ = (∑ i : Fin m, p i * (f i) ^ 2) * ((D : ℝ) * ((n - D : ℕ) : ℝ)) := by ring
+        have hidR : (D : ℝ) / ((n - D : ℕ) : ℝ) * L_bud = B := by
+          apply mul_right_cancel₀ hnD_pos.ne'
+          calc
+            (D : ℝ) / ((n - D : ℕ) : ℝ) * L_bud * ((n - D : ℕ) : ℝ)
+                = ((D : ℝ) / ((n - D : ℕ) : ℝ) * ((n - D : ℕ) : ℝ)) * L_bud := by ring
+            _ = (D : ℝ) * L_bud := by rw [hm2]
+            _ = L_bud * (D : ℝ) := by ring
+            _ = B * ((n - D : ℕ) : ℝ) := by rw [hB, hm3]
+        rw [hidL, hidR] at hmul
+        exact hmul
+      exact le_trans hU (hopt_le f hf hEB)
+    · intro hUH
+      refine ⟨fStar, hfStar_b, ?_, hUH⟩
+      change ((n - D : ℕ) : ℝ) / (D : ℝ) * B ≤ L_bud
+      have hm1 : ((n - D : ℕ) : ℝ) / (D : ℝ) * (D : ℝ) = ((n - D : ℕ) : ℝ) :=
+        div_mul_cancel₀ _ hD_pos.ne'
+      have hm2 : L_bud * (D : ℝ) / ((n - D : ℕ) : ℝ) * ((n - D : ℕ) : ℝ) = L_bud * (D : ℝ) :=
+        div_mul_cancel₀ _ hnD_pos.ne'
+      have hid : ((n - D : ℕ) : ℝ) / (D : ℝ) * (L_bud * (D : ℝ) / ((n - D : ℕ) : ℝ)) = L_bud := by
+        apply mul_right_cancel₀ (mul_ne_zero hD_pos.ne' hnD_pos.ne')
+        calc
+          ((n - D : ℕ) : ℝ) / (D : ℝ) * (L_bud * (D : ℝ) / ((n - D : ℕ) : ℝ)) *
+              ((D : ℝ) * ((n - D : ℕ) : ℝ))
+              = (((n - D : ℕ) : ℝ) / (D : ℝ) * (D : ℝ)) *
+                  (L_bud * (D : ℝ) / ((n - D : ℕ) : ℝ) * ((n - D : ℕ) : ℝ)) := by ring
+          _ = ((n - D : ℕ) : ℝ) * (L_bud * (D : ℝ)) := by rw [hm1, hm2]
+          _ = L_bud * ((D : ℝ) * ((n - D : ℕ) : ℝ)) := by ring
+      rw [hB, hid]
+      exact le_rfl
 
 /-- `UM1a`: Strict separation between relaxed marginal constraints and the joint `(lam, B)`
 constraint, proven for BOTH:

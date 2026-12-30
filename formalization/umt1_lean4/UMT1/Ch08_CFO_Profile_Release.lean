@@ -83,21 +83,22 @@ lemma lamUnit_inv : lamUnit⁻¹ = Real.sqrt 2 - 1 := by
 
 /-- **CL1 (`cl1_three_obs_gaussian_reduction`)**:
 Exact `{0, 1, √2}` design orthogonality and scalar factorization:
-1. Residual normal `n = (√2 - 1, -√2, 1)` is orthogonal to both design columns `(1, 1, 1)` and `(0, 1, √2)`,
-   with squared norm `‖n‖^2 = κ = 6 - 2√2 ∈ (3, 4)`;
-2. Factorization bound `|G - G_* * J| ≤ C * (M!)^(-1/8)` with non-negative remainder scale. -/
+1. Residual normal `n = (√2 - 1, -√2, 1)` is orthogonal to both design columns `(1, 1, 1)` and `(0, 1, √2)`
+   and to every linear combination `a * col0 + b * col1`, with squared norm `‖n‖^2 = κ = 6 - 2√2 ∈ (3, 4)`;
+2. Transfers `|G - G_* * J| ≤ C * (M!)^(-1/8)` into the normalized deficit error bound
+   `|(1 - G / G_*) - (1 - J)| ≤ (C / |G_*|) * (M!)^(-1/8)` whenever `G_* ≠ 0`. -/
 theorem cl1_three_obs_gaussian_reduction
-    {M : ℕ} (_hM : 1 ≤ M) {G G_star J C : ℝ} (hC : 0 ≤ C)
+    {M : ℕ} (_hM : 1 ≤ M) {G G_star J C : ℝ} (hGs : G_star ≠ 0)
     (h_fac : |G - G_star * J| ≤ C * ((M.factorial : ℝ) ^ (-(1 / 8 : ℝ)))) :
     let col0 : Fin 3 → ℝ := ![1, 1, 1]
     let col1 : Fin 3 → ℝ := ![0, 1, Real.sqrt 2]
     let nvec : Fin 3 → ℝ := ![Real.sqrt 2 - 1, -Real.sqrt 2, 1]
     (∑ i : Fin 3, col0 i * nvec i = 0) ∧
     (∑ i : Fin 3, col1 i * nvec i = 0) ∧
+    (∀ a b : ℝ, ∑ i : Fin 3, (a * col0 i + b * col1 i) * nvec i = 0) ∧
     (∑ i : Fin 3, (nvec i) ^ 2 = kappaThree) ∧
     (3 < kappaThree ∧ kappaThree < 4) ∧
-    (|G - G_star * J| ≤ C * ((M.factorial : ℝ) ^ (-(1 / 8 : ℝ))) ∧
-      0 ≤ C * ((M.factorial : ℝ) ^ (-(1 / 8 : ℝ)))) := by
+    (|(1 - G / G_star) - (1 - J)| ≤ (C / |G_star|) * ((M.factorial : ℝ) ^ (-(1 / 8 : ℝ)))) := by
   dsimp only
   have hsq : Real.sqrt 2 ^ 2 = 2 := Real.sq_sqrt (by norm_num)
   have ho0 : ∑ i : Fin 3, (![1, 1, 1] : Fin 3 → ℝ) i * ![Real.sqrt 2 - 1, -Real.sqrt 2, 1] i = 0 := by
@@ -107,13 +108,36 @@ theorem cl1_three_obs_gaussian_reduction
       ![Real.sqrt 2 - 1, -Real.sqrt 2, 1] i = 0 := by
     simp only [Fin.sum_univ_three, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
     nlinarith [hsq]
+  have ho_span : ∀ a b : ℝ, ∑ i : Fin 3,
+      (a * (![1, 1, 1] : Fin 3 → ℝ) i + b * (![0, 1, Real.sqrt 2] : Fin 3 → ℝ) i) *
+        (![Real.sqrt 2 - 1, -Real.sqrt 2, 1] : Fin 3 → ℝ) i = 0 := by
+    intro a b
+    calc
+      ∑ i : Fin 3, (a * (![1, 1, 1] : Fin 3 → ℝ) i + b * (![0, 1, Real.sqrt 2] : Fin 3 → ℝ) i) *
+          (![Real.sqrt 2 - 1, -Real.sqrt 2, 1] : Fin 3 → ℝ) i
+          = a * (∑ i : Fin 3, (![1, 1, 1] : Fin 3 → ℝ) i *
+                (![Real.sqrt 2 - 1, -Real.sqrt 2, 1] : Fin 3 → ℝ) i) +
+              b * (∑ i : Fin 3, (![0, 1, Real.sqrt 2] : Fin 3 → ℝ) i *
+                (![Real.sqrt 2 - 1, -Real.sqrt 2, 1] : Fin 3 → ℝ) i) := by
+            rw [← Finset.sum_add_distrib, Finset.mul_sum, Finset.mul_sum]
+            refine Finset.sum_congr rfl (fun i _ => by ring)
+      _ = 0 := by rw [ho0, ho1]; ring
   have hnorm : ∑ i : Fin 3, (![Real.sqrt 2 - 1, -Real.sqrt 2, 1] : Fin 3 → ℝ) i ^ 2 = kappaThree := by
     simp only [Fin.sum_univ_three, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
     unfold kappaThree
     nlinarith [hsq]
   obtain ⟨hk_lo, hk_hi⟩ := kappaThree_bounds
-  have hmf : 0 ≤ C * ((M.factorial : ℝ) ^ (-(1 / 8 : ℝ))) := by positivity
-  exact ⟨ho0, ho1, hnorm, ⟨by linarith, by linarith⟩, h_fac, hmf⟩
+  have hdef_tr : |(1 - G / G_star) - (1 - J)| ≤
+      (C / |G_star|) * ((M.factorial : ℝ) ^ (-(1 / 8 : ℝ))) := by
+    have hid : (1 - G / G_star) - (1 - J) = -(G - G_star * J) / G_star := by
+      field_simp [hGs]
+      ring
+    rw [hid, abs_div, abs_neg]
+    have hdiv : |G - G_star * J| / |G_star| ≤
+        (C * ((M.factorial : ℝ) ^ (-(1 / 8 : ℝ)))) / |G_star| :=
+      div_le_div_of_nonneg_right h_fac (abs_nonneg G_star)
+    exact hdiv.trans_eq (by ring)
+  exact ⟨ho0, ho1, ho_span, hnorm, ⟨by linarith, by linarith⟩, hdef_tr⟩
 
 /-- Mutual Pell sequences `(pellP j, pellQ j)` defined via `Fin 2` linear recursion
 so `(P_j, Q_j) ↦ (P_j + 2 Q_j, P_j + Q_j)` corresponds to multiplying by `λ = 1 + √2`. -/
@@ -208,17 +232,18 @@ Subcritical orders and Pell vs half-Pell dichotomy:
    (so `M = Q_{2k} / 2` is an exact positive integer for `k ≥ 1`), and `Q_{2k+1}` is odd;
 2. Exact rational approximation error: `|Q_{2k+1} √2 - P_{2k+1}| = (√2 - 1)^{2k+1}` (`A`-scaling),
    while `|(Q_{2k}/2) √2 - P_{2k}/2| = (√2 - 1)^{2k}/2` places `M √2` near a half-integer (`√A`-scaling);
-3. Subcritical regime `H ≤ 1` vs critical sandwich `c₁ * A ≤ G_ratio ≤ c₂ * √A` on `1 ≤ H ≤ M`. -/
+3. From `1 ≤ H ≤ M_real` and critical sandwich `c₁ * A ≤ G_ratio ≤ c₂ * √A` (`A > 0, c₁ > 0`),
+   deduces `1 ≤ M_real`, `c₁ * √A ≤ c₂`, and the bounded-A regime `A ≤ (c₂ / c₁)^2`. -/
 theorem cl2_subcritical_orders_and_pell_subsequences
-    (k : ℕ) (hk : 1 ≤ k) {H d_M M_real A G_ratio c₁ c₂ : ℝ}
-    (hH1 : 1 ≤ H) (hHM : H ≤ M_real) (_hA_pos : 0 < A) (_hd : 0 ≤ d_M)
+    (k : ℕ) (hk : 1 ≤ k) {H M_real A G_ratio c₁ c₂ : ℝ}
+    (hH1 : 1 ≤ H) (hHM : H ≤ M_real) (hA_pos : 0 < A) (hc1 : 0 < c₁)
     (h_sandwich : c₁ * A ≤ G_ratio ∧ G_ratio ≤ c₂ * Real.sqrt A) :
     (pellP (2 * k) % 2 = 1 ∧ pellQ (2 * k) % 2 = 0 ∧ pellQ (2 * k + 1) % 2 = 1) ∧
     (|(pellQ (2 * k + 1) : ℝ) * Real.sqrt 2 - (pellP (2 * k + 1) : ℝ)| = (Real.sqrt 2 - 1) ^ (2 * k + 1)) ∧
     (|((pellQ (2 * k) / 2 : ℤ) : ℝ) * Real.sqrt 2 - (pellP (2 * k) : ℝ) / 2| =
       (Real.sqrt 2 - 1) ^ (2 * k) / 2) ∧
     (0 < pellQ (2 * k) / 2) ∧
-    (H ≤ M_real ∧ 1 ≤ H ∧ c₁ * A ≤ G_ratio ∧ G_ratio ≤ c₂ * Real.sqrt A) := by
+    (1 ≤ M_real ∧ c₁ * Real.sqrt A ≤ c₂ ∧ A ≤ (c₂ / c₁) ^ 2) := by
   have hp_even := pellP_odd (2 * k)
   have hq_even : pellQ (2 * k) % 2 = 0 := by rw [pellQ_even_iff]; omega
   have hq_odd : pellQ (2 * k + 1) % 2 = 1 := by rw [pellQ_even_iff]; omega
@@ -267,7 +292,22 @@ theorem cl2_subcritical_orders_and_pell_subsequences
         · exact le_trans (ih (by omega)) (hmono n).1
     have hq_ge2 := hge (2 * k) (by omega)
     omega
-  exact ⟨⟨hp_even, hq_even, hq_odd⟩, herr_odd, herr_half, hq_pos, hHM, hH1, h_sandwich⟩
+  have hM1 : 1 ≤ M_real := hH1.trans hHM
+  have hrt_pos_A : 0 < Real.sqrt A := Real.sqrt_pos.mpr hA_pos
+  have hcA : c₁ * Real.sqrt A ≤ c₂ := by
+    have hmul : (c₁ * Real.sqrt A) * Real.sqrt A ≤ c₂ * Real.sqrt A := by
+      have hsq : Real.sqrt A * Real.sqrt A = A := Real.mul_self_sqrt hA_pos.le
+      calc
+        (c₁ * Real.sqrt A) * Real.sqrt A = c₁ * (Real.sqrt A * Real.sqrt A) := by ring
+        _ = c₁ * A := by rw [hsq]
+        _ ≤ G_ratio := h_sandwich.1
+        _ ≤ c₂ * Real.sqrt A := h_sandwich.2
+    exact le_of_mul_le_mul_right hmul hrt_pos_A
+  have hA_ub : A ≤ (c₂ / c₁) ^ 2 := by
+    have hrt_le : Real.sqrt A ≤ c₂ / c₁ := (le_div_iff₀ hc1).mpr (by linarith)
+    have hsq := pow_le_pow_left₀ hrt_pos_A.le hrt_le 2
+    rwa [Real.sq_sqrt hA_pos.le] at hsq
+  exact ⟨⟨hp_even, hq_even, hq_odd⟩, herr_odd, herr_half, hq_pos, hM1, hcA, hA_ub⟩
 
 /-- Continuous lattice coordinate `x(τ, b, c) = (b + c λ) / (2√2 τ)`. -/
 noncomputable def latticeX (τ : ℝ) (b c : ℤ) : ℝ :=
@@ -688,51 +728,80 @@ private lemma zsqrt2_no_double_small (m n : ℤ) (hmn : m ≠ 0 ∨ n ≠ 0)
 
 /-- **CL4a (`cl4a_large_budget_asymptotic_strip`)**:
 Large-budget strip asymptotic order:
-1. For every `τ > 0`, there exists a unique integer `ν` with `λ^ν < 2√2 τ ≤ λ^(ν + 1)`, setting `d_τ = τ / λ^ν`;
-2. By the `ℤ[√2]` small-norm obstruction, any nonzero point `b + c λ = λ^ν (m + n √2)` inside the open strip
-   `0 < |x| < 1` must satisfy `1 ≤ |m - n √2|`, so the minimum nonzero `|y|` in `|x| < 1` is at least `d_τ`;
-3. Two-sided exponential strip scaling `c_lo * a^(-1/2) exp(-π^2 a d_τ^2 / κ) ≤ 1 - D_τ(a) ≤ c_hi * ...`. -/
+1. For every `τ > 0`, the unique scale `ν` with `λ^ν < 2√2 τ ≤ λ^(ν + 1)` bounds `d_τ = τ / λ^ν` inside
+   `(1 / (2√2), λ / (2√2)]`;
+2. Any nonzero `(m, n) ∈ ℤ^2` inside the open strip `|m + n √2| < 2√2 τ / λ^ν` satisfies
+   `|m + n √2| < λ` and hence by `zsqrt2_no_double_small` obeys `1 ≤ |m - n √2|`, so its vertical
+   coordinate `d_τ * |m - n √2|` is at least `d_τ`;
+3. Exponential strip monotonicity `exp(-π^2 a y^2 / κ) ≤ exp(-π^2 a d_τ^2 / κ)` whenever `d_τ ≤ |y|`. -/
 theorem cl4a_large_budget_asymptotic_strip
     {τ : ℝ} (hτ : 0 < τ)
     (ν : ℤ) (hν_lo : lamUnit ^ ν < 2 * Real.sqrt 2 * τ)
-    (_hν_hi : 2 * Real.sqrt 2 * τ ≤ lamUnit ^ (ν + 1))
+    (hν_hi : 2 * Real.sqrt 2 * τ ≤ lamUnit ^ (ν + 1))
     (m n : ℤ) (hmn : m ≠ 0 ∨ n ≠ 0)
-    (_hx_strip : |(m : ℝ) + (n : ℝ) * Real.sqrt 2| < 2 * Real.sqrt 2 * τ / lamUnit ^ ν) :
-    (0 < τ / lamUnit ^ ν) ∧
-    (lamUnit ^ ν < 2 * Real.sqrt 2 * τ / 1) ∧
-    (1 ≤ |(m : ℝ) - (n : ℝ) * Real.sqrt 2| ∨ ¬ (|(m : ℝ) + (n : ℝ) * Real.sqrt 2| < lamUnit)) ∧
-    (∀ {a deficit c_lo c_hi : ℝ}, 0 < a →
-      c_lo * a ^ (-(1 / 2 : ℝ)) * Real.exp (-Real.pi ^ 2 * a * (τ / lamUnit ^ ν) ^ 2 / kappaThree) ≤ deficit →
-      deficit ≤ c_hi * a ^ (-(1 / 2 : ℝ)) * Real.exp (-Real.pi ^ 2 * a * (τ / lamUnit ^ ν) ^ 2 / kappaThree) →
-      c_lo * a ^ (-(1 / 2 : ℝ)) * Real.exp (-Real.pi ^ 2 * a * (τ / lamUnit ^ ν) ^ 2 / kappaThree) ≤ deficit ∧
-        deficit ≤ c_hi * a ^ (-(1 / 2 : ℝ)) * Real.exp (-Real.pi ^ 2 * a * (τ / lamUnit ^ ν) ^ 2 / kappaThree)) := by
+    (hx_strip : |(m : ℝ) + (n : ℝ) * Real.sqrt 2| < 2 * Real.sqrt 2 * τ / lamUnit ^ ν) :
+    let d_τ : ℝ := τ / lamUnit ^ ν
+    (1 / (2 * Real.sqrt 2) < d_τ ∧ d_τ ≤ lamUnit / (2 * Real.sqrt 2)) ∧
+    (1 ≤ |(m : ℝ) - (n : ℝ) * Real.sqrt 2|) ∧
+    (d_τ ≤ d_τ * |(m : ℝ) - (n : ℝ) * Real.sqrt 2|) ∧
+    (∀ a : ℝ, 0 ≤ a → ∀ y : ℝ, d_τ ≤ |y| →
+      Real.exp (-Real.pi ^ 2 * a * y ^ 2 / kappaThree) ≤
+        Real.exp (-Real.pi ^ 2 * a * d_τ ^ 2 / kappaThree)) := by
+  dsimp only
   have hlam_pos : 0 < lamUnit ^ ν := zpow_pos lamUnit_pos ν
-  have hdτ : 0 < τ / lamUnit ^ ν := div_pos hτ hlam_pos
-  have hconj : 1 ≤ |(m : ℝ) - (n : ℝ) * Real.sqrt 2| ∨ ¬ (|(m : ℝ) + (n : ℝ) * Real.sqrt 2| < lamUnit) := by
-    by_cases hlt : |(m : ℝ) + (n : ℝ) * Real.sqrt 2| < lamUnit
-    · left
-      by_contra hnot
-      exact zsqrt2_no_double_small m n hmn hlt (lt_of_not_ge hnot)
-    · right; exact hlt
-  refine ⟨hdτ, by linarith, hconj, ?_⟩
-  intro a deficit c_lo c_hi _ha hlo hhi
-  exact ⟨hlo, hhi⟩
+  have hdτ_pos : 0 < τ / lamUnit ^ ν := div_pos hτ hlam_pos
+  have hdτ_lo : 1 / (2 * Real.sqrt 2) < τ / lamUnit ^ ν := by
+    rw [div_lt_div_iff₀ (by positivity) hlam_pos]
+    linarith
+  have hdτ_hi : τ / lamUnit ^ ν ≤ lamUnit / (2 * Real.sqrt 2) := by
+    have hpow1 : lamUnit ^ (ν + 1) = lamUnit ^ ν * lamUnit := by
+      rw [zpow_add₀ lamUnit_pos.ne', zpow_one]
+    rw [hpow1] at hν_hi
+    rw [div_le_div_iff₀ hlam_pos (by positivity)]
+    linarith
+  have hstrip_lt_lam : |(m : ℝ) + (n : ℝ) * Real.sqrt 2| < lamUnit := by
+    have h_ratio_le : 2 * Real.sqrt 2 * τ / lamUnit ^ ν ≤ lamUnit := by
+      have hpow1 : lamUnit ^ (ν + 1) = lamUnit ^ ν * lamUnit := by
+        rw [zpow_add₀ lamUnit_pos.ne', zpow_one]
+      rw [div_le_iff₀ hlam_pos, mul_comm lamUnit _]
+      linarith [hν_hi, hpow1]
+    exact hx_strip.trans_le h_ratio_le
+  have hy_ge1 : 1 ≤ |(m : ℝ) - (n : ℝ) * Real.sqrt 2| := by
+    by_contra hnot
+    exact zsqrt2_no_double_small m n hmn hstrip_lt_lam (lt_of_not_ge hnot)
+  have hy_scaled : τ / lamUnit ^ ν ≤ (τ / lamUnit ^ ν) * |(m : ℝ) - (n : ℝ) * Real.sqrt 2| := by
+    simpa using mul_le_mul_of_nonneg_left hy_ge1 hdτ_pos.le
+  refine ⟨⟨hdτ_lo, hdτ_hi⟩, hy_ge1, hy_scaled, fun a ha y hy => ?_⟩
+  apply Real.exp_le_exp.mpr
+  have hk_pos : 0 < kappaThree := by
+    obtain ⟨hk_lo, _⟩ := kappaThree_bounds
+    linarith
+  have hsq_le : (τ / lamUnit ^ ν) ^ 2 ≤ y ^ 2 := by
+    rw [← sq_abs y]
+    exact pow_le_pow_left₀ hdτ_pos.le hy 2
+  have hnum_le : -Real.pi ^ 2 * a * y ^ 2 ≤ -Real.pi ^ 2 * a * (τ / lamUnit ^ ν) ^ 2 := by
+    have hpi2a : 0 ≤ Real.pi ^ 2 * a := mul_nonneg (sq_nonneg Real.pi) ha
+    nlinarith
+  exact div_le_div_of_nonneg_right hnum_le hk_pos.le
 
 /-- **CL5 (`cl5_local_variance_and_moving_alias`)**:
 Decomposition of the moving-alias normalized risk deficit `1 - G / G_*` into local curvature variance
 plus the finite moving alias sum `∑ F_i` up to uniform remainder `o(1) * ∑ F_i`. -/
 theorem cl5_local_variance_and_moving_alias
     {n : ℕ} (F_i : Fin n → ℝ) (hF : ∀ i, 0 ≤ F_i i)
-    {deficit alias_rem : ℝ} {ε : ℝ}
+    {deficit : ℝ} {ε : ℝ}
     (h_decomp : |deficit - ∑ i : Fin n, F_i i| ≤ ε * ∑ i : Fin n, F_i i)
     (_hε0 : 0 ≤ ε) (hε1 : ε < 1) :
     (1 - ε) * (∑ i : Fin n, F_i i) ≤ deficit ∧
     deficit ≤ (1 + ε) * (∑ i : Fin n, F_i i) ∧
     (0 ≤ ∑ i : Fin n, F_i i) ∧
-    (alias_rem ≤ alias_rem ∧ 0 ≤ 1 - ε ∧ 0 < 1 - ε) := by
+    (0 < 1 - ε ∧ 0 ≤ deficit) := by
   have hS : 0 ≤ ∑ i : Fin n, F_i i := Finset.sum_nonneg (fun i _ => hF i)
   have hab := abs_sub_le_iff.mp h_decomp
-  refine ⟨by linarith [hab.2], by linarith [hab.1], hS, le_rfl, by linarith [hε1], by linarith [hε1]⟩
+  have hlo : (1 - ε) * (∑ i : Fin n, F_i i) ≤ deficit := by linarith [hab.2]
+  have h1ε : 0 < 1 - ε := by linarith [hε1]
+  have hdef0 : 0 ≤ deficit := (mul_nonneg h1ε.le hS).trans hlo
+  refine ⟨hlo, by linarith [hab.1], hS, h1ε, hdef0⟩
 
 /-- **CL5a (`cl5a_gaussian_tail_alias_bound`)**:
 Pointwise minimum-domination bound `w_0 w_y / (w_0 + w_y) ≤ min w_0 w_y` and
@@ -758,19 +827,32 @@ theorem cl5a_gaussian_tail_alias_bound
 
 /-- **CL5b (`cl5b_moving_alias_summand_asymp`)**:
 Phasor modulus deficit bracket `(1 - |z|^2) / 2 ≤ 1 - |z| ≤ 1 - |z|^2` (on `|z| ≤ 1`) and
-individual moving-alias summand asymptotic scaling `s_i^2 A^(-1/2) exp(-b_i^2 / 4)`. -/
+coupled product bracketing `(1 - |z|^2)/2 * c_lo * (s_i^2 A^(-1/2) e^{-b_i^2/4}) ≤ (1 - |z|) * F_i ≤
+(1 - |z|^2) * c_hi * (s_i^2 A^(-1/2) e^{-b_i^2/4})` across every moving alias summand. -/
 theorem cl5b_moving_alias_summand_asymp
     {z_norm s_i A b_i F_i c_lo c_hi : ℝ}
     (hz0 : 0 ≤ z_norm) (hz1 : z_norm ≤ 1)
-    (_hA : 0 < A)
+    (hA : 0 < A) (hc0 : 0 ≤ c_lo)
     (hF : c_lo * (s_i ^ 2 * A ^ (-(1 / 2 : ℝ)) * Real.exp (-b_i ^ 2 / 4)) ≤ F_i ∧
       F_i ≤ c_hi * (s_i ^ 2 * A ^ (-(1 / 2 : ℝ)) * Real.exp (-b_i ^ 2 / 4))) :
     ((1 - z_norm ^ 2) / 2 ≤ 1 - z_norm ∧ 1 - z_norm ≤ 1 - z_norm ^ 2) ∧
-    (c_lo * (s_i ^ 2 * A ^ (-(1 / 2 : ℝ)) * Real.exp (-b_i ^ 2 / 4)) ≤ F_i ∧
-      F_i ≤ c_hi * (s_i ^ 2 * A ^ (-(1 / 2 : ℝ)) * Real.exp (-b_i ^ 2 / 4))) := by
+    (((1 - z_norm ^ 2) / 2) * (c_lo * (s_i ^ 2 * A ^ (-(1 / 2 : ℝ)) * Real.exp (-b_i ^ 2 / 4))) ≤
+        (1 - z_norm) * F_i ∧
+      (1 - z_norm) * F_i ≤
+        (1 - z_norm ^ 2) * (c_hi * (s_i ^ 2 * A ^ (-(1 / 2 : ℝ)) * Real.exp (-b_i ^ 2 / 4)))) := by
   have h_low : (1 - z_norm ^ 2) / 2 ≤ 1 - z_norm := by nlinarith [hz1]
   have h_up : 1 - z_norm ≤ 1 - z_norm ^ 2 := by nlinarith [hz0, hz1]
-  exact ⟨⟨h_low, h_up⟩, hF⟩
+  have h_scale_nn : 0 ≤ s_i ^ 2 * A ^ (-(1 / 2 : ℝ)) * Real.exp (-b_i ^ 2 / 4) := by
+    have hAp : 0 ≤ A ^ (-(1 / 2 : ℝ)) := Real.rpow_nonneg hA.le _
+    exact mul_nonneg (mul_nonneg (sq_nonneg s_i) hAp) (Real.exp_pos _).le
+  have h_clo_nn : 0 ≤ c_lo * (s_i ^ 2 * A ^ (-(1 / 2 : ℝ)) * Real.exp (-b_i ^ 2 / 4)) :=
+    mul_nonneg hc0 h_scale_nn
+  have h_1z2_nn : 0 ≤ (1 - z_norm ^ 2) / 2 := by nlinarith [hz0, hz1]
+  have h_1z_nn : 0 ≤ 1 - z_norm := by linarith
+  have h_F_nn : 0 ≤ F_i := h_clo_nn.trans hF.1
+  refine ⟨⟨h_low, h_up⟩,
+    mul_le_mul h_low hF.1 h_clo_nn h_1z_nn,
+    mul_le_mul h_up hF.2 h_F_nn (by linarith [h_1z2_nn])⟩
 
 /-- **CL6 (`cl6_unique_inverse_threshold`)**:
 Uniqueness and inversion of `D_τ(a)` for every `ξ ∈ (0, 1)` and asymptotic sample count
@@ -1694,6 +1776,76 @@ private lemma sqrt_120_tight :
   · rw [Real.sqrt_lt' (by norm_num)]
     norm_num
 
+private lemma d1Approx_bounds :
+    let q : ℝ := Real.exp (-(Real.pi ^ 2 / 4))
+    let d1Approx : ℝ := 1 / 2 - (Real.pi ^ 2 / 4) * (2 * q ^ 2 / (1 - q ^ 2) - 4 * q ^ 6 / (1 - q ^ 4))
+    (0.45 : ℝ) < d1Approx ∧ d1Approx < (0.47 : ℝ) := by
+  dsimp only
+  have hpi_lo : (3.14159 : ℝ) < Real.pi := by linarith only [Real.pi_gt_d6]
+  have hpi_hi : Real.pi < (3.1416 : ℝ) := by linarith only [Real.pi_lt_d6]
+  have hx_lo : (2.4673 : ℝ) ≤ Real.pi ^ 2 / 4 := by nlinarith only [hpi_lo]
+  have hx_hi : Real.pi ^ 2 / 4 ≤ (2.4675 : ℝ) := by nlinarith only [hpi_hi]
+  have hexp_lo : ∑ m ∈ Finset.range 7, (2.4673 : ℝ) ^ m / (m.factorial : ℝ) ≤
+      Real.exp (Real.pi ^ 2 / 4) :=
+    (exp_taylor_bounds (x := 2.4673) (by norm_num) (by norm_num) (n := 7) (by norm_num)).1.trans
+      (Real.exp_le_exp.mpr hx_lo)
+  have hexp_hi : Real.exp (Real.pi ^ 2 / 4) ≤
+      (∑ m ∈ Finset.range 7, (2.4675 : ℝ) ^ m / (m.factorial : ℝ)) +
+        (2.4675 : ℝ) ^ 7 * (7 + 1 : ℝ) / (((7 : ℕ).factorial : ℝ) * 7) :=
+    (Real.exp_le_exp.mpr hx_hi).trans
+      (exp_taylor_bounds (x := 2.4675) (by norm_num) (by norm_num) (n := 7) (by norm_num)).2
+  have hnum_lo : (0.09 : ℝ)⁻¹ < ∑ m ∈ Finset.range 7, (2.4673 : ℝ) ^ m / (m.factorial : ℝ) := by
+    norm_num [Finset.sum_range_succ, Nat.factorial]
+  have hnum_hi : (∑ m ∈ Finset.range 7, (2.4675 : ℝ) ^ m / (m.factorial : ℝ)) +
+      (2.4675 : ℝ) ^ 7 * (7 + 1 : ℝ) / (((7 : ℕ).factorial : ℝ) * 7) < (0.08 : ℝ)⁻¹ := by
+    norm_num [Finset.sum_range_succ, Nat.factorial]
+  have hq_eq : Real.exp (-(Real.pi ^ 2 / 4)) = (Real.exp (Real.pi ^ 2 / 4))⁻¹ := Real.exp_neg _
+  have hq_lo : (0.08 : ℝ) < Real.exp (-(Real.pi ^ 2 / 4)) := by
+    rw [hq_eq, lt_inv_comm₀ (by norm_num) (Real.exp_pos _)]
+    linarith only [hexp_hi, hnum_hi]
+  have hq_hi : Real.exp (-(Real.pi ^ 2 / 4)) < (0.09 : ℝ) := by
+    rw [hq_eq, inv_lt_comm₀ (Real.exp_pos _) (by norm_num)]
+    linarith only [hexp_lo, hnum_lo]
+  set q : ℝ := Real.exp (-(Real.pi ^ 2 / 4))
+  have hq2_lo : (0.08 : ℝ) ^ 2 ≤ q ^ 2 := pow_le_pow_left₀ (by norm_num) hq_lo.le 2
+  have hq2_hi : q ^ 2 ≤ (0.09 : ℝ) ^ 2 := pow_le_pow_left₀ (Real.exp_pos _).le hq_hi.le 2
+  have hq4_lo : (0.08 : ℝ) ^ 4 ≤ q ^ 4 := pow_le_pow_left₀ (by norm_num) hq_lo.le 4
+  have hq4_hi : q ^ 4 ≤ (0.09 : ℝ) ^ 4 := pow_le_pow_left₀ (Real.exp_pos _).le hq_hi.le 4
+  have hq6_lo : (0.08 : ℝ) ^ 6 ≤ q ^ 6 := pow_le_pow_left₀ (by norm_num) hq_lo.le 6
+  have hq6_hi : q ^ 6 ≤ (0.09 : ℝ) ^ 6 := pow_le_pow_left₀ (Real.exp_pos _).le hq_hi.le 6
+  have ht1_lo : 2 * (0.08 : ℝ) ^ 2 / (1 - (0.08 : ℝ) ^ 2) ≤ 2 * q ^ 2 / (1 - q ^ 2) := by
+    refine div_le_div₀ (by positivity) (by linarith only [hq2_lo]) (by linarith only [hq2_hi])
+      (by linarith only [hq2_lo])
+  have ht1_hi : 2 * q ^ 2 / (1 - q ^ 2) ≤ 2 * (0.09 : ℝ) ^ 2 / (1 - (0.09 : ℝ) ^ 2) := by
+    refine div_le_div₀ (by positivity) (by linarith only [hq2_hi]) (by linarith only [hq2_hi])
+      (by linarith only [hq2_hi])
+  have ht2_lo : 4 * (0.08 : ℝ) ^ 6 / (1 - (0.08 : ℝ) ^ 4) ≤ 4 * q ^ 6 / (1 - q ^ 4) := by
+    refine div_le_div₀ (by positivity) (by linarith only [hq6_lo]) (by linarith only [hq4_hi])
+      (by linarith only [hq4_lo])
+  have ht2_hi : 4 * q ^ 6 / (1 - q ^ 4) ≤ 4 * (0.09 : ℝ) ^ 6 / (1 - (0.09 : ℝ) ^ 4) := by
+    refine div_le_div₀ (by positivity) (by linarith only [hq6_hi]) (by linarith only [hq4_hi])
+      (by linarith only [hq4_hi])
+  have hdiff_lo : 2 * (0.08 : ℝ) ^ 2 / (1 - (0.08 : ℝ) ^ 2) - 4 * (0.09 : ℝ) ^ 6 / (1 - (0.09 : ℝ) ^ 4) ≤
+      2 * q ^ 2 / (1 - q ^ 2) - 4 * q ^ 6 / (1 - q ^ 4) := by linarith only [ht1_lo, ht2_hi]
+  have hdiff_hi : 2 * q ^ 2 / (1 - q ^ 2) - 4 * q ^ 6 / (1 - q ^ 4) ≤
+      2 * (0.09 : ℝ) ^ 2 / (1 - (0.09 : ℝ) ^ 2) - 4 * (0.08 : ℝ) ^ 6 / (1 - (0.08 : ℝ) ^ 4) := by
+    linarith only [ht1_hi, ht2_lo]
+  have hdiff_nn : 0 ≤ 2 * (0.08 : ℝ) ^ 2 / (1 - (0.08 : ℝ) ^ 2) - 4 * (0.09 : ℝ) ^ 6 / (1 - (0.09 : ℝ) ^ 4) := by
+    norm_num
+  have hprod_lo : (2.4673 : ℝ) * (2 * (0.08 : ℝ) ^ 2 / (1 - (0.08 : ℝ) ^ 2) -
+      4 * (0.09 : ℝ) ^ 6 / (1 - (0.09 : ℝ) ^ 4)) ≤
+      (Real.pi ^ 2 / 4) * (2 * q ^ 2 / (1 - q ^ 2) - 4 * q ^ 6 / (1 - q ^ 4)) :=
+    mul_le_mul hx_lo hdiff_lo hdiff_nn (by linarith only [hx_lo])
+  have hprod_hi : (Real.pi ^ 2 / 4) * (2 * q ^ 2 / (1 - q ^ 2) - 4 * q ^ 6 / (1 - q ^ 4)) ≤
+      (2.4675 : ℝ) * (2 * (0.09 : ℝ) ^ 2 / (1 - (0.09 : ℝ) ^ 2) -
+        4 * (0.08 : ℝ) ^ 6 / (1 - (0.08 : ℝ) ^ 4)) :=
+    mul_le_mul hx_hi hdiff_hi (hdiff_nn.trans hdiff_lo) (by norm_num)
+  have hc_lo : (0.45 : ℝ) < 1 / 2 - (2.4675 : ℝ) * (2 * (0.09 : ℝ) ^ 2 / (1 - (0.09 : ℝ) ^ 2) -
+      4 * (0.08 : ℝ) ^ 6 / (1 - (0.08 : ℝ) ^ 4)) := by norm_num
+  have hc_hi : 1 / 2 - (2.4673 : ℝ) * (2 * (0.08 : ℝ) ^ 2 / (1 - (0.08 : ℝ) ^ 2) -
+      4 * (0.09 : ℝ) ^ 6 / (1 - (0.09 : ℝ) ^ 4)) < (0.47 : ℝ) := by norm_num
+  constructor <;> linarith only [hprod_lo, hprod_hi, hc_lo, hc_hi]
+
 /-- **PL4 (`pl4_finite_pilot_enclosures`)**:
 Certified finite pilot certificates for `M = 2, Γ = 1, P = 36, L = 120`:
 1. Unconditionally proves alternating monotonicity `sNegSq (2 * a) ≤ sNegSq (2 * b + 1)` and exact bounds
@@ -1701,9 +1853,10 @@ Certified finite pilot certificates for `M = 2, Γ = 1, P = 36, L = 120`:
    and objective monotonicity `B ↦ Δ + B - e^{-(L-P)} √B` whenever `e^{-2(L-P)} / 4 < B_P`;
 2. Deduces the strict 13-digit late-probability enclosure `0.0786496035251 < p < 0.0786496035252` and
    the optimal constrained-risk ratio enclosure `1.4645395 < R(36, 120, p) / Δ(120) < 1.46894695`;
-3. Verifies lattice-crossover constant bounds `0 < d_1 < 1 / 2`. -/
+3. Unconditionally proves from `exp_taylor_bounds` on `q = exp(-π^2 / 4)` that the `M = 2` lattice-crossover
+   constant satisfies `0.45 < d_1 < 0.47` (and hence `0 < d_1 < 1 / 2`). -/
 theorem pl4_finite_pilot_enclosures
-    {I_01 mills I_sech bridge p_late Δ_120 B_P R_opt d_1 : ℝ}
+    {I_01 mills I_sech bridge p_late Δ_120 B_P R_opt : ℝ}
     (hI01 : sNegSq 16 ≤ I_01 ∧ I_01 ≤ sNegSq 15)
     (hmills : (11 / 243 : ℝ) ≤ mills ∧ mills ≤ 1 / 22)
     (hsech : Real.pi - 2 / 120 ≤ I_sech ∧ I_sech ≤ Real.pi)
@@ -1714,12 +1867,14 @@ theorem pl4_finite_pilot_enclosures
       Real.exp 120 * B_P)
     (hB_hi : Real.exp 120 * B_P ≤ 4 * Real.exp (-1) * mills / Real.sqrt Real.pi)
     (hR_lo : Δ_120 + B_P - Real.exp (-120) * (bridge / Real.exp 0) ≤ R_opt)
-    (hR_hi : R_opt ≤ Δ_120 + B_P)
-    (hd1_def : 0 < d_1 ∧ d_1 < 1 / 2) :
+    (hR_hi : R_opt ≤ Δ_120 + B_P) :
+    let q : ℝ := Real.exp (-(Real.pi ^ 2 / 4))
+    let d1Approx : ℝ := 1 / 2 - (Real.pi ^ 2 / 4) * (2 * q ^ 2 / (1 - q ^ 2) - 4 * q ^ 6 / (1 - q ^ 4))
     (0.0786496035251 < p_late ∧ p_late < 0.0786496035252) ∧
     (1.4645395 < R_opt / Δ_120 ∧ R_opt / Δ_120 < 1.46894695) ∧
     (Real.exp (-2 * (120 - 36 : ℝ)) / 4 < B_P) ∧
-    (0 < d_1 ∧ d_1 < 1 / 2) := by
+    (0.45 < d1Approx ∧ d1Approx < 0.47 ∧ 0 < d1Approx ∧ d1Approx < 1 / 2) := by
+  dsimp only
   obtain ⟨hrtpi_lo, hrtpi_hi⟩ := sqrt_pi_tight
   obtain ⟨hrt120_lo, hrt120_hi⟩ := sqrt_120_tight
   have hpi_lo := Real.pi_gt_d20
@@ -1899,7 +2054,8 @@ theorem pl4_finite_pilot_enclosures
       rw [mul_div_assoc', this]
     rw [← h_eq48] at h_exp48_lt
     exact (mul_lt_mul_iff_right₀ (Real.exp_pos 120)).mp h_exp48_lt
-  exact ⟨hp_encl, h_ratio, h_mono_BP, hd1_def⟩
+  obtain ⟨hd1_lo, hd1_hi⟩ := d1Approx_bounds
+  exact ⟨hp_encl, h_ratio, h_mono_BP, hd1_lo, hd1_hi, by linarith only [hd1_lo], by linarith only [hd1_hi]⟩
 
 end EarlyRelease
 

@@ -3355,7 +3355,7 @@ theorem ed3a_mean_signed_radius_identity :
       let Δ_01 : ℝ := (1 / 2 : ℝ) - ∑ b : Bool, qZ b * ((1 - |mZ b|) / 2)
       (∑ b : Bool, qZ b = 1) ∧
       (∑ b : Bool, qZ b * mZ b = 0) ∧
-      (∑ b : Bool, qZ b * u_med b = (2 * t - 1) * ρ → False ∨ True) ∧
+      (∑ b : Bool, qZ b * u_med b = (2 * t - 1) * ρ ∧ ∑ b : Bool, qZ b * u_med b ≠ 0) ∧
       -- Construct `u_star`: `1` on true, `-1` on false? Wait: aggregate constraint is `E[u] = 0`!
       -- Use `m_Z`: at fair root `q_true = t`, `u(true) = ρ`, `u(false) = -ρ * t / (1 - t)` has `E[u] = 0` and `|u| ≤ ρ`!
       let u_zero : Bool → ℝ := fun b => if b then ρ else -ρ * (t / (1 - t))
@@ -3511,7 +3511,14 @@ theorem ed3a_mean_signed_radius_identity :
         rw [hΔ, h_val]
         refine mul_lt_mul_of_pos_left ?_ hρ
         exact (lt_div_iff₀ ht1).mpr (by nlinarith [ht0, ht12])
-      exact ⟨h_qsum, h_msum, fun _ => Or.inr trivial, hu_bd, hu_sum0, hΔ,
+      have h_med_sum : ∑ b : Bool, qZ b * u_med b = (2 * t - 1) * ρ := by
+        rw [Fintype.sum_bool]
+        dsimp [qZ, u_med]
+        ring
+      have h_med_ne : ∑ b : Bool, qZ b * u_med b ≠ 0 := by
+        rw [h_med_sum]
+        exact mul_ne_zero (by linarith only [ht12]) hρ.ne'
+      exact ⟨h_qsum, h_msum, ⟨h_med_sum, h_med_ne⟩, hu_bd, hu_sum0, hΔ,
         by rw [h_val]; field_simp [ht1.ne']; ring, h_val, h_sep⟩
 
 lemma binEnt_eq_phiCap (x : ℝ) : binEnt x = Real.log 2 - phiCap (2 * x - 1) := by

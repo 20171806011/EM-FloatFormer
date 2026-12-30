@@ -1571,17 +1571,6 @@ noncomputable def baselineFormula (t x_t D : ℝ) : ℝ :=
   else if z < x_t then (z - t) * phiCap x_t / (x_t - t)
   else phiCap z
 
-/-- Minimum cushion `ε_min` (`FW7`): comparing constrained `R_{ℓH}` vs unconstrained `R_0(D)`. -/
-theorem fw7_minimum_cushion_def {ι : Type*} (S_full : Finset ι)
-    (m : ι → ℝ) (j : ι → Bool) (w_opt : ι → ℝ) (t D R0_val : ℝ)
-    (hw0 : ∀ i ∈ S_full, 0 ≤ w_opt i) (hw1 : ∑ i ∈ S_full, w_opt i = 1)
-    (hD : ∑ i ∈ S_full, w_opt i * paidLoss t (j i) (m i) ≤ D)
-    (hR0_inf : ∀ w' : ι → ℝ, (∀ i ∈ S_full, 0 ≤ w' i) → (∑ i ∈ S_full, w' i = 1) →
-      (∑ i ∈ S_full, w' i * paidLoss t (j i) (m i) ≤ D) →
-      R0_val ≤ ∑ i ∈ S_full, w' i * phiCap (m i)) :
-    0 ≤ (∑ i ∈ S_full, w_opt i * phiCap (m i)) - R0_val := by
-  linarith [hR0_inf w_opt hw0 hw1 hD]
-
 /-- Depth inversion asymptotics (`FW7a`): for `x = A * log(1/s) / s`,
 `(log (e * x) / x) / s` is explicitly bracketed around `1 / A` as `s ↓ 0`. -/
 theorem fw7a_depth_inversion_order {A s : ℝ} (hA : 0 < A) (hs0 : 0 < s) (hs1 : s < 1 / Real.exp 1) :
@@ -1895,6 +1884,25 @@ theorem fw7b_piecewise_baseline_tangent {t : ℝ} (ht0 : 0 < t) (ht1 : t < 1) :
           simp only [Bool.false_eq_true, ↓reduceIte]
           linarith
         · ring
+
+/-- Minimum cushion `ε_min` (`FW7`): comparing constrained `R_{ℓH}` against the certified
+unconstrained piecewise baseline `R_0(D) = baselineFormula t x_t D` from `FW7b`, and decomposing
+the rate gap `r - (r_pair + R_0(D)) = ε_min + (r - r_pair - R_{ℓH})`. -/
+theorem fw7_minimum_cushion_def {ι : Type*} (S_full : Finset ι)
+    (m : ι → ℝ) (j : ι → Bool) (w_opt : ι → ℝ) (t D x_t : ℝ)
+    (ht0 : 0 < t) (ht1 : t < 1) (hD0 : 0 ≤ D) (hD_half : D ≤ 1 / 2)
+    (hxt_lo : t < x_t) (hxt_hi : x_t < 1)
+    (hxt_eq : (x_t - t) * phiCapDeriv x_t = phiCap x_t)
+    (hw0 : ∀ i ∈ S_full, 0 ≤ w_opt i) (hw1 : ∑ i ∈ S_full, w_opt i = 1)
+    (hm : ∀ i ∈ S_full, 0 ≤ m i ∧ m i ≤ 1 ∧ (!j i → t ≤ m i))
+    (hD : ∑ i ∈ S_full, w_opt i * paidLoss t (j i) (m i) ≤ D) :
+    let R0_val := baselineFormula t x_t D
+    let RlH := ∑ i ∈ S_full, w_opt i * phiCap (m i)
+    0 ≤ RlH - R0_val ∧
+    (∀ r r_pair : ℝ, r - (r_pair + R0_val) = (RlH - R0_val) + (r - r_pair - RlH)) := by
+  obtain ⟨_, hbase⟩ := fw7b_piecewise_baseline_tangent ht0 ht1
+  have hle := (hbase x_t hxt_lo hxt_hi hxt_eq D hD0 hD_half).1 S_full m j w_opt hw0 hw1 hm hD
+  exact ⟨sub_nonneg.mpr hle, fun r r_pair => by ring⟩
 
 end BaselineAndCushion
 
@@ -2592,18 +2600,30 @@ end CertifiedFW8
 
 section SingleSourceAndTail
 
-/-- Single-source four-KL cut (`FW9a`) with `D_π ≥ D_n ≥ q - s / h'(q)`. -/
+/-- Single-source four-KL cut (`FW9a`): derived from the coupled archive conservation law
+(`FW4a` at `r = log 2`, `R_rate = 0`, `P_bad = 0`) yielding `D_π ≥ D_n ≥ q - s / h'(q)`. -/
 theorem fw9a_four_kl_single_source_cut {n : ℕ} (hn : 0 < n)
-    {p q D0 Dn Dpi L_four : ℝ}
+    {p q D0 Dn Dpi H_S_given_W H_M_given_R H_M_given_SR L_four : ℝ}
     (hp0 : 0 < p) (hp1 : p < 1 / 2) (hq0 : 0 < q) (hq1 : q < 1 / 2)
     (hD0 : D0 ≤ p) (hDn : Dn ≤ q) (hDpi : Dn ≤ Dpi)
-    (h_ar4_id : L_four / (2 * (n : ℝ)) + binEntDeriv p * (p - D0) + binEntDeriv q * (q - Dn) ≤
-      binEnt p + binEnt q - Real.log 2)
+    (h_archive_split : 2 * (n : ℝ) * Real.log 2 - H_M_given_R + H_M_given_SR = H_S_given_W)
+    (h_rate_cap : H_M_given_R ≤ (n : ℝ) * Real.log 2)
+    (h_HMSR_nn : 0 ≤ H_M_given_SR)
+    (h_cross_id : L_four = 2 * (n : ℝ) * (binCrossEnt D0 p + binCrossEnt Dn q) - 2 * H_S_given_W)
     (hL_nn : 0 ≤ L_four) :
     let s := binEnt p + binEnt q - Real.log 2
     s ≥ L_four / (2 * (n : ℝ)) + binEntDeriv p * (p - D0) + binEntDeriv q * (q - Dn) ∧
     0 ≤ s ∧
     q - s / binEntDeriv q ≤ Dpi := by
+  have hn_pos : (0 : ℝ) < (n : ℝ) := by exact_mod_cast hn
+  have h4a := fw4a_failed_cert_pbad hn (α := 0) (χ := 0) (D := 0) (T := 0) (Dbar := 0) (Tbar := 0)
+    (Pbad := 0) (R_rate := 0) (r := Real.log 2)
+    hp0 (by linarith) hq0 (by linarith) le_rfl le_rfl
+    h_archive_split h_rate_cap h_cross_id (by simpa using div_nonneg h_HMSR_nn hn_pos.le)
+  have h_ar4_id : L_four / (2 * (n : ℝ)) + binEntDeriv p * (p - D0) + binEntDeriv q * (q - Dn) ≤
+      binEnt p + binEnt q - Real.log 2 := by
+    dsimp only at h4a
+    linarith
   have hp_der : 0 < binEntDeriv p := by
     unfold binEntDeriv
     exact Real.log_pos ((one_lt_div hp0).mpr (by linarith))

@@ -7469,38 +7469,193 @@ private lemma bk5d_large_L_final
     (le_trans (mul_le_mul_of_nonneg_left hc4_L (mul_nonneg hp₁_pos.le hs_pos.le)) hcO₂_G₂)
 
 open Classical in
+/-- Row bound for `BK5`/`BK5b` at diameter `D ≥ 0` and `η = a / (2 + D)`:
+gives `η ∈ (0, 1/8]`, `C_η ≤ 1 + ε`, and `b_η ≤ (1 + 2 * (2 + ε) / a) * (1 + D)`. -/
+private lemma bk5d_eta_row_bound {ε a D : ℝ} (hε : 0 < ε)
+    (ha_pos : 0 < a) (ha_qtr : a ≤ 1 / 4) (ha_log : a ≤ Real.log (1 + ε) / 4) (hD : 0 ≤ D) :
+    let η := a / (2 + D)
+    let C_η := (1 + η) / (1 - η) * Real.exp (2 * η * D)
+    let b_η := 1 + (1 + C_η) / η
+    0 < η ∧ η ≤ 1 / 8 ∧ C_η ≤ 1 + ε ∧ b_η ≤ (1 + 2 * (2 + ε) / a) * (1 + D) := by
+  intro η C_η b_η
+  have h2D_pos : 0 < 2 + D := by linarith
+  have hη_pos : 0 < η := div_pos ha_pos h2D_pos
+  have hη_le : η ≤ 1 / 8 := by
+    dsimp [η]; rw [div_le_iff₀ h2D_pos]; linarith
+  have h1mη_pos : 0 < 1 - η := by linarith
+  have hfrac_le : (1 + η) / (1 - η) ≤ Real.exp (3 * η) := by
+    have h1 : (1 + η) / (1 - η) ≤ 1 + 3 * η := by
+      rw [div_le_iff₀ h1mη_pos]; nlinarith
+    exact h1.trans (by linarith [Real.add_one_le_exp (3 * η)])
+  have hC_le : C_η ≤ 1 + ε := by
+    dsimp [C_η]
+    have hexp1 : (1 + η) / (1 - η) * Real.exp (2 * η * D) ≤
+        Real.exp (3 * η) * Real.exp (2 * η * D) :=
+      mul_le_mul_of_nonneg_right hfrac_le (Real.exp_pos _).le
+    rw [← Real.exp_add] at hexp1
+    have hnum_le : 3 * η + 2 * η * D ≤ 2 * a := by
+      dsimp [η]
+      have h1 : (3 + 2 * D) / (2 + D) ≤ 2 := by
+        rw [div_le_iff₀ h2D_pos]; linarith
+      calc
+        3 * (a / (2 + D)) + 2 * (a / (2 + D)) * D
+            = a * ((3 + 2 * D) / (2 + D)) := by ring
+        _ ≤ a * 2 := mul_le_mul_of_nonneg_left h1 ha_pos.le
+        _ = 2 * a := by ring
+    have hlog_pos : 0 < Real.log (1 + ε) := Real.log_pos (by linarith)
+    have hexp_le : Real.exp (3 * η + 2 * η * D) ≤ 1 + ε := by
+      calc
+        Real.exp (3 * η + 2 * η * D) ≤ Real.exp (2 * a) := Real.exp_le_exp.mpr hnum_le
+        _ ≤ Real.exp (Real.log (1 + ε)) := Real.exp_le_exp.mpr (by linarith)
+        _ = 1 + ε := Real.exp_log (by linarith)
+    exact hexp1.trans hexp_le
+  have hb_le : b_η ≤ (1 + 2 * (2 + ε) / a) * (1 + D) := by
+    dsimp [b_η, η]
+    have h1C : 1 + C_η ≤ 2 + ε := by linarith
+    have hdiv : (1 + C_η) / (a / (2 + D)) = (1 + C_η) * (2 + D) / a := by
+      field_simp [h2D_pos.ne', ha_pos.ne']
+    rw [hdiv]
+    have hmul : (1 + C_η) * (2 + D) / a ≤ (2 + ε) * (2 * (1 + D)) / a := by
+      have h1 : ((1 + C_η) * (2 + D)) * (1 / a) ≤ ((2 + ε) * (2 * (1 + D))) * (1 / a) :=
+        mul_le_mul_of_nonneg_right
+          (mul_le_mul h1C (by linarith) h2D_pos.le (by linarith))
+          (one_div_nonneg.mpr ha_pos.le)
+      linarith [show ((1 + C_η) * (2 + D)) * (1 / a) = (1 + C_η) * (2 + D) / a by ring,
+        show ((2 + ε) * (2 * (1 + D))) * (1 / a) = (2 + ε) * (2 * (1 + D)) / a by ring]
+    have hlin : (2 + ε) * (2 * (1 + D)) / a = (2 * (2 + ε) / a) * (1 + D) := by ring
+    linarith [show (1 : ℝ) ≤ 1 + D by linarith]
+  exact ⟨hη_pos, hη_le, hC_le, hb_le⟩
+
+open Classical in
+/-- Explicit parameter construction `(ε_c, t_c, a_c, C_up)` from `0 < c < 7/16`. -/
+private lemma bk5d_cutoff_params {c : ℝ} (hc0 : 0 < c) (hc716 : c < 7 / 16) :
+    let δ := (7 / 16 - c) / 4
+    let ε_c := 4 * δ / (1 - 4 * δ)
+    let u_c := min (1 / 4 : ℝ) ((7 / 16 - c) / (28 * c))
+    let t_c := u_c ^ 2
+    let a_c := min (1 / 4 : ℝ) (Real.log (1 + ε_c) / 4)
+    let K₀ := 1 + 2 * (2 + ε_c) / a_c
+    let C_up := 2 * (K₀ + 1) * max (Real.log (1 / t_c) + 1) 2
+    let ρ_c := 1 - (1 - 1 / (4 * (1 + ε_c))) ^ 2
+    let κ_c := 4 * t_c * (3 + Real.log (1 / t_c))
+    0 < C_up ∧ 0 < ε_c ∧ 0 < t_c ∧ t_c < 1 / 4 ∧ 0 < a_c ∧
+    a_c ≤ 1 / 4 ∧ a_c ≤ Real.log (1 + ε_c) / 4 ∧
+    c < ρ_c ∧ ρ_c ≤ 1 ∧ c ≤ ρ_c / (1 + ρ_c * κ_c) ∧
+    K₀ ≤ C_up ∧ 2 * (K₀ + 1) ≤ C_up ∧ K₀ * max (Real.log (1 / t_c) + 1) 2 ≤ C_up := by
+  intro δ ε_c u_c t_c a_c K₀ C_up ρ_c κ_c
+  have hδ0 : 0 < δ := by dsimp [δ]; linarith
+  have h4δ_lt : 4 * δ < 7 / 16 := by dsimp [δ]; linarith
+  have h1m4δ : 0 < 1 - 4 * δ := by linarith
+  have hε0 : 0 < ε_c := div_pos (by linarith) h1m4δ
+  have h1pε : 1 + ε_c = 1 / (1 - 4 * δ) := by
+    dsimp [ε_c]; field_simp [h1m4δ.ne']; ring
+  have hstep : 1 - 1 / (4 * (1 + ε_c)) = 3 / 4 + δ := by
+    rw [h1pε]; field_simp [h1m4δ.ne']; ring
+  have hρ_eq : ρ_c = 7 / 16 - 3 / 2 * δ - δ ^ 2 := by
+    dsimp [ρ_c]; rw [hstep]; ring
+  have hδ_le_qtr : δ ≤ 1 / 4 := by linarith
+  have hρ_gt : c < ρ_c := by
+    rw [hρ_eq]
+    have hδ_sq : δ ^ 2 ≤ (1 / 4 : ℝ) * δ := by nlinarith
+    dsimp [δ] at *
+    linarith
+  have hρ_le1 : ρ_c ≤ 1 := by
+    dsimp [ρ_c]; linarith [sq_nonneg (1 - 1 / (4 * (1 + ε_c)))]
+  have hu0 : 0 < u_c := lt_min (by norm_num) (div_pos (by linarith) (by positivity))
+  have ht0 : 0 < t_c := sq_pos_of_pos hu0
+  have hu_le_qtr : u_c ≤ 1 / 4 := min_le_left _ _
+  have ht_lt : t_c < 1 / 4 := by dsimp [t_c]; nlinarith
+  have hκ0 : 0 ≤ κ_c := by
+    dsimp [κ_c]
+    have h1t : 1 ≤ 1 / t_c := (one_le_div ht0).mpr ht_lt.le
+    have hlog0 : 0 ≤ Real.log (1 / t_c) := Real.log_nonneg h1t
+    positivity
+  have hκ_bound : c * κ_c ≤ ρ_c - c := by
+    have hinv_eq : 1 / t_c = (1 / u_c) ^ 2 := by dsimp [t_c]; ring
+    have hlog_eq : Real.log (1 / t_c) = 2 * Real.log (1 / u_c) := by
+      rw [hinv_eq, Real.log_pow]; push_cast; ring
+    have hlog_u : Real.log (1 / u_c) ≤ 1 / u_c - 1 :=
+      Real.log_le_sub_one_of_pos (one_div_pos.mpr hu0)
+    have hκ1 : κ_c ≤ 11 * u_c := by
+      dsimp [κ_c, t_c]; rw [hlog_eq]
+      have h1 : 4 * u_c ^ 2 * (3 + 2 * Real.log (1 / u_c)) ≤
+          4 * u_c ^ 2 * (3 + 2 * (1 / u_c - 1)) :=
+        mul_le_mul_of_nonneg_left (by linarith) (by positivity)
+      have h2 : 4 * u_c ^ 2 * (3 + 2 * (1 / u_c - 1)) = 4 * u_c ^ 2 + 8 * u_c := by
+        field_simp [hu0.ne']; ring
+      nlinarith
+    have hu_le_gap : u_c ≤ (7 / 16 - c) / (28 * c) := min_le_right _ _
+    have hcu_le : c * (28 * u_c) ≤ 7 / 16 - c := by
+      have h1 := (le_div_iff₀ (by positivity : 0 < 28 * c)).mp hu_le_gap
+      linarith
+    have hgap_le : (7 / 16 - c) / 2 ≤ ρ_c - c := by
+      rw [hρ_eq]
+      have hδ_sq : δ ^ 2 ≤ (1 / 4 : ℝ) * δ := by nlinarith
+      dsimp [δ] at *
+      linarith
+    nlinarith
+  have hρ0 : 0 < ρ_c := lt_trans hc0 hρ_gt
+  have h1pk_pos : 0 < 1 + ρ_c * κ_c := by nlinarith
+  have hc_frac : c ≤ ρ_c / (1 + ρ_c * κ_c) := by
+    rw [le_div_iff₀ h1pk_pos]
+    have h1 : ρ_c * κ_c ≤ κ_c := by nlinarith
+    nlinarith
+  have ha0 : 0 < a_c := lt_min (by norm_num) (div_pos (Real.log_pos (by linarith)) (by norm_num))
+  have ha_qtr : a_c ≤ 1 / 4 := min_le_left _ _
+  have ha_log : a_c ≤ Real.log (1 + ε_c) / 4 := min_le_right _ _
+  have hK₀_pos : 0 < K₀ := by dsimp [K₀]; positivity
+  have hM_ge2 : 2 ≤ max (Real.log (1 / t_c) + 1) 2 := le_max_right _ _
+  have hC_up_pos : 0 < C_up := by dsimp [C_up]; positivity
+  have hK₀_le : K₀ ≤ C_up := by dsimp [C_up]; nlinarith
+  have h2K₀_le : 2 * (K₀ + 1) ≤ C_up := by dsimp [C_up]; nlinarith
+  have hKM_le : K₀ * max (Real.log (1 / t_c) + 1) 2 ≤ C_up := by
+    dsimp [C_up]; nlinarith
+  exact ⟨hC_up_pos, hε0, ht0, ht_lt, ha0, ha_qtr, ha_log, hρ_gt, hρ_le1, hc_frac,
+    hK₀_le, h2K₀_le, hKM_le⟩
+
+open Classical in
 /-- `BK5d` (strictly scoped to binary targets, 2 reads `k = 2`, and `0 < c < 7/16`):
 Joint sharp order characterization `E_c(d_0, π, B) = Θ_c(d_0 * (1 + min {B, log(1/π), log(1/d_0)}))`
 combining:
 1. Uniform upper bound across the diameter (`BK5a`), budget (`BK5b`), and prior-floor (`κ D(q‖p)`)
-   cutoffs for `ρ₂(4) = 7/16 > c`;
+   cutoffs, explicitly constructing `ε_c(c), t_c(c), a_c(c), C_up(c) > 0` from `0 < c < 7/16`
+   without circular constant assumptions;
 2. Matching explicit lower-bound witnesses (no-diameter-loss xor+decoy construction for bounded `L`,
    and false-positive selector-indicator construction for large `L`).
 No claim is made for `k ≥ 3` probes (open §7 problem `BK5d`). -/
-theorem bk5d_binary_two_read_cutoff_kernel (c : ℝ) (hc0 : 0 < c) (_hc716 : c < 7 / 16) :
-    -- Part 1: Upper bound from the three cuts (diameter B, budget d₀, prior floor π)
-    (∃ (C_up : ℝ), 0 < C_up ∧
+theorem bk5d_binary_two_read_cutoff_kernel (c : ℝ) (hc0 : 0 < c) (hc716 : c < 7 / 16) :
+    -- Part 1: Explicit parameter choice and non-circular upper bound from the three cutoff recurrences
+    (∃ (C_up ε_c t_c a_c : ℝ), 0 < C_up ∧ 0 < ε_c ∧ 0 < t_c ∧ t_c < 1 / 4 ∧ 0 < a_c ∧
+      c < 1 - (1 - 1 / (4 * (1 + ε_c))) ^ 2 ∧
+      (let ρ_c := 1 - (1 - 1 / (4 * (1 + ε_c))) ^ 2
+       let κ_c := 4 * t_c * (3 + Real.log (1 / t_c))
+       c ≤ ρ_c / (1 + ρ_c * κ_c)) ∧
       ∀ (π d₀ B : ℝ), 0 < π → π ≤ 1 / 2 → 0 < d₀ → d₀ ≤ 1 / 2 → 0 ≤ B →
         ∀ (G₀ G₁ G₂ O₂ : ℝ), G₀ = 0 → 0 ≤ G₁ → G₁ ≤ G₂ →
-          -- Diameter-cut recurrence (from BK5a with small ε)
-          (∃ (ε b_diam : ℝ), 0 < ε ∧ 1 - (1 - 1 / (4 * (1 + ε))) ^ 2 ≥ c ∧
-            b_diam ≤ C_up * (1 + B) ∧
-            (∀ j : Fin 2, O₂ - (if j = 0 then G₀ else G₁) ≤
-              4 * (1 + ε) * ((if j = 0 then G₁ else G₂) - (if j = 0 then G₀ else G₁)) + b_diam * d₀)) →
-          -- Budget-cut recurrence (from BK5b with θ = d₀/2)
-          (∃ (ε b_bud L_bud : ℝ), 0 < ε ∧ 1 - (1 - 1 / (4 * (1 + ε))) ^ 2 ≥ c ∧
-            b_bud * d₀ + L_bud ≤ C_up * d₀ * (1 + Real.log (1 / d₀)) ∧
-            (∀ j : Fin 2, O₂ - (if j = 0 then G₀ else G₁) ≤
-              4 * (1 + ε) * ((if j = 0 then G₁ else G₂) - (if j = 0 then G₀ else G₁)) +
-                b_bud * d₀ + L_bud)) →
-          -- Prior-floor recurrence (from mark_entropy_le_kappa_kl with θ = t * π^2)
-          (∃ (ε t b_pri : ℝ), 0 < ε ∧ 0 < t ∧ t < 1 / 4 ∧
-            let ρ := 1 - (1 - 1 / (4 * (1 + ε))) ^ 2
-            let κ := 4 * t * (3 + Real.log (1 / t))
-            c ≤ ρ / (1 + ρ * κ) ∧ b_pri ≤ C_up * (1 + Real.log (1 / π)) ∧
-            (∀ j : Fin 2, O₂ - (if j = 0 then G₀ else G₁) ≤
-              4 * (1 + ε) * ((if j = 0 then G₁ else G₂) - (if j = 0 then G₀ else G₁)) +
-                b_pri * d₀ + κ * (if j = 0 then G₀ else G₁))) →
+          -- Diameter-cut recurrence (BK5 with η_d = a_c / (2 + B))
+          (let η_d := a_c / (2 + B)
+           let C_d := (1 + η_d) / (1 - η_d) * Real.exp (2 * η_d * B)
+           let b_d := 1 + (1 + C_d) / η_d
+           ∀ j : Fin 2, O₂ - (if j = 0 then G₀ else G₁) ≤
+             4 * C_d * ((if j = 0 then G₁ else G₂) - (if j = 0 then G₀ else G₁)) + b_d * d₀) →
+          -- Budget-cut recurrence (BK5b with θ_b = d₀ / 2, η_b = a_c / (2 + log(1/θ_b)))
+          (let θ_b := d₀ / 2
+           let η_b := a_c / (2 + Real.log (1 / θ_b))
+           let C_b := (1 + η_b) / (1 - η_b) * Real.exp (2 * η_b * Real.log (1 / θ_b))
+           let b_b := 1 + (1 + C_b) / η_b
+           let L_b := 2 * θ_b * (1 + Real.log (1 / θ_b))
+           ∀ j : Fin 2, O₂ - (if j = 0 then G₀ else G₁) ≤
+             4 * C_b * ((if j = 0 then G₁ else G₂) - (if j = 0 then G₀ else G₁)) +
+               b_b * d₀ + L_b) →
+          -- Prior-floor recurrence (mark entropy + BK5b with θ_p = t_c * π^2)
+          (let θ_p := t_c * π ^ 2
+           let η_p := a_c / (2 + Real.log (1 / θ_p))
+           let C_p := (1 + η_p) / (1 - η_p) * Real.exp (2 * η_p * Real.log (1 / θ_p))
+           let b_p := 1 + (1 + C_p) / η_p
+           let κ_c := 4 * t_c * (3 + Real.log (1 / t_c))
+           ∀ j : Fin 2, O₂ - (if j = 0 then G₀ else G₁) ≤
+             4 * C_p * ((if j = 0 then G₁ else G₂) - (if j = 0 then G₀ else G₁)) +
+               b_p * d₀ + κ_c * (if j = 0 then G₀ else G₁)) →
           max 0 (c * O₂ - G₂) ≤ C_up * d₀ * (1 + min B (min (Real.log (1 / π)) (Real.log (1 / d₀))))) ∧
     -- Part 2: Matching lower-bound constructions for bounded and large L
     (∃ (c_low : ℝ), 0 < c_low ∧
@@ -7511,166 +7666,216 @@ theorem bk5d_binary_two_read_cutoff_kernel (c : ℝ) (hc0 : 0 < c) (_hc716 : c <
           0 ≤ G₂ ∧ G₂ ≤ O₂ ∧
           c_low * d₀ * (1 + L) ≤ max 0 (c * O₂ - G₂)) := by
   constructor
-  · -- Part 1: Take any C_up > 0; wait: C_up is passed into the hypotheses as the upper constant,
-    -- wait: in fact for ANY C_up ≥ 1 the algebraic recurrence implication holds cleanly for all C_up ≥ 1!
-    -- Even stronger: prove it holds for C_up = 1 (and hence any positive scale)!
-    refine ⟨1, zero_lt_one, fun π d₀ B hπ0 hπ1 hd0 hd1 hB0 G₀ G₁ G₂ O₂ hG0 hG1 hG12 hDiam hBud hPri => ?_⟩
+  · let δ := (7 / 16 - c) / 4
+    let ε_c := 4 * δ / (1 - 4 * δ)
+    let u_c := min (1 / 4 : ℝ) ((7 / 16 - c) / (28 * c))
+    let t_c := u_c ^ 2
+    let a_c := min (1 / 4 : ℝ) (Real.log (1 + ε_c) / 4)
+    let K₀ := 1 + 2 * (2 + ε_c) / a_c
+    let C_up := 2 * (K₀ + 1) * max (Real.log (1 / t_c) + 1) 2
+    let ρ_c := 1 - (1 - 1 / (4 * (1 + ε_c))) ^ 2
+    let κ_c := 4 * t_c * (3 + Real.log (1 / t_c))
+    obtain ⟨hC_up_pos, hε0, ht0, ht_lt, ha0, ha_qtr, ha_log, hρ_gt, _hρ_le1, hc_frac,
+      hK₀_le, h2K₀_le, hKM_le⟩ := bk5d_cutoff_params hc0 hc716
+    refine ⟨C_up, ε_c, t_c, a_c, hC_up_pos, hε0, ht0, ht_lt, ha0, hρ_gt, hc_frac, ?_⟩
+    intro π d₀ B hπ0 hπ1 hd0 hd1 hB0 G₀ G₁ G₂ O₂ hG0 hG1 hG12 hDiam hBud hPri
     have h1d0_nn : 0 ≤ Real.log (1 / d₀) := Real.log_nonneg ((one_le_div hd0).mpr (by linarith))
     have h1π_nn : 0 ≤ Real.log (1 / π) := Real.log_nonneg ((one_le_div hπ0).mpr (by linarith))
-    have hL_nn : 0 ≤ 1 + min B (min (Real.log (1 / π)) (Real.log (1 / d₀))) := by
-      have : 0 ≤ min B (min (Real.log (1 / π)) (Real.log (1 / d₀))) := le_min hB0 (le_min h1π_nn h1d0_nn)
-      linarith
+    have hc_le1 : c ≤ 1 := by linarith only [hc716]
+    have hdiff0 : 0 ≤ G₁ - G₀ := by linarith only [hG0, hG1]
+    have hdiff1 : 0 ≤ G₂ - G₁ := by linarith only [hG12]
+    have hX : (1 : ℝ) ≤ 4 * (1 + ε_c) := by linarith only [hε0]
     have hG_recur_2 : ∀ (ρ X E : ℝ), 1 ≤ X → ρ = 1 - (1 - 1 / X) ^ 2 →
         O₂ - G₀ ≤ X * (G₁ - G₀) + E → O₂ - G₁ ≤ X * (G₂ - G₁) + E →
         ρ * (O₂ - E) ≤ G₂ := by
-      intro ρ X E hX hρ h0 h1
+      intro ρ X E hX_le hρ h0 h1
       let seq : ℕ → ℝ := fun n => if n = 0 then G₀ else if n = 1 then G₁ else G₂
-      have hseq := prefix_greedy_recurrence_ineq seq O₂ X E 2 (by dsimp [seq]; exact hG0) hX (fun j hj => by
+      have hseq := prefix_greedy_recurrence_ineq seq O₂ X E 2 (by dsimp [seq]; exact hG0) hX_le (fun j hj => by
         rcases Nat.lt_succ_iff_lt_or_eq.mp hj with hj0 | rfl
         · cases j with
           | zero => exact h0
-          | succ j' => exact absurd hj0 (by omega)
+          | succ _ => exact absurd hj0 (by omega)
         · exact h1)
       dsimp [seq] at hseq
       rw [← hρ] at hseq
       exact hseq
-    -- Bound 1 from hDiam:
-    have hB_diam : max 0 (c * O₂ - G₂) ≤ 1 * d₀ * (1 + B) := by
-      rcases hDiam with ⟨ε, b_diam, hε0, hρc, hb_le, hrec⟩
-      have hX : (1 : ℝ) ≤ 4 * (1 + ε) := by linarith only [hε0]
-      have hrec0 := hrec 0; have hrec1 := hrec 1
+    -- Bound 1 from hDiam (D = B):
+    have hB_diam : max 0 (c * O₂ - G₂) ≤ C_up * d₀ * (1 + B) := by
+      have hrow := bk5d_eta_row_bound hε0 ha0 ha_qtr ha_log hB0
+      have hC_le : (1 + a_c / (2 + B)) / (1 - a_c / (2 + B)) *
+          Real.exp (2 * (a_c / (2 + B)) * B) ≤ 1 + ε_c := hrow.2.2.1
+      have hrec0 := hDiam 0; have hrec1 := hDiam 1
       dsimp at hrec0 hrec1
-      have hG2_ge := hG_recur_2 (1 - (1 - 1 / (4 * (1 + ε))) ^ 2) (4 * (1 + ε)) (b_diam * d₀)
-        hX rfl hrec0 hrec1
-      have hc_le1 : c ≤ 1 := by
-        have hsq0 : 0 ≤ (1 - 1 / (4 * (1 + ε))) ^ 2 := sq_nonneg _
-        linarith only [hρc, hsq0]
-      have hcO2_le : c * O₂ ≤ G₂ + c * (b_diam * d₀) := by
+      set b_d := 1 + (1 + (1 + a_c / (2 + B)) / (1 - a_c / (2 + B)) *
+        Real.exp (2 * (a_c / (2 + B)) * B)) / (a_c / (2 + B))
+      have hrec0' : O₂ - G₀ ≤ 4 * (1 + ε_c) * (G₁ - G₀) + b_d * d₀ := by
+        have hmul := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hC_le (by norm_num)) hdiff0
+        linarith only [hrec0, hmul]
+      have hrec1' : O₂ - G₁ ≤ 4 * (1 + ε_c) * (G₂ - G₁) + b_d * d₀ := by
+        have hmul := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hC_le (by norm_num)) hdiff1
+        linarith only [hrec1, hmul]
+      have hG2_ge := hG_recur_2 ρ_c (4 * (1 + ε_c)) (b_d * d₀) hX rfl hrec0' hrec1'
+      have hcO2_le : c * O₂ ≤ G₂ + c * (b_d * d₀) := by
         have hG2_nn : 0 ≤ G₂ := le_trans hG1 hG12
-        rcases le_or_gt (O₂ - b_diam * d₀) 0 with hle | hpos
-        · have hcO_le : c * O₂ ≤ c * (b_diam * d₀) :=
+        rcases le_or_gt (O₂ - b_d * d₀) 0 with hle | hpos
+        · have hcO_le : c * O₂ ≤ c * (b_d * d₀) :=
             mul_le_mul_of_nonneg_left (by linarith only [hle]) hc0.le
           linarith only [hcO_le, hG2_nn]
-        · have h1 : c * (O₂ - b_diam * d₀) ≤ (1 - (1 - 1 / (4 * (1 + ε))) ^ 2) * (O₂ - b_diam * d₀) :=
-            mul_le_mul_of_nonneg_right hρc hpos.le
+        · have h1 := mul_le_mul_of_nonneg_right hρ_gt.le hpos.le
           linarith only [h1, hG2_ge]
-      have hbd_nn : 0 ≤ 1 * d₀ * (1 + B) := by
+      have hbd_nn : 0 ≤ C_up * d₀ * (1 + B) := by
         have h1B : 0 ≤ 1 + B := by linarith only [hB0]
-        exact mul_nonneg (mul_nonneg zero_le_one hd0.le) h1B
-      have hc_le1_bound : c * (b_diam * d₀) ≤ 1 * d₀ * (1 + B) := by
-        rcases le_or_gt (b_diam * d₀) 0 with hbd0 | hbd_pos
-        · have hneg : c * (b_diam * d₀) ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hc0.le hbd0
+        exact mul_nonneg (mul_nonneg hC_up_pos.le hd0.le) h1B
+      have hc_bound : c * (b_d * d₀) ≤ C_up * d₀ * (1 + B) := by
+        have hb_d_le : b_d ≤ C_up * (1 + B) :=
+          le_trans hrow.2.2.2 (mul_le_mul_of_nonneg_right hK₀_le (by linarith only [hB0]))
+        rcases le_or_gt (b_d * d₀) 0 with hle | hpos
+        · have hneg : c * (b_d * d₀) ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hc0.le hle
           linarith only [hneg, hbd_nn]
-        · have h1 : c * (b_diam * d₀) ≤ 1 * (b_diam * d₀) :=
-            mul_le_mul_of_nonneg_right hc_le1 hbd_pos.le
-          have h2 : b_diam * d₀ ≤ (1 + B) * d₀ :=
-            mul_le_mul_of_nonneg_right (by linarith only [hb_le]) hd0.le
+        · have h1 : c * (b_d * d₀) ≤ 1 * (b_d * d₀) := mul_le_mul_of_nonneg_right hc_le1 hpos.le
+          have h2 : b_d * d₀ ≤ C_up * (1 + B) * d₀ := mul_le_mul_of_nonneg_right hb_d_le hd0.le
           linarith only [h1, h2]
-      exact max_le hbd_nn (by linarith only [hcO2_le, hc_le1_bound])
-    -- Bound 2 from hBud:
-    have hB_bud : max 0 (c * O₂ - G₂) ≤ 1 * d₀ * (1 + Real.log (1 / d₀)) := by
-      rcases hBud with ⟨ε, b_bud, L_bud, hε0, hρc, hbL_le, hrec⟩
-      have hX : (1 : ℝ) ≤ 4 * (1 + ε) := by linarith only [hε0]
-      have hrec0 := hrec 0; have hrec1 := hrec 1
+      exact max_le hbd_nn (by linarith only [hcO2_le, hc_bound])
+    -- Bound 2 from hBud (D = log (1 / (d₀ / 2))):
+    have hB_bud : max 0 (c * O₂ - G₂) ≤ C_up * d₀ * (1 + Real.log (1 / d₀)) := by
+      set θ_b := d₀ / 2
+      have hθb_pos : 0 < θ_b := by dsimp [θ_b]; linarith
+      have hθb_lt1 : θ_b < 1 := by dsimp [θ_b]; linarith
+      have hDb_nn : 0 ≤ Real.log (1 / θ_b) :=
+        Real.log_nonneg ((one_le_div hθb_pos).mpr hθb_lt1.le)
+      have hrow := bk5d_eta_row_bound hε0 ha0 ha_qtr ha_log hDb_nn
+      have hC_le := hrow.2.2.1
+      have hlog_b_eq : Real.log (1 / θ_b) = Real.log 2 + Real.log (1 / d₀) := by
+        have h1 : 1 / θ_b = 2 * (1 / d₀) := by dsimp [θ_b]; ring
+        rw [h1, Real.log_mul (by norm_num) (one_div_pos.mpr hd0).ne']
+      have hlog2_lt1 : Real.log 2 < 1 := by linarith [log_two_bounds.2]
+      have hrec0 := hBud 0; have hrec1 := hBud 1
       dsimp at hrec0 hrec1
-      have hG2_ge := hG_recur_2 (1 - (1 - 1 / (4 * (1 + ε))) ^ 2) (4 * (1 + ε)) (b_bud * d₀ + L_bud)
-        hX rfl (by linarith only [hrec0]) (by linarith only [hrec1])
-      have hc_le1 : c ≤ 1 := by
-        have hsq0 : 0 ≤ (1 - 1 / (4 * (1 + ε))) ^ 2 := sq_nonneg _
-        linarith only [hρc, hsq0]
-      have hcO2_le : c * O₂ ≤ G₂ + c * (b_bud * d₀ + L_bud) := by
+      set η_b := a_c / (2 + Real.log (1 / θ_b))
+      set C_b := (1 + η_b) / (1 - η_b) * Real.exp (2 * η_b * Real.log (1 / θ_b))
+      set b_b := 1 + (1 + C_b) / η_b
+      set L_b := 2 * θ_b * (1 + Real.log (1 / θ_b))
+      have hrec0' : O₂ - G₀ ≤ 4 * (1 + ε_c) * (G₁ - G₀) + (b_b * d₀ + L_b) := by
+        have hmul := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hC_le (by norm_num)) hdiff0
+        linarith only [hrec0, hmul]
+      have hrec1' : O₂ - G₁ ≤ 4 * (1 + ε_c) * (G₂ - G₁) + (b_b * d₀ + L_b) := by
+        have hmul := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hC_le (by norm_num)) hdiff1
+        linarith only [hrec1, hmul]
+      have hG2_ge := hG_recur_2 ρ_c (4 * (1 + ε_c)) (b_b * d₀ + L_b) hX rfl hrec0' hrec1'
+      have hcO2_le : c * O₂ ≤ G₂ + c * (b_b * d₀ + L_b) := by
         have hG2_nn : 0 ≤ G₂ := le_trans hG1 hG12
-        rcases le_or_gt (O₂ - (b_bud * d₀ + L_bud)) 0 with hle | hpos
-        · have hcO_le : c * O₂ ≤ c * (b_bud * d₀ + L_bud) :=
+        rcases le_or_gt (O₂ - (b_b * d₀ + L_b)) 0 with hle | hpos
+        · have hcO_le : c * O₂ ≤ c * (b_b * d₀ + L_b) :=
             mul_le_mul_of_nonneg_left (by linarith only [hle]) hc0.le
           linarith only [hcO_le, hG2_nn]
-        · have h1 := mul_le_mul_of_nonneg_right hρc hpos.le
+        · have h1 := mul_le_mul_of_nonneg_right hρ_gt.le hpos.le
           linarith only [h1, hG2_ge]
-      have hbd_nn : 0 ≤ 1 * d₀ * (1 + Real.log (1 / d₀)) := by
+      have hbd_nn : 0 ≤ C_up * d₀ * (1 + Real.log (1 / d₀)) := by
         have h1d : 0 ≤ 1 + Real.log (1 / d₀) := by linarith only [h1d0_nn]
-        exact mul_nonneg (mul_nonneg zero_le_one hd0.le) h1d
-      have hc_le1_bound : c * (b_bud * d₀ + L_bud) ≤ 1 * d₀ * (1 + Real.log (1 / d₀)) := by
-        rcases le_or_gt (b_bud * d₀ + L_bud) 0 with hle | hpos
-        · have hneg : c * (b_bud * d₀ + L_bud) ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hc0.le hle
+        exact mul_nonneg (mul_nonneg hC_up_pos.le hd0.le) h1d
+      have h1pDb : 1 + Real.log (1 / θ_b) ≤ 2 * (1 + Real.log (1 / d₀)) := by
+        rw [hlog_b_eq]; linarith only [hlog2_lt1, h1d0_nn]
+      have hbL_le : b_b * d₀ + L_b ≤ C_up * d₀ * (1 + Real.log (1 / d₀)) := by
+        have hb1 : b_b ≤ K₀ * (2 * (1 + Real.log (1 / d₀))) :=
+          le_trans hrow.2.2.2 (mul_le_mul_of_nonneg_left h1pDb hK₀_pos.le)
+        have hL1 : L_b ≤ 2 * d₀ * (1 + Real.log (1 / d₀)) := by
+          have h2θ : 2 * θ_b = d₀ := by dsimp [θ_b]; ring
+          dsimp [L_b]; rw [h2θ]
+          nlinarith [mul_le_mul_of_nonneg_left h1pDb hd0.le]
+        have hb_mul : b_b * d₀ ≤ K₀ * (2 * (1 + Real.log (1 / d₀))) * d₀ :=
+          mul_le_mul_of_nonneg_right hb1 hd0.le
+        have hcomb : b_b * d₀ + L_b ≤ 2 * (K₀ + 1) * d₀ * (1 + Real.log (1 / d₀)) := by
+          have h1 : K₀ * (2 * (1 + Real.log (1 / d₀))) * d₀ = 2 * K₀ * d₀ * (1 + Real.log (1 / d₀)) := by ring
+          linarith only [hb_mul, hL1, h1]
+        have hcup := mul_le_mul_of_nonneg_right
+          (mul_le_mul_of_nonneg_right h2K₀_le hd0.le) (by linarith only [h1d0_nn] : 0 ≤ 1 + Real.log (1 / d₀))
+        exact hcomb.trans hcup
+      have hc_bound : c * (b_b * d₀ + L_b) ≤ C_up * d₀ * (1 + Real.log (1 / d₀)) := by
+        rcases le_or_gt (b_b * d₀ + L_b) 0 with hle | hpos
+        · have hneg : c * (b_b * d₀ + L_b) ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hc0.le hle
           linarith only [hneg, hbd_nn]
-        · have h1 : c * (b_bud * d₀ + L_bud) ≤ 1 * (b_bud * d₀ + L_bud) :=
+        · have h1 : c * (b_b * d₀ + L_b) ≤ 1 * (b_b * d₀ + L_b) :=
             mul_le_mul_of_nonneg_right hc_le1 hpos.le
           linarith only [h1, hbL_le]
-      exact max_le hbd_nn (by linarith only [hcO2_le, hc_le1_bound])
-    -- Bound 3 from hPri:
-    have hB_pri : max 0 (c * O₂ - G₂) ≤ 1 * d₀ * (1 + Real.log (1 / π)) := by
-      rcases hPri with ⟨ε, t, b_pri, hε0, ht0, ht1, hc_frac, hb_le, hrec⟩
-      set ρ := 1 - (1 - 1 / (4 * (1 + ε))) ^ 2
-      set κ := 4 * t * (3 + Real.log (1 / t))
-      have hX : (1 : ℝ) ≤ 4 * (1 + ε) := by linarith only [hε0]
-      have hrec0 := hrec 0; have hrec1 := hrec 1
+      exact max_le hbd_nn (by linarith only [hcO2_le, hc_bound])
+    -- Bound 3 from hPri (D = log (1 / (t_c * π^2))):
+    have hB_pri : max 0 (c * O₂ - G₂) ≤ C_up * d₀ * (1 + Real.log (1 / π)) := by
+      set θ_p := t_c * π ^ 2
+      have hθp_pos : 0 < θ_p := by dsimp [θ_p]; positivity
+      have hθp_lt1 : θ_p < 1 := by
+        dsimp [θ_p]
+        have hπ2 : π ^ 2 ≤ 1 / 4 := by nlinarith
+        nlinarith
+      have hDp_nn : 0 ≤ Real.log (1 / θ_p) :=
+        Real.log_nonneg ((one_le_div hθp_pos).mpr hθp_lt1.le)
+      have hrow := bk5d_eta_row_bound hε0 ha0 ha_qtr ha_log hDp_nn
+      have hC_le := hrow.2.2.1
+      have hlog_p_eq : Real.log (1 / θ_p) = Real.log (1 / t_c) + 2 * Real.log (1 / π) := by
+        have h1 : 1 / θ_p = (1 / t_c) * (1 / π) ^ 2 := by dsimp [θ_p]; ring
+        rw [h1, Real.log_mul (one_div_pos.mpr ht0).ne' (pow_pos (one_div_pos.mpr hπ0) 2).ne',
+          Real.log_pow]
+        push_cast; ring
+      have hrec0 := hPri 0; have hrec1 := hPri 1
       dsimp at hrec0 hrec1
-      have hκ0 : 0 ≤ κ := by
-        dsimp [κ]
-        have : 1 ≤ 1 / t := (one_le_div ht0).mpr (by linarith only [ht1])
-        have hlog0 : 0 ≤ Real.log (1 / t) := Real.log_nonneg this
-        have h3 : 0 ≤ 3 + Real.log (1 / t) := by linarith only [hlog0]
-        exact mul_nonneg (mul_nonneg (by norm_num) ht0.le) h3
-      have hrec0' : O₂ - G₀ ≤ 4 * (1 + ε) * (G₁ - G₀) + (b_pri * d₀ + κ * G₂) := by
+      set η_p := a_c / (2 + Real.log (1 / θ_p))
+      set C_p := (1 + η_p) / (1 - η_p) * Real.exp (2 * η_p * Real.log (1 / θ_p))
+      set b_p := 1 + (1 + C_p) / η_p
+      have hκ0 : 0 ≤ κ_c := by
+        dsimp [κ_c]
+        have h1t : 1 ≤ 1 / t_c := (one_le_div ht0).mpr ht_lt.le
+        have hlog0 : 0 ≤ Real.log (1 / t_c) := Real.log_nonneg h1t
+        positivity
+      have hrec0' : O₂ - G₀ ≤ 4 * (1 + ε_c) * (G₁ - G₀) + (b_p * d₀ + κ_c * G₂) := by
         have hG02 : G₀ ≤ G₂ := le_trans hG1 hG12 |>.trans' (by linarith only [hG0, hG1])
+        have hmul_c := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hC_le (by norm_num)) hdiff0
         have hmul_k := mul_le_mul_of_nonneg_left hG02 hκ0
-        linarith only [hrec0, hmul_k]
-      have hrec1' : O₂ - G₁ ≤ 4 * (1 + ε) * (G₂ - G₁) + (b_pri * d₀ + κ * G₂) := by
+        linarith only [hrec0, hmul_c, hmul_k]
+      have hrec1' : O₂ - G₁ ≤ 4 * (1 + ε_c) * (G₂ - G₁) + (b_p * d₀ + κ_c * G₂) := by
+        have hmul_c := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hC_le (by norm_num)) hdiff1
         have hmul_k := mul_le_mul_of_nonneg_left hG12 hκ0
-        linarith only [hrec1, hmul_k]
-      have hG2_ge := hG_recur_2 ρ (4 * (1 + ε)) (b_pri * d₀ + κ * G₂) hX rfl hrec0' hrec1'
-      have hρ_pos : 0 < ρ := by
-        dsimp [ρ]
-        have hlt1 : 0 < 1 - 1 / (4 * (1 + ε)) := by
-          have : 1 / (4 * (1 + ε)) < 1 := (div_lt_one (by linarith only [hε0])).mpr (by linarith only [hε0])
-          linarith only [this]
-        have hlt2 : 1 - 1 / (4 * (1 + ε)) < 1 := by
-          have : 0 < 1 / (4 * (1 + ε)) := one_div_pos.mpr (by linarith only [hε0])
-          linarith only [this]
-        have hsq : (1 - 1 / (4 * (1 + ε))) ^ 2 < 1 := by
-          have hmul : (1 - 1 / (4 * (1 + ε))) * (1 - 1 / (4 * (1 + ε))) < 1 * 1 :=
-            mul_lt_mul hlt2 hlt2.le hlt1 zero_le_one
-          linarith only [hmul, show (1 - 1 / (4 * (1 + ε))) ^ 2 =
-            (1 - 1 / (4 * (1 + ε))) * (1 - 1 / (4 * (1 + ε))) from sq _]
-        linarith only [hsq]
-      have hρ_le1 : ρ ≤ 1 := by
-        dsimp [ρ]
-        have hsq0 : 0 ≤ (1 - 1 / (4 * (1 + ε))) ^ 2 := sq_nonneg _
-        linarith only [hsq0]
-      have h1pk_pos : 0 < 1 + ρ * κ := by
-        have hpk : 0 ≤ ρ * κ := mul_nonneg hρ_pos.le hκ0
-        linarith only [hpk]
-      have hc_le1 : c ≤ 1 := by
-        have hfrac_le : ρ / (1 + ρ * κ) ≤ 1 :=
-          (div_le_one h1pk_pos).mpr (by linarith only [hρ_le1, mul_nonneg hρ_pos.le hκ0])
-        linarith only [hc_frac, hfrac_le]
-      have hG2_frac : (ρ / (1 + ρ * κ)) * (O₂ - b_pri * d₀) ≤ G₂ := by
-        have hlin : ρ * (O₂ - b_pri * d₀) ≤ (1 + ρ * κ) * G₂ := by
-          have hexp : ρ * (O₂ - (b_pri * d₀ + κ * G₂)) ≤ G₂ := hG2_ge
+        linarith only [hrec1, hmul_c, hmul_k]
+      have hG2_ge := hG_recur_2 ρ_c (4 * (1 + ε_c)) (b_p * d₀ + κ_c * G₂) hX rfl hrec0' hrec1'
+      have hρ_pos : 0 < ρ_c := lt_trans hc0 hρ_gt
+      have h1pk_pos : 0 < 1 + ρ_c * κ_c := by nlinarith
+      have hG2_frac : (ρ_c / (1 + ρ_c * κ_c)) * (O₂ - b_p * d₀) ≤ G₂ := by
+        have hlin : ρ_c * (O₂ - b_p * d₀) ≤ (1 + ρ_c * κ_c) * G₂ := by
+          have hexp : ρ_c * (O₂ - (b_p * d₀ + κ_c * G₂)) ≤ G₂ := hG2_ge
           linarith only [hexp]
         rw [div_mul_eq_mul_div, div_le_iff₀ h1pk_pos]
         linarith only [hlin]
-      have hcO2_le : c * O₂ ≤ G₂ + c * (b_pri * d₀) := by
+      have hcO2_le : c * O₂ ≤ G₂ + c * (b_p * d₀) := by
         have hG2_nn : 0 ≤ G₂ := le_trans hG1 hG12
-        rcases le_or_gt (O₂ - b_pri * d₀) 0 with hle | hpos
-        · have hcO_le : c * O₂ ≤ c * (b_pri * d₀) :=
+        rcases le_or_gt (O₂ - b_p * d₀) 0 with hle | hpos
+        · have hcO_le : c * O₂ ≤ c * (b_p * d₀) :=
             mul_le_mul_of_nonneg_left (by linarith only [hle]) hc0.le
           linarith only [hcO_le, hG2_nn]
         · have h1 := mul_le_mul_of_nonneg_right hc_frac hpos.le
           linarith only [h1, hG2_frac]
-      have hbd_nn : 0 ≤ 1 * d₀ * (1 + Real.log (1 / π)) := by
+      have hbd_nn : 0 ≤ C_up * d₀ * (1 + Real.log (1 / π)) := by
         have h1p : 0 ≤ 1 + Real.log (1 / π) := by linarith only [h1π_nn]
-        exact mul_nonneg (mul_nonneg zero_le_one hd0.le) h1p
-      have hc_le1_bound : c * (b_pri * d₀) ≤ 1 * d₀ * (1 + Real.log (1 / π)) := by
-        rcases le_or_gt (b_pri * d₀) 0 with hle | hpos
-        · have hneg : c * (b_pri * d₀) ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hc0.le hle
+        exact mul_nonneg (mul_nonneg hC_up_pos.le hd0.le) h1p
+      have hbp_le : b_p ≤ C_up * (1 + Real.log (1 / π)) := by
+        set M_t := max (Real.log (1 / t_c) + 1) 2
+        have hM1 : Real.log (1 / t_c) + 1 ≤ M_t := le_max_left _ _
+        have hM2 : 2 ≤ M_t := le_max_right _ _
+        have h1pDp : 1 + Real.log (1 / θ_p) ≤ M_t * (1 + Real.log (1 / π)) := by
+          rw [hlog_p_eq]; nlinarith [h1π_nn]
+        have h1 := le_trans hrow.2.2.2 (mul_le_mul_of_nonneg_left h1pDp hK₀_pos.le)
+        have h2 : K₀ * (M_t * (1 + Real.log (1 / π))) ≤ C_up * (1 + Real.log (1 / π)) := by
+          calc
+            K₀ * (M_t * (1 + Real.log (1 / π)))
+                = (K₀ * M_t) * (1 + Real.log (1 / π)) := by ring
+            _ ≤ C_up * (1 + Real.log (1 / π)) :=
+                mul_le_mul_of_nonneg_right hKM_le (by linarith only [h1π_nn] : 0 ≤ 1 + Real.log (1 / π))
+        exact h1.trans h2
+      have hc_bound : c * (b_p * d₀) ≤ C_up * d₀ * (1 + Real.log (1 / π)) := by
+        rcases le_or_gt (b_p * d₀) 0 with hle | hpos
+        · have hneg : c * (b_p * d₀) ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hc0.le hle
           linarith only [hneg, hbd_nn]
-        · have h1 : c * (b_pri * d₀) ≤ 1 * (b_pri * d₀) :=
-            mul_le_mul_of_nonneg_right hc_le1 hpos.le
-          have h2 : b_pri * d₀ ≤ (1 + Real.log (1 / π)) * d₀ :=
-            mul_le_mul_of_nonneg_right (by linarith only [hb_le]) hd0.le
+        · have h1 : c * (b_p * d₀) ≤ 1 * (b_p * d₀) := mul_le_mul_of_nonneg_right hc_le1 hpos.le
+          have h2 : b_p * d₀ ≤ C_up * (1 + Real.log (1 / π)) * d₀ := mul_le_mul_of_nonneg_right hbp_le hd0.le
           linarith only [h1, h2]
-      exact max_le hbd_nn (by linarith only [hcO2_le, hc_le1_bound])
+      exact max_le hbd_nn (by linarith only [hcO2_le, hc_bound])
     -- Combine the three minimum bounds!
     rcases min_cases B (min (Real.log (1 / π)) (Real.log (1 / d₀))) with ⟨hm, _⟩ | ⟨hm, _⟩
     · rw [hm]; exact hB_diam
@@ -8483,37 +8688,612 @@ private lemma bk7a_flag_binKL_le {θ h : ℝ} (hθ : 0 ≤ θ) (_hh0 : 0 ≤ h) 
       linarith
 
 open Classical in
-/-- `BK7a`: Competing replay references with data-dependent program weights `w_e = exp(- ∑_{i : e ∈ T_i} θ_i h_i)`:
+/-- Finite set of coordinates queried by an adaptive program along word `x`. -/
+noncomputable def AdaptiveQueryTree.visitedCoords {Obs Out : Type*} {n : ℕ} :
+    AdaptiveQueryTree (Fin n) Obs Out → (Fin n → Obs) → Finset (Fin n)
+  | .leaf _, _ => ∅
+  | .branch i next, x => insert i ((next (x i)).visitedCoords x)
+
+private lemma visitedCoords_card_le_of_depth {Obs Out : Type*} {n : ℕ} :
+    ∀ (k : ℕ) (t : AdaptiveQueryTree (Fin n) Obs Out) (x : Fin n → Obs),
+      TreeDepthLe k t → (t.visitedCoords x).card ≤ k
+  | _, .leaf _, _, _ => by simp [AdaptiveQueryTree.visitedCoords]
+  | 0, .branch _ _, _, h => False.elim h
+  | k + 1, .branch i next, x, h => by
+      dsimp [TreeDepthLe] at h
+      dsimp [AdaptiveQueryTree.visitedCoords]
+      exact le_trans (Finset.card_insert_le _ _) (Nat.succ_le_succ
+        (visitedCoords_card_le_of_depth k (next (x i)) x (h (x i))))
+
+open Classical in
+private def updateHist {Obs : Type*} {n : ℕ} (U : Finset (Fin n))
+    (hist : ∀ e : Fin n, e ∉ U → Obs) (e : Fin n) (z : Obs) :
+    ∀ e' : Fin n, e' ∉ U.erase e → Obs :=
+  fun e' he' => if h : e' = e then z else
+    hist e' (fun h_in => he' (Finset.mem_erase.mpr ⟨h, h_in⟩))
+
+open Classical in
+/-- Run a single adaptive program `p` starting at unread set `U` and recorded history `hist`,
+querying only coordinates not yet in `Uᶜ`, then passing the updated `(U', hist')` to `cont`. -/
+noncomputable def replayOne {Obs : Type*} {n : ℕ} :
+    AdaptiveQueryTree (Fin n) Obs Unit →
+    ((U' : Finset (Fin n)) → (∀ e : Fin n, e ∉ U' → Obs) → AdaptiveQueryTree (Fin n) Obs Unit) →
+    (U : Finset (Fin n)) → (∀ e : Fin n, e ∉ U → Obs) → AdaptiveQueryTree (Fin n) Obs Unit
+  | .leaf _, cont, U, hist => cont U hist
+  | .branch e next, cont, U, hist =>
+      if he : e ∈ U then
+        .branch e (fun z => replayOne (next z) cont (U.erase e) (updateHist U hist e z))
+      else
+        replayOne (next (hist e he)) cont U hist
+
+open Classical in
+/-- Sequentially replay a list of adaptive programs without repeating queries. -/
+noncomputable def replayQueue {Obs : Type*} {n : ℕ} :
+    List (AdaptiveQueryTree (Fin n) Obs Unit) →
+    (U : Finset (Fin n)) → (∀ e : Fin n, e ∉ U → Obs) → AdaptiveQueryTree (Fin n) Obs Unit
+  | [], _, _ => .leaf ()
+  | p :: rest, U, hist => replayOne p (replayQueue rest) U hist
+
+private lemma replayOne_valid {Obs : Type*} {n : ℕ}
+    (p : AdaptiveQueryTree (Fin n) Obs Unit)
+    (cont : (U' : Finset (Fin n)) → (∀ e : Fin n, e ∉ U' → Obs) → AdaptiveQueryTree (Fin n) Obs Unit)
+    (hcont : ∀ U' hist', TreeValidForU U' (cont U' hist')) :
+    ∀ U hist, TreeValidForU U (replayOne p cont U hist) := by
+  induction p with
+  | leaf _ => intro U hist; exact hcont U hist
+  | branch e next ih =>
+      intro U hist
+      dsimp [replayOne]
+      by_cases he : e ∈ U
+      · rw [dite_eq_left he]
+        exact ⟨he, fun z => ih z (U.erase e) (updateHist U hist e z)⟩
+      · rw [dite_eq_right he]
+        exact ih (hist e he) U hist
+
+private lemma replayQueue_valid {Obs : Type*} {n : ℕ}
+    (rest : List (AdaptiveQueryTree (Fin n) Obs Unit)) :
+    ∀ U hist, TreeValidForU U (replayQueue rest U hist) := by
+  induction rest with
+  | nil => intro U hist; simp [replayQueue, TreeValidForU]
+  | cons p rest ih =>
+      intro U hist
+      dsimp [replayQueue]
+      exact replayOne_valid p (replayQueue rest) ih U hist
+
+open Classical in
+private lemma nextPosterior_unit {Obs : Type*} {n : ℕ} [Fintype Obs]
+    (U : Finset (Fin n)) (P_U : Unit → SubWord Obs U → ℝ) (i : {i : Fin n // i ∈ U}) (z : Obs) :
+    nextPosterior U (fun _ : Unit => (1 : ℝ)) P_U i z = fun _ : Unit => (1 : ℝ) := by
+  funext u
+  cases u
+  dsimp [nextPosterior]
+  simp only [Fintype.sum_unique, one_mul]
+  split_ifs with h
+  · rfl
+  · exact div_self h
+
+open Classical in
+private lemma treeExpVisitCount_eq_score_one {Obs Out : Type*} {n : ℕ} [Fintype Obs]
+    (tr : AdaptiveQueryTree (Fin n) Obs Out) :
+    ∀ (U : Finset (Fin n)) (P_U : Unit → SubWord Obs U → ℝ) (W : Fin n → Unit → Obs → ℝ),
+      (∀ v, 0 ≤ P_U () v) → (∑ v : SubWord Obs U, P_U () v = 1) →
+      (∀ j z, 0 ≤ W j () z) → (∀ j, ∑ z : Obs, W j () z = 1) →
+      (∀ v, (∏ u : {u : Fin n // u ∈ U}, W u.1 () (v u)) = 0 → P_U () v = 0) →
+      TreeValidForU U tr →
+      treeExpVisitCount U (fun _ => 1) P_U W tr =
+        treeExpFirstVisitScore U (fun _ => 1) P_U W (fun _ _ => 1) tr := by
+  induction tr with
+  | leaf _ => intro _ _ _ _ _ _ _ _ _; simp [treeExpVisitCount, treeExpFirstVisitScore]
+  | branch i next ih =>
+      intro U P_U W hP0 hP1 hW0 hW1 hAC hval
+      rcases hval with ⟨hi, hsub⟩
+      dsimp [treeExpVisitCount, treeExpFirstVisitScore]
+      rw [dite_eq_left hi, dite_eq_left hi]
+      have hsum_s : (∑ z : Obs, (∑ t : Unit, (1 : ℝ) * subMarg U P_U ⟨i, hi⟩ t z) * 1) = 1 := by
+        simp only [Fintype.sum_unique, one_mul, mul_one]
+        exact subMarg_sum_one U P_U (fun t => by cases t; exact hP1) ⟨i, hi⟩ ()
+      rw [hsum_s]
+      congr 1
+      refine Finset.sum_congr rfl (fun z _ => ?_)
+      congr 1
+      rw [nextPosterior_unit]
+      have hPv := nextSubLaw_valid U P_U W (fun t => by cases t; exact hP0)
+        (fun j t => by cases t; exact hW0 j) (fun j t => by cases t; exact hW1 j)
+        (fun t => by cases t; exact hAC) hi z
+      exact ih z (U.erase i) (nextSubLaw U P_U W hi z) W
+        (hPv.1 ()) (hPv.2.1 ()) hW0 hW1 (hPv.2.2 ()) (hsub z)
+
+open Classical in
+private def matchHist {Obs : Type*} {n : ℕ} (U : Finset (Fin n))
+    (hist : ∀ e : Fin n, e ∉ U → Obs) (x : Fin n → Obs) : Prop :=
+  ∀ (e : Fin n) (he : e ∉ U), x e = hist e he
+
+open Classical in
+private noncomputable def liftWord {Obs : Type*} {n : ℕ} (U : Finset (Fin n))
+    (hist : ∀ e : Fin n, e ∉ U → Obs) (v : SubWord Obs U) : Fin n → Obs :=
+  fun e => if he : e ∈ U then v ⟨e, he⟩ else hist e he
+
+open Classical in
+private lemma sum_matchHist_eq_sum_subWord {Obs : Type*} {n : ℕ} [Fintype Obs]
+    (U : Finset (Fin n)) (hist : ∀ e : Fin n, e ∉ U → Obs) (g : (Fin n → Obs) → ℝ) :
+    (∑ x : Fin n → Obs, if matchHist U hist x then g x else 0) =
+      ∑ v : SubWord Obs U, g (liftWord U hist v) := by
+  let splitW : (Fin n → Obs) ≃ SubWord Obs U × ({e : Fin n // e ∉ U} → Obs) :=
+    { toFun := fun x => (fun u => x u.1, fun u => x u.1)
+      invFun := fun p e => if he : e ∈ U then p.1 ⟨e, he⟩ else p.2 ⟨e, he⟩
+      left_inv := fun x => by funext e; by_cases he : e ∈ U <;> simp [he]
+      right_inv := fun p => by
+        apply Prod.ext
+        · funext u; simp [u.2]
+        · funext u; simp [u.2] }
+  rw [Fintype.sum_equiv splitW
+    (fun x => if matchHist U hist x then g x else 0)
+    (fun p => if p.2 = (fun u => hist u.1 u.2) then g (liftWord U hist p.1) else 0)
+    (fun x => by
+      by_cases hx : matchHist U hist x
+      · have h2 : (splitW x).2 = (fun u => hist u.1 u.2) := by
+          funext u; exact hx u.1 u.2
+        have h1 : liftWord U hist (splitW x).1 = x := by
+          funext e
+          by_cases he : e ∈ U
+          · simp [liftWord, splitW, he]
+          · simp [liftWord, he, hx e he]
+        rw [ite_eq_left hx, ite_eq_left h2, h1]
+      · have h2 : (splitW x).2 ≠ (fun u => hist u.1 u.2) := fun heq =>
+          hx (fun e he => congrFun heq ⟨e, he⟩)
+        rw [ite_eq_right hx, ite_eq_right h2])]
+  rw [Fintype.sum_prod_type, Finset.sum_comm]
+  refine Finset.sum_congr rfl (fun v _ => ?_)
+  simp only [Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
+
+open Classical in
+private noncomputable def histMass {Obs : Type*} {n : ℕ} [Fintype Obs]
+    (P : (Fin n → Obs) → ℝ) (U : Finset (Fin n)) (hist : ∀ e : Fin n, e ∉ U → Obs) : ℝ :=
+  ∑ x : Fin n → Obs, if matchHist U hist x then P x else 0
+
+open Classical in
+private noncomputable def condSubLaw {Obs : Type*} {n : ℕ} [Fintype Obs]
+    (P : (Fin n → Obs) → ℝ) (Q : Fin n → Obs → ℝ)
+    (U : Finset (Fin n)) (hist : ∀ e : Fin n, e ∉ U → Obs) :
+    Unit → SubWord Obs U → ℝ :=
+  fun _ v =>
+    if histMass P U hist = 0 then ∏ u : {i : Fin n // i ∈ U}, Q u.1 (v u)
+    else P (liftWord U hist v) / histMass P U hist
+
+private lemma matchHist_updateHist {Obs : Type*} {n : ℕ}
+    (U : Finset (Fin n)) (hist : ∀ e : Fin n, e ∉ U → Obs) {e : Fin n} (he : e ∈ U) (z : Obs)
+    (x : Fin n → Obs) :
+    matchHist (U.erase e) (updateHist U hist e z) x ↔ matchHist U hist x ∧ x e = z := by
+  constructor
+  · intro h
+    refine ⟨fun e' he' => ?_, ?_⟩
+    · have hne : e' ≠ e := fun heq => he' (heq ▸ he)
+      have h1 := h e' (fun hm => he' (Finset.mem_erase.mp hm).2)
+      dsimp [updateHist] at h1
+      rwa [dite_eq_right hne] at h1
+    · have h1 := h e (Finset.not_mem_erase e U)
+      dsimp [updateHist] at h1
+      rwa [dite_eq_left rfl] at h1
+  · intro ⟨hm, hez⟩ e' he'
+    dsimp [updateHist]
+    split_ifs with heq
+    · exact heq ▸ hez
+    · exact hm e' (fun h_in => he' (Finset.mem_erase.mpr ⟨heq, h_in⟩))
+
+private lemma condSubLaw_valid {Obs : Type*} {n : ℕ} [Fintype Obs]
+    (P : (Fin n → Obs) → ℝ) (hP0 : ∀ x, 0 ≤ P x)
+    (Q : Fin n → Obs → ℝ) (hQ0 : ∀ j z, 0 ≤ Q j z) (hQ1 : ∀ j, ∑ z : Obs, Q j z = 1)
+    (U : Finset (Fin n)) (hist : ∀ e : Fin n, e ∉ U → Obs) :
+    (∀ v, 0 ≤ condSubLaw P Q U hist () v) ∧
+    (∑ v : SubWord Obs U, condSubLaw P Q U hist () v = 1) := by
+  constructor
+  · intro v
+    dsimp [condSubLaw]
+    split_ifs
+    · exact Finset.prod_nonneg (fun u _ => hQ0 u.1 (v u))
+    · exact div_nonneg (hP0 _) (Finset.sum_nonneg (fun x _ => by split_ifs <;> [exact hP0 x; exact le_rfl]))
+  · dsimp [condSubLaw]
+    by_cases hM : histMass P U hist = 0
+    · simp only [hM, ↓reduceIte]
+      rw [← Fintype.prod_sum (fun (u : {i : Fin n // i ∈ U}) (y : Obs) => Q u.1 y)]
+      exact Finset.prod_eq_one (fun u _ => hQ1 u.1)
+    · simp only [hM, ↓reduceIte]
+      rw [sum_div_eq, ← sum_matchHist_eq_sum_subWord U hist P]
+      exact div_self hM
+
+private lemma subMarg_condSubLaw {Obs : Type*} {n : ℕ} [Fintype Obs]
+    (P : (Fin n → Obs) → ℝ) (Q : Fin n → Obs → ℝ)
+    (U : Finset (Fin n)) (hist : ∀ e : Fin n, e ∉ U → Obs)
+    {e : Fin n} (he : e ∈ U) (hM : histMass P U hist ≠ 0) (z : Obs) :
+    subMarg U (condSubLaw P Q U hist) ⟨e, he⟩ () z =
+      histMass P (U.erase e) (updateHist U hist e z) / histMass P U hist := by
+  dsimp [subMarg, condSubLaw]
+  have hite : ∀ v : SubWord Obs U,
+      (if v ⟨e, he⟩ = z then
+        (if histMass P U hist = 0 then ∏ u : {i : Fin n // i ∈ U}, Q u.1 (v u)
+          else P (liftWord U hist v) / histMass P U hist) else 0) =
+      (if v ⟨e, he⟩ = z then P (liftWord U hist v) else 0) / histMass P U hist := by
+    intro v
+    rw [ite_eq_right hM]
+    split_ifs <;> simp
+  simp_rw [hite]
+  rw [sum_div_eq]
+  congr 1
+  have hfn : ∀ v : SubWord Obs U,
+      (if v ⟨e, he⟩ = z then P (liftWord U hist v) else 0) =
+      (if (liftWord U hist v) e = z then P (liftWord U hist v) else 0) := by
+    intro v
+    have heq : (liftWord U hist v) e = v ⟨e, he⟩ := by dsimp [liftWord]; rw [dite_eq_left he]
+    rw [heq]
+  rw [Finset.sum_congr rfl (fun v _ => hfn v)]
+  rw [← sum_matchHist_eq_sum_subWord U hist (fun x => if x e = z then P x else 0)]
+  dsimp [histMass]
+  refine Finset.sum_congr rfl (fun x _ => ?_)
+  by_cases hm : matchHist U hist x <;> by_cases hz : x e = z
+  · have hm' : matchHist (U.erase e) (updateHist U hist e z) x :=
+      (matchHist_updateHist U hist he z x).mpr ⟨hm, hz⟩
+    simp [hm, hz, hm']
+  · have hm' : ¬ matchHist (U.erase e) (updateHist U hist e z) x := fun h =>
+      hz ((matchHist_updateHist U hist he z x).mp h).2
+    simp [hm, hz, hm']
+  · have hm' : ¬ matchHist (U.erase e) (updateHist U hist e z) x := fun h =>
+      hm ((matchHist_updateHist U hist he z x).mp h).1
+    simp [hm, hz, hm']
+  · have hm' : ¬ matchHist (U.erase e) (updateHist U hist e z) x := fun h =>
+      hm ((matchHist_updateHist U hist he z x).mp h).1
+    simp [hm, hz, hm']
+
+private lemma nextSubLaw_condSubLaw {Obs : Type*} {n : ℕ} [Fintype Obs]
+    (P : (Fin n → Obs) → ℝ) (Q : Fin n → Obs → ℝ)
+    (U : Finset (Fin n)) (hist : ∀ e : Fin n, e ∉ U → Obs)
+    {e : Fin n} (he : e ∈ U) (hM : histMass P U hist ≠ 0) (z : Obs) :
+    nextSubLaw U (condSubLaw P Q U hist) (fun j _ => Q j) he z =
+      condSubLaw P Q (U.erase e) (updateHist U hist e z) := by
+  funext u v'
+  cases u
+  dsimp [nextSubLaw]
+  rw [subMarg_condSubLaw P Q U hist he hM z]
+  by_cases hM' : histMass P (U.erase e) (updateHist U hist e z) = 0
+  · have hdiv0 : histMass P (U.erase e) (updateHist U hist e z) / histMass P U hist = 0 := by
+      rw [hM', zero_div]
+    rw [ite_eq_left hdiv0]
+    dsimp [condSubLaw]
+    rw [ite_eq_left hM']
+  · have hdiv_ne : histMass P (U.erase e) (updateHist U hist e z) / histMass P U hist ≠ 0 :=
+      div_ne_zero hM' hM
+    rw [ite_eq_right hdiv_ne]
+    dsimp [condSubLaw]
+    rw [ite_eq_right hM, ite_eq_right hM']
+    have hlift : liftWord U hist ((subWordSplitEquiv he).symm (z, v')) =
+        liftWord (U.erase e) (updateHist U hist e z) v' := by
+      funext k
+      dsimp [liftWord, subWordSplitEquiv, updateHist]
+      by_cases hkU : k ∈ U
+      · rw [dite_eq_left hkU]
+        by_cases hke : k = e
+        · subst hke
+          rw [dite_eq_left rfl, dite_eq_right (Finset.not_mem_erase k U), dite_eq_left rfl]
+        · rw [dite_eq_right hke, dite_eq_left (Finset.mem_erase.mpr ⟨hke, hkU⟩)]
+      · have hne : k ≠ e := fun h => hkU (h ▸ he)
+        have hnot : k ∉ U.erase e := fun h => hkU (Finset.mem_erase.mp h).2
+        rw [dite_eq_right hkU, dite_eq_right hnot, dite_eq_right hne]
+    rw [hlift]
+    field_simp [hM, hM']
+
+open Classical in
+private lemma replayOne_score_eq {Obs : Type*} {n : ℕ} [Fintype Obs]
+    (P : (Fin n → Obs) → ℝ) (hP0 : ∀ x, 0 ≤ P x)
+    (Q : Fin n → Obs → ℝ)
+    (f : Fin n → Obs → ℝ)
+    (p : AdaptiveQueryTree (Fin n) Obs Unit)
+    (cont : (U' : Finset (Fin n)) → (∀ e : Fin n, e ∉ U' → Obs) → AdaptiveQueryTree (Fin n) Obs Unit)
+    (S_cont : (Fin n → Obs) → Finset (Fin n))
+    (hcont_eq : ∀ U' hist',
+      histMass P U' hist' *
+        treeExpFirstVisitScore U' (fun _ => 1) (condSubLaw P Q U' hist') (fun j _ => Q j) f (cont U' hist') =
+      ∑ x : Fin n → Obs, if matchHist U' hist' x then
+        P x * ∑ e ∈ U' ∩ S_cont x, f e (x e) else 0) :
+    ∀ (U : Finset (Fin n)) (hist : ∀ e : Fin n, e ∉ U → Obs),
+      histMass P U hist *
+        treeExpFirstVisitScore U (fun _ => 1) (condSubLaw P Q U hist) (fun j _ => Q j) f
+          (replayOne p cont U hist) =
+      ∑ x : Fin n → Obs, if matchHist U hist x then
+        P x * ∑ e ∈ U ∩ (p.visitedCoords x ∪ S_cont x), f e (x e) else 0 := by
+  induction p with
+  | leaf _ =>
+      intro U hist
+      dsimp [replayOne, AdaptiveQueryTree.visitedCoords]
+      rw [Finset.empty_union]
+      exact hcont_eq U hist
+  | branch e next ih =>
+      intro U hist
+      by_cases he : e ∈ U
+      · dsimp [replayOne]
+        rw [dite_eq_left he]
+        by_cases hM : histMass P U hist = 0
+        · rw [hM, zero_mul]
+          symm
+          refine Finset.sum_eq_zero (fun x _ => ?_)
+          by_cases hx : matchHist U hist x
+          · have hPx0 : P x = 0 := by
+              have hle : (if matchHist U hist x then P x else 0) ≤ histMass P U hist :=
+                Finset.single_le_sum (fun x' _ => by split_ifs <;> [exact hP0 x'; exact le_rfl])
+                  (Finset.mem_univ x)
+              rw [ite_eq_left hx] at hle
+              linarith [hP0 x, hM]
+            simp [hx, hPx0]
+          · simp [hx]
+        · dsimp [treeExpFirstVisitScore]
+          rw [dite_eq_left he]
+          simp only [Fintype.sum_unique, one_mul]
+          rw [mul_add]
+          have hterm1 :
+              histMass P U hist *
+                ∑ z : Obs, subMarg U (condSubLaw P Q U hist) ⟨e, he⟩ () z * f e z =
+              ∑ x : Fin n → Obs, if matchHist U hist x then P x * f e (x e) else 0 := by
+            rw [Finset.mul_sum]
+            have hstep : ∀ z : Obs,
+                histMass P U hist * (subMarg U (condSubLaw P Q U hist) ⟨e, he⟩ () z * f e z) =
+                histMass P (U.erase e) (updateHist U hist e z) * f e z := fun z => by
+              rw [← mul_assoc, subMarg_condSubLaw P Q U hist he hM z, div_mul_cancel₀ _ hM]
+            rw [Finset.sum_congr rfl (fun z _ => hstep z)]
+            dsimp [histMass]
+            simp_rw [Finset.sum_mul]
+            rw [Finset.sum_comm]
+            refine Finset.sum_congr rfl (fun x _ => ?_)
+            by_cases hx : matchHist U hist x
+            · have hite : ∀ z : Obs,
+                  (if matchHist (U.erase e) (updateHist U hist e z) x then P x else 0) * f e z =
+                  if z = x e then P x * f e z else 0 := fun z => by
+                rw [matchHist_updateHist U hist he z x]
+                by_cases hzx : z = x e
+                · simp [hx, hzx]
+                · simp [hx, hzx, Ne.symm hzx]
+              rw [ite_eq_left hx]
+              simp_rw [hite]
+              simp only [Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
+            · have hite : ∀ z : Obs,
+                  (if matchHist (U.erase e) (updateHist U hist e z) x then P x else 0) * f e z = 0 := fun z => by
+                rw [matchHist_updateHist U hist he z x]
+                simp [hx]
+              rw [ite_eq_right hx]
+              simp_rw [hite, Finset.sum_const_zero]
+          have hterm2 :
+              histMass P U hist *
+                ∑ z : Obs, subMarg U (condSubLaw P Q U hist) ⟨e, he⟩ () z *
+                  treeExpFirstVisitScore (U.erase e)
+                    (nextPosterior U (fun _ => 1) (condSubLaw P Q U hist) ⟨e, he⟩ z)
+                    (nextSubLaw U (condSubLaw P Q U hist) (fun j _ => Q j) he z)
+                    (fun j _ => Q j) f (replayOne (next z) cont (U.erase e) (updateHist U hist e z)) =
+              ∑ x : Fin n → Obs, if matchHist U hist x then
+                P x * ∑ e' ∈ (U.erase e) ∩ ((next (x e)).visitedCoords x ∪ S_cont x), f e' (x e') else 0 := by
+            rw [Finset.mul_sum]
+            have hstep : ∀ z : Obs,
+                histMass P U hist * (subMarg U (condSubLaw P Q U hist) ⟨e, he⟩ () z *
+                  treeExpFirstVisitScore (U.erase e)
+                    (nextPosterior U (fun _ => 1) (condSubLaw P Q U hist) ⟨e, he⟩ z)
+                    (nextSubLaw U (condSubLaw P Q U hist) (fun j _ => Q j) he z)
+                    (fun j _ => Q j) f (replayOne (next z) cont (U.erase e) (updateHist U hist e z))) =
+                ∑ x : Fin n → Obs, if matchHist (U.erase e) (updateHist U hist e z) x then
+                  P x * ∑ e' ∈ (U.erase e) ∩ ((next z).visitedCoords x ∪ S_cont x), f e' (x e') else 0 := by
+              intro z
+              rw [← mul_assoc, subMarg_condSubLaw P Q U hist he hM z, div_mul_cancel₀ _ hM,
+                nextPosterior_unit, nextSubLaw_condSubLaw P Q U hist he hM z]
+              exact ih z (U.erase e) (updateHist U hist e z)
+            rw [Finset.sum_congr rfl (fun z _ => hstep z), Finset.sum_comm]
+            refine Finset.sum_congr rfl (fun x _ => ?_)
+            by_cases hx : matchHist U hist x
+            · have hite : ∀ z : Obs,
+                  (if matchHist (U.erase e) (updateHist U hist e z) x then
+                    P x * ∑ e' ∈ (U.erase e) ∩ ((next z).visitedCoords x ∪ S_cont x), f e' (x e') else 0) =
+                  if z = x e then
+                    P x * ∑ e' ∈ (U.erase e) ∩ ((next (x e)).visitedCoords x ∪ S_cont x), f e' (x e') else 0 := fun z => by
+                rw [matchHist_updateHist U hist he z x]
+                by_cases hzx : z = x e
+                · subst hzx; simp [hx]
+                · simp [hx, Ne.symm hzx]
+              rw [ite_eq_left hx]
+              simp_rw [hite]
+              simp only [Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
+            · have hite : ∀ z : Obs,
+                  (if matchHist (U.erase e) (updateHist U hist e z) x then
+                    P x * ∑ e' ∈ (U.erase e) ∩ ((next z).visitedCoords x ∪ S_cont x), f e' (x e') else 0) = 0 := fun z => by
+                rw [matchHist_updateHist U hist he z x]
+                simp [hx]
+              rw [ite_eq_right hx]
+              simp_rw [hite, Finset.sum_const_zero]
+          rw [hterm1, hterm2, ← Finset.sum_add_distrib]
+          refine Finset.sum_congr rfl (fun x _ => ?_)
+          by_cases hx : matchHist U hist x
+          · rw [ite_eq_left hx, ite_eq_left hx, ite_eq_left hx]
+            have hset : U ∩ ((AdaptiveQueryTree.branch e next).visitedCoords x ∪ S_cont x) =
+                insert e ((U.erase e) ∩ ((next (x e)).visitedCoords x ∪ S_cont x)) := by
+              ext a
+              dsimp [AdaptiveQueryTree.visitedCoords]
+              simp only [Finset.mem_inter, Finset.mem_union, Finset.mem_insert, Finset.mem_erase]
+              by_cases hae : a = e
+              · subst hae; simp [he]
+              · simp [hae]
+            rw [hset, Finset.sum_insert (fun hm => (Finset.mem_erase.mp (Finset.mem_inter.mp hm).1).1 rfl)]
+            ring
+          · simp [hx]
+      · dsimp [replayOne]
+        rw [dite_eq_right he]
+        rw [ih (hist e he) U hist]
+        refine Finset.sum_congr rfl (fun x _ => ?_)
+        by_cases hx : matchHist U hist x
+        · rw [ite_eq_left hx, ite_eq_left hx, hx e he]
+          have hset : U ∩ ((AdaptiveQueryTree.branch e next).visitedCoords x ∪ S_cont x) =
+              U ∩ ((next (x e)).visitedCoords x ∪ S_cont x) := by
+            ext a
+            dsimp [AdaptiveQueryTree.visitedCoords]
+            simp only [Finset.mem_inter, Finset.mem_union, Finset.mem_insert]
+            by_cases hae : a = e
+            · subst hae; simp [he]
+            · simp [hae]
+          rw [hset]
+        · simp [hx]
+
+open Classical in
+private lemma replayQueue_score_eq {Obs : Type*} {n : ℕ} [Fintype Obs]
+    (P : (Fin n → Obs) → ℝ) (hP0 : ∀ x, 0 ≤ P x)
+    (Q : Fin n → Obs → ℝ) (f : Fin n → Obs → ℝ) :
+    ∀ (rest : List (AdaptiveQueryTree (Fin n) Obs Unit))
+      (U : Finset (Fin n)) (hist : ∀ e : Fin n, e ∉ U → Obs),
+      histMass P U hist *
+        treeExpFirstVisitScore U (fun _ => 1) (condSubLaw P Q U hist) (fun j _ => Q j) f
+          (replayQueue rest U hist) =
+      ∑ x : Fin n → Obs, if matchHist U hist x then
+        P x * ∑ e ∈ U ∩ (rest.foldr (fun t acc => t.visitedCoords x ∪ acc) ∅), f e (x e) else 0 := by
+  intro rest
+  induction rest with
+  | nil =>
+      intro U hist
+      simp [replayQueue, treeExpFirstVisitScore]
+  | cons p rest ih =>
+      intro U hist
+      dsimp [replayQueue]
+      exact replayOne_score_eq P hP0 Q f p (replayQueue rest)
+        (fun x => rest.foldr (fun t acc => t.visitedCoords x ∪ acc) ∅) ih U hist
+
+open Classical in
+private lemma klDiv_prod_bool :
+    ∀ (M : ℕ) (p r : Fin M → ℝ),
+      (∀ i, 0 ≤ p i ∧ p i ≤ 1) → (∀ i, 0 ≤ r i ∧ r i ≤ 1) →
+      (∀ i, r i = 0 → p i = 0) → (∀ i, r i = 1 → p i = 1) →
+      klDiv (fun a : Fin M → Bool => ∏ i : Fin M, if a i then p i else 1 - p i)
+            (fun a : Fin M → Bool => ∏ i : Fin M, if a i then r i else 1 - r i) =
+        ∑ i : Fin M, binKL (p i) (r i)
+  | 0, _, _, _, _, _, _ => by simp [klDiv]
+  | M + 1, p, r, hp, hr, h0, h1 => by
+      let boolCons : (Fin (M + 1) → Bool) ≃ Bool × (Fin M → Bool) :=
+        { toFun := fun a => (a 0, fun i => a i.succ)
+          invFun := fun q => Fin.cons q.1 q.2
+          left_inv := fun a => funext (Fin.cases (by simp [Fin.cons_zero]) (fun i => by simp [Fin.cons_succ]))
+          right_inv := fun q => Prod.ext (by simp [Fin.cons_zero]) (funext (fun i => by simp [Fin.cons_succ])) }
+      let p0 := fun b : Bool => if b then p 0 else 1 - p 0
+      let r0 := fun b : Bool => if b then r 0 else 1 - r 0
+      let P' := fun a' : Fin M → Bool => ∏ i : Fin M, if a' i then p i.succ else 1 - p i.succ
+      let R' := fun a' : Fin M → Bool => ∏ i : Fin M, if a' i then r i.succ else 1 - r i.succ
+      have hp0_nn : ∀ b, 0 ≤ p0 b := fun b => by cases b <;> dsimp [p0] <;> linarith [(hp 0).1, (hp 0).2]
+      have hr0_nn : ∀ b, 0 ≤ r0 b := fun b => by cases b <;> dsimp [r0] <;> linarith [(hr 0).1, (hr 0).2]
+      have hp0_sum : ∑ b : Bool, p0 b = 1 := by simp [p0]
+      have hr0_sum : ∑ b : Bool, r0 b = 1 := by simp [r0]
+      have hP'_nn : ∀ a', 0 ≤ P' a' := fun a' => Finset.prod_nonneg (fun i _ => by
+        cases a' i <;> simp <;> linarith [(hp i.succ).1, (hp i.succ).2])
+      have hR'_nn : ∀ a', 0 ≤ R' a' := fun a' => Finset.prod_nonneg (fun i _ => by
+        cases a' i <;> simp <;> linarith [(hr i.succ).1, (hr i.succ).2])
+      have hP'_sum : ∑ a' : Fin M → Bool, P' a' = 1 := by
+        dsimp [P']
+        rw [← Fintype.prod_sum (fun (i : Fin M) (b : Bool) => if b then p i.succ else 1 - p i.succ)]
+        exact Finset.prod_eq_one (fun i _ => by simp)
+      have hR'_sum : ∑ a' : Fin M → Bool, R' a' = 1 := by
+        dsimp [R']
+        rw [← Fintype.prod_sum (fun (i : Fin M) (b : Bool) => if b then r i.succ else 1 - r i.succ)]
+        exact Finset.prod_eq_one (fun i _ => by simp)
+      have hsplit : klDiv (fun a : Fin (M + 1) → Bool => ∏ i : Fin (M + 1), if a i then p i else 1 - p i)
+            (fun a : Fin (M + 1) → Bool => ∏ i : Fin (M + 1), if a i then r i else 1 - r i) =
+          klDiv p0 r0 + klDiv P' R' := by
+        dsimp [klDiv]
+        rw [Fintype.sum_equiv boolCons
+          (fun a => (∏ i, if a i then p i else 1 - p i) *
+            Real.log ((∏ i, if a i then p i else 1 - p i) / ∏ i, if a i then r i else 1 - r i))
+          (fun q => (p0 q.1 * P' q.2) * Real.log ((p0 q.1 * P' q.2) / (r0 q.1 * R' q.2)))
+          (fun a => by
+            have hp_eq : (∏ i : Fin (M + 1), if a i then p i else 1 - p i) =
+                p0 (boolCons a).1 * P' (boolCons a).2 := by
+              rw [Fin.prod_univ_succ]; rfl
+            have hr_eq : (∏ i : Fin (M + 1), if a i then r i else 1 - r i) =
+                r0 (boolCons a).1 * R' (boolCons a).2 := by
+              rw [Fin.prod_univ_succ]; rfl
+            rw [hp_eq, hr_eq])]
+        rw [Fintype.sum_prod_type]
+        have hterm : ∀ b a',
+            (p0 b * P' a') * Real.log ((p0 b * P' a') / (r0 b * R' a')) =
+              P' a' * (p0 b * Real.log (p0 b / r0 b)) + p0 b * (P' a' * Real.log (P' a' / R' a')) := by
+          intro b a'
+          rcases eq_or_lt_of_le (hp0_nn b) with hp0z | hp0_pos
+          · rw [← hp0z]; simp
+          · rcases eq_or_lt_of_le (hP'_nn a') with hPz | hP_pos
+            · rw [← hPz]; simp
+            · have hr0_pos : 0 < r0 b := lt_of_le_of_ne (hr0_nn b) (fun h => by
+                have hp0z : p0 b = 0 := by
+                  cases hb : b
+                  · simp only [hb, r0, p0] at h ⊢
+                    linarith [h1 0 (by linarith)]
+                  · simp only [hb, r0, p0] at h ⊢
+                    exact h0 0 h.symm
+                linarith)
+              have hR'_pos : 0 < R' a' := lt_of_le_of_ne (hR'_nn a') (fun h => by
+                have hzero : ∃ i : Fin M, (if a' i then r i.succ else 1 - r i.succ) = 0 := by
+                  have := Finset.prod_eq_zero_iff.mp h.symm
+                  rcases this with ⟨i, _, hi⟩
+                  exact ⟨i, hi⟩
+                rcases hzero with ⟨i, hi⟩
+                have hpi0 : (if a' i then p i.succ else 1 - p i.succ) = 0 := by
+                  cases hb : a' i
+                  · simp [hb] at hi ⊢; linarith [h1 i.succ (by linarith)]
+                  · simp [hb] at hi ⊢; exact h0 i.succ hi
+                have hP0z : P' a' = 0 := Finset.prod_eq_zero (Finset.mem_univ i) hpi0
+                linarith)
+              have hrat : (p0 b * P' a') / (r0 b * R' a') = (p0 b / r0 b) * (P' a' / R' a') := by
+                field_simp [hr0_pos.ne', hR'_pos.ne']
+              rw [hrat, Real.log_mul (div_pos hp0_pos hr0_pos).ne' (div_pos hP_pos hR'_pos).ne']
+              ring
+        simp_rw [hterm, Finset.sum_add_distrib]
+        have h1sum : (∑ b : Bool, ∑ a' : Fin M → Bool, P' a' * (p0 b * Real.log (p0 b / r0 b))) =
+            ∑ b : Bool, p0 b * Real.log (p0 b / r0 b) := by
+          refine Finset.sum_congr rfl (fun b _ => ?_)
+          rw [← Finset.sum_mul, hP'_sum, one_mul]
+        have h2sum : (∑ b : Bool, ∑ a' : Fin M → Bool, p0 b * (P' a' * Real.log (P' a' / R' a'))) =
+            ∑ a' : Fin M → Bool, P' a' * Real.log (P' a' / R' a') := by
+          rw [Finset.sum_comm]
+          refine Finset.sum_congr rfl (fun a' _ => ?_)
+          rw [← Finset.sum_mul, hp0_sum, one_mul]
+        rw [h1sum, h2sum]
+      have hk_first : klDiv p0 r0 = binKL (p 0) (r 0) := by
+        simp [klDiv, binKL, p0, r0]
+      have hk_tail := klDiv_prod_bool M (fun i => p i.succ) (fun i => r i.succ)
+        (fun i => hp i.succ) (fun i => hr i.succ) (fun i => h0 i.succ) (fun i => h1 i.succ)
+      rw [hsplit, hk_first, hk_tail, ← Fin.sum_univ_succ]
+
+open Classical in
+/-- `BK7a`: Competing replay references with data-dependent adaptive depth-`k` programs `prog i`,
+visited sets `T_prog i x = (prog i).visitedCoords x`, scores `h_score i x ∈ [0, 1]`, and weights
+`w_e(x) = exp(- ∑_{i : e ∈ T_i(x)} θ_i h_i(x))`:
+genuinely derived by constructing the augmented `(X, A)` channel with conditionally independent
+replay flags `A_i ~ Ber(1 - exp(-θ_i h_i(X)))` against product reference `Q × (⨂ Ber(1 - exp(-θ_i)))`
+and invoking `bk7_first_visit_replay_drift_cut` on the sequential non-repeating `replayQueue`:
 `|E[∑_e (1 - w_e) f_e]|^2 ≤ 2 * L^2 * ν * (K + Θ - H_θ)` and `ν ≤ min n (k * H_θ)`. -/
-theorem bk7a_competing_replay_refs {M : ℕ} {Word : Type*} {n : ℕ}
-    [Fintype Word]
-    (P_X : Word → ℝ) (T_prog : Fin M → Word → Finset (Fin n))
-    (h_score : Fin M → Word → ℝ) (θ : Fin M → ℝ) (f_coord : Fin n → Word → ℝ)
-    (L K : ℝ) (k : ℕ)
-    (_hL0 : 0 ≤ L) (hK0 : 0 ≤ K)
-    (hP0 : ∀ x, 0 ≤ P_X x) (hP1 : ∑ x : Word, P_X x = 1)
-    (hT_card : ∀ i x, (T_prog i x).card ≤ k)
+theorem bk7a_competing_replay_refs {M : ℕ} {Obs : Type*} {n : ℕ}
+    [Fintype Obs]
+    (P_X : (Fin n → Obs) → ℝ) (Q_ref : Fin n → Obs → ℝ)
+    (prog : Fin M → AdaptiveQueryTree (Fin n) Obs Unit)
+    (h_score : Fin M → (Fin n → Obs) → ℝ) (θ : Fin M → ℝ) (f_coord : Fin n → Obs → ℝ)
+    (L : ℝ) (k : ℕ)
+    (hL0 : 0 ≤ L)
+    (hP0 : ∀ x, 0 ≤ P_X x) (hP1 : ∑ x : Fin n → Obs, P_X x = 1)
+    (hQ0 : ∀ e z, 0 ≤ Q_ref e z) (hQ1 : ∀ e, ∑ z : Obs, Q_ref e z = 1)
+    (hAC : ∀ x : Fin n → Obs, (∏ e : Fin n, Q_ref e (x e)) = 0 → P_X x = 0)
+    (hprog_depth : ∀ i, TreeDepthLe k (prog i))
     (hh_range : ∀ i x, 0 ≤ h_score i x ∧ h_score i x ≤ 1)
     (hθ0 : ∀ i, 0 ≤ θ i)
-    (_hf_bound : ∀ e x, |f_coord e x| ≤ L)
-    -- Replay BK7 bound for the augmented law `(X, A)` under product reference `Q × (⨂ Ber(1 - exp(-θ_i)))`
-    (hBK7_aug : ∀ (D_aug nu_aug : ℝ),
-      D_aug = K + ∑ i : Fin M, ∑ x : Word, P_X x *
-        binKL (1 - Real.exp (-θ i * h_score i x)) (1 - Real.exp (-θ i)) →
-      nu_aug = ∑ x : Word, P_X x * ∑ e : Fin n,
-        (1 - Real.exp (-∑ i : Fin M, if e ∈ T_prog i x then θ i * h_score i x else 0)) →
-      (∑ x : Word, P_X x * ∑ e : Fin n,
-        (1 - Real.exp (-∑ i : Fin M, if e ∈ T_prog i x then θ i * h_score i x else 0)) *
-          f_coord e x) ^ 2 ≤ 2 * L ^ 2 * nu_aug * D_aug) :
-    let w : Fin n → Word → ℝ := fun e x =>
+    (hf_bound : ∀ e z, |f_coord e z| ≤ L)
+    (hf_mean : ∀ e, ∑ z : Obs, Q_ref e z * f_coord e z = 0) :
+    let T_prog : Fin M → (Fin n → Obs) → Finset (Fin n) := fun i x => (prog i).visitedCoords x
+    let Q_prod : (Fin n → Obs) → ℝ := fun x => ∏ e : Fin n, Q_ref e (x e)
+    let K : ℝ := klDiv P_X Q_prod
+    let w : Fin n → (Fin n → Obs) → ℝ := fun e x =>
       Real.exp (-∑ i : Fin M, if e ∈ T_prog i x then θ i * h_score i x else 0)
     let Θ : ℝ := ∑ i : Fin M, θ i
-    let H_θ : ℝ := ∑ i : Fin M, ∑ x : Word, P_X x * (θ i * h_score i x)
-    let nu : ℝ := ∑ x : Word, P_X x * ∑ e : Fin n, (1 - w e x)
-    (∑ x : Word, P_X x * ∑ e : Fin n, (1 - w e x) * f_coord e x) ^ 2 ≤
+    let H_θ : ℝ := ∑ i : Fin M, ∑ x : Fin n → Obs, P_X x * (θ i * h_score i x)
+    let nu : ℝ := ∑ x : Fin n → Obs, P_X x * ∑ e : Fin n, (1 - w e x)
+    (∑ x : Fin n → Obs, P_X x * ∑ e : Fin n, (1 - w e x) * f_coord e (x e)) ^ 2 ≤
       2 * L ^ 2 * nu * (K + Θ - H_θ) ∧
     nu ≤ min (n : ℝ) ((k : ℝ) * H_θ) := by
-  intro w Θ H_θ nu
+  intro T_prog Q_prod K w Θ H_θ nu
+  have hT_card : ∀ i x, (T_prog i x).card ≤ k := fun i x =>
+    visitedCoords_card_le_of_depth k (prog i) x (hprog_depth i)
   have h1mex_le : ∀ x : ℝ, 0 ≤ x → 1 - Real.exp (-x) ≤ x := fun x _ => by
     have := Real.add_one_le_exp (-x)
     linarith
@@ -8530,17 +9310,17 @@ theorem bk7a_competing_replay_refs {M : ℕ} {Word : Type*} {n : ℕ}
   have hnu_le_n : nu ≤ (n : ℝ) := by
     dsimp [nu]
     calc
-      ∑ x : Word, P_X x * ∑ e : Fin n, (1 - w e x)
-          ≤ ∑ x : Word, P_X x * ∑ _e : Fin n, (1 : ℝ) := by
+      ∑ x : Fin n → Obs, P_X x * ∑ e : Fin n, (1 - w e x)
+          ≤ ∑ x : Fin n → Obs, P_X x * ∑ _e : Fin n, (1 : ℝ) := by
             refine Finset.sum_le_sum (fun x _ => mul_le_mul_of_nonneg_left
               (Finset.sum_le_sum (fun e _ => by
-                have hw0 : 0 ≤ w e x := Real.exp_pos _ |>.le
+                have hw0 : 0 ≤ w e x := (Real.exp_pos _).le
                 linarith)) (hP0 x))
       _ = (n : ℝ) := by
             rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, mul_one,
               ← Finset.sum_mul, hP1, one_mul]
   have hnu_le_kH : nu ≤ (k : ℝ) * H_θ := by
-    have h_inner : ∀ x : Word,
+    have h_inner : ∀ x : Fin n → Obs,
         ∑ e : Fin n, (1 - w e x) ≤ (k : ℝ) * ∑ i : Fin M, θ i * h_score i x := fun x => by
       have h_each_e : ∀ e : Fin n,
           1 - w e x ≤ ∑ i : Fin M, if e ∈ T_prog i x then θ i * h_score i x else 0 := by
@@ -8568,62 +9348,571 @@ theorem bk7a_competing_replay_refs {M : ℕ} {Word : Type*} {n : ℕ}
         _ = (k : ℝ) * ∑ i : Fin M, θ i * h_score i x := (Finset.mul_sum _ _ _).symm
     dsimp [nu, H_θ]
     calc
-      ∑ x : Word, P_X x * ∑ e : Fin n, (1 - w e x)
-          ≤ ∑ x : Word, P_X x * ((k : ℝ) * ∑ i : Fin M, θ i * h_score i x) :=
+      ∑ x : Fin n → Obs, P_X x * ∑ e : Fin n, (1 - w e x)
+          ≤ ∑ x : Fin n → Obs, P_X x * ((k : ℝ) * ∑ i : Fin M, θ i * h_score i x) :=
             Finset.sum_le_sum (fun x _ => mul_le_mul_of_nonneg_left (h_inner x) (hP0 x))
-      _ = (k : ℝ) * ∑ x : Word, ∑ i : Fin M, P_X x * (θ i * h_score i x) := by
+      _ = (k : ℝ) * ∑ x : Fin n → Obs, ∑ i : Fin M, P_X x * (θ i * h_score i x) := by
             rw [Finset.mul_sum]
             refine Finset.sum_congr rfl (fun x _ => ?_)
             rw [Finset.mul_sum, Finset.mul_sum]
             conv_rhs => rw [Finset.mul_sum]
             exact Finset.sum_congr rfl (fun i _ => by ring)
-      _ = (k : ℝ) * ∑ i : Fin M, ∑ x : Word, P_X x * (θ i * h_score i x) := by
+      _ = (k : ℝ) * ∑ i : Fin M, ∑ x : Fin n → Obs, P_X x * (θ i * h_score i x) := by
             rw [Finset.sum_comm]
-  let D_aug : ℝ := K + ∑ i : Fin M, ∑ x : Word, P_X x *
+  -- Explicit augmented channel `(X, A)` with replay flags `A : Fin M → Bool`
+  let flagCond : (Fin n → Obs) → (Fin M → Bool) → ℝ := fun x a =>
+    ∏ i : Fin M, if a i then 1 - Real.exp (-θ i * h_score i x) else Real.exp (-θ i * h_score i x)
+  let flagRef : (Fin M → Bool) → ℝ := fun a =>
+    ∏ i : Fin M, if a i then 1 - Real.exp (-θ i) else Real.exp (-θ i)
+  have hfc_nn : ∀ x a, 0 ≤ flagCond x a := fun x a => Finset.prod_nonneg (fun i _ => by
+    cases a i
+    · simp; exact (Real.exp_pos _).le
+    · simp; exact sub_nonneg.mpr (Real.exp_le_one_iff.mpr (by nlinarith [hθ0 i, (hh_range i x).1])))
+  have hfr_nn : ∀ a, 0 ≤ flagRef a := fun a => Finset.prod_nonneg (fun i _ => by
+    cases a i
+    · simp; exact (Real.exp_pos _).le
+    · simp; exact sub_nonneg.mpr (Real.exp_le_one_iff.mpr (by linarith [hθ0 i])))
+  have hfc_sum1 : ∀ x, ∑ a : Fin M → Bool, flagCond x a = 1 := fun x => by
+    dsimp [flagCond]
+    rw [← Fintype.prod_sum (fun (i : Fin M) (b : Bool) =>
+      if b then 1 - Real.exp (-θ i * h_score i x) else Real.exp (-θ i * h_score i x))]
+    exact Finset.prod_eq_one (fun i _ => by simp)
+  have hfr_sum1 : ∑ a : Fin M → Bool, flagRef a = 1 := by
+    dsimp [flagRef]
+    rw [← Fintype.prod_sum (fun (i : Fin M) (b : Bool) =>
+      if b then 1 - Real.exp (-θ i) else Real.exp (-θ i))]
+    exact Finset.prod_eq_one (fun i _ => by simp)
+  have hfr_ac : ∀ x a, flagRef a = 0 → flagCond x a = 0 := fun x a ha0 => by
+    dsimp [flagRef] at ha0
+    rcases Finset.prod_eq_zero_iff.mp ha0 with ⟨i, _, hi⟩
+    have hθi0 : θ i = 0 := by
+      cases hb : a i
+      · simp [hb] at hi; exact absurd hi (Real.exp_pos _).ne'
+      · simp [hb] at hi
+        have h1 : Real.exp (-θ i) = 1 := by linarith
+        linarith [Real.exp_eq_one_iff.mp h1]
+    dsimp [flagCond]
+    refine Finset.prod_eq_zero (Finset.mem_univ i) ?_
+    cases hb : a i
+    · simp [hb] at hi; exact absurd hi (Real.exp_pos _).ne'
+    · simp [hb, hθi0]
+  let q_A : (Fin M → Bool) → ℝ := fun a => ∑ x : Fin n → Obs, P_X x * flagCond x a
+  have hqA_nn : ∀ a, 0 ≤ q_A a := fun a =>
+    Finset.sum_nonneg (fun x _ => mul_nonneg (hP0 x) (hfc_nn x a))
+  have hqA_sum1 : ∑ a : Fin M → Bool, q_A a = 1 := by
+    dsimp [q_A]; rw [Finset.sum_comm]
+    calc
+      ∑ x : Fin n → Obs, ∑ a : Fin M → Bool, P_X x * flagCond x a
+          = ∑ x : Fin n → Obs, P_X x * ∑ a : Fin M → Bool, flagCond x a :=
+            Finset.sum_congr rfl (fun x _ => (Finset.mul_sum _ _ _).symm)
+      _ = 1 := by simp_rw [hfc_sum1, mul_one]; exact hP1
+  let P_X_given_A : (Fin M → Bool) → (Fin n → Obs) → ℝ := fun a x =>
+    if q_A a = 0 then Q_prod x else P_X x * flagCond x a / q_A a
+  have hQprod_nn : ∀ x, 0 ≤ Q_prod x := fun x =>
+    Finset.prod_nonneg (fun e _ => hQ0 e (x e))
+  have hQprod_sum1 : ∑ x : Fin n → Obs, Q_prod x = 1 := by
+    dsimp [Q_prod]
+    rw [← Fintype.prod_sum (fun (e : Fin n) (z : Obs) => Q_ref e z)]
+    exact Finset.prod_eq_one (fun e _ => hQ1 e)
+  have hPXA_nn : ∀ a x, 0 ≤ P_X_given_A a x := fun a x => by
+    dsimp [P_X_given_A]
+    split_ifs
+    · exact hQprod_nn x
+    · exact div_nonneg (mul_nonneg (hP0 x) (hfc_nn x a)) (hqA_nn a)
+  have hPXA_sum1 : ∀ a, ∑ x : Fin n → Obs, P_X_given_A a x = 1 := fun a => by
+    dsimp [P_X_given_A]
+    by_cases hqa : q_A a = 0
+    · rw [ite_eq_left hqa]; exact hQprod_sum1
+    · rw [ite_eq_right hqa, sum_div_eq]
+      exact div_self hqa
+  have hPXA_ac : ∀ a x, Q_prod x = 0 → P_X_given_A a x = 0 := fun a x hQx0 => by
+    dsimp [P_X_given_A]
+    split_ifs
+    · exact hQx0
+    · rw [hAC x hQx0, zero_mul, zero_div]
+  let emptyHist : ∀ e : Fin n, e ∉ (Finset.univ : Finset (Fin n)) → Obs :=
+    fun e he => absurd (Finset.mem_univ e) he
+  let activeList : (Fin M → Bool) → List (AdaptiveQueryTree (Fin n) Obs Unit) := fun a =>
+    (List.finRange M).filterMap (fun i => if a i then some (prog i) else none)
+  let tree_A : (Fin M → Bool) → AdaptiveQueryTree (Fin n) Obs Unit := fun a =>
+    replayQueue (activeList a) Finset.univ emptyHist
+  have hactive_mem : ∀ (a : Fin M → Bool) (x : Fin n → Obs) (e : Fin n),
+      e ∈ (activeList a).foldr (fun t acc => t.visitedCoords x ∪ acc) ∅ ↔
+        ∃ i : Fin M, a i = true ∧ e ∈ T_prog i x := by
+    intro a x e
+    have hgen : ∀ (l : List (Fin M)),
+        e ∈ ((l.filterMap (fun i => if a i then some (prog i) else none)).foldr
+          (fun t acc => t.visitedCoords x ∪ acc) ∅) ↔
+        ∃ i ∈ l, a i = true ∧ e ∈ T_prog i x := by
+      intro l
+      induction l with
+      | nil => simp
+      | cons i l' ihl =>
+          cases hbi : a i
+          · simp [hbi, ihl]
+          · simp only [List.filterMap_cons, hbi, ↓reduceIte, List.foldr_cons, Finset.mem_union,
+              List.mem_cons, exists_eq_or_imp, true_and]
+            constructor
+            · rintro (he_i | he_rest)
+              · left; exact he_i
+              · right; rcases ihl.mp he_rest with ⟨j, hj_mem, hj_a, hj_e⟩; exact ⟨j, hj_mem, hj_a, hj_e⟩
+            · rintro (he_i | ⟨j, hj_mem, hj_a, hj_e⟩)
+              · left; exact he_i
+              · right; exact ihl.mpr ⟨j, hj_mem, hj_a, hj_e⟩
+    simpa [activeList, List.mem_finRange] using hgen (List.finRange M)
+  have hmatch_univ : ∀ x : Fin n → Obs, matchHist Finset.univ emptyHist x :=
+    fun _ _ he => absurd (Finset.mem_univ _) he
+  have hhistMass_eq1 : ∀ (P : (Fin n → Obs) → ℝ), (∑ x, P x = 1) →
+      histMass P Finset.univ emptyHist = 1 := fun P hP_sum => by
+    dsimp [histMass]
+    simp_rw [ite_eq_left (hmatch_univ _)]
+    exact hP_sum
+  -- Inclusion probability of coordinate `e` under flag distribution `flagCond x` equals `1 - w e x`
+  have hincl_prob : ∀ (x : Fin n → Obs) (e : Fin n),
+      (∑ a : Fin M → Bool, flagCond x a *
+        if ∃ i : Fin M, a i = true ∧ e ∈ T_prog i x then (1 : ℝ) else 0) = 1 - w e x := by
+    intro x e
+    have hcomp : ∀ a : Fin M → Bool,
+        flagCond x a * (if ∃ i : Fin M, a i = true ∧ e ∈ T_prog i x then (1 : ℝ) else 0) =
+        flagCond x a - ∏ i : Fin M,
+          (if e ∈ T_prog i x then (if a i then 0 else Real.exp (-θ i * h_score i x))
+           else (if a i then 1 - Real.exp (-θ i * h_score i x) else Real.exp (-θ i * h_score i x))) := by
+      intro a
+      by_cases hex : ∃ i : Fin M, a i = true ∧ e ∈ T_prog i x
+      · rw [ite_eq_left hex, mul_one]
+        rcases hex with ⟨i₀, ha0, he0⟩
+        have hprod0 : (∏ i : Fin M,
+            if e ∈ T_prog i x then (if a i then (0 : ℝ) else Real.exp (-θ i * h_score i x))
+            else (if a i then 1 - Real.exp (-θ i * h_score i x) else Real.exp (-θ i * h_score i x))) = 0 :=
+          Finset.prod_eq_zero (Finset.mem_univ i₀) (by simp [he0, ha0])
+        rw [hprod0, sub_zero]
+      · rw [ite_eq_right hex, mul_zero]
+        have hprod_eq : (∏ i : Fin M,
+            if e ∈ T_prog i x then (if a i then (0 : ℝ) else Real.exp (-θ i * h_score i x))
+            else (if a i then 1 - Real.exp (-θ i * h_score i x) else Real.exp (-θ i * h_score i x))) =
+            flagCond x a := by
+          refine Finset.prod_congr rfl (fun i _ => ?_)
+          by_cases hei : e ∈ T_prog i x
+          · have hai : a i = false := Bool.eq_false_iff.mpr (fun h => hex ⟨i, h, hei⟩)
+            simp [hei, hai]
+          · simp [hei]
+        rw [hprod_eq, sub_self]
+    rw [Finset.sum_congr rfl (fun a _ => hcomp a), Finset.sum_sub_distrib, hfc_sum1 x]
+    congr 1
+    rw [← Fintype.prod_sum (fun (i : Fin M) (b : Bool) =>
+      if e ∈ T_prog i x then (if b then (0 : ℝ) else Real.exp (-θ i * h_score i x))
+      else (if b then 1 - Real.exp (-θ i * h_score i x) else Real.exp (-θ i * h_score i x)))]
+    have hprod_w : (∏ i : Fin M, ∑ b : Bool,
+        if e ∈ T_prog i x then (if b then (0 : ℝ) else Real.exp (-θ i * h_score i x))
+        else (if b then 1 - Real.exp (-θ i * h_score i x) else Real.exp (-θ i * h_score i x))) =
+        ∏ i : Fin M, Real.exp (-(if e ∈ T_prog i x then θ i * h_score i x else 0)) := by
+      refine Finset.prod_congr rfl (fun i _ => ?_)
+      by_cases hei : e ∈ T_prog i x
+      · simp [hei]
+      · simp [hei]
+    rw [hprod_w, ← Real.exp_sum]
+    dsimp [w]
+    congr 1
+    rw [Finset.sum_neg_distrib]
+  -- Apply `bk7_first_visit_replay_drift_cut` for each flag vector `a`
+  let D_of : (Fin M → Bool) → ℝ := fun a => klDiv (P_X_given_A a) Q_prod
+  let EZ_of : (Fin M → Bool) → ℝ := fun a =>
+    treeExpFirstVisitScore Finset.univ (fun _ => 1)
+      (condSubLaw (P_X_given_A a) Q_ref Finset.univ emptyHist)
+      (fun j _ => Q_ref j) f_coord (tree_A a)
+  let nu_of : (Fin M → Bool) → ℝ := fun a =>
+    treeExpVisitCount Finset.univ (fun _ => 1)
+      (condSubLaw (P_X_given_A a) Q_ref Finset.univ emptyHist)
+      (fun j _ => Q_ref j) (tree_A a)
+  have hEZ_eq : ∀ a : Fin M → Bool,
+      EZ_of a = ∑ x : Fin n → Obs, P_X_given_A a x *
+        ∑ e : Fin n, (if ∃ i : Fin M, a i = true ∧ e ∈ T_prog i x then (1 : ℝ) else 0) * f_coord e (x e) := by
+    intro a
+    have hq := replayQueue_score_eq (P_X_given_A a) (hPXA_nn a) Q_ref f_coord
+      (activeList a) Finset.univ emptyHist
+    rw [hhistMass_eq1 (P_X_given_A a) (hPXA_sum1 a), one_mul] at hq
+    rw [hq]
+    refine Finset.sum_congr rfl (fun x _ => ?_)
+    rw [ite_eq_left (hmatch_univ x)]
+    congr 1
+    rw [Finset.univ_inter, ← Finset.sum_filter]
+    have hfilt : Finset.univ.filter (fun e : Fin n => ∃ i : Fin M, a i = true ∧ e ∈ T_prog i x) =
+        (activeList a).foldr (fun t acc => t.visitedCoords x ∪ acc) ∅ := by
+      ext e; simp [hactive_mem a x e]
+    simp only [hfilt]
+    have hzero : ∀ e : Fin n,
+        (if ∃ i : Fin M, a i = true ∧ e ∈ T_prog i x then (1 : ℝ) else 0) * f_coord e (x e) =
+        if ∃ i : Fin M, a i = true ∧ e ∈ T_prog i x then f_coord e (x e) else 0 := fun e => by
+      split_ifs <;> simp
+    rw [Finset.sum_congr rfl (fun e _ => hzero e)]
+    rw [← Finset.sum_filter, hfilt]
+  have hnu_eq : ∀ a : Fin M → Bool,
+      nu_of a = ∑ x : Fin n → Obs, P_X_given_A a x *
+        ∑ e : Fin n, (if ∃ i : Fin M, a i = true ∧ e ∈ T_prog i x then (1 : ℝ) else 0) := by
+    intro a
+    have hv := condSubLaw_valid (P_X_given_A a) (hPXA_nn a) Q_ref hQ0 hQ1 Finset.univ emptyHist
+    have hac_sub : ∀ v : SubWord Obs Finset.univ,
+        (∏ u : {u : Fin n // u ∈ (Finset.univ : Finset (Fin n))}, Q_ref u.1 (v u)) = 0 →
+          condSubLaw (P_X_given_A a) Q_ref Finset.univ emptyHist () v = 0 := by
+      intro v hv0
+      dsimp [condSubLaw]
+      rw [ite_eq_right (by rw [hhistMass_eq1 (P_X_given_A a) (hPXA_sum1 a)]; exact one_ne_zero)]
+      have hQp0 : Q_prod (liftWord Finset.univ emptyHist v) = 0 := by
+        dsimp [Q_prod]
+        rcases Finset.prod_eq_zero_iff.mp hv0 with ⟨u, _, hu⟩
+        refine Finset.prod_eq_zero (Finset.mem_univ u.1) ?_
+        have hlift_u : liftWord Finset.univ emptyHist v u.1 = v u := by
+          dsimp [liftWord]; rw [dite_eq_left u.2]
+        rwa [hlift_u]
+      rw [hPXA_ac a _ hQp0, zero_div]
+    have heq_cnt := treeExpVisitCount_eq_score_one (tree_A a) Finset.univ
+      (condSubLaw (P_X_given_A a) Q_ref Finset.univ emptyHist) (fun j _ => Q_ref j)
+      hv.1 hv.2 (fun j z => hQ0 j z) hQ1 hac_sub (replayQueue_valid (activeList a) Finset.univ emptyHist)
+    dsimp [nu_of]
+    rw [heq_cnt]
+    have hq := replayQueue_score_eq (P_X_given_A a) (hPXA_nn a) Q_ref (fun _ _ => (1 : ℝ))
+      (activeList a) Finset.univ emptyHist
+    rw [hhistMass_eq1 (P_X_given_A a) (hPXA_sum1 a), one_mul] at hq
+    rw [hq]
+    refine Finset.sum_congr rfl (fun x _ => ?_)
+    rw [ite_eq_left (hmatch_univ x)]
+    congr 1
+    rw [Finset.univ_inter, ← Finset.sum_filter]
+    have hfilt : Finset.univ.filter (fun e : Fin n => ∃ i : Fin M, a i = true ∧ e ∈ T_prog i x) =
+        (activeList a).foldr (fun t acc => t.visitedCoords x ∪ acc) ∅ := by
+      ext e; simp [hactive_mem a x e]
+    rw [hfilt]
+  have hD_nn : ∀ a : Fin M → Bool, 0 ≤ D_of a := fun a =>
+    klDiv_nonneg (P_X_given_A a) Q_prod (hPXA_nn a) hQprod_nn (hPXA_ac a)
+      (by rw [hPXA_sum1 a, hQprod_sum1])
+  have hbk7_each : ∀ a : Fin M → Bool,
+      0 ≤ nu_of a ∧ |EZ_of a| ≤ L * Real.sqrt (2 * nu_of a * D_of a) := by
+    intro a
+    have hv := condSubLaw_valid (P_X_given_A a) (hPXA_nn a) Q_ref hQ0 hQ1 Finset.univ emptyHist
+    have hac_sub : ∀ v : SubWord Obs Finset.univ,
+        (∏ u : {u : Fin n // u ∈ (Finset.univ : Finset (Fin n))}, Q_ref u.1 (v u)) = 0 →
+          condSubLaw (P_X_given_A a) Q_ref Finset.univ emptyHist () v = 0 := by
+      intro v hv0
+      dsimp [condSubLaw]
+      rw [ite_eq_right (by rw [hhistMass_eq1 (P_X_given_A a) (hPXA_sum1 a)]; exact one_ne_zero)]
+      have hQp0 : Q_prod (liftWord Finset.univ emptyHist v) = 0 := by
+        dsimp [Q_prod]
+        rcases Finset.prod_eq_zero_iff.mp hv0 with ⟨u, _, hu⟩
+        refine Finset.prod_eq_zero (Finset.mem_univ u.1) ?_
+        have hlift_u : liftWord Finset.univ emptyHist v u.1 = v u := by
+          dsimp [liftWord]; rw [dite_eq_left u.2]
+        rwa [hlift_u]
+      rw [hPXA_ac a _ hQp0, zero_div]
+    have hrem_eq : remKL Finset.univ (fun _ : Unit => (1 : ℝ))
+        (condSubLaw (P_X_given_A a) Q_ref Finset.univ emptyHist) (fun j _ => Q_ref j) = D_of a := by
+      dsimp [remKL, D_of, klDiv]
+      rw [Fintype.sum_unique, one_mul]
+      let eW : SubWord Obs Finset.univ ≃ (Fin n → Obs) :=
+        { toFun := liftWord Finset.univ emptyHist
+          invFun := fun x u => x u.1
+          left_inv := fun v => funext (fun u => by dsimp [liftWord]; rw [dite_eq_left u.2])
+          right_inv := fun x => funext (fun e => by dsimp [liftWord]; rw [dite_eq_left (Finset.mem_univ e)]) }
+      refine Fintype.sum_equiv eW _ _ (fun v => ?_)
+      have hc_eq : condSubLaw (P_X_given_A a) Q_ref Finset.univ emptyHist () v =
+          P_X_given_A a (eW v) := by
+        dsimp [condSubLaw, eW]
+        rw [ite_eq_right (by rw [hhistMass_eq1 (P_X_given_A a) (hPXA_sum1 a)]; exact one_ne_zero),
+          hhistMass_eq1 (P_X_given_A a) (hPXA_sum1 a), div_one]
+      have hQp_eq : (∏ u : {u : Fin n // u ∈ (Finset.univ : Finset (Fin n))}, Q_ref u.1 (v u)) =
+          Q_prod (eW v) := by
+        dsimp [Q_prod, eW, liftWord]
+        let eI : {u : Fin n // u ∈ (Finset.univ : Finset (Fin n))} ≃ Fin n :=
+          { toFun := fun u => u.1
+            invFun := fun e => ⟨e, Finset.mem_univ e⟩
+            left_inv := fun u => rfl
+            right_inv := fun e => rfl }
+        refine Fintype.prod_equiv eI _ _ (fun u => ?_)
+        dsimp [eI]; rw [dite_eq_left u.2]
+      rw [hc_eq, hQp_eq]
+    have hcall := bk7_first_visit_replay_drift_cut Finset.univ (fun _ : Unit => (1 : ℝ))
+      (condSubLaw (P_X_given_A a) Q_ref Finset.univ emptyHist) (fun j _ => Q_ref j) f_coord
+      L (D_of a) hL0 (hD_nn a) (fun _ => zero_le_one) (by simp)
+      (fun t => by cases t; exact hv.1) (fun t => by cases t; exact hv.2)
+      (fun j _ z => hQ0 j z) (fun j _ => hQ1 j)
+      (fun t => by cases t; exact hac_sub) (le_of_eq hrem_eq)
+      (fun i _ z => hf_bound i z) (fun i _ _ => hf_mean i)
+      (tree_A a) (replayQueue_valid (activeList a) Finset.univ emptyHist)
+    exact ⟨hcall.1, hcall.2.2⟩
+  -- Average across `a : Fin M → Bool`
+  have havg_EZ : (∑ a : Fin M → Bool, q_A a * EZ_of a) =
+      ∑ x : Fin n → Obs, P_X x * ∑ e : Fin n, (1 - w e x) * f_coord e (x e) := by
+    have hstep : ∀ a : Fin M → Bool, q_A a * EZ_of a =
+        ∑ x : Fin n → Obs, P_X x * flagCond x a *
+          ∑ e : Fin n, (if ∃ i : Fin M, a i = true ∧ e ∈ T_prog i x then (1 : ℝ) else 0) * f_coord e (x e) := by
+      intro a
+      rw [hEZ_eq a, Finset.mul_sum]
+      refine Finset.sum_congr rfl (fun x _ => ?_)
+      by_cases hqa : q_A a = 0
+      · have hPx0 : P_X x * flagCond x a = 0 := by
+          have hle : P_X x * flagCond x a ≤ q_A a :=
+            Finset.single_le_sum (fun x' _ => mul_nonneg (hP0 x') (hfc_nn x' a)) (Finset.mem_univ x)
+          linarith [mul_nonneg (hP0 x) (hfc_nn x a)]
+        rw [hqa, zero_mul, hPx0, zero_mul]
+      · dsimp [P_X_given_A]
+        rw [ite_eq_right hqa]
+        field_simp [hqa]
+    rw [Finset.sum_congr rfl (fun a _ => hstep a), Finset.sum_comm]
+    refine Finset.sum_congr rfl (fun x _ => ?_)
+    have hinner :
+        (∑ a : Fin M → Bool, P_X x * flagCond x a *
+          ∑ e : Fin n, (if ∃ i : Fin M, a i = true ∧ e ∈ T_prog i x then (1 : ℝ) else 0) * f_coord e (x e)) =
+        P_X x * ∑ e : Fin n, (∑ a : Fin M → Bool, flagCond x a *
+          if ∃ i : Fin M, a i = true ∧ e ∈ T_prog i x then (1 : ℝ) else 0) * f_coord e (x e) := by
+      calc
+        ∑ a : Fin M → Bool, P_X x * flagCond x a *
+            ∑ e : Fin n, (if ∃ i : Fin M, a i = true ∧ e ∈ T_prog i x then (1 : ℝ) else 0) * f_coord e (x e)
+            = ∑ a : Fin M → Bool, ∑ e : Fin n, P_X x * (flagCond x a *
+                (if ∃ i : Fin M, a i = true ∧ e ∈ T_prog i x then (1 : ℝ) else 0) * f_coord e (x e)) := by
+              refine Finset.sum_congr rfl (fun a _ => ?_)
+              rw [Finset.mul_sum]
+              exact Finset.sum_congr rfl (fun e _ => by ring)
+        _ = ∑ e : Fin n, ∑ a : Fin M → Bool, P_X x * (flagCond x a *
+              (if ∃ i : Fin M, a i = true ∧ e ∈ T_prog i x then (1 : ℝ) else 0) * f_coord e (x e)) :=
+              Finset.sum_comm
+        _ = P_X x * ∑ e : Fin n, (∑ a : Fin M → Bool, flagCond x a *
+              if ∃ i : Fin M, a i = true ∧ e ∈ T_prog i x then (1 : ℝ) else 0) * f_coord e (x e) := by
+              rw [Finset.mul_sum]
+              refine Finset.sum_congr rfl (fun e _ => ?_)
+              rw [Finset.sum_mul, Finset.mul_sum]
+              exact Finset.sum_congr rfl (fun a _ => by ring)
+    rw [hinner]
+    congr 1
+    exact Finset.sum_congr rfl (fun e _ => by rw [hincl_prob x e])
+  have havg_nu : (∑ a : Fin M → Bool, q_A a * nu_of a) = nu := by
+    have hstep : ∀ a : Fin M → Bool, q_A a * nu_of a =
+        ∑ x : Fin n → Obs, P_X x * flagCond x a *
+          ∑ e : Fin n, (if ∃ i : Fin M, a i = true ∧ e ∈ T_prog i x then (1 : ℝ) else 0) := by
+      intro a
+      rw [hnu_eq a, Finset.mul_sum]
+      refine Finset.sum_congr rfl (fun x _ => ?_)
+      by_cases hqa : q_A a = 0
+      · have hPx0 : P_X x * flagCond x a = 0 := by
+          have hle : P_X x * flagCond x a ≤ q_A a :=
+            Finset.single_le_sum (fun x' _ => mul_nonneg (hP0 x') (hfc_nn x' a)) (Finset.mem_univ x)
+          linarith [mul_nonneg (hP0 x) (hfc_nn x a)]
+        rw [hqa, zero_mul, hPx0, zero_mul]
+      · dsimp [P_X_given_A]
+        rw [ite_eq_right hqa]
+        field_simp [hqa]
+    rw [Finset.sum_congr rfl (fun a _ => hstep a), Finset.sum_comm]
+    dsimp [nu]
+    refine Finset.sum_congr rfl (fun x _ => ?_)
+    have hinner :
+        (∑ a : Fin M → Bool, P_X x * flagCond x a *
+          ∑ e : Fin n, (if ∃ i : Fin M, a i = true ∧ e ∈ T_prog i x then (1 : ℝ) else 0)) =
+        P_X x * ∑ e : Fin n, ∑ a : Fin M → Bool, flagCond x a *
+          if ∃ i : Fin M, a i = true ∧ e ∈ T_prog i x then (1 : ℝ) else 0 := by
+      calc
+        ∑ a : Fin M → Bool, P_X x * flagCond x a *
+            ∑ e : Fin n, (if ∃ i : Fin M, a i = true ∧ e ∈ T_prog i x then (1 : ℝ) else 0)
+            = ∑ a : Fin M → Bool, ∑ e : Fin n, P_X x * (flagCond x a *
+                if ∃ i : Fin M, a i = true ∧ e ∈ T_prog i x then (1 : ℝ) else 0) := by
+              refine Finset.sum_congr rfl (fun a _ => ?_)
+              rw [Finset.mul_sum]
+              exact Finset.sum_congr rfl (fun e _ => by ring)
+        _ = ∑ e : Fin n, ∑ a : Fin M → Bool, P_X x * (flagCond x a *
+              if ∃ i : Fin M, a i = true ∧ e ∈ T_prog i x then (1 : ℝ) else 0) := Finset.sum_comm
+        _ = P_X x * ∑ e : Fin n, ∑ a : Fin M → Bool, flagCond x a *
+              if ∃ i : Fin M, a i = true ∧ e ∈ T_prog i x then (1 : ℝ) else 0 := by
+              rw [Finset.mul_sum]
+              refine Finset.sum_congr rfl (fun e _ => ?_)
+              rw [Finset.mul_sum]
+    rw [hinner]
+    congr 1
+    exact Finset.sum_congr rfl (fun e _ => hincl_prob x e)
+  -- KL chain rule for augmented law `(X, A)` under `Q_prod × flagRef`
+  let D_aug : ℝ := K + ∑ i : Fin M, ∑ x : Fin n → Obs, P_X x *
     binKL (1 - Real.exp (-θ i * h_score i x)) (1 - Real.exp (-θ i))
+  have havg_D : (∑ a : Fin M → Bool, q_A a * D_of a) ≤ D_aug := by
+    let P_XA : (Fin n → Obs) × (Fin M → Bool) → ℝ := fun p => P_X p.1 * flagCond p.1 p.2
+    let Q_XA : (Fin n → Obs) × (Fin M → Bool) → ℝ := fun p => Q_prod p.1 * flagRef p.2
+    have hkl_prod : klDiv P_XA Q_XA = K + ∑ x : Fin n → Obs, P_X x * klDiv (flagCond x) flagRef := by
+      dsimp [klDiv, P_XA, Q_XA, K]
+      rw [Fintype.sum_prod_type]
+      have hterm : ∀ x a,
+          (P_X x * flagCond x a) * Real.log ((P_X x * flagCond x a) / (Q_prod x * flagRef a)) =
+            flagCond x a * (P_X x * Real.log (P_X x / Q_prod x)) +
+              P_X x * (flagCond x a * Real.log (flagCond x a / flagRef a)) := by
+        intro x a
+        rcases eq_or_lt_of_le (hP0 x) with hPx0 | hPx_pos
+        · rw [← hPx0]; simp
+        · rcases eq_or_lt_of_le (hfc_nn x a) with hfc0 | hfc_pos
+          · rw [← hfc0]; simp
+          · have hQp_pos : 0 < Q_prod x := lt_of_le_of_ne (hQprod_nn x) (fun h => by
+              have := hAC x h.symm; linarith)
+            have hfr_pos : 0 < flagRef a := lt_of_le_of_ne (hfr_nn a) (fun h => by
+              have := hfr_ac x a h.symm; linarith)
+            have hrat : (P_X x * flagCond x a) / (Q_prod x * flagRef a) =
+                (P_X x / Q_prod x) * (flagCond x a / flagRef a) := by
+              field_simp [hQp_pos.ne', hfr_pos.ne']
+            rw [hrat, Real.log_mul (div_pos hPx_pos hQp_pos).ne' (div_pos hfc_pos hfr_pos).ne']
+            ring
+      simp_rw [hterm, Finset.sum_add_distrib]
+      have h1sum : (∑ x : Fin n → Obs, ∑ a : Fin M → Bool, flagCond x a * (P_X x * Real.log (P_X x / Q_prod x))) =
+          ∑ x : Fin n → Obs, P_X x * Real.log (P_X x / Q_prod x) := by
+        refine Finset.sum_congr rfl (fun x _ => ?_)
+        rw [← Finset.sum_mul, hfc_sum1 x, one_mul]
+      have h2sum : (∑ x : Fin n → Obs, ∑ a : Fin M → Bool, P_X x * (flagCond x a * Real.log (flagCond x a / flagRef a))) =
+          ∑ x : Fin n → Obs, P_X x * ∑ a : Fin M → Bool, flagCond x a * Real.log (flagCond x a / flagRef a) := by
+        refine Finset.sum_congr rfl (fun x _ => (Finset.mul_sum _ _ _).symm)
+      rw [h1sum, h2sum]
+    have hkl_cond : klDiv P_XA Q_XA = klDiv q_A flagRef + ∑ a : Fin M → Bool, q_A a * D_of a := by
+      dsimp [klDiv, P_XA, Q_XA, D_of]
+      rw [Fintype.sum_prod_type, Finset.sum_comm]
+      have hterm : ∀ a x,
+          (P_X x * flagCond x a) * Real.log ((P_X x * flagCond x a) / (Q_prod x * flagRef a)) =
+            P_X_given_A a x * (q_A a * Real.log (q_A a / flagRef a)) +
+              q_A a * (P_X_given_A a x * Real.log (P_X_given_A a x / Q_prod x)) := by
+        intro a x
+        rcases eq_or_lt_of_le (hqA_nn a) with hqa0 | hqa_pos
+        · have hPx0 : P_X x * flagCond x a = 0 := by
+            have hle : P_X x * flagCond x a ≤ q_A a :=
+              Finset.single_le_sum (fun x' _ => mul_nonneg (hP0 x') (hfc_nn x' a)) (Finset.mem_univ x)
+            linarith [mul_nonneg (hP0 x) (hfc_nn x a)]
+          rw [← hqa0, hPx0]; simp
+        · have hPXA_eq : P_X_given_A a x = P_X x * flagCond x a / q_A a := by
+            dsimp [P_X_given_A]; rw [ite_eq_right hqa_pos.ne']
+          rcases eq_or_lt_of_le (mul_nonneg (hP0 x) (hfc_nn x a)) with h0 | hpos
+          · have hpx0 : P_X x * flagCond x a = 0 := h0.symm
+            rw [hPXA_eq, hpx0]; simp
+          · have hQp_pos : 0 < Q_prod x := lt_of_le_of_ne (hQprod_nn x) (fun h => by
+              have hP0x : P_X x = 0 := hAC x h.symm
+              rw [hP0x, zero_mul] at hpos; exact lt_irrefl 0 hpos)
+            have hfr_pos : 0 < flagRef a := lt_of_le_of_ne (hfr_nn a) (fun h => by
+              have hfc0 : flagCond x a = 0 := hfr_ac x a h.symm
+              rw [hfc0, mul_zero] at hpos; exact lt_irrefl 0 hpos)
+            have hPXA_pos : 0 < P_X_given_A a x := by rw [hPXA_eq]; exact div_pos hpos hqa_pos
+            have hrat : (P_X x * flagCond x a) / (Q_prod x * flagRef a) =
+                (q_A a / flagRef a) * (P_X_given_A a x / Q_prod x) := by
+              rw [hPXA_eq]; field_simp [hqa_pos.ne', hQp_pos.ne', hfr_pos.ne']
+            have hmul_id : P_X x * flagCond x a = q_A a * P_X_given_A a x := by
+              rw [hPXA_eq]; field_simp [hqa_pos.ne']
+            rw [hrat, Real.log_mul (div_pos hqa_pos hfr_pos).ne' (div_pos hPXA_pos hQp_pos).ne',
+              hmul_id]
+            ring
+      simp_rw [hterm, Finset.sum_add_distrib]
+      have h1sum : (∑ a : Fin M → Bool, ∑ x : Fin n → Obs, P_X_given_A a x * (q_A a * Real.log (q_A a / flagRef a))) =
+          ∑ a : Fin M → Bool, q_A a * Real.log (q_A a / flagRef a) := by
+        refine Finset.sum_congr rfl (fun a _ => ?_)
+        rw [← Finset.sum_mul, hPXA_sum1 a, one_mul]
+      have h2sum : (∑ a : Fin M → Bool, ∑ x : Fin n → Obs, q_A a * (P_X_given_A a x * Real.log (P_X_given_A a x / Q_prod x))) =
+          ∑ a : Fin M → Bool, q_A a * ∑ x : Fin n → Obs, P_X_given_A a x * Real.log (P_X_given_A a x / Q_prod x) := by
+        refine Finset.sum_congr rfl (fun a _ => (Finset.mul_sum _ _ _).symm)
+      rw [h1sum, h2sum]
+    have hqA_kl_nn : 0 ≤ klDiv q_A flagRef := by
+      refine klDiv_nonneg q_A flagRef hqA_nn hfr_nn (fun a ha0 => ?_) (by rw [hqA_sum1, hfr_sum1])
+      dsimp [q_A]
+      exact Finset.sum_eq_zero (fun x _ => by rw [hfr_ac x a ha0, mul_zero])
+    have hflag_kl_eq : ∀ x : Fin n → Obs,
+        klDiv (flagCond x) flagRef = ∑ i : Fin M,
+          binKL (1 - Real.exp (-θ i * h_score i x)) (1 - Real.exp (-θ i)) := by
+      intro x
+      exact klDiv_prod_bool M (fun i => 1 - Real.exp (-θ i * h_score i x)) (fun i => 1 - Real.exp (-θ i))
+        (fun i => ⟨sub_nonneg.mpr (Real.exp_le_one_iff.mpr (by nlinarith [hθ0 i, (hh_range i x).1])),
+          by linarith [Real.exp_pos (-θ i * h_score i x)]⟩)
+        (fun i => ⟨sub_nonneg.mpr (Real.exp_le_one_iff.mpr (by linarith [hθ0 i])),
+          by linarith [Real.exp_pos (-θ i)]⟩)
+        (fun i hi => by
+          have h1 : Real.exp (-θ i) = 1 := by linarith
+          have hθi0 : θ i = 0 := by linarith [Real.exp_eq_one_iff.mp h1]
+          simp [hθi0])
+        (fun i _ => by linarith [Real.exp_pos (-θ i)])
+    have hsum_eq : (∑ x : Fin n → Obs, P_X x * klDiv (flagCond x) flagRef) =
+        ∑ i : Fin M, ∑ x : Fin n → Obs, P_X x *
+          binKL (1 - Real.exp (-θ i * h_score i x)) (1 - Real.exp (-θ i)) := by
+      simp_rw [hflag_kl_eq, Finset.mul_sum]
+      exact Finset.sum_comm
+    dsimp [D_aug]
+    linarith [hkl_prod, hkl_cond, hqA_kl_nn, hsum_eq]
   have hD_le : D_aug ≤ K + Θ - H_θ := by
     have hsum_kl :
-        (∑ i : Fin M, ∑ x : Word, P_X x *
+        (∑ i : Fin M, ∑ x : Fin n → Obs, P_X x *
           binKL (1 - Real.exp (-θ i * h_score i x)) (1 - Real.exp (-θ i))) ≤ Θ - H_θ := by
       have h_each : ∀ i : Fin M,
-          (∑ x : Word, P_X x * binKL (1 - Real.exp (-θ i * h_score i x)) (1 - Real.exp (-θ i))) ≤
-            θ i - ∑ x : Word, P_X x * (θ i * h_score i x) := by
+          (∑ x : Fin n → Obs, P_X x * binKL (1 - Real.exp (-θ i * h_score i x)) (1 - Real.exp (-θ i))) ≤
+            θ i - ∑ x : Fin n → Obs, P_X x * (θ i * h_score i x) := by
         intro i
         calc
-          ∑ x : Word, P_X x * binKL (1 - Real.exp (-θ i * h_score i x)) (1 - Real.exp (-θ i))
-              ≤ ∑ x : Word, P_X x * ((1 - h_score i x) * θ i) :=
+          ∑ x : Fin n → Obs, P_X x * binKL (1 - Real.exp (-θ i * h_score i x)) (1 - Real.exp (-θ i))
+              ≤ ∑ x : Fin n → Obs, P_X x * ((1 - h_score i x) * θ i) :=
                 Finset.sum_le_sum (fun x _ => mul_le_mul_of_nonneg_left
                   (bk7a_flag_binKL_le (hθ0 i) (hh_range i x).1 (hh_range i x).2) (hP0 x))
-          _ = θ i - ∑ x : Word, P_X x * (θ i * h_score i x) := by
-                have hexp : ∀ x : Word, P_X x * ((1 - h_score i x) * θ i) =
+          _ = θ i - ∑ x : Fin n → Obs, P_X x * (θ i * h_score i x) := by
+                have hexp : ∀ x : Fin n → Obs, P_X x * ((1 - h_score i x) * θ i) =
                     P_X x * θ i - P_X x * (θ i * h_score i x) := fun x => by ring
                 rw [Finset.sum_congr rfl (fun x _ => hexp x), Finset.sum_sub_distrib,
                   ← Finset.sum_mul, hP1, one_mul]
       calc
-        ∑ i : Fin M, ∑ x : Word, P_X x *
+        ∑ i : Fin M, ∑ x : Fin n → Obs, P_X x *
             binKL (1 - Real.exp (-θ i * h_score i x)) (1 - Real.exp (-θ i))
-            ≤ ∑ i : Fin M, (θ i - ∑ x : Word, P_X x * (θ i * h_score i x)) :=
+            ≤ ∑ i : Fin M, (θ i - ∑ x : Fin n → Obs, P_X x * (θ i * h_score i x)) :=
               Finset.sum_le_sum (fun i _ => h_each i)
         _ = Θ - H_θ := by rw [Finset.sum_sub_distrib]
     dsimp [D_aug]
     linarith
-  have hD_aug_nn : 0 ≤ D_aug := by
-    dsimp [D_aug]
-    refine add_nonneg hK0 (Finset.sum_nonneg (fun i _ => Finset.sum_nonneg (fun x _ => ?_)))
-    refine mul_nonneg (hP0 x) ?_
-    have hθh0 : 0 ≤ 1 - Real.exp (-θ i * h_score i x) := by
-      have : Real.exp (-θ i * h_score i x) ≤ 1 := Real.exp_le_one_iff.mpr (by nlinarith [hθ0 i, (hh_range i x).1])
-      linarith
-    have hθh1 : 1 - Real.exp (-θ i * h_score i x) ≤ 1 := by linarith [Real.exp_pos (-θ i * h_score i x)]
-    rcases eq_or_lt_of_le (hθ0 i) with h0 | hpos
-    · rw [← h0]; simp [binKL]
-    · have hq0 : 0 < 1 - Real.exp (-θ i) := by linarith [Real.exp_lt_one_iff.mpr (by linarith : -θ i < 0)]
-      have hq1 : 1 - Real.exp (-θ i) < 1 := by linarith [Real.exp_pos (-θ i)]
-      exact binKL_ge_two_sq_of_mem_Icc hθh0 hθh1 hq0 hq1 |>.trans' (by positivity)
-  have hbk7 := hBK7_aug D_aug nu rfl rfl
-  have hbound_K : 2 * L ^ 2 * nu * D_aug ≤ 2 * L ^ 2 * nu * (K + Θ - H_θ) :=
-    mul_le_mul_of_nonneg_left hD_le (by positivity)
-  exact ⟨le_trans hbk7 hbound_K, le_min hnu_le_n hnu_le_kH⟩
+  have hbound_sq : (∑ a : Fin M → Bool, q_A a * EZ_of a) ^ 2 ≤
+      2 * L ^ 2 * (∑ a : Fin M → Bool, q_A a * nu_of a) * (∑ a : Fin M → Bool, q_A a * D_of a) := by
+    have habs_le : |∑ a : Fin M → Bool, q_A a * EZ_of a| ≤
+        L * ∑ a : Fin M → Bool, Real.sqrt (q_A a * nu_of a) * Real.sqrt (2 * (q_A a * D_of a)) := by
+      have h1 : |∑ a : Fin M → Bool, q_A a * EZ_of a| ≤ ∑ a : Fin M → Bool, q_A a * |EZ_of a| := by
+        calc
+          |∑ a : Fin M → Bool, q_A a * EZ_of a| ≤ ∑ a : Fin M → Bool, |q_A a * EZ_of a| :=
+            Finset.abs_sum_le_sum_abs _ _
+          _ = ∑ a : Fin M → Bool, q_A a * |EZ_of a| :=
+            Finset.sum_congr rfl (fun a _ => by rw [abs_mul, abs_of_nonneg (hqA_nn a)])
+      have h2 : ∑ a : Fin M → Bool, q_A a * |EZ_of a| ≤
+          ∑ a : Fin M → Bool, L * (Real.sqrt (q_A a * nu_of a) * Real.sqrt (2 * (q_A a * D_of a))) := by
+        refine Finset.sum_le_sum (fun a _ => ?_)
+        have hsqrt_eq : Real.sqrt (q_A a * nu_of a) * Real.sqrt (2 * (q_A a * D_of a)) =
+            q_A a * Real.sqrt (2 * nu_of a * D_of a) := by
+          calc
+            Real.sqrt (q_A a * nu_of a) * Real.sqrt (2 * (q_A a * D_of a))
+                = Real.sqrt ((q_A a * nu_of a) * (2 * (q_A a * D_of a))) :=
+                  (Real.sqrt_mul (mul_nonneg (hqA_nn a) (hbk7_each a).1) _).symm
+            _ = Real.sqrt (q_A a ^ 2 * (2 * nu_of a * D_of a)) := by congr 1; ring
+            _ = Real.sqrt (q_A a ^ 2) * Real.sqrt (2 * nu_of a * D_of a) :=
+                  Real.sqrt_mul (sq_nonneg _) _
+            _ = q_A a * Real.sqrt (2 * nu_of a * D_of a) := by rw [Real.sqrt_sq (hqA_nn a)]
+        rw [hsqrt_eq]
+        calc
+          q_A a * |EZ_of a| ≤ q_A a * (L * Real.sqrt (2 * nu_of a * D_of a)) :=
+            mul_le_mul_of_nonneg_left (hbk7_each a).2 (hqA_nn a)
+          _ = L * (q_A a * Real.sqrt (2 * nu_of a * D_of a)) := by ring
+      rw [← Finset.mul_sum] at h2
+      exact h1.trans h2
+    have hcs := Finset.sum_mul_sq_le_sq_mul_sq Finset.univ
+      (fun a : Fin M → Bool => Real.sqrt (q_A a * nu_of a))
+      (fun a : Fin M → Bool => Real.sqrt (2 * (q_A a * D_of a)))
+    have hsq1 : ∑ a : Fin M → Bool, (Real.sqrt (q_A a * nu_of a)) ^ 2 =
+        ∑ a : Fin M → Bool, q_A a * nu_of a :=
+      Finset.sum_congr rfl (fun a _ => Real.sq_sqrt (mul_nonneg (hqA_nn a) (hbk7_each a).1))
+    have hsq2 : ∑ a : Fin M → Bool, (Real.sqrt (2 * (q_A a * D_of a))) ^ 2 =
+        2 * ∑ a : Fin M → Bool, q_A a * D_of a := by
+      rw [Finset.mul_sum]
+      exact Finset.sum_congr rfl (fun a _ => Real.sq_sqrt (mul_nonneg zero_le_two (mul_nonneg (hqA_nn a) (hD_nn a))))
+    rw [hsq1, hsq2] at hcs
+    have hsq_pow : (∑ a : Fin M → Bool, q_A a * EZ_of a) ^ 2 ≤
+        (L * ∑ a : Fin M → Bool, Real.sqrt (q_A a * nu_of a) * Real.sqrt (2 * (q_A a * D_of a))) ^ 2 := by
+      rw [← sq_abs (∑ a : Fin M → Bool, q_A a * EZ_of a)]
+      exact pow_le_pow_left₀ (abs_nonneg _) habs_le 2
+    calc
+      (∑ a : Fin M → Bool, q_A a * EZ_of a) ^ 2
+          ≤ L ^ 2 * (∑ a : Fin M → Bool, Real.sqrt (q_A a * nu_of a) * Real.sqrt (2 * (q_A a * D_of a))) ^ 2 := by
+            simpa [mul_pow] using hsq_pow
+      _ ≤ L ^ 2 * ((∑ a : Fin M → Bool, q_A a * nu_of a) * (2 * ∑ a : Fin M → Bool, q_A a * D_of a)) :=
+            mul_le_mul_of_nonneg_left hcs (sq_nonneg L)
+      _ = 2 * L ^ 2 * (∑ a : Fin M → Bool, q_A a * nu_of a) * (∑ a : Fin M → Bool, q_A a * D_of a) := by ring
+  rw [havg_EZ, havg_nu] at hbound_sq
+  have hD_le_total : (∑ a : Fin M → Bool, q_A a * D_of a) ≤ K + Θ - H_θ := le_trans havg_D hD_le
+  have hbound_K : 2 * L ^ 2 * nu * (∑ a : Fin M → Bool, q_A a * D_of a) ≤
+      2 * L ^ 2 * nu * (K + Θ - H_θ) :=
+    mul_le_mul_of_nonneg_left hD_le_total (by positivity)
+  exact ⟨le_trans hbound_sq hbound_K, le_min hnu_le_n hnu_le_kH⟩
 
 open Classical in
 /-- `BK7b`: Exact four-KL two-bank cross-entropy order identity:

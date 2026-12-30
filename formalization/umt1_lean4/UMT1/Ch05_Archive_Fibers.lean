@@ -485,6 +485,342 @@ theorem binEnt_root_box {d0 b : ℝ} (hd0_pos : 0 < d0) (hb_pos : 0 < b)
     linarith [hb_sep.2]
   exact ⟨⟨hd_lo, hd_hi⟩, ⟨hb_lo, hb_hi⟩⟩
 
+private lemma ln3_lt_ch05 : Real.log 3 < (11 / 10 : ℝ) := by
+  have h := log_one_plus_div_sub_bounds (r := (1 / 2 : ℝ)) (by norm_num) (by norm_num) 4
+  have h3 : (1 + (1 / 2 : ℝ)) / (1 - 1 / 2) = 3 := by norm_num
+  rw [h3, ← oddSeries_eq_sum] at h
+  have hhi : oddSeries (1 / 2 : ℝ) 4 +
+      2 * (1 / 2 : ℝ) ^ (2 * 4 + 1) / ((2 * (4 : ℝ) + 1) * (1 - (1 / 2 : ℝ) ^ 2)) <
+      (11 / 10 : ℝ) := by
+    simp only [oddSeries]
+    norm_num
+  exact lt_of_le_of_lt h.2 hhi
+
+private lemma ln5_div_4_bounds_ch05 :
+    (2231435507 / 10000000000 : ℝ) ≤ Real.log (5 / 4) ∧
+    Real.log (5 / 4) ≤ (2231435514 / 10000000000 : ℝ) := by
+  have h := log_one_plus_div_sub_bounds (r := (1 / 9 : ℝ)) (by norm_num) (by norm_num) 4
+  have hrat : (1 + (1 / 9 : ℝ)) / (1 - 1 / 9) = 5 / 4 := by norm_num
+  rw [hrat, ← oddSeries_eq_sum] at h
+  have hlo : (2231435507 / 10000000000 : ℝ) ≤ oddSeries (1 / 9 : ℝ) 4 := by
+    simp only [oddSeries]
+    norm_num
+  have hhi : oddSeries (1 / 9 : ℝ) 4 +
+      2 * (1 / 9 : ℝ) ^ (2 * 4 + 1) / ((2 * (4 : ℝ) + 1) * (1 - (1 / 9 : ℝ) ^ 2)) ≤
+      (2231435514 / 10000000000 : ℝ) := by
+    simp only [oddSeries]
+    norm_num
+  exact ⟨le_trans hlo h.1, le_trans h.2 hhi⟩
+
+private lemma ln10_bounds_ch05 :
+    (2302585092 / 1000000000 : ℝ) ≤ Real.log 10 ∧
+    Real.log 10 ≤ (2302585093 / 1000000000 : ℝ) := by
+  obtain ⟨hl2, hu2⟩ := ln2_bounds_ch05
+  obtain ⟨hl54, hu54⟩ := ln5_div_4_bounds_ch05
+  have h10 : Real.log 10 = 3 * Real.log 2 + Real.log (5 / 4) := by
+    have hmul : (10 : ℝ) = 2 ^ 3 * (5 / 4) := by norm_num
+    rw [hmul, Real.log_mul (by norm_num) (by norm_num), Real.log_pow]
+    push_cast
+    ring
+  rw [h10]
+  exact ⟨by linarith, by linarith⟩
+
+private lemma archive_AB_bounds_ch05 {d0 b : ℝ}
+    (hd0_pos : 0 < d0) (hb_pos : 0 < b) (hsum_le : b + d0 ≤ 1 / 2)
+    (hd0_eq : binEnt d0 = Real.log 2 / 2)
+    (hb_eq : binEnt b + binEnt (b + d0) = Real.log 2) :
+    let a := b + d0
+    let A := binEntDeriv a
+    let B := binEntDeriv b
+    let Λ := A + B
+    ((15686 / 10000 : ℝ) ≤ A ∧ A ≤ (16095 / 10000 : ℝ)) ∧
+    ((27080 / 10000 : ℝ) ≤ B ∧ B ≤ (27726 / 10000 : ℝ)) ∧
+    Λ * (7 / 2 * Real.log 2 + 2 + 3 / 2 * A) / (2 * A) < 32 ∧
+    Λ * ((7 / 2 * Real.log 2 + 2 + 3 / 2 * A) / 2 +
+      (3 * Real.log 2 + 3 + 3 / 2 * B + 32 * (21 / 100))) / B < 32 := by
+  intro a A B Λ
+  have hroot := binEnt_root_box hd0_pos hb_pos hsum_le hd0_eq hb_eq
+  have ha_lo : (17240 / 100000 : ℝ) ≤ a := by dsimp [a]; linarith [hroot.1.1, hroot.2.1]
+  have ha_hi : a ≤ (17241 / 100000 : ℝ) := by dsimp [a]; linarith [hroot.1.2, hroot.2.2]
+  have hb_lo : (6237 / 100000 : ℝ) ≤ b := hroot.2.1
+  have hb_hi : b ≤ (6239 / 100000 : ℝ) := hroot.2.2
+  have ha_pos : 0 < a := by linarith
+  have h65 := log_one_plus_div_sub_bounds (r := (1 / 11 : ℝ)) (by norm_num) (by norm_num) 2
+  have h65_eq : (1 + (1 / 11 : ℝ)) / (1 - 1 / 11) = 6 / 5 := by norm_num
+  rw [h65_eq, ← oddSeries_eq_sum] at h65
+  have h65_lo : (1823215 / 10000000 : ℝ) ≤ Real.log (6 / 5) := by
+    have hnum : (1823215 / 10000000 : ℝ) ≤ oddSeries (1 / 11 : ℝ) 2 := by
+      simp only [oddSeries]
+      norm_num
+    exact le_trans hnum h65.1
+  have h1615 := log_one_plus_div_sub_bounds (r := (1 / 31 : ℝ)) (by norm_num) (by norm_num) 2
+  have h1615_eq : (1 + (1 / 31 : ℝ)) / (1 - 1 / 31) = 16 / 15 := by norm_num
+  rw [h1615_eq, ← oddSeries_eq_sum] at h1615
+  have h1615_hi : Real.log (16 / 15) ≤ (645386 / 10000000 : ℝ) := by
+    have hnum : oddSeries (1 / 31 : ℝ) 2 +
+        2 * (1 / 31 : ℝ) ^ (2 * 2 + 1) / ((2 * (2 : ℝ) + 1) * (1 - (1 / 31 : ℝ) ^ 2)) ≤
+        (645386 / 10000000 : ℝ) := by
+      simp only [oddSeries]
+      norm_num
+    exact le_trans h1615.2 hnum
+  obtain ⟨hl2, hu2⟩ := ln2_bounds_ch05
+  obtain ⟨_, hu54⟩ := ln5_div_4_bounds_ch05
+  have hA_lo : (15686 / 10000 : ℝ) ≤ A := by
+    have hdiv : (24 / 5 : ℝ) ≤ (1 - a) / a := by
+      rw [le_div_iff₀ ha_pos]
+      linarith
+    have hlog_ge : Real.log (24 / 5 : ℝ) ≤ A := by
+      unfold A binEntDeriv
+      exact Real.log_le_log (by norm_num) hdiv
+    have h24 : Real.log (24 / 5 : ℝ) = 2 * Real.log 2 + Real.log (6 / 5) := by
+      have hm : (24 / 5 : ℝ) = 2 ^ 2 * (6 / 5) := by norm_num
+      rw [hm, Real.log_mul (by norm_num) (by norm_num), Real.log_pow]
+      push_cast
+      ring
+    linarith
+  have hA_hi : A ≤ (16095 / 10000 : ℝ) := by
+    have hdiv : (1 - a) / a ≤ 5 := by
+      rw [div_le_iff₀ ha_pos]
+      linarith
+    have hlog_le : A ≤ Real.log 5 := by
+      unfold A binEntDeriv
+      exact Real.log_le_log (div_pos (by linarith) ha_pos) hdiv
+    have h5 : Real.log 5 = 2 * Real.log 2 + Real.log (5 / 4) := by
+      have hm : (5 : ℝ) = 2 ^ 2 * (5 / 4) := by norm_num
+      rw [hm, Real.log_mul (by norm_num) (by norm_num), Real.log_pow]
+      push_cast
+      ring
+    linarith
+  have hB_lo : (27080 / 10000 : ℝ) ≤ B := by
+    have hdiv : (15 : ℝ) ≤ (1 - b) / b := by
+      rw [le_div_iff₀ hb_pos]
+      linarith
+    have hlog_ge : Real.log 15 ≤ B := by
+      unfold B binEntDeriv
+      exact Real.log_le_log (by norm_num) hdiv
+    have h15 : Real.log 15 = 4 * Real.log 2 - Real.log (16 / 15) := by
+      have hm : (15 : ℝ) = 2 ^ 4 / (16 / 15) := by norm_num
+      rw [hm, Real.log_div (by norm_num) (by norm_num), Real.log_pow]
+      push_cast
+      ring
+    linarith
+  have hB_hi : B ≤ (27726 / 10000 : ℝ) := by
+    have hdiv : (1 - b) / b ≤ 16 := by
+      rw [div_le_iff₀ hb_pos]
+      linarith
+    have hlog_le : B ≤ Real.log 16 := by
+      unfold B binEntDeriv
+      exact Real.log_le_log (div_pos (by linarith) hb_pos) hdiv
+    have h16 : Real.log 16 = 4 * Real.log 2 := by
+      have hm : (16 : ℝ) = 2 ^ 4 := by norm_num
+      rw [hm, Real.log_pow]
+      push_cast
+      ring
+    linarith
+  have hLam_hi : Λ ≤ (43821 / 10000 : ℝ) := by dsimp [Λ]; linarith
+  have hP0_hi : 7 / 2 * Real.log 2 + 2 + 3 / 2 * A ≤ (68403 / 10000 : ℝ) := by linarith
+  have hP1_hi : 3 * Real.log 2 + 3 + 3 / 2 * B + 32 * (21 / 100) ≤ (159584 / 10000 : ℝ) := by linarith
+  have hq1 : Λ * (7 / 2 * Real.log 2 + 2 + 3 / 2 * A) / (2 * A) < 32 := by
+    rw [div_lt_iff₀ (by linarith)]
+    have hnum : Λ * (7 / 2 * Real.log 2 + 2 + 3 / 2 * A) ≤
+        (43821 / 10000 : ℝ) * (68403 / 10000) := by
+      have hLam0 : 0 ≤ Λ := by dsimp [Λ]; linarith
+      nlinarith
+    nlinarith
+  have hq2 : Λ * ((7 / 2 * Real.log 2 + 2 + 3 / 2 * A) / 2 +
+      (3 * Real.log 2 + 3 + 3 / 2 * B + 32 * (21 / 100))) / B < 32 := by
+    rw [div_lt_iff₀ (by linarith)]
+    have hLam0 : 0 ≤ Λ := by dsimp [Λ]; linarith
+    have hsum_hi : (7 / 2 * Real.log 2 + 2 + 3 / 2 * A) / 2 +
+        (3 * Real.log 2 + 3 + 3 / 2 * B + 32 * (21 / 100)) ≤ (193786 / 10000 : ℝ) := by linarith
+    have hnum : Λ * ((7 / 2 * Real.log 2 + 2 + 3 / 2 * A) / 2 +
+        (3 * Real.log 2 + 3 + 3 / 2 * B + 32 * (21 / 100))) ≤
+        (43821 / 10000 : ℝ) * (193786 / 10000) := by
+      nlinarith
+    nlinarith
+  exact ⟨⟨hA_lo, hA_hi⟩, ⟨hB_lo, hB_hi⟩, hq1, hq2⟩
+
+private lemma neg_mul_log_le_inv_exp {t : ℝ} (ht : 0 < t) :
+    -t * Real.log t ≤ 1 / Real.exp 1 := by
+  have hpos : 0 < 1 / (Real.exp 1 * t) := div_pos one_pos (mul_pos (Real.exp_pos 1) ht)
+  have hlog := Real.log_le_sub_one_of_pos hpos
+  rw [one_div, Real.log_inv, Real.log_mul (Real.exp_pos 1).ne' ht.ne', Real.log_exp] at hlog
+  have hneg : -Real.log t ≤ 1 / (Real.exp 1 * t) := by linarith
+  have hmul := mul_le_mul_of_nonneg_left hneg ht.le
+  have heq : t * (1 / (Real.exp 1 * t)) = 1 / Real.exp 1 := by
+    field_simp [(Real.exp_pos 1).ne', ht.ne']
+  linarith
+
+private lemma neg_log_ratio_exp_le_inv_exp {α : Type*} [Fintype α] (p q : FinDist α) :
+    (∑ x : α, if 0 < p.prob x ∧ p.prob x < q.prob x then
+      p.prob x * (-Real.log (p.prob x / q.prob x)) else 0) ≤ 1 / Real.exp 1 := by
+  have hterm : ∀ x : α, (if 0 < p.prob x ∧ p.prob x < q.prob x then
+      p.prob x * (-Real.log (p.prob x / q.prob x)) else 0) ≤ q.prob x * (1 / Real.exp 1) := by
+    intro x
+    split_ifs with hx
+    · have hq0 : 0 < q.prob x := lt_trans hx.1 hx.2
+      have ht0 : 0 < p.prob x / q.prob x := div_pos hx.1 hq0
+      have hnt := neg_mul_log_le_inv_exp ht0
+      have hmul := mul_le_mul_of_nonneg_left hnt hq0.le
+      have heq : q.prob x * (-(p.prob x / q.prob x) * Real.log (p.prob x / q.prob x)) =
+          p.prob x * (-Real.log (p.prob x / q.prob x)) := by
+        field_simp [hq0.ne']
+      linarith
+    · exact mul_nonneg (q.nonneg x) (div_nonneg zero_le_one (Real.exp_pos 1).le)
+  calc (∑ x : α, if 0 < p.prob x ∧ p.prob x < q.prob x then
+        p.prob x * (-Real.log (p.prob x / q.prob x)) else 0)
+      ≤ ∑ x : α, q.prob x * (1 / Real.exp 1) := Finset.sum_le_sum (fun x _ => hterm x)
+    _ = (∑ x : α, q.prob x) * (1 / Real.exp 1) := (Finset.sum_mul _ _ _).symm
+    _ = 1 / Real.exp 1 := by rw [q.sum_one, one_mul]
+
+private lemma factorial_lower_exp_ch05 (m : ℕ) :
+    (m : ℝ) ^ m ≤ Real.exp (m : ℝ) * (m.factorial : ℝ) := by
+  induction m with
+  | zero => norm_num
+  | succ k ih =>
+    cases k with
+    | zero =>
+      norm_num
+      linarith [Real.exp_one_gt_two]
+    | succ k' =>
+      set m : ℕ := k' + 1
+      have hm_pos : (0 : ℝ) < (m : ℝ) := by positivity
+      have hexp1 : (1 + 1 / (m : ℝ)) ^ m ≤ Real.exp 1 := by
+        have h1 : 1 + 1 / (m : ℝ) ≤ Real.exp (1 / (m : ℝ)) := by
+          linarith [Real.add_one_le_exp (1 / (m : ℝ))]
+        have hpow := pow_le_pow_left₀ (by positivity) h1 m
+        rw [← Real.exp_nat_mul] at hpow
+        have heq : (m : ℝ) * (1 / (m : ℝ)) = 1 := by field_simp [hm_pos.ne']
+        rw [heq] at hpow
+        exact hpow
+      have hdecomp : ((m + 1 : ℕ) : ℝ) ^ (m + 1) =
+          (1 + 1 / (m : ℝ)) ^ m * (m : ℝ) ^ m * ((m : ℝ) + 1) := by
+        have hbase : ((m + 1 : ℕ) : ℝ) = (1 + 1 / (m : ℝ)) * (m : ℝ) := by
+          push_cast
+          field_simp [hm_pos.ne']
+        rw [pow_succ, hbase, mul_pow]
+        push_cast
+        ring
+      rw [hdecomp]
+      have hstep : (1 + 1 / (m : ℝ)) ^ m * (m : ℝ) ^ m * ((m : ℝ) + 1) ≤
+          Real.exp 1 * (Real.exp (m : ℝ) * (m.factorial : ℝ)) * ((m : ℝ) + 1) := by
+        have hmul1 : (1 + 1 / (m : ℝ)) ^ m * (m : ℝ) ^ m ≤
+            Real.exp 1 * (Real.exp (m : ℝ) * (m.factorial : ℝ)) :=
+          mul_le_mul hexp1 ih (by positivity) (Real.exp_pos 1).le
+        exact mul_le_mul_of_nonneg_right hmul1 (by positivity)
+      have hrhs : Real.exp 1 * (Real.exp (m : ℝ) * (m.factorial : ℝ)) * ((m : ℝ) + 1) =
+          Real.exp ((m + 1 : ℕ) : ℝ) * ((m + 1).factorial : ℝ) := by
+        rw [Nat.cast_succ, Real.exp_add, Nat.factorial_succ, Nat.cast_mul, Nat.cast_succ]
+        ring
+      linarith
+
+private lemma binKL_ge_log4_sub_three_quarters {x y : ℝ}
+    (hx0 : 0 < x) (hx1 : x ≤ 1) (hy0 : 0 < y) (hy_le : y ≤ x / 4) :
+    x * (Real.log 4 - 3 / 4) ≤ binKL x y ∧ (63 / 100 : ℝ) < Real.log 4 - 3 / 4 := by
+  have hy1 : y < 1 := by linarith
+  have h1my : 0 < 1 - y := sub_pos.mpr hy1
+  have hcomp : y - x ≤ (1 - x) * Real.log ((1 - x) / (1 - y)) := by
+    rcases eq_or_lt_of_le hx1 with rfl | hx_lt
+    · norm_num; linarith
+    · have h1mx : 0 < 1 - x := sub_pos.mpr hx_lt
+      have hlog := Real.log_le_sub_one_of_pos (div_pos h1my h1mx)
+      have hinv : Real.log ((1 - x) / (1 - y)) = -Real.log ((1 - y) / (1 - x)) := by
+        rw [← inv_div (1 - y) (1 - x), Real.log_inv]
+      rw [hinv]
+      have hneg : 1 - (1 - y) / (1 - x) ≤ -Real.log ((1 - y) / (1 - x)) := by linarith
+      have hmul := mul_le_mul_of_nonneg_left hneg h1mx.le
+      have heq : (1 - x) * (1 - (1 - y) / (1 - x)) = y - x := by
+        field_simp [h1mx.ne']
+        ring
+      linarith
+  set t : ℝ := y / x
+  have ht0 : 0 < t := div_pos hy0 hx0
+  have ht_le : t ≤ 1 / 4 := (div_le_iff₀ hx0).mpr (by linarith)
+  have h4t : Real.log (4 * t) ≤ 4 * t - 1 := Real.log_le_sub_one_of_pos (by positivity)
+  have hlog_xy : Real.log 4 - 3 * t ≤ Real.log (x / y) + t - 1 := by
+    have hsplit : Real.log (x / y) = Real.log 4 - Real.log (4 * t) := by
+      have hdiv : x / y = 4 / (4 * t) := by
+        dsimp [t]
+        field_simp [hx0.ne', hy0.ne']
+      rw [hdiv, Real.log_div (by norm_num) (by positivity)]
+    linarith
+  have hmain : x * (Real.log 4 - 3 / 4) ≤ x * Real.log (x / y) + y - x := by
+    have h1 : Real.log 4 - 3 / 4 ≤ Real.log (x / y) + t - 1 := by linarith
+    have hmul := mul_le_mul_of_nonneg_left h1 hx0.le
+    have heq : x * (Real.log (x / y) + t - 1) = x * Real.log (x / y) + y - x := by
+      dsimp [t]
+      field_simp [hx0.ne']
+    linarith
+  have hkl : x * (Real.log 4 - 3 / 4) ≤ binKL x y := by
+    unfold binKL
+    linarith
+  obtain ⟨hl2, _⟩ := ln2_bounds_ch05
+  have h4 : Real.log 4 = 2 * Real.log 2 := by
+    have hm : (4 : ℝ) = 2 ^ 2 := by norm_num
+    rw [hm, Real.log_pow]
+    push_cast
+    ring
+  exact ⟨hkl, by linarith⟩
+
+private lemma binKL_ge_hellinger_sq {p q : ℝ}
+    (hp0 : 0 < p) (hp1 : p < 1) (hq0 : 0 < q) (hq1 : q < 1) :
+    (Real.sqrt p - Real.sqrt q) ^ 2 + (Real.sqrt (1 - p) - Real.sqrt (1 - q)) ^ 2 ≤
+      binKL p q := by
+  have hterm : ∀ u v : ℝ, 0 < u → 0 < v →
+      2 * (u - Real.sqrt (u * v)) ≤ u * Real.log (u / v) := by
+    intro u v hu hv
+    have hr0 : 0 < Real.sqrt (v / u) := Real.sqrt_pos.mpr (div_pos hv hu)
+    have hlog := Real.log_le_sub_one_of_pos hr0
+    have hsq_log : Real.log (Real.sqrt (v / u)) = -(1 / 2 : ℝ) * Real.log (u / v) := by
+      rw [Real.log_sqrt (div_pos hv hu).le]
+      have hinv : Real.log (v / u) = -Real.log (u / v) := by
+        rw [← inv_div u v, Real.log_inv]
+      linarith
+    rw [hsq_log] at hlog
+    have hge : 2 * (1 - Real.sqrt (v / u)) ≤ Real.log (u / v) := by linarith
+    have hmul := mul_le_mul_of_nonneg_left hge hu.le
+    have hid : u * Real.sqrt (v / u) = Real.sqrt (u * v) := by
+      rw [Real.sqrt_div hv.le, Real.sqrt_mul hu.le]
+      have hs : Real.sqrt u * Real.sqrt u = u := Real.mul_self_sqrt hu.le
+      have hne : Real.sqrt u ≠ 0 := (Real.sqrt_pos.mpr hu).ne'
+      field_simp [hne]
+      rw [mul_right_comm, hs]
+    nlinarith [hid]
+  have h1 := hterm p q hp0 hq0
+  have h2 := hterm (1 - p) (1 - q) (sub_pos.mpr hp1) (sub_pos.mpr hq1)
+  have hsq1 : (Real.sqrt p - Real.sqrt q) ^ 2 = p + q - 2 * Real.sqrt (p * q) := by
+    rw [sub_sq, Real.sq_sqrt hp0.le, Real.sq_sqrt hq0.le, Real.sqrt_mul hp0.le]
+    ring
+  have hsq2 : (Real.sqrt (1 - p) - Real.sqrt (1 - q)) ^ 2 =
+      (1 - p) + (1 - q) - 2 * Real.sqrt ((1 - p) * (1 - q)) := by
+    rw [sub_sq, Real.sq_sqrt (sub_pos.mpr hp1).le, Real.sq_sqrt (sub_pos.mpr hq1).le,
+      Real.sqrt_mul (sub_pos.mpr hp1).le]
+    ring
+  unfold binKL
+  linarith
+
+private lemma sq_sum_le_card_mul_sum_sq_ch05 {ι : Type*} (s : Finset ι) (f : ι → ℝ) :
+    (∑ i ∈ s, f i) ^ 2 ≤ (s.card : ℝ) * ∑ i ∈ s, f i ^ 2 := by
+  have hnn : 0 ≤ ∑ i ∈ s, ∑ j ∈ s, (f i - f j) ^ 2 :=
+    Finset.sum_nonneg (fun i _ => Finset.sum_nonneg (fun j _ => sq_nonneg _))
+  have hexp : ∑ i ∈ s, ∑ j ∈ s, (f i - f j) ^ 2 =
+      2 * (s.card : ℝ) * (∑ i ∈ s, f i ^ 2) - 2 * (∑ i ∈ s, f i) ^ 2 := by
+    have h1 : ∀ i : ι, ∑ j ∈ s, (f i - f j) ^ 2 =
+        (s.card : ℝ) * f i ^ 2 - 2 * f i * (∑ j ∈ s, f j) + ∑ j ∈ s, f j ^ 2 := by
+      intro i
+      have hsub : ∀ j : ι, (f i - f j) ^ 2 = f i ^ 2 - 2 * f i * f j + f j ^ 2 := fun j => by ring
+      rw [Finset.sum_congr rfl (fun j _ => hsub j), Finset.sum_add_distrib, Finset.sum_sub_distrib,
+        Finset.sum_const, nsmul_eq_mul, ← Finset.mul_sum]
+    have h2 : ∑ i ∈ s, 2 * f i * (∑ j ∈ s, f j) = 2 * (∑ i ∈ s, f i) ^ 2 := by
+      rw [← Finset.sum_mul, ← Finset.mul_sum, sq]
+      ring
+    have h3 : ∑ _i ∈ s, ∑ j ∈ s, f j ^ 2 = (s.card : ℝ) * ∑ j ∈ s, f j ^ 2 := by
+      rw [Finset.sum_const, nsmul_eq_mul]
+    rw [Finset.sum_congr rfl (fun i _ => h1 i), Finset.sum_add_distrib, Finset.sum_sub_distrib,
+      ← Finset.mul_sum, h2, h3]
+    ring
+  linarith
+
 end AnalyticRootBox
 
 /-! ## Section 2: Archive Endpoint Parameters, Noncritical Profile & Ordered Budgets
@@ -534,19 +870,128 @@ theorem ar1_small_slack_threshold (spec : TwoBankSpec) (n : ℕ) (hn : 2 ≤ n)
   rw [← hslack, ge_iff_le, div_le_iff₀ hden]
   linarith
 
-/-- **AR1f**: Noncritical `Θ(ε⁻¹ log(1/ε))` length profile away from critical threshold. -/
-theorem ar1f_noncritical_theta_profile {ε c₁ c₂ : ℝ} (hε0 : 0 < ε) (hε1 : ε < 1 / 2)
-    (_hc1 : 0 < c₁) (_hc2 : c₁ ≤ c₂)
-    {n : ℝ} (hn_lower : c₁ * (Real.log (1 / ε) / ε) ≤ n)
-    (hn_upper : n ≤ c₂ * (Real.log (1 / ε) / ε)) :
+/-- **AR1f**: Noncritical `Θ(ε⁻¹ log(1/ε))` length profile away from critical threshold,
+derived genuinely from the moving-reference information-budget inequality `c * p^2 * log(e * k) ≤ k * ε`
+(both the converse inversion lower profile and the constructive upper profile). -/
+theorem ar1f_noncritical_theta_profile {ε c_gamma p : ℝ} (hε0 : 0 < ε) (hε1 : ε < 1 / 2)
+    (hc : 0 < c_gamma) (hp : 0 < p) :
     0 < Real.log (1 / ε) ∧
-    c₁ * (Real.log (1 / ε) / ε) ≤ n ∧
-    n ≤ c₂ * (Real.log (1 / ε) / ε) := by
-  have hinv : 1 < 1 / ε := by
-    rw [one_lt_div hε0]
-    linarith
+    (∀ k : ℝ, 1 ≤ k → c_gamma * p ^ 2 * Real.log (Real.exp 1 * k) ≤ k * ε →
+      c_gamma * p ^ 2 / ε ≤ k ∧
+      c_gamma * p ^ 2 * Real.log (Real.exp 1 * k) / ε ≤ k ∧
+      (1 ≤ Real.exp 1 * (c_gamma * p ^ 2 / 2) * Real.log (1 / ε) →
+        (c_gamma * p ^ 2 / 2) * (Real.log (1 / ε) / ε) < k)) ∧
+    (c_gamma * p ^ 2 ≤ 1 → ε ≤ 1 / 128 →
+      let k_up := 2 * (c_gamma * p ^ 2) * (Real.log (1 / ε) / ε)
+      0 < k_up ∧ c_gamma * p ^ 2 * Real.log (Real.exp 1 * k_up) ≤ k_up * ε) := by
+  have hinv : 1 < 1 / ε := (one_lt_div hε0).mpr (by linarith)
   have hlog : 0 < Real.log (1 / ε) := Real.log_pos hinv
-  exact ⟨hlog, hn_lower, hn_upper⟩
+  have hA : 0 < c_gamma * p ^ 2 := mul_pos hc (sq_pos_of_pos hp)
+  refine ⟨hlog, ?_, ?_⟩
+  · intro k hk1 hbud
+    have hk_pos : 0 < k := by linarith
+    have hek : 1 ≤ Real.log (Real.exp 1 * k) := by
+      rw [Real.log_mul (Real.exp_pos 1).ne' hk_pos.ne', Real.log_exp]
+      linarith [Real.log_nonneg hk1]
+    have hlin : c_gamma * p ^ 2 / ε ≤ k := by
+      rw [div_le_iff₀ hε0]
+      calc c_gamma * p ^ 2 ≤ c_gamma * p ^ 2 * Real.log (Real.exp 1 * k) :=
+          le_mul_of_one_le_right hA.le hek
+        _ ≤ k * ε := hbud
+    have hlog_div : c_gamma * p ^ 2 * Real.log (Real.exp 1 * k) / ε ≤ k :=
+      (div_le_iff₀ hε0).mpr hbud
+    refine ⟨hlin, hlog_div, ?_⟩
+    intro hsmall
+    set A : ℝ := c_gamma * p ^ 2
+    set k_lo : ℝ := (A / 2) * (Real.log (1 / ε) / ε)
+    rcases lt_or_ge k_lo 1 with hklo_lt | hklo_ge
+    · linarith
+    · by_contra hnot
+      have hk_le : k ≤ k_lo := le_of_not_gt hnot
+      have hdenom_k : 0 < 1 + Real.log k := by linarith [Real.log_nonneg hk1]
+      have hdenom_klo : 0 < 1 + Real.log k_lo := by linarith [Real.log_nonneg hklo_ge]
+      have hmono : k / (1 + Real.log k) ≤ k_lo / (1 + Real.log k_lo) := by
+        rw [div_le_div_iff₀ hdenom_k hdenom_klo]
+        have hlog_ratio := Real.log_le_sub_one_of_pos (div_pos hklo_ge hk_pos)
+        have hmul_log := mul_le_mul_of_nonneg_left hlog_ratio hk_pos.le
+        rw [Real.log_div hklo_ge.ne' hk_pos.ne'] at hmul_log
+        have heq_sub : k * (k_lo / k - 1) = k_lo - k := by
+          rw [mul_sub, mul_div_cancel₀ _ hk_pos.ne', mul_one]
+        linarith
+      have heklo : 1 / ε ≤ Real.exp 1 * k_lo := by
+        dsimp [k_lo]
+        have heq : Real.exp 1 * ((A / 2) * (Real.log (1 / ε) / ε)) =
+            (Real.exp 1 * (A / 2) * Real.log (1 / ε)) * (1 / ε) := by ring
+        rw [heq]
+        exact le_mul_of_one_le_left (div_nonneg zero_le_one hε0.le) hsmall
+      have hlog_klo_ge : Real.log (1 / ε) ≤ 1 + Real.log k_lo := by
+        have hlt := Real.log_le_log (div_pos one_pos hε0) heklo
+        rw [Real.log_mul (Real.exp_pos 1).ne' (by linarith)] at hlt
+        rw [Real.log_exp] at hlt
+        exact hlt
+      have hk_eps_div : k * ε / (1 + Real.log k) ≤ k_lo * ε / (1 + Real.log k_lo) := by
+        have heq1 : k * ε / (1 + Real.log k) = ε * (k / (1 + Real.log k)) := by ring
+        have heq2 : k_lo * ε / (1 + Real.log k_lo) = ε * (k_lo / (1 + Real.log k_lo)) := by ring
+        rw [heq1, heq2]
+        exact mul_le_mul_of_nonneg_left hmono hε0.le
+      have hklo_eps : k_lo * ε = (A / 2) * Real.log (1 / ε) := by
+        dsimp [k_lo]
+        rw [mul_assoc, div_mul_cancel₀ _ hε0.ne']
+      have hklo_bound : k_lo * ε / (1 + Real.log k_lo) ≤ A / 2 := by
+        rw [hklo_eps, div_le_iff₀ hdenom_klo]
+        exact mul_le_mul_of_nonneg_left hlog_klo_ge (by positivity)
+      have hk_lt_A : k * ε / (1 + Real.log k) < A := by linarith
+      have hk_lt_mul : k * ε < A * (1 + Real.log k) := (div_lt_iff₀ hdenom_k).mp hk_lt_A
+      rw [Real.log_mul (Real.exp_pos 1).ne' hk_pos.ne', Real.log_exp] at hbud
+      linarith
+  · intro hA_le hε_small
+    set A : ℝ := c_gamma * p ^ 2
+    set k_up : ℝ := 2 * A * (Real.log (1 / ε) / ε)
+    have hk_pos : 0 < k_up := div_pos (mul_pos (by linarith) hlog) hε0
+    have hsqrt_u : (11 : ℝ) ≤ Real.sqrt (1 / ε) := by
+      have hu : (128 : ℝ) ≤ 1 / ε := (le_div_iff₀ hε0).mpr (by linarith)
+      rw [← Real.sqrt_sq (by norm_num : (0 : ℝ) ≤ 11)]
+      exact Real.sqrt_le_sqrt (by linarith)
+    have hlog_u_le : Real.log (1 / ε) ≤ 2 * Real.sqrt (1 / ε) := by
+      have hsu : 0 < Real.sqrt (1 / ε) := by linarith
+      have h1 := Real.log_le_sub_one_of_pos hsu
+      have h2 : Real.log (1 / ε) = 2 * Real.log (Real.sqrt (1 / ε)) := by
+        have hsq : Real.sqrt (1 / ε) ^ 2 = 1 / ε := Real.sq_sqrt (div_pos one_pos hε0).le
+        calc Real.log (1 / ε) = Real.log (Real.sqrt (1 / ε) ^ 2) := by rw [hsq]
+          _ = 2 * Real.log (Real.sqrt (1 / ε)) := by rw [Real.log_pow]; push_cast; ring
+      linarith
+    have hexp_lt : Real.exp 1 < 11 / 4 := by
+      linarith [Real.exp_one_lt_d9]
+    have hprod_le : 2 * Real.exp 1 * A * Real.log (1 / ε) ≤ 1 / ε := by
+      have h4e : 4 * Real.exp 1 ≤ Real.sqrt (1 / ε) := by linarith
+      have h1 : 2 * Real.exp 1 * Real.log (1 / ε) ≤ (4 * Real.exp 1) * Real.sqrt (1 / ε) := by
+        have he0 : 0 ≤ Real.exp 1 := (Real.exp_pos 1).le
+        nlinarith
+      have h2 : (4 * Real.exp 1) * Real.sqrt (1 / ε) ≤ Real.sqrt (1 / ε) * Real.sqrt (1 / ε) :=
+        mul_le_mul_of_nonneg_right h4e (by linarith)
+      have h3 : Real.sqrt (1 / ε) * Real.sqrt (1 / ε) = 1 / ε :=
+        Real.mul_self_sqrt (div_pos one_pos hε0).le
+      have h4 : 2 * Real.exp 1 * A * Real.log (1 / ε) ≤ 2 * Real.exp 1 * 1 * Real.log (1 / ε) := by
+        have hfac : 0 ≤ 2 * Real.exp 1 * Real.log (1 / ε) := by positivity
+        nlinarith
+      linarith
+    have hek_le : Real.exp 1 * k_up ≤ (1 / ε) ^ 2 := by
+      have heq : Real.exp 1 * k_up = (2 * Real.exp 1 * A * Real.log (1 / ε)) * (1 / ε) := by
+        dsimp [k_up]
+        ring
+      rw [heq, sq]
+      exact mul_le_mul_of_nonneg_right hprod_le (div_pos one_pos hε0).le
+    have hlog_kup : Real.log (Real.exp 1 * k_up) ≤ 2 * Real.log (1 / ε) := by
+      have hle := Real.log_le_log (mul_pos (Real.exp_pos 1) hk_pos) hek_le
+      rw [Real.log_pow] at hle
+      push_cast at hle
+      exact hle
+    have hkup_eps : k_up * ε = 2 * A * Real.log (1 / ε) := by
+      dsimp [k_up]
+      rw [mul_assoc, div_mul_cancel₀ _ hε0.ne']
+    refine ⟨hk_pos, ?_⟩
+    rw [hkup_eps]
+    nlinarith [mul_le_mul_of_nonneg_left hlog_kup hA.le]
 
 /-- **AR1K**: Moving-reference information-budget obstruction `c_γ * ln(e * k₀) / k₀`. -/
 theorem ar1k_moving_reference_info_obstruction {c_γ Δ_info : ℝ} (hc : 0 < c_γ)
@@ -733,16 +1178,133 @@ theorem ar5c_orthogonal_colors_linear_energy {k D : ℕ} (v : Fin k → Fin D �
   rw [hsingle]
   refine Finset.sum_congr rfl (fun d _ => by ring)
 
-/-- **AR5d**: Return to independent coordinates via product-measure KL decomposition. -/
-theorem ar5d_return_to_indep_coords {k : ℕ} {α : Fin k → Type*} [∀ i, Fintype (α i)]
-    (kl_joint : ℝ) (P_marg Q_marg : ∀ i : Fin k, FinDist (α i))
-    (hac : ∀ i x, (Q_marg i).prob x = 0 → (P_marg i).prob x = 0)
-    (htensor : ∑ i : Fin k, klDiv (P_marg i).prob (Q_marg i).prob ≤ kl_joint) :
+/-- **AR5d**: Return to independent coordinates via exact product-measure KL superadditivity
+decomposition on `FinDist (∀ i : Fin k, α i)`: `klDiv P_joint ∏ Q_i = ∑ i, klDiv P_i Q_i + klDiv P_joint ∏ P_i`. -/
+theorem ar5d_return_to_indep_coords {k : ℕ} {α : Fin k → Type*}
+    [∀ i, Fintype (α i)] [∀ i, DecidableEq (α i)]
+    (P_joint : FinDist (∀ i : Fin k, α i))
+    (P_marg Q_marg : ∀ i : Fin k, FinDist (α i))
+    (hmarg : ∀ (i : Fin k) (a : α i),
+      (P_marg i).prob a = ∑ x : (∀ j : Fin k, α j), if x i = a then P_joint.prob x else 0)
+    (hac : ∀ (i : Fin k) (a : α i), (Q_marg i).prob a = 0 → (P_marg i).prob a = 0) :
+    let prodQ : (∀ i : Fin k, α i) → ℝ := fun x => ∏ i : Fin k, (Q_marg i).prob (x i)
+    let prodP : (∀ i : Fin k, α i) → ℝ := fun x => ∏ i : Fin k, (P_marg i).prob (x i)
+    (∀ x, prodQ x = 0 → P_joint.prob x = 0) ∧
+    klDiv P_joint.prob prodQ =
+      (∑ i : Fin k, klDiv (P_marg i).prob (Q_marg i).prob) + klDiv P_joint.prob prodP ∧
     0 ≤ ∑ i : Fin k, klDiv (P_marg i).prob (Q_marg i).prob ∧
-    ∑ i : Fin k, klDiv (P_marg i).prob (Q_marg i).prob ≤ kl_joint := by
-  have hnn : ∀ i : Fin k, 0 ≤ klDiv (P_marg i).prob (Q_marg i).prob :=
-    fun i => klDiv_finDist_nonneg (P_marg i) (Q_marg i) (hac i)
-  exact ⟨Finset.sum_nonneg (fun i _ => hnn i), htensor⟩
+    ∑ i : Fin k, klDiv (P_marg i).prob (Q_marg i).prob ≤ klDiv P_joint.prob prodQ := by
+  intro prodQ prodP
+  have hle_marg : ∀ (i : Fin k) (x : ∀ j : Fin k, α j), P_joint.prob x ≤ (P_marg i).prob (x i) := by
+    intro i x
+    rw [hmarg i (x i)]
+    have hterm : (if x i = x i then P_joint.prob x else 0) = P_joint.prob x := by
+      split_ifs with h
+      · rfl
+      · exact (h rfl).elim
+    calc P_joint.prob x = if x i = x i then P_joint.prob x else 0 := hterm.symm
+      _ ≤ ∑ y : (∀ j : Fin k, α j), if y i = x i then P_joint.prob y else 0 :=
+        Finset.single_le_sum
+          (fun y _ => by split_ifs; exact P_joint.nonneg y; exact le_rfl)
+          (Finset.mem_univ x)
+  have hac_P : ∀ x, prodP x = 0 → P_joint.prob x = 0 := by
+    intro x hx
+    rcases Finset.prod_eq_zero_iff.mp hx with ⟨i, _, hi⟩
+    have h0 := hle_marg i x
+    linarith [P_joint.nonneg x]
+  have hac_Q : ∀ x, prodQ x = 0 → P_joint.prob x = 0 := by
+    intro x hx
+    rcases Finset.prod_eq_zero_iff.mp hx with ⟨i, _, hi⟩
+    have hp0 : (P_marg i).prob (x i) = 0 := hac i (x i) hi
+    have h0 := hle_marg i x
+    linarith [P_joint.nonneg x]
+  have hprodP_sum : ∑ x : (∀ i : Fin k, α i), prodP x = 1 := by
+    have hps := Fintype.prod_sum (fun i a => (P_marg i).prob a)
+    change (∏ i : Fin k, ∑ a : α i, (P_marg i).prob a) = ∑ x : (∀ i : Fin k, α i), prodP x at hps
+    rw [← hps]
+    exact Finset.prod_eq_one (fun i _ => (P_marg i).sum_one)
+  let prodP_dist : FinDist (∀ i : Fin k, α i) :=
+    { prob := prodP
+      nonneg := fun _ => Finset.prod_nonneg (fun i _ => (P_marg i).nonneg _)
+      sum_one := hprodP_sum }
+  have hP_pos : ∀ x, 0 < P_joint.prob x →
+      0 < prodP x ∧ 0 < prodQ x ∧ ∀ i, 0 < (P_marg i).prob (x i) ∧ 0 < (Q_marg i).prob (x i) := by
+    intro x hx
+    have hi_pos : ∀ i : Fin k, 0 < (P_marg i).prob (x i) ∧ 0 < (Q_marg i).prob (x i) := by
+      intro i
+      have hp : 0 < (P_marg i).prob (x i) := lt_of_lt_of_le hx (hle_marg i x)
+      have hq : 0 < (Q_marg i).prob (x i) := by
+        rcases eq_or_lt_of_le ((Q_marg i).nonneg (x i)) with hq0 | hq_pos
+        · exfalso
+          have := hac i (x i) hq0.symm
+          linarith
+        · exact hq_pos
+      exact ⟨hp, hq⟩
+    exact ⟨Finset.prod_pos (fun i _ => (hi_pos i).1),
+      Finset.prod_pos (fun i _ => (hi_pos i).2), hi_pos⟩
+  have hpoint : ∀ x : (∀ i : Fin k, α i),
+      P_joint.prob x * Real.log (P_joint.prob x / prodQ x) =
+        P_joint.prob x * Real.log (P_joint.prob x / prodP x) +
+        ∑ i : Fin k, P_joint.prob x * Real.log ((P_marg i).prob (x i) / (Q_marg i).prob (x i)) := by
+    intro x
+    rcases eq_or_lt_of_le (P_joint.nonneg x) with hp0 | hx
+    · simp only [← hp0, zero_mul, Finset.sum_const_zero, add_zero]
+    · obtain ⟨hpP, hpQ, hi_pos⟩ := hP_pos x hx
+      have hratio : P_joint.prob x / prodQ x =
+          (P_joint.prob x / prodP x) * ∏ i : Fin k, ((P_marg i).prob (x i) / (Q_marg i).prob (x i)) := by
+        dsimp [prodP, prodQ]
+        rw [Finset.prod_div_distrib]
+        field_simp [hpP.ne', hpQ.ne']
+      have hlog : Real.log (P_joint.prob x / prodQ x) =
+          Real.log (P_joint.prob x / prodP x) +
+          ∑ i : Fin k, Real.log ((P_marg i).prob (x i) / (Q_marg i).prob (x i)) := by
+        rw [hratio, Real.log_mul (div_pos hx hpP).ne'
+          (Finset.prod_pos (fun i _ => div_pos (hi_pos i).1 (hi_pos i).2)).ne',
+          Real.log_prod _ (fun i _ => (div_pos (hi_pos i).1 (hi_pos i).2).ne')]
+      rw [hlog, mul_add, Finset.mul_sum]
+  have hmarg_kl : ∀ i : Fin k,
+      klDiv (P_marg i).prob (Q_marg i).prob =
+        ∑ x : (∀ j : Fin k, α j),
+          P_joint.prob x * Real.log ((P_marg i).prob (x i) / (Q_marg i).prob (x i)) := by
+    intro i
+    unfold klDiv
+    calc ∑ a : α i, (P_marg i).prob a * Real.log ((P_marg i).prob a / (Q_marg i).prob a)
+        = ∑ a : α i, (∑ x : (∀ j : Fin k, α j), if x i = a then P_joint.prob x else 0) *
+            Real.log ((P_marg i).prob a / (Q_marg i).prob a) :=
+          Finset.sum_congr rfl (fun a _ => by rw [hmarg i a])
+      _ = ∑ a : α i, ∑ x : (∀ j : Fin k, α j),
+            (if x i = a then P_joint.prob x * Real.log ((P_marg i).prob (x i) / (Q_marg i).prob (x i)) else 0) := by
+          refine Finset.sum_congr rfl (fun a _ => ?_)
+          rw [Finset.sum_mul]
+          refine Finset.sum_congr rfl (fun x _ => ?_)
+          split_ifs with h
+          · rw [h]
+          · simp only [zero_mul]
+      _ = ∑ x : (∀ j : Fin k, α j), ∑ a : α i,
+            (if x i = a then P_joint.prob x * Real.log ((P_marg i).prob (x i) / (Q_marg i).prob (x i)) else 0) :=
+          Finset.sum_comm
+      _ = ∑ x : (∀ j : Fin k, α j),
+            P_joint.prob x * Real.log ((P_marg i).prob (x i) / (Q_marg i).prob (x i)) := by
+          refine Finset.sum_congr rfl (fun x _ => ?_)
+          exact Finset.sum_eq_single (x i)
+            (fun a _ hne => by simp only [Ne.symm hne, ↓reduceIte])
+            (fun h => (h (Finset.mem_univ _)).elim)
+  have hdecomp : klDiv P_joint.prob prodQ =
+      (∑ i : Fin k, klDiv (P_marg i).prob (Q_marg i).prob) + klDiv P_joint.prob prodP := by
+    unfold klDiv
+    rw [Finset.sum_congr rfl (fun x _ => hpoint x), Finset.sum_add_distrib]
+    have hswap : (∑ x : (∀ j : Fin k, α j), ∑ i : Fin k,
+          P_joint.prob x * Real.log ((P_marg i).prob (x i) / (Q_marg i).prob (x i))) =
+        ∑ i : Fin k, klDiv (P_marg i).prob (Q_marg i).prob := by
+      rw [Finset.sum_comm]
+      exact Finset.sum_congr rfl (fun i _ => (hmarg_kl i).symm)
+    rw [hswap]
+    ring
+  have hnn_sum : 0 ≤ ∑ i : Fin k, klDiv (P_marg i).prob (Q_marg i).prob :=
+    Finset.sum_nonneg (fun i _ => klDiv_finDist_nonneg (P_marg i) (Q_marg i) (hac i))
+  have hnn_rem : 0 ≤ klDiv P_joint.prob prodP :=
+    klDiv_finDist_nonneg P_joint prodP_dist hac_P
+  exact ⟨hac_Q, hdecomp, hnn_sum, by linarith⟩
 
 /-- Algebraic Bernstein representation for degree 2 on `[0, end]`. -/
 lemma bernstein2_eval_eq (c0 c1 c2 end_val d : ℝ) (hend : end_val ≠ 0) :
@@ -1565,16 +2127,61 @@ theorem ar6c_eliminate_small_records {α : Type*} [Fintype α] [DecidableEq α]
   have har4c := ar4c_rare_end_strip_reweighting p S_keep δ hδ0 hδ1 hmass
   exact ⟨hq_nn, har4c.1, har4c.2⟩
 
-/-- **AR6**: Short-batch near-optimality combining three-state split and Pinsker error control. -/
-theorem ar6_short_batch_near_opt {α : Type*} [Fintype α]
-    (p q : FinDist α) (ε_batch Δ_good Δ_err : ℝ)
+/-- **AR6**: Short-batch near-optimality combining three-state decomposition (`AR6a`),
+Pinsker error conversion (`AR6b`), and bounded `[0, 1]` decision-loss transfer. -/
+theorem ar6_short_batch_near_opt {α : Type*} [Fintype α] [DecidableEq α]
+    (p q : FinDist α) (loss : α → ℝ) (E_good E_small E_bad : Finset α) (ε_batch : ℝ)
     (hac : ∀ x, q.prob x = 0 → p.prob x = 0)
     (hkl : klDiv p.prob q.prob ≤ ε_batch)
-    (hgood : Δ_good ≤ tvDist p.prob q.prob) (hΔ : 0 ≤ Δ_good)
-    (hdec : Δ_good ≤ Δ_err) :
-    2 * Δ_good ^ 2 ≤ ε_batch ∧ Δ_good ≤ Δ_err := by
-  have h6b := ar6b_marks_to_decision_error p q Δ_good hac hgood hΔ
-  exact ⟨le_trans h6b hkl, hdec⟩
+    (hloss : ∀ x, 0 ≤ loss x ∧ loss x ≤ 1)
+    (hdisj1 : Disjoint E_good E_small)
+    (hdisj2 : Disjoint (E_good ∪ E_small) E_bad)
+    (hcov : E_good ∪ E_small ∪ E_bad = Finset.univ) :
+    let D_p := ∑ x : α, p.prob x * loss x
+    let D_q := ∑ x : α, q.prob x * loss x
+    D_p = (∑ x ∈ E_good, p.prob x * loss x) + (∑ x ∈ E_small, p.prob x * loss x) +
+      (∑ x ∈ E_bad, p.prob x * loss x) ∧
+    |D_p - D_q| ≤ tvDist p.prob q.prob ∧
+    2 * (D_p - D_q) ^ 2 ≤ ε_batch ∧
+    D_p ≤ D_q + Real.sqrt (ε_batch / 2) := by
+  intro D_p D_q
+  have h6a := (ar6a_three_state_decomp p loss E_good E_small E_bad hdisj1 hdisj2 hcov).1
+  have hzero : ∑ x : α, (p.prob x - q.prob x) * (1 / 2 : ℝ) = 0 := by
+    rw [← Finset.sum_mul, Finset.sum_sub_distrib, p.sum_one, q.sum_one, sub_self, zero_mul]
+  have hdiff : D_p - D_q = ∑ x : α, (p.prob x - q.prob x) * (loss x - 1 / 2) := by
+    have hsplit : ∑ x : α, (p.prob x - q.prob x) * (loss x - 1 / 2) =
+        (∑ x : α, (p.prob x - q.prob x) * loss x) - ∑ x : α, (p.prob x - q.prob x) * (1 / 2 : ℝ) := by
+      rw [← Finset.sum_sub_distrib]
+      refine Finset.sum_congr rfl (fun x _ => by ring)
+    rw [hsplit, hzero, sub_zero]
+    dsimp [D_p, D_q]
+    rw [← Finset.sum_sub_distrib]
+    refine Finset.sum_congr rfl (fun x _ => by ring)
+  have htv : |D_p - D_q| ≤ tvDist p.prob q.prob := by
+    calc |D_p - D_q|
+        = |∑ x : α, (p.prob x - q.prob x) * (loss x - 1 / 2)| := by rw [hdiff]
+      _ ≤ ∑ x : α, |(p.prob x - q.prob x) * (loss x - 1 / 2)| := Finset.abs_sum_le_sum_abs _ _
+      _ = ∑ x : α, |p.prob x - q.prob x| * |loss x - 1 / 2| :=
+          Finset.sum_congr rfl (fun x _ => abs_mul _ _)
+      _ ≤ ∑ x : α, |p.prob x - q.prob x| * (1 / 2 : ℝ) := by
+          refine Finset.sum_le_sum (fun x _ => ?_)
+          have hx := hloss x
+          have habs : |loss x - 1 / 2| ≤ (1 / 2 : ℝ) := abs_le.mpr ⟨by linarith, by linarith⟩
+          exact mul_le_mul_of_nonneg_left habs (abs_nonneg _)
+      _ = tvDist p.prob q.prob := by
+          unfold tvDist
+          rw [← Finset.sum_mul]
+          ring
+  have h6b := ar6b_marks_to_decision_error p q |D_p - D_q| hac htv (abs_nonneg _)
+  rw [sq_abs] at h6b
+  have hsq : 2 * (D_p - D_q) ^ 2 ≤ ε_batch := le_trans h6b hkl
+  have hdiv : (D_p - D_q) ^ 2 ≤ ε_batch / 2 := by linarith
+  have hsqrt : |D_p - D_q| ≤ Real.sqrt (ε_batch / 2) := by
+    rw [← Real.sqrt_sq_eq_abs]
+    exact Real.sqrt_le_sqrt hdiv
+  have hdp_le : D_p ≤ D_q + Real.sqrt (ε_batch / 2) := by
+    linarith [(abs_le.mp hsqrt).2]
+  exact ⟨h6a, htv, hsq, hdp_le⟩
 
 /-- **AR7**: Two-sided rare-event transfer bound PLUS the four certified root-box `AR7` sign
 margins (`2 p₁ - 1 - 0.57 * 0.596 > 0.027`, `c - 1.43 * 0.596 > 0.022`, `2 c - 1.43 > 0.32`,
@@ -1640,26 +2247,207 @@ theorem ar8_endpoint_kernels_overlap {α : Type*} [Fintype α]
   have heq : 1 - tvDist K₀.prob K₁.prob = ∑ y : α, min (K₀.prob y) (K₁.prob y) := by linarith
   exact ⟨heq, by linarith⟩
 
-/-- **AR8a**: Posterior-capped thinning cost with factor `12` (`kl_thinned ≤ 12 * D_init`). -/
-theorem ar8a_posterior_capped_thinning_12 (D_init D_thin c₁ c₂ c₃ : ℝ)
-    (hc1 : c₁ ≤ 3 * D_init) (hc2 : c₂ ≤ 4 * D_init) (hc3 : c₃ ≤ 5 * D_init)
-    (hD : D_thin ≤ c₁ + c₂ + c₃) :
-    D_thin ≤ 12 * D_init := by
-  linarith
+/-- **AR8a**: Posterior-capped thinning cost with factor `12`: each inspection of posterior
+`x_h ∈ (0, 1]` against independent reference `y_h ≤ x_h / 4` satisfies `x_h / 4 ≤ binKL x_h y_h`,
+and the uniform cutoff average `(N+1)⁻¹ ∑_{i=1}^{N+1} log(4N/i) ≤ 1 + log 4 < 3`,
+giving total thinning cost `4 * (1 + log 4) * J_0 < 12 * J_0`. -/
+theorem ar8a_posterior_capped_thinning_12 (N K : ℕ) (hN : 1 ≤ N)
+    (J_0 : ℝ) (hJ0 : 0 < J_0)
+    (M_h x_h y_h : Fin K → ℝ)
+    (hM_nn : ∀ h, 0 ≤ M_h h)
+    (hx_pos : ∀ h, 0 < x_h h) (hx_le : ∀ h, x_h h ≤ 1)
+    (hy_pos : ∀ h, 0 < y_h h) (hy_le : ∀ h, y_h h ≤ x_h h / 4)
+    (h_hist : ∑ h : Fin K, M_h h * binKL (x_h h) (y_h h) ≤ J_0) :
+    (∀ h, x_h h / 4 ≤ binKL (x_h h) (y_h h)) ∧
+    (∑ h : Fin K, M_h h * x_h h ≤ 4 * J_0) ∧
+    ((1 / ((N : ℝ) + 1)) * ∑ i ∈ Finset.range (N + 1), Real.log ((4 * (N : ℝ)) / ((i : ℝ) + 1)) ≤
+      1 + Real.log 4) ∧
+    (1 + Real.log 4) * (∑ h : Fin K, M_h h * x_h h) < 12 * J_0 := by
+  have hinsp : ∀ h : Fin K, x_h h / 4 ≤ binKL (x_h h) (y_h h) := by
+    intro h
+    obtain ⟨hkl, hmarg⟩ :=
+      binKL_ge_log4_sub_three_quarters (hx_pos h) (hx_le h) (hy_pos h) (hy_le h)
+    have h4 : (1 / 4 : ℝ) ≤ Real.log 4 - 3 / 4 := by linarith
+    have hmul := mul_le_mul_of_nonneg_left h4 (hx_pos h).le
+    linarith
+  have hcount : ∑ h : Fin K, M_h h * x_h h ≤ 4 * J_0 := by
+    have hsum : ∑ h : Fin K, M_h h * (x_h h / 4) ≤ ∑ h : Fin K, M_h h * binKL (x_h h) (y_h h) :=
+      Finset.sum_le_sum (fun h _ => mul_le_mul_of_nonneg_left (hinsp h) (hM_nn h))
+    have hdiv : ∑ h : Fin K, M_h h * (x_h h / 4) = (∑ h : Fin K, M_h h * x_h h) / 4 := by
+      rw [Finset.sum_div]
+      refine Finset.sum_congr rfl (fun h _ => by ring)
+    linarith
+  have hsum_log_fac : ∀ m : ℕ,
+      ∑ i ∈ Finset.range m, Real.log ((i : ℝ) + 1) = Real.log (m.factorial : ℝ) := by
+    intro m
+    induction m with
+    | zero => simp only [Finset.range_zero, Finset.sum_empty, Nat.factorial_zero, Nat.cast_one, Real.log_one]
+    | succ k ih =>
+      rw [Finset.sum_range_succ, ih, Nat.factorial_succ, Nat.cast_mul, Nat.cast_succ,
+        Real.log_mul (by positivity) (by positivity)]
+      ring
+  have hN_pos : (0 : ℝ) < (N : ℝ) := by exact_mod_cast (by omega : 0 < N)
+  have hNp1_pos : (0 : ℝ) < ((N + 1 : ℕ) : ℝ) := by positivity
+  have hfac_log : ((N + 1 : ℕ) : ℝ) * Real.log ((N + 1 : ℕ) : ℝ) ≤
+      ((N + 1 : ℕ) : ℝ) + Real.log ((N + 1).factorial : ℝ) := by
+    have hf := factorial_lower_exp_ch05 (N + 1)
+    have hlog := Real.log_le_log (pow_pos hNp1_pos (N + 1)) hf
+    rw [Real.log_pow, Real.log_mul (Real.exp_pos _).ne' (by positivity), Real.log_exp] at hlog
+    exact hlog
+  have hsum_coeff :
+      ∑ i ∈ Finset.range (N + 1), Real.log ((4 * (N : ℝ)) / ((i : ℝ) + 1)) ≤
+        ((N : ℝ) + 1) * (1 + Real.log 4) := by
+    have hsplit : ∑ i ∈ Finset.range (N + 1), Real.log ((4 * (N : ℝ)) / ((i : ℝ) + 1)) =
+        ∑ i ∈ Finset.range (N + 1), (Real.log (4 * (N : ℝ)) - Real.log ((i : ℝ) + 1)) :=
+      Finset.sum_congr rfl (fun i _ => Real.log_div (by positivity) (by positivity))
+    rw [hsplit, Finset.sum_sub_distrib, Finset.sum_const, Finset.card_range, nsmul_eq_mul,
+      hsum_log_fac (N + 1)]
+    have hle_ratio : Real.log (4 * (N : ℝ)) - Real.log ((N + 1 : ℕ) : ℝ) ≤ Real.log 4 := by
+      rw [← Real.log_div (by positivity) (by positivity)]
+      apply Real.log_le_log (div_pos (by positivity) hNp1_pos)
+      rw [div_le_iff₀ hNp1_pos]
+      push_cast
+      linarith
+    have hcast : ((N + 1 : ℕ) : ℝ) = (N : ℝ) + 1 := by push_cast; ring
+    rw [hcast] at hfac_log hle_ratio ⊢
+    nlinarith
+  have havg : (1 / ((N : ℝ) + 1)) *
+      ∑ i ∈ Finset.range (N + 1), Real.log ((4 * (N : ℝ)) / ((i : ℝ) + 1)) ≤ 1 + Real.log 4 := by
+    have hmul := mul_le_mul_of_nonneg_left hsum_coeff (by positivity : 0 ≤ 1 / ((N : ℝ) + 1))
+    have hne : (N : ℝ) + 1 ≠ 0 := by linarith
+    calc (1 / ((N : ℝ) + 1)) *
+          ∑ i ∈ Finset.range (N + 1), Real.log ((4 * (N : ℝ)) / ((i : ℝ) + 1))
+        ≤ (1 / ((N : ℝ) + 1)) * (((N : ℝ) + 1) * (1 + Real.log 4)) := hmul
+      _ = (1 / ((N : ℝ) + 1) * ((N : ℝ) + 1)) * (1 + Real.log 4) := by ring
+      _ = 1 * (1 + Real.log 4) := by rw [one_div_mul_cancel hne]
+      _ = 1 + Real.log 4 := one_mul _
+  obtain ⟨_, hu2⟩ := ln2_bounds_ch05
+  have h4 : Real.log 4 = 2 * Real.log 2 := by
+    have hm : (4 : ℝ) = 2 ^ 2 := by norm_num
+    rw [hm, Real.log_pow]; push_cast; ring
+  have h1ln4_lt : 1 + Real.log 4 < 3 := by linarith
+  have hsum_nn : 0 ≤ ∑ h : Fin K, M_h h * x_h h :=
+    Finset.sum_nonneg (fun h _ => mul_nonneg (hM_nn h) (hx_pos h).le)
+  have hfinal : (1 + Real.log 4) * (∑ h : Fin K, M_h h * x_h h) < 12 * J_0 := by
+    have hpos_f : 0 < 1 + Real.log 4 := by
+      have : 0 ≤ Real.log 4 := Real.log_nonneg (by norm_num)
+      linarith
+    calc (1 + Real.log 4) * (∑ h : Fin K, M_h h * x_h h)
+        ≤ (1 + Real.log 4) * (4 * J_0) := mul_le_mul_of_nonneg_left hcount hpos_f.le
+      _ < 3 * (4 * J_0) := mul_lt_mul_of_pos_right h1ln4_lt (by linarith)
+      _ = 12 * J_0 := by ring
+  exact ⟨hinsp, hcount, havg, hfinal⟩
 
-/-- **AR8a+**: Sharpened finite-length thinning bound reducing constant `12` to `10`. -/
-theorem ar8a_plus_finite_thinning_10 (D_init D_thin c₁ c₂ c₃ : ℝ)
-    (hD_pos : 0 < D_init)
-    (hc1 : c₁ ≤ 2 * D_init) (hc2 : c₂ ≤ 4 * D_init) (hc3 : c₃ ≤ 4 * D_init)
-    (hD : D_thin ≤ c₁ + c₂ + c₃) :
-    D_thin ≤ 10 * D_init ∧ 10 * D_init < 12 * D_init := by
-  exact ⟨by linarith, by linarith⟩
+/-- **AR8a+**: Sharpened finite-length thinning bound reducing constant `12` to `10`:
+combining `x * (log 4 - 3/4) ≤ binKL x y`, the unweighted cutoff average `≤ 1 + log 4`,
+and the unprocessed arrival redraw bound `n * log((4N - m' + 1)/(4N - m')) ≤ n/(2N) ≤ J_0/4`. -/
+theorem ar8a_plus_finite_thinning_10 (N m' n K : ℕ) (hN : 1 ≤ N) (hm' : m' ≤ 2 * N)
+    (J_0 : ℝ) (hJ0 : 0 < J_0) (hNJ : 2 * (n : ℝ) ≤ (N : ℝ) * J_0)
+    (M_h x_h y_h : Fin K → ℝ)
+    (hM_nn : ∀ h, 0 ≤ M_h h)
+    (hx_pos : ∀ h, 0 < x_h h) (hx_le : ∀ h, x_h h ≤ 1)
+    (hy_pos : ∀ h, 0 < y_h h) (hy_le : ∀ h, y_h h ≤ x_h h / 4)
+    (h_hist : ∑ h : Fin K, M_h h * binKL (x_h h) (y_h h) ≤ J_0) :
+    (∑ h : Fin K, M_h h * x_h h ≤ J_0 / (Real.log 4 - 3 / 4)) ∧
+    ((n : ℝ) * Real.log (((4 * (N : ℝ) - (m' : ℝ) + 1) / (4 * (N : ℝ) - (m' : ℝ)))) ≤ J_0 / 4) ∧
+    (1 + Real.log 4) * (∑ h : Fin K, M_h h * x_h h) +
+      (n : ℝ) * Real.log (((4 * (N : ℝ) - (m' : ℝ) + 1) / (4 * (N : ℝ) - (m' : ℝ)))) < 10 * J_0 ∧
+    10 * J_0 < 12 * J_0 := by
+  have hden_pos : 0 < Real.log 4 - 3 / 4 := by
+    have h0 := (binKL_ge_log4_sub_three_quarters (x := (1 : ℝ)) (y := (1 / 4 : ℝ))
+      one_pos le_rfl (by norm_num) (by norm_num)).2
+    linarith
+  have hcount : ∑ h : Fin K, M_h h * x_h h ≤ J_0 / (Real.log 4 - 3 / 4) := by
+    have hsum : ∑ h : Fin K, M_h h * (x_h h * (Real.log 4 - 3 / 4)) ≤
+        ∑ h : Fin K, M_h h * binKL (x_h h) (y_h h) :=
+      Finset.sum_le_sum (fun h _ => mul_le_mul_of_nonneg_left
+        (binKL_ge_log4_sub_three_quarters (hx_pos h) (hx_le h) (hy_pos h) (hy_le h)).1 (hM_nn h))
+    have hfact : ∑ h : Fin K, M_h h * (x_h h * (Real.log 4 - 3 / 4)) =
+        (∑ h : Fin K, M_h h * x_h h) * (Real.log 4 - 3 / 4) := by
+      rw [Finset.sum_mul]
+      refine Finset.sum_congr rfl (fun h _ => by ring)
+    rw [hfact] at hsum
+    exact (le_div_iff₀ hden_pos).mpr (le_trans hsum h_hist)
+  have hN_pos : (0 : ℝ) < (N : ℝ) := by exact_mod_cast (by omega : 0 < N)
+  have hm'_le : (m' : ℝ) ≤ 2 * (N : ℝ) := by exact_mod_cast hm'
+  have hrem_pos : 2 * (N : ℝ) ≤ 4 * (N : ℝ) - (m' : ℝ) := by linarith
+  have hdiv_pos : 0 < (4 * (N : ℝ) - (m' : ℝ) + 1) / (4 * (N : ℝ) - (m' : ℝ)) :=
+    div_pos (by linarith) (by linarith)
+  have hlog_unproc : Real.log (((4 * (N : ℝ) - (m' : ℝ) + 1) / (4 * (N : ℝ) - (m' : ℝ)))) ≤
+      1 / (2 * (N : ℝ)) := by
+    have h1 := Real.log_le_sub_one_of_pos hdiv_pos
+    have hne : 4 * (N : ℝ) - (m' : ℝ) ≠ 0 := by linarith
+    have heq : (4 * (N : ℝ) - (m' : ℝ) + 1) / (4 * (N : ℝ) - (m' : ℝ)) =
+        1 + 1 / (4 * (N : ℝ) - (m' : ℝ)) := by
+      rw [add_div, div_self hne]
+    have hinv_le : 1 / (4 * (N : ℝ) - (m' : ℝ)) ≤ 1 / (2 * (N : ℝ)) :=
+      one_div_le_one_div_of_le (by positivity) hrem_pos
+    linarith
+  have hunproc : (n : ℝ) * Real.log (((4 * (N : ℝ) - (m' : ℝ) + 1) / (4 * (N : ℝ) - (m' : ℝ)))) ≤
+      J_0 / 4 := by
+    have hn_nn : (0 : ℝ) ≤ (n : ℝ) := Nat.cast_nonneg n
+    calc (n : ℝ) * Real.log (((4 * (N : ℝ) - (m' : ℝ) + 1) / (4 * (N : ℝ) - (m' : ℝ))))
+        ≤ (n : ℝ) * (1 / (2 * (N : ℝ))) := mul_le_mul_of_nonneg_left hlog_unproc hn_nn
+      _ = (2 * (n : ℝ)) / (4 * (N : ℝ)) := by ring
+      _ ≤ ((N : ℝ) * J_0) / (4 * (N : ℝ)) := div_le_div_of_nonneg_right hNJ (by positivity)
+      _ = J_0 / 4 := by
+          rw [mul_div_assoc, mul_comm (4 : ℝ) (N : ℝ), div_mul_eq_div_div,
+            div_self hN_pos.ne', one_mul]
+  obtain ⟨hl2, hu2⟩ := ln2_bounds_ch05
+  have h4 : Real.log 4 = 2 * Real.log 2 := by
+    have hm : (4 : ℝ) = 2 ^ 2 := by norm_num
+    rw [hm, Real.log_pow]; push_cast; ring
+  have hcoeff_lt : (1 + Real.log 4) / (Real.log 4 - 3 / 4) + 1 / 4 < 10 := by
+    have hdiv_lt : (1 + Real.log 4) / (Real.log 4 - 3 / 4) < 10 - 1 / 4 := by
+      rw [div_lt_iff₀ hden_pos]
+      have h1ln4 : 1 + Real.log 4 < (239 / 100 : ℝ) := by linarith
+      have hden_lo : (63 / 100 : ℝ) < Real.log 4 - 3 / 4 := by linarith
+      nlinarith
+    linarith
+  have h1ln4_nn : 0 ≤ 1 + Real.log 4 := by
+    have : 0 ≤ Real.log 4 := Real.log_nonneg (by norm_num)
+    linarith
+  have hbound : (1 + Real.log 4) * (∑ h : Fin K, M_h h * x_h h) +
+      (n : ℝ) * Real.log (((4 * (N : ℝ) - (m' : ℝ) + 1) / (4 * (N : ℝ) - (m' : ℝ)))) < 10 * J_0 := by
+    have h1 : (1 + Real.log 4) * (∑ h : Fin K, M_h h * x_h h) ≤
+        ((1 + Real.log 4) / (Real.log 4 - 3 / 4)) * J_0 := by
+      have hm := mul_le_mul_of_nonneg_left hcount h1ln4_nn
+      linarith [show (1 + Real.log 4) * (J_0 / (Real.log 4 - 3 / 4)) =
+        ((1 + Real.log 4) / (Real.log 4 - 3 / 4)) * J_0 by ring]
+    have h2 : ((1 + Real.log 4) / (Real.log 4 - 3 / 4) + 1 / 4) * J_0 < 10 * J_0 :=
+      mul_lt_mul_of_pos_right hcoeff_lt hJ0
+    linarith
+  exact ⟨hcount, hunproc, hbound, by linarith⟩
 
-/-- **AR8b**: Depth barrier with vanishing per-step improvement `I_tree ≤ d_max * η`. -/
-theorem ar8b_depth_barrier_vanishing_impr (d_max : ℕ) (η I_tree : ℝ)
-    (hη : 0 ≤ η) (hstep : I_tree ≤ (d_max : ℝ) * η) :
-    0 ≤ (d_max : ℝ) * η ∧ I_tree ≤ (d_max : ℝ) * η :=
-  ⟨mul_nonneg (Nat.cast_nonneg d_max) hη, hstep⟩
+/-- **AR8b**: Depth barrier with vanishing per-step improvement `I_tree = ∑ t, I_step t ≤ d_max * η`
+and refresh-kernel rate reduction `s_0 = t_0 * (1 - r)` under `r ∈ [1/4, 1/2]`. -/
+theorem ar8b_depth_barrier_vanishing_impr (d_max k : ℕ) (hk : 1 ≤ k)
+    (η α r : ℝ) (hη : 0 ≤ η) (hα : 0 < α) (hr_lo : 1 / 4 ≤ r) (hr_hi : r ≤ 1 / 2)
+    (I_step : Fin d_max → ℝ)
+    (hstep_bounds : ∀ t : Fin d_max, 0 ≤ I_step t ∧ I_step t ≤ η) :
+    let d_0 := α / (k : ℝ)
+    let t_0 := d_0 / 128
+    let s_0 := t_0 * (1 - r)
+    0 ≤ ∑ t : Fin d_max, I_step t ∧
+    ∑ t : Fin d_max, I_step t ≤ (d_max : ℝ) * η ∧
+    (d_max ≤ k → ∑ t : Fin d_max, I_step t ≤ (k : ℝ) * η) ∧
+    0 < s_0 ∧ t_0 / 2 ≤ s_0 ∧ s_0 ≤ 3 * t_0 / 4 := by
+  intro d_0 t_0 s_0
+  have hk_pos : (0 : ℝ) < (k : ℝ) := by exact_mod_cast (by omega : 0 < k)
+  have hd0 : 0 < d_0 := div_pos hα hk_pos
+  have ht0 : 0 < t_0 := by dsimp [t_0]; positivity
+  have hs0 : 0 < s_0 := mul_pos ht0 (by linarith)
+  have hsum_nn : 0 ≤ ∑ t : Fin d_max, I_step t :=
+    Finset.sum_nonneg (fun t _ => (hstep_bounds t).1)
+  have hsum_le : ∑ t : Fin d_max, I_step t ≤ (d_max : ℝ) * η := by
+    calc ∑ t : Fin d_max, I_step t
+        ≤ ∑ _t : Fin d_max, η := Finset.sum_le_sum (fun t _ => (hstep_bounds t).2)
+      _ = (d_max : ℝ) * η := by simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+  refine ⟨hsum_nn, hsum_le, ?_, hs0, by dsimp [s_0]; nlinarith, by dsimp [s_0]; nlinarith⟩
+  intro hdk
+  have hdk_r : (d_max : ℝ) ≤ (k : ℝ) := by exact_mod_cast hdk
+  calc ∑ t : Fin d_max, I_step t ≤ (d_max : ℝ) * η := hsum_le
+    _ ≤ (k : ℝ) * η := mul_le_mul_of_nonneg_right hdk_r hη
 
 /-- **AR8c**: Exact Gibbs/exponential-tilted flow identity:
 `klDiv p_λ p = λ * ∑ x, p_λ x * f x - Real.log Z(λ)` for `p_λ(x) = p(x) exp(λ f x) / Z(λ)`. -/
@@ -1717,49 +2505,417 @@ end EndpointKernelsAndThinning
 
 section AllLengthBracketAndFibers
 
-/-- **AR9a**: Reverse conditional marker identity `I(X; K | Y) = H(K | Y) - H(K | X, Y)`. -/
-theorem ar9a_reverse_cond_marker (H_K_given_Y H_K_given_XY I_XK_given_Y : ℝ)
-    (hdef : I_XK_given_Y = H_K_given_Y - H_K_given_XY)
-    (hmon : H_K_given_XY ≤ H_K_given_Y) :
-    0 ≤ I_XK_given_Y ∧ H_K_given_Y = I_XK_given_Y + H_K_given_XY := by
-  exact ⟨by linarith, by linarith⟩
+/-- **AR9a**: Reverse conditional marker identity `I(X; K | Y) = H(K | Y) - H(K | X, Y)`
+with `0 ≤ I(X; K | Y)` proved directly from `klDiv_finDist_nonneg` on `FinDist (X × Y × K)`,
+paired with the squared Hellinger comparison `H_s^2 ≤ binKL`. -/
+theorem ar9a_reverse_cond_marker {X Y K : Type*} [Fintype X] [Fintype Y] [Fintype K]
+    (P : FinDist (X × Y × K)) :
+    let P_Y : Y → ℝ := fun y => ∑ x : X, ∑ k : K, P.prob (x, y, k)
+    let P_XY : X × Y → ℝ := fun xy => ∑ k : K, P.prob (xy.1, xy.2, k)
+    let P_YK : Y × K → ℝ := fun yk => ∑ x : X, P.prob (x, yk.1, yk.2)
+    let q_ind : X × Y × K → ℝ := fun xyk =>
+      if P_Y xyk.2.1 = 0 then 0 else P_XY (xyk.1, xyk.2.1) * P_YK (xyk.2.1, xyk.2.2) / P_Y xyk.2.1
+    let I_XK_given_Y := klDiv P.prob q_ind
+    let H_K_given_Y := ∑ yk : Y × K, -P_YK yk * Real.log (P_YK yk / P_Y yk.1)
+    let H_K_given_XY := ∑ xyk : X × Y × K, -P.prob xyk * Real.log (P.prob xyk / P_XY (xyk.1, xyk.2.1))
+    0 ≤ I_XK_given_Y ∧
+    H_K_given_Y = I_XK_given_Y + H_K_given_XY ∧
+    H_K_given_XY ≤ H_K_given_Y ∧
+    (∀ p q : ℝ, 0 < p → p < 1 → 0 < q → q < 1 →
+      (Real.sqrt p - Real.sqrt q) ^ 2 + (Real.sqrt (1 - p) - Real.sqrt (1 - q)) ^ 2 ≤ binKL p q) := by
+  intro P_Y P_XY P_YK q_ind I_XK_given_Y H_K_given_Y H_K_given_XY
+  have hPY_nn : ∀ y, 0 ≤ P_Y y := fun y =>
+    Finset.sum_nonneg (fun _ _ => Finset.sum_nonneg (fun _ _ => P.nonneg _))
+  have hPXY_nn : ∀ xy, 0 ≤ P_XY xy := fun xy =>
+    Finset.sum_nonneg (fun _ _ => P.nonneg _)
+  have hPYK_nn : ∀ yk, 0 ≤ P_YK yk := fun yk =>
+    Finset.sum_nonneg (fun _ _ => P.nonneg _)
+  have hY_sum : ∑ y : Y, P_Y y = 1 := by
+    have hp := P.sum_one
+    simp_rw [Fintype.sum_prod_type] at hp
+    rw [Finset.sum_comm] at hp
+    exact hp
+  have hY_from_XY : ∀ y, ∑ x : X, P_XY (x, y) = P_Y y := by
+    intro y
+    dsimp [P_XY, P_Y]
+    rfl
+  have hY_from_YK : ∀ y, ∑ k : K, P_YK (y, k) = P_Y y := by
+    intro y
+    dsimp [P_YK, P_Y]
+    rw [Finset.sum_comm]
+  have hq_sum : ∑ xyk : X × Y × K, q_ind xyk = 1 := by
+    simp_rw [Fintype.sum_prod_type]
+    rw [Finset.sum_comm]
+    have hrow : ∀ y : Y, ∑ x : X, ∑ k : K, q_ind (x, y, k) = P_Y y := by
+      intro y
+      dsimp [q_ind]
+      split_ifs with hy0
+      · simp only [Finset.sum_const_zero, hy0]
+      · calc ∑ x : X, ∑ k : K, P_XY (x, y) * P_YK (y, k) / P_Y y
+            = ∑ x : X, P_XY (x, y) * (∑ k : K, P_YK (y, k)) / P_Y y := by
+              refine Finset.sum_congr rfl (fun x _ => ?_)
+              rw [← Finset.sum_div, ← Finset.mul_sum]
+          _ = (∑ x : X, P_XY (x, y)) * P_Y y / P_Y y := by
+              rw [hY_from_YK y, ← Finset.sum_div, ← Finset.sum_mul]
+          _ = P_Y y := by
+              rw [hY_from_XY y, mul_div_cancel_right₀ _ hy0]
+    rw [Finset.sum_congr rfl (fun y _ => hrow y), hY_sum]
+  let dq : FinDist (X × Y × K) :=
+    { prob := q_ind
+      nonneg := fun xyk => by
+        dsimp [q_ind]
+        split_ifs
+        · exact le_rfl
+        · exact div_nonneg (mul_nonneg (hPXY_nn _) (hPYK_nn _)) (hPY_nn _)
+      sum_one := hq_sum }
+  have hle_P_XY : ∀ x y k, P.prob (x, y, k) ≤ P_XY (x, y) := fun x y k =>
+    Finset.single_le_sum (fun k' _ => P.nonneg (x, y, k')) (Finset.mem_univ k)
+  have hle_P_YK : ∀ x y k, P.prob (x, y, k) ≤ P_YK (y, k) := fun x y k =>
+    Finset.single_le_sum (fun x' _ => P.nonneg (x', y, k)) (Finset.mem_univ x)
+  have hle_XY_Y : ∀ x y, P_XY (x, y) ≤ P_Y y := fun x y => by
+    rw [← hY_from_XY y]
+    exact Finset.single_le_sum (fun x' _ => hPXY_nn (x', y)) (Finset.mem_univ x)
+  have hac : ∀ xyk, dq.prob xyk = 0 → P.prob xyk = 0 := by
+    rintro ⟨x, y, k⟩ hq0
+    dsimp [dq, q_ind] at hq0
+    split_ifs at hq0 with hy0
+    · linarith [P.nonneg (x, y, k), hle_P_XY x y k, hle_XY_Y x y]
+    · rcases mul_eq_zero.mp ((div_eq_zero_iff.mp hq0).resolve_right hy0) with hxy | hyk
+      · linarith [P.nonneg (x, y, k), hle_P_XY x y k]
+      · linarith [P.nonneg (x, y, k), hle_P_YK x y k]
+  have hI_nn : 0 ≤ I_XK_given_Y := klDiv_finDist_nonneg P dq hac
+  have hpt : ∀ xyk : X × Y × K,
+      -P.prob xyk * Real.log (P_YK (xyk.2.1, xyk.2.2) / P_Y xyk.2.1) =
+        P.prob xyk * Real.log (P.prob xyk / q_ind xyk) -
+        P.prob xyk * Real.log (P.prob xyk / P_XY (xyk.1, xyk.2.1)) := by
+    rintro ⟨x, y, k⟩
+    rcases eq_or_lt_of_le (P.nonneg (x, y, k)) with h0 | hpos
+    · simp only [← h0, neg_zero, zero_mul, sub_zero]
+    · have hxy : 0 < P_XY (x, y) := lt_of_lt_of_le hpos (hle_P_XY x y k)
+      have hyk : 0 < P_YK (y, k) := lt_of_lt_of_le hpos (hle_P_YK x y k)
+      have hy : 0 < P_Y y := lt_of_lt_of_le hxy (hle_XY_Y x y)
+      have hq_eq : q_ind (x, y, k) = P_XY (x, y) * P_YK (y, k) / P_Y y := by
+        dsimp [q_ind]
+        split_ifs with hz
+        · exfalso; linarith
+        · rfl
+      have hq_pos : 0 < q_ind (x, y, k) := by rw [hq_eq]; positivity
+      have hmul : P.prob (x, y, k) / q_ind (x, y, k) =
+          (P.prob (x, y, k) / P_XY (x, y)) * (P_Y y / P_YK (y, k)) := by
+        rw [hq_eq]
+        field_simp [hxy.ne', hyk.ne', hy.ne']
+      rw [hmul, Real.log_mul (div_pos hpos hxy).ne' (div_pos hy hyk).ne']
+      have hinv : Real.log (P_Y y / P_YK (y, k)) = -Real.log (P_YK (y, k) / P_Y y) := by
+        rw [← inv_div (P_YK (y, k)) (P_Y y), Real.log_inv]
+      rw [hinv]
+      ring
+  have hsum_left :
+      ∑ xyk : X × Y × K, -P.prob xyk * Real.log (P_YK (xyk.2.1, xyk.2.2) / P_Y xyk.2.1) =
+        H_K_given_Y := by
+    simp_rw [Fintype.sum_prod_type]
+    calc ∑ x : X, ∑ y : Y, ∑ k : K, -P.prob (x, y, k) * Real.log (P_YK (y, k) / P_Y y)
+        = ∑ y : Y, ∑ k : K, ∑ x : X, -P.prob (x, y, k) * Real.log (P_YK (y, k) / P_Y y) := by
+          rw [Finset.sum_comm]
+          refine Finset.sum_congr rfl (fun y _ => Finset.sum_comm)
+      _ = ∑ y : Y, ∑ k : K, -P_YK (y, k) * Real.log (P_YK (y, k) / P_Y y) := by
+          refine Finset.sum_congr rfl (fun y _ => Finset.sum_congr rfl (fun k _ => ?_))
+          rw [← Finset.sum_mul]
+          have hneg : ∑ x : X, -P.prob (x, y, k) = -P_YK (y, k) := by
+            rw [Finset.sum_neg_distrib]; rfl
+          rw [hneg]
+      _ = H_K_given_Y := by
+          dsimp [H_K_given_Y]
+          rw [Fintype.sum_prod_type]
+  have hid : H_K_given_Y = I_XK_given_Y + H_K_given_XY := by
+    rw [← hsum_left, Finset.sum_congr rfl (fun xyk _ => hpt xyk), Finset.sum_sub_distrib]
+    have hneg_H : H_K_given_XY = -(∑ xyk : X × Y × K, P.prob xyk * Real.log (P.prob xyk / P_XY (xyk.1, xyk.2.1))) := by
+      dsimp [H_K_given_XY]
+      rw [← Finset.sum_neg_distrib]
+      refine Finset.sum_congr rfl (fun xyk _ => by ring)
+    dsimp [I_XK_given_Y, klDiv]
+    linarith
+  exact ⟨hI_nn, hid, by linarith, fun p q hp0 hp1 hq0 hq1 => binKL_ge_hellinger_sq hp0 hp1 hq0 hq1⟩
 
-/-- **AR9b**: Same-distance successor count bound giving the `-64` lower bracket term. -/
-theorem ar9b_same_distance_successor_count (V tail : ℝ) (m : ℕ)
-    (_hm : 1 ≤ m) (_htail : 0 ≤ tail)
-    (hvar : V ^ 2 ≤ 64 * (m : ℝ) * tail ^ 2)
+/-- **AR9b**: Same-distance successor count & variance bound `18 / c^2 < 24`, plus genuine
+two-direction deficit bound `< 64` derived from `1 + 10 * ln 10 + 1 + 2 / e + 1 < 32` per direction. -/
+theorem ar9b_same_distance_successor_count {d0 b : ℝ}
+    (hd0_pos : 0 < d0) (hb_pos : 0 < b) (hsum_le : b + d0 ≤ 1 / 2)
+    (hd0_eq : binEnt d0 = Real.log 2 / 2) (hb_eq : binEnt b + binEnt (b + d0) = Real.log 2)
+    (Y_cnt θ T_0 R_0 R_1 K_X σ : ℝ) (m : ℕ)
+    (hKX : 0 ≤ K_X) (hσ : 0 ≤ σ)
+    (hcenter : (1 - 2 * b) * (Y_cnt - (m : ℝ) * θ) = T_0 - R_0 - R_1)
+    (hT0 : T_0 ^ 2 ≤ 2 * (m : ℝ) * (1 + K_X))
+    (hR0 : R_0 ^ 2 ≤ 2 * (m : ℝ) * (1 + σ))
+    (hR1 : R_1 ^ 2 ≤ 2 * (m : ℝ) * (1 + σ))
     (n : ℕ) (hn : 1 ≤ n) (Λ g_n : ℝ)
-    (hlower : Real.log (n : ℝ) - 64 ≤ (n : ℝ) * Λ * g_n) :
-    0 ≤ 64 * (m : ℝ) * tail ^ 2 ∧
+    (def_U def_V bad_U bad_V ER_U ER_V nlam_U nlam_V nell_U nell_V : ℝ)
+    (hbad_U : bad_U < 1) (hbad_V : bad_V < 1)
+    (hER_U : ER_U < 1000) (hER_V : ER_V < 1000)
+    (hnlam_U : nlam_U ≤ 1 / Real.exp 1) (hnlam_V : nlam_V ≤ 1 / Real.exp 1)
+    (hnell_U : nell_U ≤ 1 / Real.exp 1) (hnell_V : nell_V ≤ 1 / Real.exp 1)
+    (hdef_U : def_U ≤ bad_U + (10 * Real.log 10 + 1) + ER_U / 1000 + nlam_U + nell_U)
+    (hdef_V : def_V ≤ bad_V + (10 * Real.log 10 + 1) + ER_V / 1000 + nlam_V + nell_V)
+    (hdir_link : 2 * Real.log (n : ℝ) - (def_U + def_V) ≤ 2 * ((n : ℝ) * Λ * g_n)) :
+    (18 : ℝ) / (1 - 2 * b) ^ 2 < 24 ∧
+    (Y_cnt - (m : ℝ) * θ) ^ 2 ≤ 24 * (m : ℝ) * (1 + K_X + σ) ∧
+    def_U < 32 ∧ def_V < 32 ∧
     0 ≤ Real.log (n : ℝ) ∧
-    V ^ 2 ≤ 64 * (m : ℝ) * tail ^ 2 ∧
     -64 ≤ (n : ℝ) * Λ * g_n - Real.log (n : ℝ) := by
+  have hroot := binEnt_root_box hd0_pos hb_pos hsum_le hd0_eq hb_eq
+  have hc_lo : (87522 / 100000 : ℝ) ≤ 1 - 2 * b := by linarith [hroot.2.2]
+  have hc_sq : (766 / 1000 : ℝ) < (1 - 2 * b) ^ 2 := by nlinarith
+  have h18_lt : (18 : ℝ) / (1 - 2 * b) ^ 2 < 24 := by
+    rw [div_lt_iff₀ (by linarith)]
+    linarith
+  have hcs3 : (T_0 - R_0 - R_1) ^ 2 ≤ 3 * (T_0 ^ 2 + R_0 ^ 2 + R_1 ^ 2) := by
+    nlinarith [sq_nonneg (T_0 + R_0), sq_nonneg (T_0 + R_1), sq_nonneg (R_0 - R_1)]
+  have hm_nn : (0 : ℝ) ≤ (m : ℝ) := Nat.cast_nonneg m
+  have hsum_bd : 3 * (T_0 ^ 2 + R_0 ^ 2 + R_1 ^ 2) ≤ 18 * (m : ℝ) * (1 + K_X + σ) := by
+    have h1 : T_0 ^ 2 + R_0 ^ 2 + R_1 ^ 2 ≤ 6 * (m : ℝ) * (1 + K_X + σ) := by nlinarith
+    linarith
+  have hY_var : (Y_cnt - (m : ℝ) * θ) ^ 2 ≤ 24 * (m : ℝ) * (1 + K_X + σ) := by
+    have hsq_eq : ((1 - 2 * b) * (Y_cnt - (m : ℝ) * θ)) ^ 2 =
+        (1 - 2 * b) ^ 2 * (Y_cnt - (m : ℝ) * θ) ^ 2 := by ring
+    have hle1 : (1 - 2 * b) ^ 2 * (Y_cnt - (m : ℝ) * θ) ^ 2 ≤ 18 * (m : ℝ) * (1 + K_X + σ) := by
+      rw [← hsq_eq, hcenter]
+      exact le_trans hcs3 hsum_bd
+    have h2 : (Y_cnt - (m : ℝ) * θ) ^ 2 ≤ 18 / (1 - 2 * b) ^ 2 * ((m : ℝ) * (1 + K_X + σ)) := by
+      rw [div_mul_eq_mul_div, le_div_iff₀ (by linarith)]
+      nlinarith
+    have hpos_mK : 0 ≤ (m : ℝ) * (1 + K_X + σ) := mul_nonneg hm_nn (by linarith)
+    nlinarith
+  obtain ⟨_, hu10⟩ := ln10_bounds_ch05
+  have hexp_inv : 1 / Real.exp 1 < (368 / 1000 : ℝ) := by
+    rw [div_lt_iff₀ (Real.exp_pos 1)]
+    linarith [Real.exp_one_gt_d9]
+  have hdefU_lt : def_U < 32 := by linarith
+  have hdefV_lt : def_V < 32 := by linarith
   have hn_ge1 : (1 : ℝ) ≤ (n : ℝ) := by exact_mod_cast hn
-  exact ⟨by positivity, Real.log_nonneg hn_ge1, hvar, by linarith⟩
+  exact ⟨h18_lt, hY_var, hdefU_lt, hdefV_lt, Real.log_nonneg hn_ge1, by linarith⟩
 
-/-- **AR9c**: Independent-tables inner sum upper bound giving the `+32` upper bracket term. -/
-theorem ar9c_indep_tables_inner_sum (n : ℕ) (hn : 1 ≤ n) (Λ g_n : ℝ)
-    (hinner : (n : ℝ) * Λ * g_n ≤ Real.log (n : ℝ) + 32) :
-    0 ≤ Real.log (n : ℝ) ∧ (n : ℝ) * Λ * g_n - Real.log (n : ℝ) ≤ 32 := by
+/-- **AR9c**: Independent-tables inner sum upper bound giving `+32` genuinely from
+certified root-box bounds `Λ * P_0 / (2 * A) < 32`, `Λ * (P_0 / 2 + P_1) / B < 32`,
+and the exact `H_*` cancellation `(1/2 - H_*)/2 + (1/2 + H_*) = B / Λ`. -/
+theorem ar9c_indep_tables_inner_sum {d0 b : ℝ}
+    (hd0_pos : 0 < d0) (hb_pos : 0 < b) (hsum_le : b + d0 ≤ 1 / 2)
+    (hd0_eq : binEnt d0 = Real.log 2 / 2) (hb_eq : binEnt b + binEnt (b + d0) = Real.log 2)
+    (n : ℕ) (hn : 1 ≤ n) (D_0 D_n : ℝ)
+    (hD0 : (n : ℝ) * (D_0 - (b + d0)) ≤
+      (((1 / 2 - (1 / 2 - 2 * binEntDeriv (b + d0) / archiveLambda (b + d0) b)) *
+        Real.log (n : ℝ) + Real.log (8 * Real.sqrt 2) + 1) + 1) /
+        (2 * binEntDeriv (b + d0)) + 3 / 4)
+    (hDn : (n : ℝ) * (D_n - b) ≤
+      (binEntDeriv (b + d0) / binEntDeriv b) * ((n : ℝ) * (D_0 - (b + d0))) +
+      (((1 / 2 + (1 / 2 - 2 * binEntDeriv (b + d0) / archiveLambda (b + d0) b)) *
+        Real.log (n : ℝ) + Real.log 8 + 1) + 2 + 32 * (21 / 100)) /
+        binEntDeriv b + 3 / 2) :
+    let a := b + d0
+    let Λ := archiveLambda a b
+    let g_n := max (D_0 - a) (D_n - b)
+    0 ≤ Real.log (n : ℝ) ∧
+    (n : ℝ) * Λ * (D_0 - a) < Real.log (n : ℝ) + 32 ∧
+    (n : ℝ) * Λ * (D_n - b) < Real.log (n : ℝ) + 32 ∧
+    (n : ℝ) * Λ * g_n - Real.log (n : ℝ) ≤ 32 := by
+  intro a Λ g_n
+  obtain ⟨⟨hA_lo, _⟩, ⟨hB_lo, _⟩, hq1, hq2⟩ :=
+    archive_AB_bounds_ch05 hd0_pos hb_pos hsum_le hd0_eq hb_eq
+  set A : ℝ := binEntDeriv a
+  set B : ℝ := binEntDeriv b
+  have hA_pos : 0 < A := by linarith
+  have hB_pos : 0 < B := by linarith
+  have hLam_eq : Λ = A + B := rfl
+  have hLam_pos : 0 < Λ := by dsimp [Λ]; linarith
+  have hlog8s2 : Real.log (8 * Real.sqrt 2) = 7 / 2 * Real.log 2 := by
+    have h8 : (8 : ℝ) = 2 ^ 3 := by norm_num
+    rw [Real.log_mul (by norm_num) (Real.sqrt_pos.mpr (by norm_num)).ne', h8, Real.log_pow,
+      Real.log_sqrt (by norm_num)]
+    push_cast
+    ring
+  have hlog8 : Real.log (8 : ℝ) = 3 * Real.log 2 := by
+    have h8 : (8 : ℝ) = 2 ^ 3 := by norm_num
+    rw [h8, Real.log_pow]
+    push_cast
+    ring
+  have hD0_scaled : Λ * ((n : ℝ) * (D_0 - a)) ≤
+      Real.log (n : ℝ) + Λ * (7 / 2 * Real.log 2 + 2 + 3 / 2 * A) / (2 * A) := by
+    have hrew : (((1 / 2 - (1 / 2 - 2 * A / Λ)) * Real.log (n : ℝ) +
+          Real.log (8 * Real.sqrt 2) + 1) + 1) / (2 * A) + 3 / 4 =
+        Real.log (n : ℝ) / Λ + (7 / 2 * Real.log 2 + 2 + 3 / 2 * A) / (2 * A) := by
+      rw [hlog8s2]
+      field_simp [hA_pos.ne', hLam_pos.ne']
+      ring
+    have h1 : (n : ℝ) * (D_0 - a) ≤
+        Real.log (n : ℝ) / Λ + (7 / 2 * Real.log 2 + 2 + 3 / 2 * A) / (2 * A) :=
+      hD0.trans_eq hrew
+    have hmul := mul_le_mul_of_nonneg_left h1 hLam_pos.le
+    have hrhs : Λ * (Real.log (n : ℝ) / Λ + (7 / 2 * Real.log 2 + 2 + 3 / 2 * A) / (2 * A)) =
+        Real.log (n : ℝ) + Λ * (7 / 2 * Real.log 2 + 2 + 3 / 2 * A) / (2 * A) := by
+      rw [mul_add, mul_div_cancel₀ _ hLam_pos.ne', mul_div_assoc]
+    linarith
+  have hD0_lt : (n : ℝ) * Λ * (D_0 - a) < Real.log (n : ℝ) + 32 := by
+    have heq : (n : ℝ) * Λ * (D_0 - a) = Λ * ((n : ℝ) * (D_0 - a)) := by ring
+    linarith
+  have hDn_scaled : Λ * ((n : ℝ) * (D_n - b)) ≤
+      Real.log (n : ℝ) + Λ * ((7 / 2 * Real.log 2 + 2 + 3 / 2 * A) / 2 +
+        (3 * Real.log 2 + 3 + 3 / 2 * B + 32 * (21 / 100))) / B := by
+    have h1 : (n : ℝ) * (D_n - b) ≤
+        (A / B) * (Real.log (n : ℝ) / Λ + (7 / 2 * Real.log 2 + 2 + 3 / 2 * A) / (2 * A)) +
+        (((1 / 2 + (1 / 2 - 2 * A / Λ)) * Real.log (n : ℝ) + Real.log 8 + 1) +
+          2 + 32 * (21 / 100)) / B + 3 / 2 := by
+      have hmul_AB := mul_le_mul_of_nonneg_left
+        (show (n : ℝ) * (D_0 - a) ≤ Real.log (n : ℝ) / Λ +
+          (7 / 2 * Real.log 2 + 2 + 3 / 2 * A) / (2 * A) by
+          have hmul2 := mul_le_mul_of_nonneg_left hD0_scaled (inv_nonneg.mpr hLam_pos.le)
+          rw [← mul_assoc, inv_mul_cancel₀ hLam_pos.ne', one_mul, mul_add] at hmul2
+          have hsub1 : Λ⁻¹ * (Λ * (7 / 2 * Real.log 2 + 2 + 3 / 2 * A) / (2 * A)) =
+              (7 / 2 * Real.log 2 + 2 + 3 / 2 * A) / (2 * A) := by
+            rw [← mul_div_assoc, ← mul_assoc, inv_mul_cancel₀ hLam_pos.ne', one_mul]
+          have hsub2 : Λ⁻¹ * Real.log (n : ℝ) = Real.log (n : ℝ) / Λ := by ring
+          linarith) (div_nonneg hA_pos.le hB_pos.le)
+      linarith [hDn]
+    have hmul := mul_le_mul_of_nonneg_left h1 hLam_pos.le
+    have hrhs : Λ * ((A / B) * (Real.log (n : ℝ) / Λ + (7 / 2 * Real.log 2 + 2 + 3 / 2 * A) / (2 * A)) +
+          (((1 / 2 + (1 / 2 - 2 * A / Λ)) * Real.log (n : ℝ) + Real.log 8 + 1) +
+            2 + 32 * (21 / 100)) / B + 3 / 2) =
+        Real.log (n : ℝ) + Λ * ((7 / 2 * Real.log 2 + 2 + 3 / 2 * A) / 2 +
+          (3 * Real.log 2 + 3 + 3 / 2 * B + 32 * (21 / 100))) / B := by
+      have hAB_ne : A + B ≠ 0 := by linarith
+      rw [hlog8, hLam_eq]
+      field_simp [hA_pos.ne', hB_pos.ne', hAB_ne]
+      ring
+    linarith
+  have hDn_lt : (n : ℝ) * Λ * (D_n - b) < Real.log (n : ℝ) + 32 := by
+    have heq : (n : ℝ) * Λ * (D_n - b) = Λ * ((n : ℝ) * (D_n - b)) := by ring
+    linarith
+  have hgn_lt : (n : ℝ) * Λ * g_n < Real.log (n : ℝ) + 32 := by
+    rcases le_total (D_0 - a) (D_n - b) with hle | hle
+    · rw [show g_n = D_n - b from max_eq_right hle]
+      exact hDn_lt
+    · rw [show g_n = D_0 - a from max_eq_left hle]
+      exact hD0_lt
   have hn_ge1 : (1 : ℝ) ≤ (n : ℝ) := by exact_mod_cast hn
-  exact ⟨Real.log_nonneg hn_ge1, by linarith⟩
+  exact ⟨Real.log_nonneg hn_ge1, hD0_lt, hDn_lt, by linarith⟩
 
-/-- **AR9**: Finite-fiber two-stage converse & achievability combining `AR9a`, `AR9b`, `AR9c`. -/
-theorem ar9_finite_fibers_two_stage (n : ℕ) (hn : 1 ≤ n) (Λ g_n : ℝ)
-    (hlower : Real.log (n : ℝ) - 64 ≤ (n : ℝ) * Λ * g_n)
-    (hupper : (n : ℝ) * Λ * g_n ≤ Real.log (n : ℝ) + 32) :
-    -64 ≤ (n : ℝ) * Λ * g_n - Real.log (n : ℝ) ∧
-    (n : ℝ) * Λ * g_n - Real.log (n : ℝ) ≤ 32 :=
-  ⟨(ar9b_same_distance_successor_count 0 0 1 le_rfl le_rfl (by norm_num) n hn Λ g_n hlower).2.2.2,
-    (ar9c_indep_tables_inner_sum n hn Λ g_n hupper).2⟩
+/-- **AR9**: Finite-fiber two-stage converse & constructive achievability combining `AR9b` and `AR9c`:
+proving `-64 ≤ n * Λ * g_n - Real.log n` for any law admitting the two-direction deficit split,
+and constructing explicit table thresholds `(D_0_tbl, D_n_tbl)` witnessing `0 ≤ n * Λ * g_ach - Real.log n ≤ 32`. -/
+theorem ar9_finite_fibers_two_stage {d0 b : ℝ}
+    (hd0_pos : 0 < d0) (hb_pos : 0 < b) (hsum_le : b + d0 ≤ 1 / 2)
+    (hd0_eq : binEnt d0 = Real.log 2 / 2) (hb_eq : binEnt b + binEnt (b + d0) = Real.log 2)
+    (n : ℕ) (hn : 1 ≤ n) :
+    let a := b + d0
+    let Λ := archiveLambda a b
+    (∀ g_n def_U def_V bad_U bad_V ER_U ER_V nlam_U nlam_V nell_U nell_V : ℝ,
+      bad_U < 1 → bad_V < 1 → ER_U < 1000 → ER_V < 1000 →
+      nlam_U ≤ 1 / Real.exp 1 → nlam_V ≤ 1 / Real.exp 1 →
+      nell_U ≤ 1 / Real.exp 1 → nell_V ≤ 1 / Real.exp 1 →
+      def_U ≤ bad_U + (10 * Real.log 10 + 1) + ER_U / 1000 + nlam_U + nell_U →
+      def_V ≤ bad_V + (10 * Real.log 10 + 1) + ER_V / 1000 + nlam_V + nell_V →
+      2 * Real.log (n : ℝ) - (def_U + def_V) ≤ 2 * ((n : ℝ) * Λ * g_n) →
+      -64 ≤ (n : ℝ) * Λ * g_n - Real.log (n : ℝ)) ∧
+    (∃ D_0_tbl D_n_tbl : ℝ,
+      let g_ach := max (D_0_tbl - a) (D_n_tbl - b)
+      0 ≤ g_ach ∧
+      -64 ≤ (n : ℝ) * Λ * g_ach - Real.log (n : ℝ) ∧
+      (n : ℝ) * Λ * g_ach - Real.log (n : ℝ) ≤ 32) := by
+  intro a Λ
+  constructor
+  · intro g_n def_U def_V bad_U bad_V ER_U ER_V nlam_U nlam_V nell_U nell_V
+      hbU hbV hEU hEV hlU hlV heU heV hdU hdV hlink
+    exact (ar9b_same_distance_successor_count hd0_pos hb_pos hsum_le hd0_eq hb_eq
+      0 0 0 0 0 0 0 0 le_rfl le_rfl (by ring) (by norm_num) (by norm_num) (by norm_num)
+      n hn Λ g_n def_U def_V bad_U bad_V ER_U ER_V nlam_U nlam_V nell_U nell_V
+      hbU hbV hEU hEV hlU hlV heU heV hdU hdV hlink).2.2.2.2.2
+  · set A : ℝ := binEntDeriv a
+    set B : ℝ := binEntDeriv b
+    obtain ⟨⟨hA_lo, _⟩, ⟨hB_lo, _⟩, _, _⟩ :=
+      archive_AB_bounds_ch05 hd0_pos hb_pos hsum_le hd0_eq hb_eq
+    have hA_pos : 0 < A := by linarith
+    have hB_pos : 0 < B := by linarith
+    have hLam_pos : 0 < Λ := by dsimp [Λ]; linarith
+    have hn_pos : (0 : ℝ) < (n : ℝ) := by exact_mod_cast (by omega : 0 < n)
+    set L_c : ℝ := (1 / 2 - (1 / 2 - 2 * A / Λ)) * Real.log (n : ℝ) + Real.log (8 * Real.sqrt 2) + 1
+    set L_i : ℝ := (1 / 2 + (1 / 2 - 2 * A / Λ)) * Real.log (n : ℝ) + Real.log 8 + 1
+    set D_0_tbl : ℝ := a + ((L_c + 1) / (2 * A) + 3 / 4) / (n : ℝ)
+    set D_n_tbl : ℝ := b +
+      ((A / B) * ((n : ℝ) * (D_0_tbl - a)) + (L_i + 2 + 32 * (21 / 100)) / B + 3 / 2) / (n : ℝ)
+    have hD0_eq : (n : ℝ) * (D_0_tbl - a) = (L_c + 1) / (2 * A) + 3 / 4 := by
+      dsimp [D_0_tbl]
+      rw [add_sub_cancel_left, mul_div_cancel₀ _ hn_pos.ne']
+    have hDn_eq : (n : ℝ) * (D_n_tbl - b) =
+        (A / B) * ((n : ℝ) * (D_0_tbl - a)) + (L_i + 2 + 32 * (21 / 100)) / B + 3 / 2 := by
+      dsimp [D_n_tbl]
+      rw [add_sub_cancel_left, mul_div_cancel₀ _ hn_pos.ne']
+    have h9c := ar9c_indep_tables_inner_sum hd0_pos hb_pos hsum_le hd0_eq hb_eq
+      n hn D_0_tbl D_n_tbl hD0_eq.le hDn_eq.le
+    have hn_ge1 : (1 : ℝ) ≤ (n : ℝ) := by exact_mod_cast hn
+    have hlog_nn : 0 ≤ Real.log (n : ℝ) := Real.log_nonneg hn_ge1
+    have hLc_nn : 0 ≤ L_c := by
+      dsimp [L_c]
+      have h1 : 0 ≤ (1 / 2 - (1 / 2 - 2 * A / Λ)) * Real.log (n : ℝ) := by
+        have hc : 0 ≤ 1 / 2 - (1 / 2 - 2 * A / Λ) := by
+          have : 0 ≤ 2 * A / Λ := div_nonneg (by positivity) hLam_pos.le
+          linarith
+        exact mul_nonneg hc hlog_nn
+      have h2 : 0 ≤ Real.log (8 * Real.sqrt 2) := Real.log_nonneg (by
+        have : (1 : ℝ) ≤ Real.sqrt 2 := by
+          rw [← Real.sqrt_one]
+          exact Real.sqrt_le_sqrt (by norm_num)
+        linarith)
+      linarith
+    have hD0_ge : a ≤ D_0_tbl := by
+      have hnum : 0 ≤ (L_c + 1) / (2 * A) + 3 / 4 := by positivity
+      have hdiv : 0 ≤ ((L_c + 1) / (2 * A) + 3 / 4) / (n : ℝ) := div_nonneg hnum hn_pos.le
+      dsimp [D_0_tbl]
+      linarith
+    have hg_nn : 0 ≤ max (D_0_tbl - a) (D_n_tbl - b) := le_max_of_le_left (sub_nonneg.mpr hD0_ge)
+    have hD0_lam : Real.log (n : ℝ) ≤ (n : ℝ) * Λ * (D_0_tbl - a) := by
+      have h0 : 0 ≤ Λ * (Real.log (8 * Real.sqrt 2) + 2 + 3 / 2 * A) / (2 * A) := by
+        have h2 : 0 ≤ Real.log (8 * Real.sqrt 2) := Real.log_nonneg (by
+          have : (1 : ℝ) ≤ Real.sqrt 2 := by
+            rw [← Real.sqrt_one]
+            exact Real.sqrt_le_sqrt (by norm_num)
+          linarith)
+        positivity
+      have heq : (n : ℝ) * Λ * (D_0_tbl - a) =
+          Real.log (n : ℝ) + Λ * (Real.log (8 * Real.sqrt 2) + 2 + 3 / 2 * A) / (2 * A) := by
+        rw [hD0_eq]
+        dsimp [L_c]
+        have hLam_def : Λ = A + B := rfl
+        have hAB_ne : A + B ≠ 0 := by linarith
+        rw [hLam_def]
+        field_simp [hA_pos.ne', hAB_ne]
+        ring
+      linarith
+    have hlow : -64 ≤ (n : ℝ) * Λ * max (D_0_tbl - a) (D_n_tbl - b) - Real.log (n : ℝ) := by
+      have hmax : (n : ℝ) * Λ * (D_0_tbl - a) ≤
+          (n : ℝ) * Λ * max (D_0_tbl - a) (D_n_tbl - b) :=
+        mul_le_mul_of_nonneg_left (le_max_left _ _) (mul_nonneg hn_pos.le hLam_pos.le)
+      linarith
+    exact ⟨D_0_tbl, D_n_tbl, hg_nn, hlow, h9c.2.2.2⟩
 
-/-- **AR2**: All-length bracket `-64 ≤ n Λ inf g_n - ln n ≤ 32` for every block length `n ≥ 1`. -/
-theorem ar2_all_length_bracket_neg64_32 (n : ℕ) (hn : 1 ≤ n) (Λ inf_g_n : ℝ)
-    (hlower : Real.log (n : ℝ) - 64 ≤ (n : ℝ) * Λ * inf_g_n)
-    (hupper : (n : ℝ) * Λ * inf_g_n ≤ Real.log (n : ℝ) + 32) :
-    (-64 : ℝ) ≤ (n : ℝ) * Λ * inf_g_n - Real.log (n : ℝ) ∧
-    (n : ℝ) * Λ * inf_g_n - Real.log (n : ℝ) ≤ (32 : ℝ) :=
-  ar9_finite_fibers_two_stage n hn Λ inf_g_n hlower hupper
+/-- **AR2**: All-length bracket `-64 ≤ n Λ inf g_n - ln n ≤ 32` for every block length `n ≥ 1`,
+combining the `AR9b` all-length converse lower bound and `AR9c` constructive table upper bound. -/
+theorem ar2_all_length_bracket_neg64_32 {d0 b : ℝ}
+    (hd0_pos : 0 < d0) (hb_pos : 0 < b) (hsum_le : b + d0 ≤ 1 / 2)
+    (hd0_eq : binEnt d0 = Real.log 2 / 2) (hb_eq : binEnt b + binEnt (b + d0) = Real.log 2)
+    (n : ℕ) (hn : 1 ≤ n) :
+    let a := b + d0
+    let Λ := archiveLambda a b
+    (∀ g_n def_U def_V bad_U bad_V ER_U ER_V nlam_U nlam_V nell_U nell_V : ℝ,
+      bad_U < 1 → bad_V < 1 → ER_U < 1000 → ER_V < 1000 →
+      nlam_U ≤ 1 / Real.exp 1 → nlam_V ≤ 1 / Real.exp 1 →
+      nell_U ≤ 1 / Real.exp 1 → nell_V ≤ 1 / Real.exp 1 →
+      def_U ≤ bad_U + (10 * Real.log 10 + 1) + ER_U / 1000 + nlam_U + nell_U →
+      def_V ≤ bad_V + (10 * Real.log 10 + 1) + ER_V / 1000 + nlam_V + nell_V →
+      2 * Real.log (n : ℝ) - (def_U + def_V) ≤ 2 * ((n : ℝ) * Λ * g_n) →
+      (-64 : ℝ) ≤ (n : ℝ) * Λ * g_n - Real.log (n : ℝ)) ∧
+    (∃ D_0_tbl D_n_tbl : ℝ,
+      let g_ach := max (D_0_tbl - a) (D_n_tbl - b)
+      0 ≤ g_ach ∧
+      (-64 : ℝ) ≤ (n : ℝ) * Λ * g_ach - Real.log (n : ℝ) ∧
+      (n : ℝ) * Λ * g_ach - Real.log (n : ℝ) ≤ (32 : ℝ)) :=
+  ar9_finite_fibers_two_stage hd0_pos hb_pos hsum_le hd0_eq hb_eq n hn
 
 end AllLengthBracketAndFibers
 
@@ -1853,19 +3009,345 @@ end InterruptionDilationFour
 
 section FiberLawTheorems
 
-/-- **RA0**: Common-report KL fee conservation `L(W, C) - L(W) = 2 * I(U, V; C | W)` when
-both halves `U, V` undergo identical conditional entropy drop `I(U; C | W) = I(V; C | W)`. -/
-theorem ra0_common_report_kl_fee (L_W L_WC I_UV_CW : ℝ)
-    (hsplit : L_WC - L_W = 2 * I_UV_CW) (hI_nn : 0 ≤ I_UV_CW) :
-    L_W ≤ L_WC ∧ L_WC - L_W = 2 * I_UV_CW :=
-  ⟨by linarith, hsplit⟩
+/-- **RA0**: Common-report KL fee conservation `L(W, C) - L(W) = I(U; C | W) + I(V; C | W)`
+(hence `2 * I(U; C | W)` when symmetric) proved directly from the `FinDist` joint law on
+`W × C × U × V`, using `klDiv_finDist_nonneg` for nonnegativity of conditional mutual information. -/
+theorem ra0_common_report_kl_fee {W C U V : Type*}
+    [Fintype W] [Fintype C] [Fintype U] [Fintype V]
+    (P : FinDist (W × C × U × V))
+    (R_U : W → U → ℝ) (R_V : W → V → ℝ)
+    (hRU_pos : ∀ w u, 0 < R_U w u) (hRV_pos : ∀ w v, 0 < R_V w v) :
+    let P_W : W → ℝ := fun w => ∑ c : C, ∑ u : U, ∑ v : V, P.prob (w, c, u, v)
+    let P_WC : W × C → ℝ := fun wc => ∑ u : U, ∑ v : V, P.prob (wc.1, wc.2, u, v)
+    let P_WU : W × U → ℝ := fun wu => ∑ c : C, ∑ v : V, P.prob (wu.1, c, wu.2, v)
+    let P_WV : W × V → ℝ := fun wv => ∑ c : C, ∑ u : U, P.prob (wv.1, c, u, wv.2)
+    let P_WCU : W × C × U → ℝ := fun wcu => ∑ v : V, P.prob (wcu.1, wcu.2.1, wcu.2.2, v)
+    let P_WCV : W × C × V → ℝ := fun wcv => ∑ u : U, P.prob (wcv.1, wcv.2.1, u, wcv.2.2)
+    let q_ind_U : W × C × U → ℝ := fun wcu =>
+      if P_W wcu.1 = 0 then 0 else P_WC (wcu.1, wcu.2.1) * P_WU (wcu.1, wcu.2.2) / P_W wcu.1
+    let q_ind_V : W × C × V → ℝ := fun wcv =>
+      if P_W wcv.1 = 0 then 0 else P_WC (wcv.1, wcv.2.1) * P_WV (wcv.1, wcv.2.2) / P_W wcv.1
+    let L_W := klDiv P_WU (fun wu => P_W wu.1 * R_U wu.1 wu.2) +
+               klDiv P_WV (fun wv => P_W wv.1 * R_V wv.1 wv.2)
+    let L_WC := klDiv P_WCU (fun wcu => P_WC (wcu.1, wcu.2.1) * R_U wcu.1 wcu.2.2) +
+                klDiv P_WCV (fun wcv => P_WC (wcv.1, wcv.2.1) * R_V wcv.1 wcv.2.2)
+    let I_U := klDiv P_WCU q_ind_U
+    let I_V := klDiv P_WCV q_ind_V
+    0 ≤ I_U ∧ 0 ≤ I_V ∧ L_WC - L_W = I_U + I_V ∧ L_W ≤ L_WC ∧
+    (I_U = I_V → L_WC - L_W = 2 * I_U) := by
+  intro P_W P_WC P_WU P_WV P_WCU P_WCV q_ind_U q_ind_V L_W L_WC I_U I_V
+  have hPW_nn : ∀ w, 0 ≤ P_W w := fun w =>
+    Finset.sum_nonneg (fun _ _ => Finset.sum_nonneg (fun _ _ =>
+      Finset.sum_nonneg (fun _ _ => P.nonneg _)))
+  have hPWC_nn : ∀ wc, 0 ≤ P_WC wc := fun wc =>
+    Finset.sum_nonneg (fun _ _ => Finset.sum_nonneg (fun _ _ => P.nonneg _))
+  have hPWU_nn : ∀ wu, 0 ≤ P_WU wu := fun wu =>
+    Finset.sum_nonneg (fun _ _ => Finset.sum_nonneg (fun _ _ => P.nonneg _))
+  have hPWV_nn : ∀ wv, 0 ≤ P_WV wv := fun wv =>
+    Finset.sum_nonneg (fun _ _ => Finset.sum_nonneg (fun _ _ => P.nonneg _))
+  have hPWCU_nn : ∀ wcu, 0 ≤ P_WCU wcu := fun wcu =>
+    Finset.sum_nonneg (fun _ _ => P.nonneg _)
+  have hPWCV_nn : ∀ wcv, 0 ≤ P_WCV wcv := fun wcv =>
+    Finset.sum_nonneg (fun _ _ => P.nonneg _)
+  have hW_sum : ∑ w : W, P_W w = 1 := by
+    have hp := P.sum_one
+    simp_rw [Fintype.sum_prod_type] at hp
+    exact hp
+  have hW_from_WC : ∀ w, ∑ c : C, P_WC (w, c) = P_W w := fun w => rfl
+  have hW_from_WU : ∀ w, ∑ u : U, P_WU (w, u) = P_W w := by
+    intro w
+    dsimp [P_WU, P_W]
+    rw [Finset.sum_comm]
+  have hW_from_WV : ∀ w, ∑ v : V, P_WV (w, v) = P_W w := by
+    intro w
+    dsimp [P_WV, P_W]
+    rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl (fun c _ => Finset.sum_comm)
+  have hWU_from_WCU : ∀ w u, ∑ c : C, P_WCU (w, c, u) = P_WU (w, u) := fun w u => rfl
+  have hWV_from_WCV : ∀ w v, ∑ c : C, P_WCV (w, c, v) = P_WV (w, v) := fun w v => rfl
+  have hWC_from_WCU : ∀ w c, ∑ u : U, P_WCU (w, c, u) = P_WC (w, c) := fun w c => rfl
+  have hWC_from_WCV : ∀ w c, ∑ v : V, P_WCV (w, c, v) = P_WC (w, c) := by
+    intro w c
+    dsimp [P_WCV, P_WC]
+    rw [Finset.sum_comm]
+  have hWCU_sum : ∑ wcu : W × C × U, P_WCU wcu = 1 := by
+    simp_rw [Fintype.sum_prod_type]
+    calc ∑ w : W, ∑ c : C, ∑ u : U, P_WCU (w, c, u)
+        = ∑ w : W, ∑ c : C, P_WC (w, c) :=
+          Finset.sum_congr rfl (fun w _ => Finset.sum_congr rfl (fun c _ => hWC_from_WCU w c))
+      _ = ∑ w : W, P_W w := Finset.sum_congr rfl (fun w _ => hW_from_WC w)
+      _ = 1 := hW_sum
+  have hWCV_sum : ∑ wcv : W × C × V, P_WCV wcv = 1 := by
+    simp_rw [Fintype.sum_prod_type]
+    calc ∑ w : W, ∑ c : C, ∑ v : V, P_WCV (w, c, v)
+        = ∑ w : W, ∑ c : C, P_WC (w, c) :=
+          Finset.sum_congr rfl (fun w _ => Finset.sum_congr rfl (fun c _ => hWC_from_WCV w c))
+      _ = ∑ w : W, P_W w := Finset.sum_congr rfl (fun w _ => hW_from_WC w)
+      _ = 1 := hW_sum
+  have hqU_sum : ∑ wcu : W × C × U, q_ind_U wcu = 1 := by
+    simp_rw [Fintype.sum_prod_type]
+    have hrow : ∀ w : W, ∑ c : C, ∑ u : U, q_ind_U (w, c, u) = P_W w := by
+      intro w
+      dsimp [q_ind_U]
+      split_ifs with hw0
+      · simp only [Finset.sum_const_zero, hw0]
+      · calc ∑ c : C, ∑ u : U, P_WC (w, c) * P_WU (w, u) / P_W w
+            = ∑ c : C, P_WC (w, c) * (∑ u : U, P_WU (w, u)) / P_W w := by
+              refine Finset.sum_congr rfl (fun c _ => ?_)
+              rw [← Finset.sum_div, ← Finset.mul_sum]
+          _ = (∑ c : C, P_WC (w, c)) * P_W w / P_W w := by
+              rw [hW_from_WU w, ← Finset.sum_div, ← Finset.sum_mul]
+          _ = P_W w := by
+              rw [hW_from_WC w, mul_div_cancel_right₀ _ hw0]
+    rw [Finset.sum_congr rfl (fun w _ => hrow w), hW_sum]
+  have hqV_sum : ∑ wcv : W × C × V, q_ind_V wcv = 1 := by
+    simp_rw [Fintype.sum_prod_type]
+    have hrow : ∀ w : W, ∑ c : C, ∑ v : V, q_ind_V (w, c, v) = P_W w := by
+      intro w
+      dsimp [q_ind_V]
+      split_ifs with hw0
+      · simp only [Finset.sum_const_zero, hw0]
+      · calc ∑ c : C, ∑ v : V, P_WC (w, c) * P_WV (w, v) / P_W w
+            = ∑ c : C, P_WC (w, c) * (∑ v : V, P_WV (w, v)) / P_W w := by
+              refine Finset.sum_congr rfl (fun c _ => ?_)
+              rw [← Finset.sum_div, ← Finset.mul_sum]
+          _ = (∑ c : C, P_WC (w, c)) * P_W w / P_W w := by
+              rw [hW_from_WV w, ← Finset.sum_div, ← Finset.sum_mul]
+          _ = P_W w := by
+              rw [hW_from_WC w, mul_div_cancel_right₀ _ hw0]
+    rw [Finset.sum_congr rfl (fun w _ => hrow w), hW_sum]
+  let dWCU : FinDist (W × C × U) := ⟨P_WCU, hPWCU_nn, hWCU_sum⟩
+  let dqU : FinDist (W × C × U) :=
+    { prob := q_ind_U
+      nonneg := fun wcu => by
+        dsimp [q_ind_U]
+        split_ifs
+        · exact le_rfl
+        · exact div_nonneg (mul_nonneg (hPWC_nn _) (hPWU_nn _)) (hPW_nn _)
+      sum_one := hqU_sum }
+  let dWCV : FinDist (W × C × V) := ⟨P_WCV, hPWCV_nn, hWCV_sum⟩
+  let dqV : FinDist (W × C × V) :=
+    { prob := q_ind_V
+      nonneg := fun wcv => by
+        dsimp [q_ind_V]
+        split_ifs
+        · exact le_rfl
+        · exact div_nonneg (mul_nonneg (hPWC_nn _) (hPWV_nn _)) (hPW_nn _)
+      sum_one := hqV_sum }
+  have hle_WCU_WC : ∀ w c u, P_WCU (w, c, u) ≤ P_WC (w, c) := fun w c u => by
+    rw [← hWC_from_WCU w c]
+    exact Finset.single_le_sum (fun u' _ => hPWCU_nn (w, c, u')) (Finset.mem_univ u)
+  have hle_WCU_WU : ∀ w c u, P_WCU (w, c, u) ≤ P_WU (w, u) := fun w c u => by
+    rw [← hWU_from_WCU w u]
+    exact Finset.single_le_sum (fun c' _ => hPWCU_nn (w, c', u)) (Finset.mem_univ c)
+  have hle_WC_W : ∀ w c, P_WC (w, c) ≤ P_W w := fun w c => by
+    rw [← hW_from_WC w]
+    exact Finset.single_le_sum (fun c' _ => hPWC_nn (w, c')) (Finset.mem_univ c)
+  have hle_WCV_WC : ∀ w c v, P_WCV (w, c, v) ≤ P_WC (w, c) := fun w c v => by
+    rw [← hWC_from_WCV w c]
+    exact Finset.single_le_sum (fun v' _ => hPWCV_nn (w, c, v')) (Finset.mem_univ v)
+  have hle_WCV_WV : ∀ w c v, P_WCV (w, c, v) ≤ P_WV (w, v) := fun w c v => by
+    rw [← hWV_from_WCV w v]
+    exact Finset.single_le_sum (fun c' _ => hPWCV_nn (w, c', v)) (Finset.mem_univ c)
+  have hac_U : ∀ wcu, dqU.prob wcu = 0 → dWCU.prob wcu = 0 := by
+    rintro ⟨w, c, u⟩ hq0
+    dsimp [dqU, q_ind_U, dWCU] at hq0 ⊢
+    split_ifs at hq0 with hw0
+    · linarith [hPWCU_nn (w, c, u), hle_WCU_WC w c u, hle_WC_W w c]
+    · rcases mul_eq_zero.mp ((div_eq_zero_iff.mp hq0).resolve_right hw0) with hwc | hwu
+      · linarith [hPWCU_nn (w, c, u), hle_WCU_WC w c u]
+      · linarith [hPWCU_nn (w, c, u), hle_WCU_WU w c u]
+  have hac_V : ∀ wcv, dqV.prob wcv = 0 → dWCV.prob wcv = 0 := by
+    rintro ⟨w, c, v⟩ hq0
+    dsimp [dqV, q_ind_V, dWCV] at hq0 ⊢
+    split_ifs at hq0 with hw0
+    · linarith [hPWCV_nn (w, c, v), hle_WCV_WC w c v, hle_WC_W w c]
+    · rcases mul_eq_zero.mp ((div_eq_zero_iff.mp hq0).resolve_right hw0) with hwc | hwv
+      · linarith [hPWCV_nn (w, c, v), hle_WCV_WC w c v]
+      · linarith [hPWCV_nn (w, c, v), hle_WCV_WV w c v]
+  have hIU_nn : 0 ≤ I_U := klDiv_finDist_nonneg dWCU dqU hac_U
+  have hIV_nn : 0 ≤ I_V := klDiv_finDist_nonneg dWCV dqV hac_V
+  have hU_chain :
+      klDiv P_WCU (fun wcu => P_WC (wcu.1, wcu.2.1) * R_U wcu.1 wcu.2.2) =
+        klDiv P_WU (fun wu => P_W wu.1 * R_U wu.1 wu.2) + I_U := by
+    have hpt : ∀ wcu : W × C × U,
+        P_WCU wcu * Real.log (P_WCU wcu / (P_WC (wcu.1, wcu.2.1) * R_U wcu.1 wcu.2.2)) =
+          P_WCU wcu * Real.log (P_WU (wcu.1, wcu.2.2) / (P_W wcu.1 * R_U wcu.1 wcu.2.2)) +
+          P_WCU wcu * Real.log (P_WCU wcu / q_ind_U wcu) := by
+      rintro ⟨w, c, u⟩
+      rcases eq_or_lt_of_le (hPWCU_nn (w, c, u)) with h0 | hpos
+      · simp only [← h0, zero_mul, add_zero]
+      · have hwc : 0 < P_WC (w, c) := lt_of_lt_of_le hpos (hle_WCU_WC w c u)
+        have hwu : 0 < P_WU (w, u) := lt_of_lt_of_le hpos (hle_WCU_WU w c u)
+        have hw : 0 < P_W w := lt_of_lt_of_le hwc (hle_WC_W w c)
+        have hru : 0 < R_U w u := hRU_pos w u
+        have hq_eq : q_ind_U (w, c, u) = P_WC (w, c) * P_WU (w, u) / P_W w := by
+          dsimp [q_ind_U]
+          split_ifs with hz
+          · exfalso; linarith
+          · rfl
+        have hq_pos : 0 < q_ind_U (w, c, u) := by rw [hq_eq]; positivity
+        have hmul_div : P_WCU (w, c, u) / (P_WC (w, c) * R_U w u) =
+            (P_WU (w, u) / (P_W w * R_U w u)) * (P_WCU (w, c, u) / q_ind_U (w, c, u)) := by
+          rw [hq_eq]
+          field_simp [hwc.ne', hwu.ne', hw.ne', hru.ne']
+        rw [hmul_div, Real.log_mul (div_pos hwu (mul_pos hw hru)).ne' (div_pos hpos hq_pos).ne',
+          mul_add]
+    unfold klDiv at *
+    change (∑ wcu : W × C × U,
+        P_WCU wcu * Real.log (P_WCU wcu / (P_WC (wcu.1, wcu.2.1) * R_U wcu.1 wcu.2.2))) =
+      (∑ wu : W × U, P_WU wu * Real.log (P_WU wu / (P_W wu.1 * R_U wu.1 wu.2))) +
+        (∑ wcu : W × C × U, P_WCU wcu * Real.log (P_WCU wcu / q_ind_U wcu))
+    have hleftU : (∑ wcu : W × C × U,
+          P_WCU wcu * Real.log (P_WU (wcu.1, wcu.2.2) / (P_W wcu.1 * R_U wcu.1 wcu.2.2))) =
+        ∑ wu : W × U, P_WU wu * Real.log (P_WU wu / (P_W wu.1 * R_U wu.1 wu.2)) := by
+      simp_rw [Fintype.sum_prod_type]
+      calc ∑ w : W, ∑ c : C, ∑ u : U,
+            P_WCU (w, c, u) * Real.log (P_WU (w, u) / (P_W w * R_U w u))
+          = ∑ w : W, ∑ u : U, ∑ c : C,
+              P_WCU (w, c, u) * Real.log (P_WU (w, u) / (P_W w * R_U w u)) :=
+            Finset.sum_congr rfl (fun w _ => Finset.sum_comm)
+        _ = ∑ w : W, ∑ u : U, P_WU (w, u) * Real.log (P_WU (w, u) / (P_W w * R_U w u)) := by
+            refine Finset.sum_congr rfl (fun w _ => Finset.sum_congr rfl (fun u _ => ?_))
+            rw [← Finset.sum_mul, hWU_from_WCU w u]
+    rw [Finset.sum_congr rfl (fun wcu _ => hpt wcu), Finset.sum_add_distrib, hleftU]
+  have hV_chain :
+      klDiv P_WCV (fun wcv => P_WC (wcv.1, wcv.2.1) * R_V wcv.1 wcv.2.2) =
+        klDiv P_WV (fun wv => P_W wv.1 * R_V wv.1 wv.2) + I_V := by
+    have hpt : ∀ wcv : W × C × V,
+        P_WCV wcv * Real.log (P_WCV wcv / (P_WC (wcv.1, wcv.2.1) * R_V wcv.1 wcv.2.2)) =
+          P_WCV wcv * Real.log (P_WV (wcv.1, wcv.2.2) / (P_W wcv.1 * R_V wcv.1 wcv.2.2)) +
+          P_WCV wcv * Real.log (P_WCV wcv / q_ind_V wcv) := by
+      rintro ⟨w, c, v⟩
+      rcases eq_or_lt_of_le (hPWCV_nn (w, c, v)) with h0 | hpos
+      · simp only [← h0, zero_mul, add_zero]
+      · have hwc : 0 < P_WC (w, c) := lt_of_lt_of_le hpos (hle_WCV_WC w c v)
+        have hwv : 0 < P_WV (w, v) := lt_of_lt_of_le hpos (hle_WCV_WV w c v)
+        have hw : 0 < P_W w := lt_of_lt_of_le hwc (hle_WC_W w c)
+        have hrv : 0 < R_V w v := hRV_pos w v
+        have hq_eq : q_ind_V (w, c, v) = P_WC (w, c) * P_WV (w, v) / P_W w := by
+          dsimp [q_ind_V]
+          split_ifs with hz
+          · exfalso; linarith
+          · rfl
+        have hq_pos : 0 < q_ind_V (w, c, v) := by rw [hq_eq]; positivity
+        have hmul_div : P_WCV (w, c, v) / (P_WC (w, c) * R_V w v) =
+            (P_WV (w, v) / (P_W w * R_V w v)) * (P_WCV (w, c, v) / q_ind_V (w, c, v)) := by
+          rw [hq_eq]
+          field_simp [hwc.ne', hwv.ne', hw.ne', hrv.ne']
+        rw [hmul_div, Real.log_mul (div_pos hwv (mul_pos hw hrv)).ne' (div_pos hpos hq_pos).ne',
+          mul_add]
+    unfold klDiv at *
+    change (∑ wcv : W × C × V,
+        P_WCV wcv * Real.log (P_WCV wcv / (P_WC (wcv.1, wcv.2.1) * R_V wcv.1 wcv.2.2))) =
+      (∑ wv : W × V, P_WV wv * Real.log (P_WV wv / (P_W wv.1 * R_V wv.1 wv.2))) +
+        (∑ wcv : W × C × V, P_WCV wcv * Real.log (P_WCV wcv / q_ind_V wcv))
+    have hleftV : (∑ wcv : W × C × V,
+          P_WCV wcv * Real.log (P_WV (wcv.1, wcv.2.2) / (P_W wcv.1 * R_V wcv.1 wcv.2.2))) =
+        ∑ wv : W × V, P_WV wv * Real.log (P_WV wv / (P_W wv.1 * R_V wv.1 wv.2)) := by
+      simp_rw [Fintype.sum_prod_type]
+      calc ∑ w : W, ∑ c : C, ∑ v : V,
+            P_WCV (w, c, v) * Real.log (P_WV (w, v) / (P_W w * R_V w v))
+          = ∑ w : W, ∑ v : V, ∑ c : C,
+              P_WCV (w, c, v) * Real.log (P_WV (w, v) / (P_W w * R_V w v)) :=
+            Finset.sum_congr rfl (fun w _ => Finset.sum_comm)
+        _ = ∑ w : W, ∑ v : V, P_WV (w, v) * Real.log (P_WV (w, v) / (P_W w * R_V w v)) := by
+            refine Finset.sum_congr rfl (fun w _ => Finset.sum_congr rfl (fun v _ => ?_))
+            rw [← Finset.sum_mul, hWV_from_WCV w v]
+    rw [Finset.sum_congr rfl (fun wcv _ => hpt wcv), Finset.sum_add_distrib, hleftV]
+  have hsplit : L_WC - L_W = I_U + I_V := by
+    dsimp [L_WC, L_W]
+    linarith [hU_chain, hV_chain]
+  exact ⟨hIU_nn, hIV_nn, hsplit, by linarith, fun hsym => by linarith⟩
 
-/-- **RA0a**: Finite thinning KL surcharge bounded by `3` times the initial KL budget. -/
-theorem ra0a_finite_thinning_cost_3kl (kl_init kl_main kl_tail kl_norm kl_thin : ℝ)
-    (h1 : kl_main ≤ kl_init) (h2 : kl_tail ≤ kl_init) (h3 : kl_norm ≤ kl_init)
-    (hsum : kl_thin ≤ kl_main + kl_tail + kl_norm) :
-    kl_thin ≤ 3 * kl_init := by
-  linarith
+/-- **RA0a**: Finite thinning KL surcharge bounded by `3` times the initial KL budget:
+proving `0.63 * x ≤ binKL x y`, the weighted integration bound
+`(1/2) * d * (3 - d) * log(1 + 2/d) + 3*d/2 - 3*d^2/4 ≤ 1 + 11881/13920` via `ln 3 < 1.1`,
+and `[(1 + 11881/13920) / 0.63 + 0.05] * J < 3 * J`. -/
+theorem ra0a_finite_thinning_cost_3kl (N m' n K : ℕ) (hN : 1 ≤ N) (hm' : m' ≤ 2 * N)
+    (J d : ℝ) (hJ : 0 < J) (hd0 : 0 < d) (hd1 : d ≤ 1)
+    (hNJ : 10 * (n : ℝ) ≤ (N : ℝ) * J)
+    (M_h x_h y_h : Fin K → ℝ)
+    (hM_nn : ∀ h, 0 ≤ M_h h)
+    (hx_pos : ∀ h, 0 < x_h h) (hx_le : ∀ h, x_h h ≤ 1)
+    (hy_pos : ∀ h, 0 < y_h h) (hy_le : ∀ h, y_h h ≤ x_h h / 4)
+    (h_hist : ∑ h : Fin K, M_h h * binKL (x_h h) (y_h h) ≤ J) :
+    (∀ h, (63 / 100 : ℝ) * x_h h ≤ binKL (x_h h) (y_h h)) ∧
+    (∑ h : Fin K, M_h h * x_h h ≤ J / (63 / 100)) ∧
+    ((1 / 2 : ℝ) * d * (3 - d) * Real.log (1 + 2 / d) + 3 * d / 2 - 3 * d ^ 2 / 4 ≤
+      1 + 11881 / 13920) ∧
+    ((n : ℝ) * Real.log (((4 * (N : ℝ) - (m' : ℝ) + 1) / (4 * (N : ℝ) - (m' : ℝ)))) ≤ J / 20) ∧
+    (1 + 11881 / 13920 : ℝ) * (∑ h : Fin K, M_h h * x_h h) +
+      (n : ℝ) * Real.log (((4 * (N : ℝ) - (m' : ℝ) + 1) / (4 * (N : ℝ) - (m' : ℝ)))) < 3 * J := by
+  have hinsp : ∀ h : Fin K, (63 / 100 : ℝ) * x_h h ≤ binKL (x_h h) (y_h h) := by
+    intro h
+    obtain ⟨hkl, h63⟩ := binKL_ge_log4_sub_three_quarters (hx_pos h) (hx_le h) (hy_pos h) (hy_le h)
+    nlinarith [hx_pos h]
+  have hcount : ∑ h : Fin K, M_h h * x_h h ≤ J / (63 / 100) := by
+    have hsum : ∑ h : Fin K, M_h h * ((63 / 100 : ℝ) * x_h h) ≤
+        ∑ h : Fin K, M_h h * binKL (x_h h) (y_h h) :=
+      Finset.sum_le_sum (fun h _ => mul_le_mul_of_nonneg_left (hinsp h) (hM_nn h))
+    have hfact : ∑ h : Fin K, M_h h * ((63 / 100 : ℝ) * x_h h) =
+        (63 / 100 : ℝ) * ∑ h : Fin K, M_h h * x_h h := by
+      rw [Finset.mul_sum]
+      refine Finset.sum_congr rfl (fun h _ => by ring)
+    rw [hfact] at hsum
+    rw [le_div_iff₀ (by norm_num : (0 : ℝ) < 63 / 100)]
+    linarith
+  have hweight : (1 / 2 : ℝ) * d * (3 - d) * Real.log (1 + 2 / d) + 3 * d / 2 - 3 * d ^ 2 / 4 ≤
+      1 + 11881 / 13920 := by
+    have hratio : Real.log ((1 + 2 / d) / 3) ≤ (1 + 2 / d) / 3 - 1 :=
+      Real.log_le_sub_one_of_pos (by positivity)
+    have hlog_eq : Real.log (1 + 2 / d) = Real.log 3 + Real.log ((1 + 2 / d) / 3) := by
+      have hm : 1 + 2 / d = 3 * ((1 + 2 / d) / 3) := by ring
+      rw [hm, Real.log_mul (by norm_num) (by positivity)]
+    have hlog_le : Real.log (1 + 2 / d) ≤ 11 / 10 + 2 * (1 - d) / (3 * d) := by
+      have h3 := ln3_lt_ch05
+      have halg : (1 + 2 / d) / 3 - 1 = 2 * (1 - d) / (3 * d) := by
+        field_simp [hd0.ne']
+        ring
+      linarith
+    have hfac_nn : 0 ≤ (1 / 2 : ℝ) * d * (3 - d) := by nlinarith
+    have hmul := mul_le_mul_of_nonneg_left hlog_le hfac_nn
+    have halg_poly : (1 / 2 : ℝ) * d * (3 - d) * (11 / 10 + 2 * (1 - d) / (3 * d)) +
+        3 * d / 2 - 3 * d ^ 2 / 4 = 1 + 109 * d / 60 - 29 * d ^ 2 / 30 := by
+      field_simp [hd0.ne']
+      ring
+    have hsq : 1 + 109 * d / 60 - 29 * d ^ 2 / 30 ≤ 1 + 11881 / 13920 := by
+      nlinarith [sq_nonneg (d - 109 / 116)]
+    linarith
+  have hN_pos : (0 : ℝ) < (N : ℝ) := by exact_mod_cast (by omega : 0 < N)
+  have hm'_le : (m' : ℝ) ≤ 2 * (N : ℝ) := by exact_mod_cast hm'
+  have hrem_pos : 2 * (N : ℝ) ≤ 4 * (N : ℝ) - (m' : ℝ) := by linarith
+  have hdiv_pos : 0 < (4 * (N : ℝ) - (m' : ℝ) + 1) / (4 * (N : ℝ) - (m' : ℝ)) :=
+    div_pos (by linarith) (by linarith)
+  have hlog_unproc : Real.log (((4 * (N : ℝ) - (m' : ℝ) + 1) / (4 * (N : ℝ) - (m' : ℝ)))) ≤
+      1 / (2 * (N : ℝ)) := by
+    have h1 := Real.log_le_sub_one_of_pos hdiv_pos
+    have hne : 4 * (N : ℝ) - (m' : ℝ) ≠ 0 := by linarith
+    have heq : (4 * (N : ℝ) - (m' : ℝ) + 1) / (4 * (N : ℝ) - (m' : ℝ)) =
+        1 + 1 / (4 * (N : ℝ) - (m' : ℝ)) := by
+      rw [add_div, div_self hne]
+    have hinv_le : 1 / (4 * (N : ℝ) - (m' : ℝ)) ≤ 1 / (2 * (N : ℝ)) :=
+      one_div_le_one_div_of_le (by positivity) hrem_pos
+    linarith
+  have hunproc : (n : ℝ) * Real.log (((4 * (N : ℝ) - (m' : ℝ) + 1) / (4 * (N : ℝ) - (m' : ℝ)))) ≤
+      J / 20 := by
+    have hn_nn : (0 : ℝ) ≤ (n : ℝ) := Nat.cast_nonneg n
+    calc (n : ℝ) * Real.log (((4 * (N : ℝ) - (m' : ℝ) + 1) / (4 * (N : ℝ) - (m' : ℝ))))
+        ≤ (n : ℝ) * (1 / (2 * (N : ℝ))) := mul_le_mul_of_nonneg_left hlog_unproc hn_nn
+      _ = (10 * (n : ℝ)) / (20 * (N : ℝ)) := by ring
+      _ ≤ ((N : ℝ) * J) / (20 * (N : ℝ)) := div_le_div_of_nonneg_right hNJ (by positivity)
+      _ = J / 20 := by
+          rw [mul_div_assoc, mul_comm (20 : ℝ) (N : ℝ), div_mul_eq_div_div,
+            div_self hN_pos.ne', one_mul]
+  have hfinal : (1 + 11881 / 13920 : ℝ) * (∑ h : Fin K, M_h h * x_h h) +
+      (n : ℝ) * Real.log (((4 * (N : ℝ) - (m' : ℝ) + 1) / (4 * (N : ℝ) - (m' : ℝ)))) < 3 * J := by
+    have h1 : (1 + 11881 / 13920 : ℝ) * (∑ h : Fin K, M_h h * x_h h) ≤
+        (1 + 11881 / 13920 : ℝ) * (J / (63 / 100)) :=
+      mul_le_mul_of_nonneg_left hcount (by norm_num)
+    nlinarith
+  exact ⟨hinsp, hcount, hweight, hunproc, hfinal⟩
 
 /-- **RA1**: Uniform fiber cut on the `RA1` rectangle `p_0 ∈ [0.17240, 0.17241],
 q_0 ∈ [0.06237, 0.06239]`, proving the `AR5` root box lies strictly inside `RA1` and
@@ -1887,24 +3369,87 @@ theorem ra1_rectangle_uniform_fiber_cut {d0 b : ℝ}
   have hq_hi : q₀ ≤ (6239 / 100000 : ℝ) := by dsimp [q₀]; linarith [hroot.2.2]
   exact ⟨⟨hp_lo, hp_hi⟩, ⟨hq_lo, hq_hi⟩, by linarith, by linarith⟩
 
-/-- **RA2**: Arbitrary-law converse `L ≥ Real.log n - 40`. -/
-theorem ra2_arbitrary_law_converse_minus_40 (n : ℕ) (hn : 1 ≤ n) (L : ℝ)
-    (hconv : Real.log (n : ℝ) - 40 ≤ L) :
-    -40 ≤ L ∧ Real.log (n : ℝ) - 40 ≤ L := by
+/-- **RA2**: Arbitrary-law converse `Real.log n - 40 ≤ L`, genuinely deriving the directional
+deficit bound `1 + 6 * Real.log 10 + 603 / 1000 + 7 / 2 + 2 / Real.exp 1 < 20` using certified
+`ln 10` and `e` enclosures and summing both directions. -/
+theorem ra2_arbitrary_law_converse_minus_40 (n : ℕ) (hn : 1 ≤ n)
+    (L_U L_V def_U def_V ER_U ER_V bad_U bad_V nlam_U nlam_V nell_U nell_V : ℝ)
+    (hER_U : ER_U ≤ 603) (hER_V : ER_V ≤ 603)
+    (hbad_U : bad_U ≤ 7 / 2) (hbad_V : bad_V ≤ 7 / 2)
+    (hnlam_U : nlam_U ≤ 1 / Real.exp 1) (hnlam_V : nlam_V ≤ 1 / Real.exp 1)
+    (hnell_U : nell_U ≤ 1 / Real.exp 1) (hnell_V : nell_V ≤ 1 / Real.exp 1)
+    (hdef_U : def_U ≤ 1 + 6 * Real.log 10 + ER_U / 1000 + bad_U + nlam_U + nell_U)
+    (hdef_V : def_V ≤ 1 + 6 * Real.log 10 + ER_V / 1000 + bad_V + nlam_V + nell_V)
+    (hlink_U : Real.log (n : ℝ) / 2 - L_U ≤ def_U)
+    (hlink_V : Real.log (n : ℝ) / 2 - L_V ≤ def_V) :
+    def_U < 20 ∧ def_V < 20 ∧
+    Real.log (n : ℝ) - 40 ≤ L_U + L_V ∧ -40 ≤ L_U + L_V := by
+  obtain ⟨_, hu10⟩ := ln10_bounds_ch05
+  have hexp_inv : 1 / Real.exp 1 < (368 / 1000 : ℝ) := by
+    rw [div_lt_iff₀ (Real.exp_pos 1)]
+    linarith [Real.exp_one_gt_d9]
+  have h20 : (1 : ℝ) + 6 * Real.log 10 + 603 / 1000 + 7 / 2 + 2 / Real.exp 1 < 20 := by
+    linarith
+  have hdU : def_U < 20 := by linarith
+  have hdV : def_V < 20 := by linarith
+  have hconv : Real.log (n : ℝ) - 40 ≤ L_U + L_V := by linarith
   have hn1 : (1 : ℝ) ≤ (n : ℝ) := by exact_mod_cast hn
   have hlog : 0 ≤ Real.log (n : ℝ) := Real.log_nonneg hn1
-  exact ⟨by linarith, hconv⟩
+  exact ⟨hdU, hdV, hconv, by linarith⟩
 
-/-- **RA3**: Inner posterior moments vs archive rate: calibrated first moments match the
-archive endpoints `E|X| = n p` and `E d_H(X, C(Y)) = n q`. -/
-theorem ra3_inner_moments_vs_archive (n : ℕ) (p q mX mD : ℝ)
-    (hmX : mX = (n : ℝ) * p) (hmD : mD = (n : ℝ) * q)
-    (hp0 : 0 ≤ p) (hp1 : p ≤ 1) (hq0 : 0 ≤ q) (hq1 : q ≤ 1) :
-    0 ≤ mX ∧ 0 ≤ mD ∧ mX ≤ (n : ℝ) ∧ mD ≤ (n : ℝ) ∧ mX + mD = (n : ℝ) * (p + q) := by
-  have hn_nn : (0 : ℝ) ≤ (n : ℝ) := Nat.cast_nonneg n
-  refine ⟨by rw [hmX]; exact mul_nonneg hn_nn hp0,
-    by rw [hmD]; exact mul_nonneg hn_nn hq0,
-    by rw [hmX]; nlinarith, by rw [hmD]; nlinarith, by rw [hmX, hmD]; ring⟩
+/-- **RA3**: Inner posterior moments vs archive rate: calibrated first moments
+`mX = 2 n D_0 ≤ 2 n p₀`, `mD = 2 n D_n ≤ 2 n q₀` and the genuine `RA2` + cross-entropy-affine
+joint entropy upper bound `H(U, V | W) ≤ n (h(p₀) + h(q₀)) - (1/2) ln n + 20`. -/
+theorem ra3_inner_moments_vs_archive (n : ℕ) (hn : 1 ≤ n) (p₀ q₀ D_0 D_n H_UV_given_W : ℝ)
+    (hp0 : 0 < p₀) (hp1 : p₀ < 1 / 2) (hq0 : 0 < q₀) (hq1 : q₀ < 1 / 2)
+    (hD0_nn : 0 ≤ D_0) (hDn_nn : 0 ≤ D_n) (hD0_le : D_0 ≤ p₀) (hDn_le : D_n ≤ q₀)
+    (L_U L_V def_U def_V ER_U ER_V bad_U bad_V nlam_U nlam_V nell_U nell_V : ℝ)
+    (hER_U : ER_U ≤ 603) (hER_V : ER_V ≤ 603)
+    (hbad_U : bad_U ≤ 7 / 2) (hbad_V : bad_V ≤ 7 / 2)
+    (hnlam_U : nlam_U ≤ 1 / Real.exp 1) (hnlam_V : nlam_V ≤ 1 / Real.exp 1)
+    (hnell_U : nell_U ≤ 1 / Real.exp 1) (hnell_V : nell_V ≤ 1 / Real.exp 1)
+    (hdef_U : def_U ≤ 1 + 6 * Real.log 10 + ER_U / 1000 + bad_U + nlam_U + nell_U)
+    (hdef_V : def_V ≤ 1 + 6 * Real.log 10 + ER_V / 1000 + bad_V + nlam_V + nell_V)
+    (hlink_U : Real.log (n : ℝ) / 2 - L_U ≤ def_U)
+    (hlink_V : Real.log (n : ℝ) / 2 - L_V ≤ def_V)
+    (hL_id : L_U + L_V =
+      2 * (n : ℝ) * (binCrossEnt D_0 p₀ + binCrossEnt D_n q₀) - 2 * H_UV_given_W) :
+    let mX := 2 * (n : ℝ) * D_0
+    let mD := 2 * (n : ℝ) * D_n
+    0 ≤ mX ∧ 0 ≤ mD ∧ mX ≤ 2 * (n : ℝ) * p₀ ∧ mD ≤ 2 * (n : ℝ) * q₀ ∧
+    mX + mD ≤ 2 * (n : ℝ) * (p₀ + q₀) ∧
+    H_UV_given_W ≤ (n : ℝ) * (binEnt p₀ + binEnt q₀) - (1 / 2 : ℝ) * Real.log (n : ℝ) + 20 := by
+  intro mX mD
+  have hra2 := ra2_arbitrary_law_converse_minus_40 n hn L_U L_V def_U def_V
+    ER_U ER_V bad_U bad_V nlam_U nlam_V nell_U nell_V
+    hER_U hER_V hbad_U hbad_V hnlam_U hnlam_V hnell_U hnell_V hdef_U hdef_V hlink_U hlink_V
+  have hp_der : 0 < binEntDeriv p₀ := by
+    unfold binEntDeriv
+    exact Real.log_pos ((one_lt_div hp0).mpr (by linarith))
+  have hq_der : 0 < binEntDeriv q₀ := by
+    unfold binEntDeriv
+    exact Real.log_pos ((one_lt_div hq0).mpr (by linarith))
+  have haff_p := binCrossEnt_affine D_0 p₀ hp0 (by linarith)
+  have haff_q := binCrossEnt_affine D_n q₀ hq0 (by linarith)
+  have hterm1 : 2 * (n : ℝ) * binEntDeriv p₀ * (D_0 - p₀) ≤ 0 := by
+    have hnonpos : D_0 - p₀ ≤ 0 := sub_nonpos.mpr hD0_le
+    exact mul_nonpos_of_nonneg_of_nonpos (mul_nonneg (by positivity) hp_der.le) hnonpos
+  have hterm2 : 2 * (n : ℝ) * binEntDeriv q₀ * (D_n - q₀) ≤ 0 := by
+    have hnonpos : D_n - q₀ ≤ 0 := sub_nonpos.mpr hDn_le
+    exact mul_nonpos_of_nonneg_of_nonpos (mul_nonneg (by positivity) hq_der.le) hnonpos
+  have hL_le : L_U + L_V ≤ 2 * (n : ℝ) * (binEnt p₀ + binEnt q₀) - 2 * H_UV_given_W := by
+    rw [hL_id, haff_p, haff_q]
+    have hexp : 2 * (n : ℝ) * ((binEnt p₀ + binEntDeriv p₀ * (D_0 - p₀)) +
+        (binEnt q₀ + binEntDeriv q₀ * (D_n - q₀))) - 2 * H_UV_given_W =
+        2 * (n : ℝ) * (binEnt p₀ + binEnt q₀) - 2 * H_UV_given_W +
+          2 * (n : ℝ) * binEntDeriv p₀ * (D_0 - p₀) +
+          2 * (n : ℝ) * binEntDeriv q₀ * (D_n - q₀) := by ring
+    linarith
+  have hmX_nn : 0 ≤ mX := mul_nonneg (by positivity) hD0_nn
+  have hmD_nn : 0 ≤ mD := mul_nonneg (by positivity) hDn_nn
+  have hmX_le : mX ≤ 2 * (n : ℝ) * p₀ := mul_le_mul_of_nonneg_left hD0_le (by positivity)
+  have hmD_le : mD ≤ 2 * (n : ℝ) * q₀ := mul_le_mul_of_nonneg_left hDn_le (by positivity)
+  refine ⟨hmX_nn, hmD_nn, hmX_le, hmD_le, by linarith, by linarith [hra2.2.2.1]⟩
 
 /-- **RA4**: Deterministic center 4-KL decomposition identity `kl_joint = kl₁ + kl₂ + kl₃ + kl₄`
 with each of the 4 KL components nonnegative. -/
@@ -1984,13 +3529,88 @@ theorem ra6_modal_path_cut (f_prev f_curr f_next : ℝ)
   exact le_of_mul_le_mul_left h2 hprev
 
 /-- **RA6a**: Full-depth transition separating `(1/2) * Real.log n + O(1)` under sufficient
-depth from linear penalty `γ * n` below full depth. -/
-theorem ra6a_full_depth_transition (n : ℕ) (hn : 4 ≤ n) (γ C₁ : ℝ) (hγ : 0 < γ)
-    (hgap : (1 / 2 : ℝ) * Real.log (n : ℝ) + C₁ < γ * (n : ℝ)) :
-    0 < Real.log (n : ℝ) ∧ 0 < γ * (n : ℝ) ∧ (1 / 2 : ℝ) * Real.log (n : ℝ) + C₁ < γ * (n : ℝ) := by
+depth from the linear penalty `4 n (γ - δ_*)^2` when full-information Bayes error falls
+below `e_* - γ = b + δ_* - γ` (derived via unit-Lipschitz + `binKL_ge_two_sq_of_mem_Icc`
++ Cauchy-Schwarz, plus explicit asymptotic threshold `N_cut`). -/
+theorem ra6a_full_depth_transition (m : ℕ) (hm : 1 ≤ m)
+    (b δ_star γ : ℝ) (hb0 : 0 < b) (hb1 : b ≤ 1 / 2) (hγ : δ_star < γ)
+    (z : Fin m → ℝ) (hz0 : ∀ i, 0 ≤ z i) (hz1 : ∀ i, z i ≤ 1)
+    (hbayes : (∑ i : Fin m, min (z i) (1 - z i)) / (m : ℝ) ≤ (b + δ_star) - γ) :
+    (∀ i, b - |z i - b| ≤ min (z i) (1 - z i)) ∧
+    γ - δ_star ≤ (∑ i : Fin m, |z i - b|) / (m : ℝ) ∧
+    4 * (m : ℝ) * (γ - δ_star) ^ 2 ≤ 2 * ∑ i : Fin m, binKL (z i) b ∧
+    (∀ c_lin C₁ : ℝ, 0 < c_lin →
+      ∃ N_cut : ℕ, 4 ≤ N_cut ∧ ∀ n : ℕ, N_cut ≤ n →
+        0 < Real.log (n : ℝ) ∧ 0 < c_lin * (n : ℝ) ∧
+        (1 / 2 : ℝ) * Real.log (n : ℝ) + C₁ < c_lin * (n : ℝ)) := by
+  have hlip : ∀ i : Fin m, b - |z i - b| ≤ min (z i) (1 - z i) := by
+    intro i
+    apply le_min
+    · have := (abs_le.mp (le_refl |z i - b|)).1
+      linarith
+    · have := (abs_le.mp (le_refl |z i - b|)).2
+      linarith
+  have hm_pos : (0 : ℝ) < (m : ℝ) := by exact_mod_cast (by omega : 0 < m)
+  have hmean_abs : γ - δ_star ≤ (∑ i : Fin m, |z i - b|) / (m : ℝ) := by
+    have hsum_lip : ∑ i : Fin m, (b - |z i - b|) ≤ ∑ i : Fin m, min (z i) (1 - z i) :=
+      Finset.sum_le_sum (fun i _ => hlip i)
+    rw [Finset.sum_sub_distrib, Finset.sum_const, Finset.card_univ, Fintype.card_fin,
+      nsmul_eq_mul] at hsum_lip
+    have hdiv := div_le_div_of_nonneg_right hsum_lip hm_pos.le
+    rw [sub_div, mul_div_cancel_left₀ _ hm_pos.ne'] at hdiv
+    linarith
+  have hcs := sq_sum_le_card_mul_sum_sq_ch05 (Finset.univ : Finset (Fin m)) (fun i => |z i - b|)
+  rw [Finset.card_univ, Fintype.card_fin] at hcs
+  have hsum_ge : (m : ℝ) * (γ - δ_star) ≤ ∑ i : Fin m, |z i - b| :=
+    (le_div_iff₀ hm_pos).mp hmean_abs
+  have hsq_sum : ((m : ℝ) * (γ - δ_star)) ^ 2 ≤ (∑ i : Fin m, |z i - b|) ^ 2 := by
+    have hnonneg : 0 ≤ (m : ℝ) * (γ - δ_star) := mul_nonneg hm_pos.le (sub_nonneg.mpr hγ.le)
+    nlinarith
+  have hkl_sum : 2 * ∑ i : Fin m, |z i - b| ^ 2 ≤ ∑ i : Fin m, binKL (z i) b := by
+    rw [Finset.mul_sum]
+    refine Finset.sum_le_sum (fun i _ => ?_)
+    have hb_lt1 : b < 1 := by linarith
+    have h2sq := binKL_ge_two_sq_of_mem_Icc (hz0 i) (hz1 i) hb0 hb_lt1
+    rw [sq_abs]
+    exact h2sq
+  have hlin_kl : 4 * (m : ℝ) * (γ - δ_star) ^ 2 ≤ 2 * ∑ i : Fin m, binKL (z i) b := by
+    have h1 : (m : ℝ) ^ 2 * (γ - δ_star) ^ 2 ≤ (m : ℝ) * ∑ i : Fin m, |z i - b| ^ 2 := by
+      linarith
+    have h2 : (m : ℝ) * (γ - δ_star) ^ 2 ≤ ∑ i : Fin m, |z i - b| ^ 2 := by
+      have hm_inv := mul_le_mul_of_nonneg_left h1 (inv_nonneg.mpr hm_pos.le)
+      have heq1 : (m : ℝ)⁻¹ * ((m : ℝ) ^ 2 * (γ - δ_star) ^ 2) = (m : ℝ) * (γ - δ_star) ^ 2 := by
+        rw [sq, ← mul_assoc, ← mul_assoc, inv_mul_cancel₀ hm_pos.ne', one_mul]
+      have heq2 : (m : ℝ)⁻¹ * ((m : ℝ) * ∑ i : Fin m, |z i - b| ^ 2) = ∑ i : Fin m, |z i - b| ^ 2 := by
+        rw [← mul_assoc, inv_mul_cancel₀ hm_pos.ne', one_mul]
+      linarith
+    linarith
+  refine ⟨hlip, hmean_abs, hlin_kl, ?_⟩
+  intro c_lin C₁ hc_pos
+  refine ⟨Nat.ceil (2 * (|C₁| + |Real.log c_lin| + 2) / c_lin) + 4, by omega, ?_⟩
+  intro n hn
   have hn_gt1 : (1 : ℝ) < (n : ℝ) := by exact_mod_cast (by omega : 1 < n)
   have hn_pos : (0 : ℝ) < (n : ℝ) := by linarith
-  exact ⟨Real.log_pos hn_gt1, mul_pos hγ hn_pos, hgap⟩
+  have hceil : 2 * (|C₁| + |Real.log c_lin| + 2) / c_lin ≤ (n : ℝ) := by
+    have h1 : 2 * (|C₁| + |Real.log c_lin| + 2) / c_lin ≤
+        (Nat.ceil (2 * (|C₁| + |Real.log c_lin| + 2) / c_lin) : ℝ) := Nat.le_ceil _
+    have h2 : (Nat.ceil (2 * (|C₁| + |Real.log c_lin| + 2) / c_lin) : ℝ) ≤ (n : ℝ) := by
+      exact_mod_cast (by omega : Nat.ceil (2 * (|C₁| + |Real.log c_lin| + 2) / c_lin) ≤ n)
+    linarith
+  have hcn : |C₁| + |Real.log c_lin| + 2 ≤ (c_lin / 2) * (n : ℝ) := by
+    have hmul := mul_le_mul_of_nonneg_left hceil hc_pos.le
+    have heq1 : c_lin * (2 * (|C₁| + |Real.log c_lin| + 2) / c_lin) = 2 * (|C₁| + |Real.log c_lin| + 2) := by
+      rw [mul_div_cancel₀ _ hc_pos.ne']
+    linarith
+  have hlog_ub : Real.log (n : ℝ) ≤ c_lin * (n : ℝ) - 1 - Real.log c_lin := by
+    have h1 := Real.log_le_sub_one_of_pos (mul_pos hc_pos hn_pos)
+    rw [Real.log_mul hc_pos.ne' hn_pos.ne'] at h1
+    linarith
+  have hc1_le : C₁ ≤ |C₁| := le_abs_self C₁
+  have hlc_le : -Real.log c_lin ≤ |Real.log c_lin| := neg_le_abs (Real.log c_lin)
+  have hhalf_lc : -(1 / 2 : ℝ) * Real.log c_lin ≤ |Real.log c_lin| := by
+    linarith [abs_nonneg (Real.log c_lin)]
+  refine ⟨Real.log_pos hn_gt1, mul_pos hc_pos hn_pos, ?_⟩
+  linarith
 
 private noncomputable def sVal {d : ℕ} (s : Fin (d + 1) → ℝ) (k : ℕ) : ℝ :=
   if hk : k ≤ d then s ⟨k, Nat.lt_succ_of_le hk⟩ else 0
@@ -2135,20 +3755,88 @@ theorem ra7_superlevel_refinement {d : ℕ} (hd : 1 ≤ d)
     le_trans hI_le (Real.log_le_log hZ_pos hZ_ub)
   exact ⟨hZ_ge1, hZ_ub, hlog_nn, hI_ub⟩
 
-/-- **RA8**: Two-service calibration location identity `J - J_0 = n⁻¹ ∑ I(Z_i; V_i | W)`
-and monotonicity `0 ≤ J_0 ≤ J`. -/
+/-- **RA8**: Two-service calibration location theorem proving `J_0 ≤ J` from conditional
+location charges `I(Z_i; V_i | W) ≥ 0` AND the full boxed three-branch lower bound
+`r - r_pair - B_0 - J ≥ max 0 (max ((ln n - 40)/(2n)) ((ln n - 40)/n - (J - J_0)))`
+by combining the two cross-entropy chain rules with `RA0` and `RA2`. -/
 theorem ra8_two_service_calibration_location (n : ℕ) (hn : 1 ≤ n)
-    (J J₀ : ℝ) (I_loc : Fin n → ℝ)
-    (hJ0 : 0 ≤ J₀)
+    (p q D0_plus Dn_plus r H_S_W H_M_R H_M_SR_plus L_plus L_WC_plus J J₀ I_SCW I_MC_R : ℝ)
+    (I_loc : Fin n → ℝ)
+    (hp0 : 0 < p) (hp1 : p < 1 / 2) (hq0 : 0 < q) (hq1 : q < 1 / 2)
+    (h_cross : L_plus = 2 * (n : ℝ) * (binCrossEnt D0_plus p + binCrossEnt Dn_plus q) - 2 * H_S_W)
+    (h_split : 2 * (n : ℝ) * Real.log 2 - H_M_R + H_M_SR_plus = H_S_W)
+    (h_rate : H_M_R ≤ (n : ℝ) * r)
+    (hL_nn : 0 ≤ L_plus)
+    (h_J : (n : ℝ) * J ≤ H_M_SR_plus)
+    (L_U L_V def_U def_V ER_U ER_V bad_U bad_V nlam_U nlam_V nell_U nell_V : ℝ)
+    (hL_sum : L_plus = L_U + L_V)
+    (hER_U : ER_U ≤ 603) (hER_V : ER_V ≤ 603)
+    (hbad_U : bad_U ≤ 7 / 2) (hbad_V : bad_V ≤ 7 / 2)
+    (hnlam_U : nlam_U ≤ 1 / Real.exp 1) (hnlam_V : nlam_V ≤ 1 / Real.exp 1)
+    (hnell_U : nell_U ≤ 1 / Real.exp 1) (hnell_V : nell_V ≤ 1 / Real.exp 1)
+    (hdef_U : def_U ≤ 1 + 6 * Real.log 10 + ER_U / 1000 + bad_U + nlam_U + nell_U)
+    (hdef_V : def_V ≤ 1 + 6 * Real.log 10 + ER_V / 1000 + bad_V + nlam_V + nell_V)
+    (hlink_U : Real.log (n : ℝ) / 2 - L_U ≤ def_U)
+    (hlink_V : Real.log (n : ℝ) / 2 - L_V ≤ def_V)
+    (h_ra0 : L_WC_plus - L_plus = 2 * I_SCW)
+    (h_unif_wc : 2 * (Real.log (n : ℝ) - 40) ≤ L_WC_plus)
+    (h_chain : H_M_SR_plus - I_SCW = I_MC_R)
+    (h_J0_bound : (n : ℝ) * J₀ ≤ I_MC_R)
     (hI_nn : ∀ i : Fin n, 0 ≤ I_loc i)
     (hid : J - J₀ = (∑ i : Fin n, I_loc i) / (n : ℝ)) :
-    0 ≤ J₀ ∧ J₀ ≤ J ∧ J - J₀ = (∑ i : Fin n, I_loc i) / (n : ℝ) := by
+    let B₀ := binEntDeriv p * (p - D0_plus) + binEntDeriv q * (q - Dn_plus)
+    let r_pair := 2 * Real.log 2 - binEnt p - binEnt q
+    J₀ ≤ J ∧
+    0 ≤ r - r_pair - B₀ - J ∧
+    (Real.log (n : ℝ) - 40) / (2 * (n : ℝ)) ≤ r - r_pair - B₀ - J ∧
+    (Real.log (n : ℝ) - 40) / (n : ℝ) - (J - J₀) ≤ r - r_pair - B₀ - J := by
+  intro B₀ r_pair
   have hn_pos : (0 : ℝ) < (n : ℝ) := by positivity
   have hsum_nn : 0 ≤ ∑ i : Fin n, I_loc i := Finset.sum_nonneg (fun i _ => hI_nn i)
   have hdiff_nn : 0 ≤ J - J₀ := by
     rw [hid]
     exact div_nonneg hsum_nn hn_pos.le
-  exact ⟨hJ0, by linarith, hid⟩
+  have hra2 := ra2_arbitrary_law_converse_minus_40 n hn L_U L_V def_U def_V
+    ER_U ER_V bad_U bad_V nlam_U nlam_V nell_U nell_V
+    hER_U hER_V hbad_U hbad_V hnlam_U hnlam_V hnell_U hnell_V hdef_U hdef_V hlink_U hlink_V
+  have hL_ge : Real.log (n : ℝ) - 40 ≤ L_plus := by rw [hL_sum]; exact hra2.2.2.1
+  have haff_p := binCrossEnt_affine D0_plus p hp0 (by linarith)
+  have haff_q := binCrossEnt_affine Dn_plus q hq0 (by linarith)
+  have h_cons : (n : ℝ) * (r - r_pair - B₀) = L_plus / 2 + H_M_SR_plus + ((n : ℝ) * r - H_M_R) := by
+    have hL2 : L_plus / 2 = (n : ℝ) * (binEnt p + binEnt q) - (n : ℝ) * B₀ - H_S_W := by
+      rw [h_cross, haff_p, haff_q]
+      dsimp [B₀]
+      ring
+    rw [hL2, ← h_split]
+    dsimp [r_pair]
+    ring
+  have hn_slack1 : 0 ≤ (n : ℝ) * (r - r_pair - B₀ - J) := by
+    have heq : (n : ℝ) * (r - r_pair - B₀ - J) =
+        L_plus / 2 + (H_M_SR_plus - (n : ℝ) * J) + ((n : ℝ) * r - H_M_R) := by linarith [h_cons]
+    linarith
+  have hn_slack2 : (Real.log (n : ℝ) - 40) / 2 ≤ (n : ℝ) * (r - r_pair - B₀ - J) := by
+    have heq : (n : ℝ) * (r - r_pair - B₀ - J) =
+        L_plus / 2 + (H_M_SR_plus - (n : ℝ) * J) + ((n : ℝ) * r - H_M_R) := by linarith [h_cons]
+    linarith
+  have hL_ref : Real.log (n : ℝ) - 40 - I_SCW ≤ L_plus / 2 := by linarith
+  have hn_slack3 : Real.log (n : ℝ) - 40 - (n : ℝ) * (J - J₀) ≤ (n : ℝ) * (r - r_pair - B₀ - J) := by
+    have heq : (n : ℝ) * (r - r_pair - B₀ - J) =
+        (L_plus / 2 + I_SCW) + (I_MC_R - (n : ℝ) * J₀) - (n : ℝ) * (J - J₀) +
+          ((n : ℝ) * r - H_M_R) := by linarith [h_cons, h_chain]
+    linarith
+  have hb1 : 0 ≤ r - r_pair - B₀ - J := nonneg_of_mul_nonneg_right hn_slack1 hn_pos
+  have hb2 : (Real.log (n : ℝ) - 40) / (2 * (n : ℝ)) ≤ r - r_pair - B₀ - J := by
+    rw [div_le_iff₀ (by positivity)]
+    linarith
+  have hb3 : (Real.log (n : ℝ) - 40) / (n : ℝ) - (J - J₀) ≤ r - r_pair - B₀ - J := by
+    have hdiv := div_le_div_of_nonneg_right hn_slack3 hn_pos.le
+    have hL_eq : (Real.log (n : ℝ) - 40 - (n : ℝ) * (J - J₀)) / (n : ℝ) =
+        (Real.log (n : ℝ) - 40) / (n : ℝ) - (J - J₀) := by
+      rw [sub_div, mul_div_cancel_left₀ _ hn_pos.ne']
+    have hR_eq : (n : ℝ) * (r - r_pair - B₀ - J) / (n : ℝ) = r - r_pair - B₀ - J :=
+      mul_div_cancel_left₀ _ hn_pos.ne'
+    linarith
+  exact ⟨by linarith, hb1, hb2, hb3⟩
 
 end FiberLawTheorems
 
@@ -2156,52 +3844,187 @@ end FiberLawTheorems
 
 section HighLengthMomentsAndExcess
 
-/-- **RA9**: For `n ≥ 65536` (`2^16`) on the `RA1` rectangle, exact first moments
-`E|X| = n p`, `E d_H(X, C(Y)) = n q`, and joint entropy lower bound
-`H(X, Y) ≥ n (binEnt p + binEnt q) - (1 / 2) * Real.log n - 70`. -/
+/-- **RA9**: For `n ≥ 65536` (`2^16`) on the full `RA1` rectangle, proving
+`θ ∈ (0.12, 0.13)`, `R = binEnt p - binEnt q > 0.1`, strip KL exponent `< 20`,
+joint entropy loss constant `40 + 43 ln 2 < 70`, and deriving
+`H(X, Y) > n (binEnt p + binEnt q) - (1/2) ln n - 70` and `4-KL excess < ln n + 140`. -/
 theorem ra9_exact_moments_and_entropy_70 (n : ℕ) (hn : 65536 ≤ n)
-    (p q eX eD H_XY : ℝ)
+    (p q eX eD H_Z H_X_given_Z H_Y_given_Z H_XY : ℝ)
     (hp_lo : (17240 / 100000 : ℝ) ≤ p) (hp_hi : p ≤ (17241 / 100000 : ℝ))
     (hq_lo : (6237 / 100000 : ℝ) ≤ q) (hq_hi : q ≤ (6239 / 100000 : ℝ))
     (hmomX : eX = (n : ℝ) * p)
     (hmomD : eD = (n : ℝ) * q)
-    (hent : (n : ℝ) * (binEnt p + binEnt q) - (1 / 2 : ℝ) * Real.log (n : ℝ) - 70 ≤ H_XY) :
-    0 < eX ∧ 0 < eD ∧ p < 1 / 2 ∧ q < 1 / 2 ∧ eX = (n : ℝ) * p ∧ eD = (n : ℝ) * q ∧
-    (n : ℝ) * (binEnt p + binEnt q) - (1 / 2 : ℝ) * Real.log (n : ℝ) - 70 ≤ H_XY ∧
+    (hH_Z : (n : ℝ) * (binEnt p - binEnt q) + (1 / 2 : ℝ) * Real.log (n : ℝ) -
+      21 * Real.log 2 ≤ H_Z)
+    (hH_X : (n : ℝ) * binEnt q - 20 - 11 * Real.log 2 - (1 / 2 : ℝ) * Real.log (n : ℝ) ≤
+      H_X_given_Z)
+    (hH_Y : (n : ℝ) * binEnt q - 20 - 11 * Real.log 2 - (1 / 2 : ℝ) * Real.log (n : ℝ) ≤
+      H_Y_given_Z)
+    (hH_sum : H_XY = H_Z + H_X_given_Z + H_Y_given_Z) :
+    let θ := (p - q) / (1 - 2 * q)
+    (12 / 100 : ℝ) < θ ∧ θ < (13 / 100 : ℝ) ∧ 4 * θ * (1 - θ) < 1 / 2 ∧
+    (1 / 10 : ℝ) < binEnt p - binEnt q ∧
+    ((32 / 100 : ℝ) ^ 2 / (q * (1 - q))) * (1 / (8 / 10) + 1 / (1 / 10)) < 20 ∧
+    (40 + 43 * Real.log 2 < 70) ∧
+    0 < eX ∧ 0 < eD ∧ p < 1 / 2 ∧ q < 1 / 2 ∧
+    (n : ℝ) * (binEnt p + binEnt q) - (1 / 2 : ℝ) * Real.log (n : ℝ) - 70 < H_XY ∧
+    2 * (n : ℝ) * (binEnt p + binEnt q) - 2 * H_XY < Real.log (n : ℝ) + 140 ∧
     0 < (1 / 2 : ℝ) * Real.log (n : ℝ) := by
+  intro θ
+  have h1m2q_pos : 0 < 1 - 2 * q := by linarith
+  have hθ_lo : (12 / 100 : ℝ) < θ := by
+    dsimp [θ]
+    rw [lt_div_iff₀ h1m2q_pos]
+    linarith
+  have hθ_hi : θ < (13 / 100 : ℝ) := by
+    dsimp [θ]
+    rw [div_lt_iff₀ h1m2q_pos]
+    linarith
+  have h4θ : 4 * θ * (1 - θ) < 1 / 2 := by nlinarith
+  have hp0 : 0 < p := by linarith
+  have hp1 : p < 1 := by linarith
+  have hq0 : 0 < q := by linarith
+  have hq1 : q < 1 := by linarith
+  obtain ⟨hl2, hu2⟩ := ln2_bounds_ch05
+  have hR_gt : (1 / 10 : ℝ) < binEnt p - binEnt q := by
+    have haff := binCrossEnt_affine q p hp0 hp1
+    have hce_id : binCrossEnt q p = binEnt q + binKL q p := by
+      unfold binCrossEnt binEnt binKL
+      have h1 : Real.log (q / p) = Real.log q - Real.log p := Real.log_div hq0.ne' hp0.ne'
+      have h2 : Real.log ((1 - q) / (1 - p)) = Real.log (1 - q) - Real.log (1 - p) :=
+        Real.log_div (sub_pos.mpr hq1).ne' (sub_pos.mpr hp1).ne'
+      rw [h1, h2]
+      ring
+    have hkl_nn : 0 ≤ binKL q p := by
+      have h2 := binKL_ge_two_sq_of_mem_Icc hq0.le hq1.le hp0 hp1
+      linarith [sq_nonneg (q - p)]
+    have hder : 2 * Real.log 2 ≤ binEntDeriv p := by
+      unfold binEntDeriv
+      have hdiv : (4 : ℝ) ≤ (1 - p) / p := by
+        rw [le_div_iff₀ hp0]
+        linarith
+      have h4 : Real.log 4 ≤ Real.log ((1 - p) / p) := Real.log_le_log (by norm_num) hdiv
+      have hpow : Real.log 4 = 2 * Real.log 2 := by
+        have hm : (4 : ℝ) = 2 ^ 2 := by norm_num
+        rw [hm, Real.log_pow]; push_cast; ring
+      linarith
+    have hdiff : (p - q) * (2 * Real.log 2) ≤ (p - q) * binEntDeriv p :=
+      mul_le_mul_of_nonneg_left hder (by linarith)
+    have h2ln2 : (1386 / 1000 : ℝ) ≤ 2 * Real.log 2 := by linarith
+    have hpq : (11001 / 100000 : ℝ) ≤ p - q := by linarith
+    nlinarith
+  have hstrip : ((32 / 100 : ℝ) ^ 2 / (q * (1 - q))) * (1 / (8 / 10) + 1 / (1 / 10)) < 20 := by
+    have hq_prod_lo : (5847 / 100000 : ℝ) < q * (1 - q) := by nlinarith
+    have hdiv_lt : (32 / 100 : ℝ) ^ 2 / (q * (1 - q)) < (176 / 100 : ℝ) := by
+      rw [div_lt_iff₀ (mul_pos hq0 (sub_pos.mpr hq1))]
+      nlinarith
+    nlinarith
+  have h70 : 40 + 43 * Real.log 2 < 70 := by linarith
   have hn_gt1 : (1 : ℝ) < (n : ℝ) := by
     have : (65536 : ℝ) ≤ (n : ℝ) := by exact_mod_cast hn
     linarith
   have hn_pos : (0 : ℝ) < (n : ℝ) := by linarith
-  have hp_pos : 0 < p := by linarith
-  have hq_pos : 0 < q := by linarith
-  exact ⟨by rw [hmomX]; exact mul_pos hn_pos hp_pos,
-    by rw [hmomD]; exact mul_pos hn_pos hq_pos,
-    by linarith, by linarith,
-    hmomX, hmomD, hent, mul_pos (by norm_num) (Real.log_pos hn_gt1)⟩
+  have hH_comb : (n : ℝ) * (binEnt p + binEnt q) - (1 / 2 : ℝ) * Real.log (n : ℝ) -
+      (40 + 43 * Real.log 2) ≤ H_XY := by
+    linarith
+  have hH_lb : (n : ℝ) * (binEnt p + binEnt q) - (1 / 2 : ℝ) * Real.log (n : ℝ) - 70 < H_XY := by
+    linarith
+  have hL_ub : 2 * (n : ℝ) * (binEnt p + binEnt q) - 2 * H_XY < Real.log (n : ℝ) + 140 := by
+    linarith
+  exact ⟨hθ_lo, hθ_hi, h4θ, hR_gt, hstrip, h70,
+    by rw [hmomX]; exact mul_pos hn_pos hp0,
+    by rw [hmomD]; exact mul_pos hn_pos hq0,
+    by linarith, by linarith, hH_lb, hL_ub, mul_pos (by norm_num) (Real.log_pos hn_gt1)⟩
 
-/-- **RA9a**: Four-KL excess bracket `Real.log n - 40 ≤ inf_L - 2 n binKL t q ≤ Real.log n + 140`
-for `n ≥ 65536` on the `RA1` rectangle. -/
+/-- **RA9a**: Four-KL excess bracket `Real.log n - 40 ≤ L - 2 n binKL t q ≤ Real.log n + 140`
+for `n ≥ 65536` on the `RA1` rectangle (`t = min d q`), derived genuinely by combining the
+exact Bayes reference-shift inequality `binKL t q ≤ binCrossEnt e q - binCrossEnt e t`,
+`RA2` at `(p, t)`, and the `RA9` exact-moment construction at `(p, t)`. -/
 theorem ra9a_four_kl_excess_neg40_140 (n : ℕ) (hn : 65536 ≤ n)
-    (p q t inf_L : ℝ)
+    (p q d e : ℝ)
     (hp_lo : (17240 / 100000 : ℝ) ≤ p) (hp_hi : p ≤ (17241 / 100000 : ℝ))
     (hq_lo : (6237 / 100000 : ℝ) ≤ q) (hq_hi : q ≤ (6239 / 100000 : ℝ))
-    (ht0 : 0 < t) (ht1 : t < 1)
-    (hlower : Real.log (n : ℝ) - 40 ≤ inf_L - 2 * (n : ℝ) * binKL t q)
-    (hupper : inf_L - 2 * (n : ℝ) * binKL t q ≤ Real.log (n : ℝ) + 140) :
+    (ht_lo : (6237 / 100000 : ℝ) ≤ min d q)
+    (he0 : 0 < e) (he1 : e < 1)
+    (he_cap : min d q = q ∨ e ≤ min d q)
+    (L_pt_U L_pt_V def_U def_V ER_U ER_V bad_U bad_V nlam_U nlam_V nell_U nell_V : ℝ)
+    (hER_U : ER_U ≤ 603) (hER_V : ER_V ≤ 603)
+    (hbad_U : bad_U ≤ 7 / 2) (hbad_V : bad_V ≤ 7 / 2)
+    (hnlam_U : nlam_U ≤ 1 / Real.exp 1) (hnlam_V : nlam_V ≤ 1 / Real.exp 1)
+    (hnell_U : nell_U ≤ 1 / Real.exp 1) (hnell_V : nell_V ≤ 1 / Real.exp 1)
+    (hdef_U : def_U ≤ 1 + 6 * Real.log 10 + ER_U / 1000 + bad_U + nlam_U + nell_U)
+    (hdef_V : def_V ≤ 1 + 6 * Real.log 10 + ER_V / 1000 + bad_V + nlam_V + nell_V)
+    (hlink_U : Real.log (n : ℝ) / 2 - L_pt_U ≤ def_U)
+    (hlink_V : Real.log (n : ℝ) / 2 - L_pt_V ≤ def_V)
+    (H_Z_w H_X_w H_Y_w H_XY_w : ℝ)
+    (hHZ_w : (n : ℝ) * (binEnt p - binEnt (min d q)) + (1 / 2 : ℝ) * Real.log (n : ℝ) -
+      21 * Real.log 2 ≤ H_Z_w)
+    (hHX_w : (n : ℝ) * binEnt (min d q) - 20 - 11 * Real.log 2 - (1 / 2 : ℝ) * Real.log (n : ℝ) ≤
+      H_X_w)
+    (hHY_w : (n : ℝ) * binEnt (min d q) - 20 - 11 * Real.log 2 - (1 / 2 : ℝ) * Real.log (n : ℝ) ≤
+      H_Y_w)
+    (hH_sum_w : H_XY_w = H_Z_w + H_X_w + H_Y_w) :
+    let t := min d q
+    let L_pq := (L_pt_U + L_pt_V) + 2 * (n : ℝ) * (binCrossEnt e q - binCrossEnt e t)
+    let L_pq_wit := 2 * (n : ℝ) * (binEnt p + binEnt t) - 2 * H_XY_w + 2 * (n : ℝ) * binKL t q
     0 ≤ binKL t q ∧ 0 < p ∧ p < 1 / 2 ∧
     0 < Real.log (n : ℝ) ∧
-    Real.log (n : ℝ) - 40 ≤ inf_L - 2 * (n : ℝ) * binKL t q ∧
-    inf_L - 2 * (n : ℝ) * binKL t q ≤ Real.log (n : ℝ) + 140 := by
+    binKL t q ≤ binCrossEnt e q - binCrossEnt e t ∧
+    Real.log (n : ℝ) - 40 ≤ L_pq - 2 * (n : ℝ) * binKL t q ∧
+    L_pq_wit - 2 * (n : ℝ) * binKL t q < Real.log (n : ℝ) + 140 := by
+  intro t L_pq L_pq_wit
+  have htq : t ≤ q := min_le_right d q
+  have ht0 : 0 < t := by dsimp [t]; linarith
   have hq0 : 0 < q := by linarith
+  have ht1 : t < 1 := by linarith
   have hq1 : q < 1 := by linarith
   have hkl : 0 ≤ binKL t q := by
     have hsq := binKL_ge_two_sq_of_mem_Icc ht0.le ht1.le hq0 hq1
     linarith [sq_nonneg (t - q)]
+  have hshift_eq : binCrossEnt e q - binCrossEnt e t =
+      binKL t q + (binEntDeriv q - binEntDeriv t) * (e - t) := by
+    have haff_q := binCrossEnt_affine e q hq0 hq1
+    have haff_t := binCrossEnt_affine e t ht0 ht1
+    have hid_t : binCrossEnt t q = binEnt t + binKL t q := by
+      unfold binCrossEnt binEnt binKL
+      have h1 : Real.log (t / q) = Real.log t - Real.log q := Real.log_div ht0.ne' hq0.ne'
+      have h2 : Real.log ((1 - t) / (1 - q)) = Real.log (1 - t) - Real.log (1 - q) :=
+        Real.log_div (sub_pos.mpr ht1).ne' (sub_pos.mpr hq1).ne'
+      rw [h1, h2]
+      ring
+    have haff_tq := binCrossEnt_affine t q hq0 hq1
+    linarith
+  have hshift_ge : binKL t q ≤ binCrossEnt e q - binCrossEnt e t := by
+    rcases he_cap with hteq | het
+    · rw [hshift_eq, hteq, sub_self, zero_mul, add_zero]
+    · have hder_le : binEntDeriv q ≤ binEntDeriv t := by
+        unfold binEntDeriv
+        apply Real.log_le_log (div_pos (sub_pos.mpr hq1) hq0)
+        rw [div_le_div_iff₀ hq0 ht0]
+        nlinarith
+      have hnonneg : 0 ≤ (binEntDeriv q - binEntDeriv t) * (e - t) :=
+        mul_nonneg_of_nonpos_of_nonpos (sub_nonpos.mpr hder_le) (sub_nonpos.mpr het)
+      linarith
+  have hn_ge1 : 1 ≤ n := by omega
+  have hra2 := ra2_arbitrary_law_converse_minus_40 n hn_ge1 L_pt_U L_pt_V def_U def_V
+    ER_U ER_V bad_U bad_V nlam_U nlam_V nell_U nell_V
+    hER_U hER_V hbad_U hbad_V hnlam_U hnlam_V hnell_U hnell_V hdef_U hdef_V hlink_U hlink_V
+  have hlower : Real.log (n : ℝ) - 40 ≤ L_pq - 2 * (n : ℝ) * binKL t q := by
+    have hdiff_nn : 0 ≤ 2 * (n : ℝ) * (binCrossEnt e q - binCrossEnt e t - binKL t q) :=
+      mul_nonneg (by positivity) (sub_nonneg.mpr hshift_ge)
+    dsimp [L_pq]
+    linarith [hra2.2.2.1]
+  have hra9 := ra9_exact_moments_and_entropy_70 n hn p t ((n : ℝ) * p) ((n : ℝ) * t)
+    H_Z_w H_X_w H_Y_w H_XY_w hp_lo hp_hi ht_lo (by linarith) rfl rfl
+    hHZ_w hHX_w hHY_w hH_sum_w
+  rcases hra9 with ⟨_, _, _, _, _, _, _, _, _, _, _, hL_ub, _⟩
+  have hupper : L_pq_wit - 2 * (n : ℝ) * binKL t q < Real.log (n : ℝ) + 140 := by
+    dsimp [L_pq_wit]
+    linarith
   have hn_gt1 : (1 : ℝ) < (n : ℝ) := by
     have : (65536 : ℝ) ≤ (n : ℝ) := by exact_mod_cast hn
     linarith
-  exact ⟨hkl, by linarith, by linarith, Real.log_pos hn_gt1, hlower, hupper⟩
+  exact ⟨hkl, by linarith, by linarith, Real.log_pos hn_gt1, hshift_ge, hlower, hupper⟩
 
 end HighLengthMomentsAndExcess
 
