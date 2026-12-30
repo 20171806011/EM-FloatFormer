@@ -4487,9 +4487,8 @@ private lemma probe_hcontact_3_1 (T : PermTest) (P : CompilerParams)
                       · simp [h0]
                       · obtain ⟨r', hr', hcm⟩ := hm_support (xs r, c) h0
                         have hr_id : r' = r := xs_inj hr'
-                        subst hr_id
                         have hne_c : mainSig P (xs r).1 mIdx ≠ c mIdx := by
-                          dsimp only at hcm; rw [hcm]; exact hr_ne
+                          dsimp only at hcm; rw [hr_id] at hcm; rw [hcm]; exact hr_ne
                         rw [ite_eq_left_of_eq_true _ _ (eq_true hne_c)]
                     have hex_r : ∃ r' : Fin P.q, xs r' = xs r := ⟨r, rfl⟩
                     rw [hall, hν₁_sum_m (xs r), ite_eq_left_of_eq_true _ _ (eq_true hex_r)]

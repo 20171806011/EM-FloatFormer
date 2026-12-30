@@ -1530,12 +1530,13 @@ lemma table100_S1_eq (s : ℝ) (hs : 0 ≤ s) : let z := (2 : ℝ) ^ (s / 3)
           fin_cases v1 <;> fin_cases v2 <;>
             first | exact ⟨0, by decide, by decide⟩ | exact ⟨1, by decide, by decide⟩ |
               exact ⟨2, by decide, by decide⟩
+        have hA1 : 1 < table100.A := by rw [table100_A]; norm_num
         refine ⟨fun q _ => ?_, fun w q => ?_⟩
         · let jr := (finProdEquiv 5 6).symm (Fin.cast table100_Q (q 0))
           exact if jr.2.1 = 0 then
             if (jr.1.1 + 1) % 5 = k ∨ (jr.1.1 + 1) % 5 = (k + 2) % 5 then
-              diracSimplex table100.hA ⟨0, by decide⟩
-            else diracSimplex table100.hA ⟨1, by decide⟩
+              diracSimplex table100.hA ⟨0, table100.hA⟩
+            else diracSimplex table100.hA ⟨1, hA1⟩
           else
             let r := 2 * (jr.2.1 - 1)
             let sh : ℕ := if jr.1.1 = k ∨ jr.1.1 = (k + 2) % 5 then r else r + 1
@@ -1568,9 +1569,9 @@ lemma table100_S1_eq (s : ℝ) (hs : 0 ≤ s) : let z := (2 : ℝ) ^ (s / 3)
                     (jr.1.1 + 1) % 5 = (k + 2) % 5) = True := eq_true h1
                 dsimp only [jr, k, pku] at h1_d; simp only [h1_d, ↓reduceIte]
                 have hsum0 : (∑ a : Fin table100.A,
-                    (diracSimplex table100.hA ⟨0, by decide⟩).probs a *
+                    (diracSimplex table100.hA ⟨0, table100.hA⟩).probs a *
                       (table100.c w0 q0 a : ℝ)) =
-                    (table100.c w0 q0 ⟨0, by decide⟩ : ℝ) := by simp [diracSimplex]
+                    (table100.c w0 q0 ⟨0, table100.hA⟩ : ℝ) := by simp [diracSimplex]
                 rw [hsum0, table100_c_apply]; dsimp only
                 have hne_j : jr.1.1 ≠ iu.1.1 := fun h => by
                   rcases hne_pair with hn | hn
@@ -1582,9 +1583,9 @@ lemma table100_S1_eq (s : ℝ) (hs : 0 ≤ s) : let z := (2 : ℝ) ^ (s / 3)
                 simp [hr', hne_j']
               · have h1_d := h1; dsimp only [jr, k, pku] at h1_d; simp only [h1_d, ↓reduceIte]
                 have hsum1 : (∑ a : Fin table100.A,
-                    (diracSimplex table100.hA ⟨1, by decide⟩).probs a *
+                    (diracSimplex table100.hA ⟨1, hA1⟩).probs a *
                       (table100.c w0 q0 a : ℝ)) =
-                    (table100.c w0 q0 ⟨1, by decide⟩ : ℝ) := by simp [diracSimplex]
+                    (table100.c w0 q0 ⟨1, hA1⟩ : ℝ) := by simp [diracSimplex]
                 rw [hsum1, table100_c_apply]; dsimp only
                 have hr' : ((finProdEquiv 5 6).symm (Fin.cast table100_Q q0)).2.1 = 0 := hr
                 have hne_j1 : ((finProdEquiv 5 20).symm (Fin.cast table100_X w0)).1.1 ≠
@@ -1621,7 +1622,8 @@ lemma table100_S1_eq (s : ℝ) (hs : 0 ≤ s) : let z := (2 : ℝ) ^ (s / 3)
                   · rw [hu, ← hsh]; exact hmod_ne m2 a0 (arc100_range _) ha0_spec.2
                 have hij' : ((finProdEquiv 5 20).symm (Fin.cast table100_X w0)).1.1 =
                     ((finProdEquiv 5 6).symm (Fin.cast table100_Q q0)).1.1 := hij
-                simp [hij', hne_mod]
+                dsimp only [iu, r] at hne_mod
+                simp only [hij', hne_mod, ↓reduceIte]; norm_num
               · by_cases hij1 : iu.1.1 = (jr.1.1 + 1) % 5
                 · have hne_j : ¬ (jr.1.1 = k ∨ jr.1.1 = (k + 2) % 5) := by
                     have hk5 := pku.1.2; have hj5 := jr.1.2; have hi5 := iu.1.2
@@ -1631,11 +1633,13 @@ lemma table100_S1_eq (s : ℝ) (hs : 0 ≤ s) : let z := (2 : ℝ) ^ (s / 3)
                     rcases hprot.2 with hu | hu
                     · rw [hu, ← hsh]; exact hmod_ne m1 a0 (arc100_range _) ha0_spec.1
                     · rw [hu, ← hsh]; exact hmod_ne m2 a0 (arc100_range _) ha0_spec.2
-                  have hij' : ((finProdEquiv 5 20).symm (Fin.cast table100_X w0)).1.1 ≠
-                      ((finProdEquiv 5 6).symm (Fin.cast table100_Q q0)).1.1 := hij
+                  have hj_ne : (((finProdEquiv 5 6).symm (Fin.cast table100_Q q0)).1.1 + 1) % 5 ≠
+                      ((finProdEquiv 5 6).symm (Fin.cast table100_Q q0)).1.1 := by
+                    have := jr.1.2; omega
                   have hij1' : ((finProdEquiv 5 20).symm (Fin.cast table100_X w0)).1.1 =
                       (((finProdEquiv 5 6).symm (Fin.cast table100_Q q0)).1.1 + 1) % 5 := hij1
-                  simp [hij', hij1', hne_mod]
+                  dsimp only [iu, r] at hne_mod
+                  simp only [hij1', hj_ne, hne_mod, ↓reduceIte]; norm_num
                 · have hij' : ((finProdEquiv 5 20).symm (Fin.cast table100_X w0)).1.1 ≠
                       ((finProdEquiv 5 6).symm (Fin.cast table100_Q q0)).1.1 := hij
                   have hij1' : ((finProdEquiv 5 20).symm (Fin.cast table100_X w0)).1.1 ≠
@@ -1646,8 +1650,8 @@ lemma table100_S1_eq (s : ℝ) (hs : 0 ≤ s) : let z := (2 : ℝ) ^ (s / 3)
             calc ∑ a : Fin table100.A, _ ≤ ∑ a : Fin table100.A, _ * (1 : ℝ) :=
                   Finset.sum_le_sum (fun a _ => mul_le_mul_of_nonneg_left
                     (by exact_mod_cast (table100.h_bounds _ _ a).2)
-                    (ProbSimplex.nonneg _ a))
-              _ = 1 := by simp only [mul_one]; exact ProbSimplex.sum_one _
+                    (Simplex.nonneg _ a))
+              _ = 1 := by simp only [mul_one]; exact Simplex.sum_one _
       have hVb := V_b_ge_avg_of_upperVectors table100 1 hs (by decide : 0 < 100) lB hlB
         ((4 * (1 : ℝ) + 96 * (2 : ℝ) ^ (-s)) / 100) (fun w => by
           let iu := (finProdEquiv 5 20).symm (Fin.cast table100_X (w 0))
