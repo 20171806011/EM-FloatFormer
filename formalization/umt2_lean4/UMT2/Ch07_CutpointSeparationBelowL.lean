@@ -1503,11 +1503,11 @@ lemma twoScaleMetric_live_aux_eq_affine (ρ : LossTable)
     ring
 
 /-- Unscaled linear deficit `r_t'(x) = 1 - ((P_0 - 1) / d_0) * (x - d_0)` in `(21.5)`. -/
-def step2Deficit (P0 d0 x : ℝ) : ℝ :=
+noncomputable def step2Deficit (P0 d0 x : ℝ) : ℝ :=
   1 - ((P0 - 1) / d0) * (x - d0)
 
 /-- Supporting lower line `M_lin(x) = r_eff + s_bit * (d_0 - x)` in `(21.5)`. -/
-def step2Linear (P0 d0 c0 x : ℝ) : ℝ :=
+noncomputable def step2Linear (P0 d0 c0 x : ℝ) : ℝ :=
   (1 + (7 / 16 : ℝ) * c0) + ((P0 - 1) / d0) * (1 + c0 / 2) * (d0 - x)
 
 /-- Step 2 exact quadratic identity `(21.5)` and 3-point convexity extension across
@@ -2206,7 +2206,7 @@ end Step3AndStep4
 section Step5GibbsConverse
 
 /-- Symbolic Case B potential `Φ(b_U, a_0, a_out, g_tilde)` of §21.5. -/
-def phiExpr (p q S_star c_K c_M b_U a0 a_out tg r1_val : ℝ) : ℝ :=
+noncomputable def phiExpr (p q S_star c_K c_M b_U a0 a_out tg r1_val : ℝ) : ℝ :=
   let g_lb := min (q * (1 - a0 * b_U))
     (min (q * (1 - a_out))
       (min (q - (1 - b_U) * (q - p)) (q - b_U * (q - p) * (1 - tg))))
