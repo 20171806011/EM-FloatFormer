@@ -367,7 +367,7 @@ private lemma findAffineDatum_shift_eq (q mWords : ℕ) (hq : 0 < q) (d3 dm : �
     findAffineDatum q mWords obs2 = findAffineDatum q mWords obs1 := by
   unfold findAffineDatum
   congr 1; funext j
-  simp only [Bool.eq_iff_iff, List.any_iff_exists, List.mem_range, decide_eq_true_eq]
+  simp only [Bool.eq_iff_iff, List.any_eq_true, List.mem_range, decide_eq_true_eq]
   constructor
   · exact findAffineDatum_shift_any_imp q j d3 dm hq obs1 obs2 h1_lt hrel
   · refine findAffineDatum_shift_any_imp q j (q - d3 % q) (q - dm % q) hq obs2 obs1 h2_lt ?_

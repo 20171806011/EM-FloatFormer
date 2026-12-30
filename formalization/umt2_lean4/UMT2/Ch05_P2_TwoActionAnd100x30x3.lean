@@ -743,7 +743,7 @@ lemma one_letter_two_point_lb (T : LossTable) (w1 w2 : Fin T.X) (hne : w1 ≠ w2
       _ = _ := by rw [Finset.sum_add_distrib]; simp
   linarith
 private lemma one_letter_three_point_lb (T : LossTable) (w1 w2 w3 : Fin T.X)
-    (h12 : w1 ≠ w2) (h13 : w1 ≠ w3) (h23 : w2 ≠ w3) (q : Fin T.Q)
+    (_h12 : w1 ≠ w2) (_h13 : w1 ≠ w3) (_h23 : w2 ≠ w3) (q : Fin T.Q)
     (l : Word T.X (1 : ℕ+).1 → ℝ) (hl : IsUpperVector T 1 l)
     (hact : ∀ a : Fin T.A, 1 ≤ (T.c w1 q a : ℝ) + (T.c w2 q a : ℝ) + (T.c w3 q a : ℝ)) :
     1 ≤ l (fun _ => w1) + l (fun _ => w2) + l (fun _ => w3) := by
@@ -1242,16 +1242,16 @@ private lemma table100_nonedge_third (w0 : Fin table100.X) (q0 : Fin table100.Q)
     simp only [hij', true_or, ↓reduceIte]
     have hv := sum_fin3_arc_third (arc100 ((iu.2.1 + 20 - 2 * (jr.2.1 - 1)) % 20))
       (arc100_range _)
-    rw [h0, h1v, h2v]; simp only [Nat.cast_zero, Nat.cast_one, Nat.cast_ofNat]; exact hv
+    simp only [h0, h1v, h2v, Nat.cast_zero, Nat.cast_one, Nat.cast_ofNat]; exact hv
   · by_cases hij1 : iu.1.1 = (jr.1.1 + 1) % 5
     · have hij' : ((finProdEquiv 5 20).symm (Fin.cast table100_X w0)).1.1 ≠
           ((finProdEquiv 5 6).symm (Fin.cast table100_Q q0)).1.1 := hij
       have hij1' : ((finProdEquiv 5 20).symm (Fin.cast table100_X w0)).1.1 =
           (((finProdEquiv 5 6).symm (Fin.cast table100_Q q0)).1.1 + 1) % 5 := hij1
-      simp only [hij', hij1', or_true, ↓reduceIte]
+      simp only [hij1', or_true, ↓reduceIte]
       have hv := sum_fin3_arc_third
         (arc100 ((iu.2.1 + 20 - (2 * (jr.2.1 - 1) + 1)) % 20)) (arc100_range _)
-      rw [h0, h1v, h2v]; simp only [Nat.cast_zero, Nat.cast_one, Nat.cast_ofNat]; exact hv
+      simp only [h0, h1v, h2v, Nat.cast_zero, Nat.cast_one, Nat.cast_ofNat]; exact hv
     · have hij' : ((finProdEquiv 5 20).symm (Fin.cast table100_X w0)).1.1 ≠
           ((finProdEquiv 5 6).symm (Fin.cast table100_Q q0)).1.1 := hij
       have hij1' : ((finProdEquiv 5 20).symm (Fin.cast table100_X w0)).1.1 ≠
@@ -1425,11 +1425,11 @@ lemma table100_S1_eq (s : ℝ) (hs : 0 ≤ s) : let z := (2 : ℝ) ^ (s / 3)
             by_cases h1 : iu.1.1 = jr.1.1
             · have h1' : ((finProdEquiv 5 20).symm (Fin.cast table100_X (w 0))).1.1 =
                   ((finProdEquiv 5 6).symm (Fin.cast table100_Q (q 0))).1.1 := h1
-              simp [h1', hne']; norm_num
+              simp [h1', hne']
             · by_cases h2 : iu.1.1 = (jr.1.1 + 1) % 5
               · have h2' : ((finProdEquiv 5 20).symm (Fin.cast table100_X (w 0))).1.1 =
                     (((finProdEquiv 5 6).symm (Fin.cast table100_Q (q 0))).1.1 + 1) % 5 := h2
-                simp [h2', hne'.symm]; norm_num
+                simp [h2', hne'.symm]
               · have h1' : ((finProdEquiv 5 20).symm (Fin.cast table100_X (w 0))).1.1 ≠
                     ((finProdEquiv 5 6).symm (Fin.cast table100_Q (q 0))).1.1 := h1
                 have h2' : ((finProdEquiv 5 20).symm (Fin.cast table100_X (w 0))).1.1 ≠
@@ -1483,14 +1483,14 @@ lemma table100_S1_eq (s : ℝ) (hs : 0 ≤ s) : let z := (2 : ℝ) ^ (s / 3)
                     ((finProdEquiv 5 6).symm (Fin.cast table100_Q (q 0))).1.1 =
                       (k.1 + 2) % 5) := fun h => by
                   rcases hne_pair with hn | hn <;> [exact hn h; exact hn hc]
-                dsimp [jr] at hc; simp [h0', hne_j', hc, h_not_j]; norm_num
+                dsimp [jr] at hc; simp [h0', hne_j', hc, h_not_j]
               · dsimp [jr] at hc; simp [h0', hne_j', hc]; split_ifs <;> norm_num
             · by_cases hj1 : iu.1.1 = (jr.1.1 + 1) % 5
               · have h1' : ((finProdEquiv 5 20).symm (Fin.cast table100_X (w 0))).1.1 =
                     (((finProdEquiv 5 6).symm (Fin.cast table100_Q (q 0))).1.1 + 1) % 5 := hj1
                 by_cases hc : (jr.1.1 + 1) % 5 = k.1 ∨ (jr.1.1 + 1) % 5 = (k.1 + 2) % 5
-                · dsimp [jr] at hc; simp [h1', hne_j'.symm, hc]; norm_num
-                · dsimp [jr] at hc; simp [h1', hne_j'.symm, hc]; norm_num
+                · dsimp [jr] at hc; simp [h1', hne_j'.symm, hc]
+                · dsimp [jr] at hc; simp [h1', hne_j'.symm, hc]
               · have h0' : ((finProdEquiv 5 20).symm (Fin.cast table100_X (w 0))).1.1 ≠
                     ((finProdEquiv 5 6).symm (Fin.cast table100_Q (q 0))).1.1 := hj0
                 have h1' : ((finProdEquiv 5 20).symm (Fin.cast table100_X (w 0))).1.1 ≠
@@ -1551,10 +1551,9 @@ lemma table100_S1_eq (s : ℝ) (hs : 0 ≤ s) : let z := (2 : ℝ) ^ (s / 3)
           by_cases hprot : (iu.1.1 = k ∨ iu.1.1 = (k + 2) % 5) ∧
               (iu.2.1 = u0 ∨ iu.2.1 = (u0 + 1) % 20)
           · have hprot_ite := hprot; dsimp [iu, k, u0, pku] at hprot_ite
-            simp only [hprot_ite, ↓reduceIte]
+            simp only [hprot_ite]
             by_cases hr : jr.2.1 = 0
-            · dsimp only
-              have hr_d : ((finProdEquiv 5 6).symm (Fin.cast table100_Q (q 0))).2.1 = 0 := hr
+            · have hr_d : ((finProdEquiv 5 6).symm (Fin.cast table100_Q (q 0))).2.1 = 0 := hr
               simp only [hr_d, ↓reduceDIte]
               have hne_pair : ¬ (jr.1.1 = k ∨ jr.1.1 = (k + 2) % 5) ∨
                   ¬ ((jr.1.1 + 1) % 5 = k ∨ (jr.1.1 + 1) % 5 = (k + 2) % 5) := by
@@ -1585,8 +1584,7 @@ lemma table100_S1_eq (s : ℝ) (hs : 0 ≤ s) : let z := (2 : ℝ) ^ (s / 3)
                     (((finProdEquiv 5 6).symm (Fin.cast table100_Q (q 0))).1.1 + 1) % 5 :=
                   fun h => h1 (h ▸ hprot.1)
                 simp [hr', hne_j1]
-            · dsimp only
-              have hr_d : ((finProdEquiv 5 6).symm (Fin.cast table100_Q (q 0))).2.1 ≠ 0 := hr
+            · have hr_d : ((finProdEquiv 5 6).symm (Fin.cast table100_Q (q 0))).2.1 ≠ 0 := hr
               simp only [hr_d, ↓reduceDIte]
               let r := 2 * (jr.2.1 - 1)
               let sh : ℕ := if jr.1.1 = k ∨ jr.1.1 = (k + 2) % 5 then r else r + 1
@@ -1641,8 +1639,8 @@ lemma table100_S1_eq (s : ℝ) (hs : 0 ≤ s) : let z := (2 : ℝ) ^ (s / 3)
             calc ∑ a : Fin 3, _ ≤ ∑ a : Fin 3, _ * (1 : ℝ) :=
                   Finset.sum_le_sum (fun a _ => mul_le_mul_of_nonneg_left
                     (by exact_mod_cast (table100.h_bounds _ _ a).2)
-                    (by dsimp [diracSimplex]; split_ifs <;> norm_num))
-              _ = 1 := by simp [diracSimplex]
+                    (by dsimp [diracSimplex]; split_ifs <;> (try split_ifs) <;> norm_num))
+              _ = 1 := by dsimp [diracSimplex]; split_ifs <;> simp
       have hVb := V_b_ge_avg_of_upperVectors table100 1 hs (by decide : 0 < 100) lB hlB
         ((4 * (1 : ℝ) + 96 * (2 : ℝ) ^ (-s)) / 100) (fun w => by
           let iu := (finProdEquiv 5 20).symm (Fin.cast table100_X (w 0))
@@ -2335,7 +2333,7 @@ lemma separation_100_50_from_curves (T : LossTable)
         · have hz_ge_u : u ≤ z := le_of_not_ge h2
           have hPhi := (hPhi1_right_anti u z hu0_lt_u.le hz_ge_u).1; have := hObj2_le_Phi1 s hs
           exact le_trans (le_trans this hPhi) (le_trans (le_max_right _ _) (le_max_right _ _))
-    exact hstep1
+    dsimp only [DR] at hstep1; exact (div_le_iff₀ (by norm_num)).mp hstep1
   exact lt_of_le_of_lt hR2_le_M hM_lt
 
 /-- Direct `100 × 30 × 3` binary gap witness (§19.5):
