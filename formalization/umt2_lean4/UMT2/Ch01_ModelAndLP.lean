@@ -6669,14 +6669,17 @@ private lemma sum_block_decoder_eq (T : LossTable) (kN bN kbN : ℕ)
     ∑ j : Fin kN, ∑ i : Fin bN, ∑ a : Fin T.A,
       (dec_step j (fun i' => q (e_kb (j, i'))) i).probs a *
         (T.c (u (e_kb (j, i))) (q (e_kb (j, i))) a : ℝ) := by
-  rw [← Fintype.sum_equiv e_kb.symm
-    (fun p => ∑ a : Fin T.A,
-      (let jp := e_kb.symm p; dec_step jp.1 (fun i' => q (e_kb (jp.1, i'))) jp.2).probs a *
-        (T.c (u p) (q p) a : ℝ))
-    (fun ji => ∑ a : Fin T.A,
-      (dec_step ji.1 (fun i' => q (e_kb (ji.1, i'))) ji.2).probs a *
-        (T.c (u (e_kb ji)) (q (e_kb ji)) a : ℝ))
-    (fun p => by rw [e_kb.apply_symm_apply])]
+  have h1 :
+      (∑ p : Fin kbN, ∑ a : Fin T.A,
+        (let jp := e_kb.symm p; dec_step jp.1 (fun i' => q (e_kb (jp.1, i'))) jp.2).probs a *
+          (T.c (u p) (q p) a : ℝ)) =
+      ∑ ji : Fin kN × Fin bN, ∑ a : Fin T.A,
+        (dec_step ji.1 (fun i' => q (e_kb (ji.1, i'))) ji.2).probs a *
+          (T.c (u (e_kb ji)) (q (e_kb ji)) a : ℝ) := by
+    refine Fintype.sum_equiv e_kb.symm _ _ (fun p => ?_)
+    dsimp only
+    rw [e_kb.apply_symm_apply]
+  rw [h1]
   exact Fintype.sum_prod_type _
 
 private lemma hasLCoverSize_of_block_cover (T : LossTable) (b k : ℕ+) (D : ℚ)
@@ -6728,7 +6731,7 @@ private lemma hasLCoverSize_of_block_cover (T : LossTable) (b k : ℕ+) (D : ℚ
         (k.1 : ℝ) * ((b.1 : ℝ) * (D : ℝ)) :=
       (Finset.mem_filter.mp hu).2.2
     have hfin_b_eq : ∀ i : Fin b.1, i = ⟨0, b.2⟩ := fun i =>
-      Fin.ext (by have hi := i.2; rw [hb_eq1] at hi; omega)
+      Fin.ext (Nat.eq_zero_of_lt_one (hb_eq1 ▸ i.2))
     have hstep : ∀ j : Fin k.1,
         ∑ a : Fin T.A, (decL j (q j)).probs a * (T.c (u j) (q j) a : ℝ) ≤
           cost_of (cs_of n m j) (block1 u j) := by
@@ -6744,6 +6747,119 @@ private lemma hasLCoverSize_of_block_cover (T : LossTable) (b k : ℕ+) (D : ℚ
               Finset.sum_le_sum (fun j _ => hstep j)
       _ ≤ (k.1 : ℝ) * ((b.1 : ℝ) * (D : ℝ)) := hu_cost
       _ = (k.1 : ℝ) * (D : ℝ) := by rw [hb_eq1, Nat.cast_one, one_mul]
+
+private lemma hasJCoverSize_of_block_cover (T : LossTable) (b k : ℕ+) (D : ℚ) {F_sub : Type*}
+    (Types_ne : Finset (Word T.X b.1 → ℕ))
+    (TypeSet : (Word T.X b.1 → ℕ) → Finset (Fin k.1 → Word T.X b.1))
+    (hTypeSet : ∀ n x, x ∈ TypeSet n ↔ ∀ u, countCoord x u = n u)
+    (hTypes_mem : ∀ x : Fin k.1 → Word T.X b.1,
+      (fun w => countCoord x w) ∈ Types_ne)
+    (M_of : { n // n ∈ Types_ne } → ℕ)
+    (cs_of : ∀ n, Fin (M_of n) → (Fin k.1 → F_sub))
+    (cost_of : F_sub → Word T.X b.1 → ℝ)
+    (hcs_of : ∀ n (x : Fin k.1 → Word T.X b.1), x ∈ TypeSet n.1 →
+      ∃ m : Fin (M_of n), ∑ j : Fin k.1, cost_of (cs_of n m j) (x j) ≤
+        (k.1 : ℝ) * ((b.1 : ℝ) * (D : ℝ)))
+    (dec_of : F_sub → JDecoder T b.1)
+    (hdec_of : ∀ y u q,
+      (∑ i : Fin b.1, ∑ a : Fin T.A,
+        (dec_of y q i).probs a * (T.c (u i) (q i) a : ℝ)) ≤ cost_of y u)
+    {Total : ℕ} (hTotal_pos : 1 ≤ Total)
+    (e_cov : Fin Total ≃ Σ n : { n // n ∈ Types_ne }, Fin (M_of n)) :
+    HasJCoverSize T (k * b) D Total := by
+  classical
+  refine ⟨hTotal_pos, ?_⟩
+  let e_kb : Fin k.1 × Fin b.1 ≃ Fin (k * b).1 :=
+    Fintype.equivFinOfCardEq (by simp only [Fintype.card_prod, Fintype.card_fin, pnat_mul_val])
+  let block : Word T.X (k * b).1 → (Fin k.1 → Word T.X b.1) :=
+    fun u j i => u (e_kb (j, i))
+  let cover : Fin Total → Finset (Word T.X (k * b).1) := fun idx =>
+    Finset.univ.filter (fun u =>
+      block u ∈ TypeSet (e_cov idx).1.1 ∧
+      ∑ j : Fin k.1, cost_of (cs_of (e_cov idx).1 (e_cov idx).2 j) (block u j) ≤
+        (k.1 : ℝ) * ((b.1 : ℝ) * (D : ℝ)))
+  refine ⟨cover, ?_, ?_⟩
+  · intro u
+    let x : Fin k.1 → Word T.X b.1 := block u
+    let n_u : Word T.X b.1 → ℕ := fun w => countCoord x w
+    have hx_in_Tn : x ∈ TypeSet n_u := (hTypeSet n_u x).mpr (fun _ => rfl)
+    have hn_ne : n_u ∈ Types_ne := hTypes_mem x
+    obtain ⟨m, hm⟩ := hcs_of ⟨n_u, hn_ne⟩ x hx_in_Tn
+    refine ⟨e_cov.symm ⟨⟨n_u, hn_ne⟩, m⟩, Finset.mem_filter.mpr ⟨Finset.mem_univ _, ?_⟩⟩
+    rw [e_cov.apply_symm_apply]
+    exact ⟨hx_in_Tn, hm⟩
+  · intro idx
+    let n := (e_cov idx).1
+    let m := (e_cov idx).2
+    let dec : JDecoder T (k * b).1 := fun q p =>
+      let jp := e_kb.symm p
+      dec_of (cs_of n m jp.1) (fun i' => q (e_kb (jp.1, i'))) jp.2
+    refine ⟨dec, fun u hu q => ?_⟩
+    have hu_cost : ∑ j : Fin k.1, cost_of (cs_of n m j) (block u j) ≤
+        (k.1 : ℝ) * ((b.1 : ℝ) * (D : ℝ)) :=
+      (Finset.mem_filter.mp hu).2.2
+    have hsum_eq :
+        ∑ p : Fin (k * b).1, ∑ a : Fin T.A, (dec q p).probs a * (T.c (u p) (q p) a : ℝ) =
+          ∑ j : Fin k.1, ∑ i : Fin b.1, ∑ a : Fin T.A,
+            (dec_of (cs_of n m j) (fun i' => q (e_kb (j, i'))) i).probs a *
+              (T.c (block u j i) (q (e_kb (j, i))) a : ℝ) := by
+      dsimp only [dec, block]
+      exact sum_block_decoder_eq T k.1 b.1 (k * b).1 e_kb (fun j => dec_of (cs_of n m j)) u q
+    rw [hsum_eq]
+    calc
+      ∑ j : Fin k.1, ∑ i : Fin b.1, ∑ a : Fin T.A,
+          (dec_of (cs_of n m j) (fun i' => q (e_kb (j, i'))) i).probs a *
+            (T.c (block u j i) (q (e_kb (j, i))) a : ℝ)
+          ≤ ∑ j : Fin k.1, cost_of (cs_of n m j) (block u j) :=
+            Finset.sum_le_sum (fun j _ => hdec_of (cs_of n m j) (block u j) _)
+      _ ≤ (k.1 : ℝ) * ((b.1 : ℝ) * (D : ℝ)) := hu_cost
+      _ = ((k * b).1 : ℝ) * (D : ℝ) := by rw [pnat_mul_val, Nat.cast_mul]; ring
+
+private lemma bddBelow_K_J_rate (T : LossTable) (D : ℚ) (hD0 : 0 ≤ D) :
+    BddBelow (Set.range (fun b' : ℕ+ => log2 (K_J T b' D hD0 : ℝ) / (b'.1 : ℝ))) :=
+  ⟨0, by
+    rintro _ ⟨b', rfl⟩
+    exact div_nonneg (log2_nonneg (by exact_mod_cast K_J_ge_one T b' D hD0))
+      (Nat.cast_nonneg _)⟩
+
+private lemma bddBelow_K_L_rate (T : LossTable) (D : ℚ) (hD0 : 0 ≤ D) :
+    BddBelow (Set.range (fun b' : ℕ+ => log2 (K_L T b' D hD0 : ℝ) / (b'.1 : ℝ))) :=
+  ⟨0, by
+    rintro _ ⟨b', rfl⟩
+    exact div_nonneg (log2_nonneg (by exact_mod_cast K_L_ge_one T b' D hD0))
+      (Nat.cast_nonneg _)⟩
+
+private lemma final_J_rate_step (T : LossTable) (b k : ℕ+) (D : ℚ) (hD0 : 0 ≤ D)
+    {Total : ℕ} {ε : ℝ} (hJ_cov : HasJCoverSize T (k * b) D Total)
+    (hlogTotal_le : log2 (Total : ℝ) / ((k.1 : ℝ) * (b.1 : ℝ)) ≤ R_b T b D / (b.1 : ℝ) + ε) :
+    R_J T D hD0 ≤ R_b T b D / (b.1 : ℝ) + ε := by
+  have h1 := ciInf_le (bddBelow_K_J_rate T D hD0) (k * b)
+  have hK_le : (K_J T (k * b) D hD0 : ℝ) ≤ (Total : ℝ) :=
+    Nat.cast_le.mpr (K_J_le_of_hasJCoverSize hJ_cov)
+  have hK_pos : (0 : ℝ) < (K_J T (k * b) D hD0 : ℝ) :=
+    Nat.cast_pos.mpr (K_J_ge_one T (k * b) D hD0)
+  have hlogK := div_le_div_of_nonneg_right (log2_le_log2 hK_pos hK_le)
+    (Nat.cast_nonneg ((k * b).1))
+  have hkbR : ((k * b).1 : ℝ) = (k.1 : ℝ) * (b.1 : ℝ) := by rw [pnat_mul_val, Nat.cast_mul]
+  rw [hkbR] at h1 hlogK
+  exact le_trans h1 (le_trans hlogK hlogTotal_le)
+
+private lemma final_L_rate_step (T : LossTable) (b k : ℕ+) (D : ℚ) (hD0 : 0 ≤ D)
+    (hb1 : b = 1) {Total : ℕ} {ε : ℝ} (hL_cov : HasLCoverSize T k D Total)
+    (hlogTotal_le : log2 (Total : ℝ) / ((k.1 : ℝ) * (b.1 : ℝ)) ≤ R_b T b D / (b.1 : ℝ) + ε) :
+    R_L T D hD0 ≤ R_b T 1 D + ε := by
+  have h1 := ciInf_le (bddBelow_K_L_rate T D hD0) k
+  have hK_le : (K_L T k D hD0 : ℝ) ≤ (Total : ℝ) :=
+    Nat.cast_le.mpr (K_L_le_of_hasLCoverSize (hD := hD0) hL_cov)
+  have hK_pos : (0 : ℝ) < (K_L T k D hD0 : ℝ) :=
+    Nat.cast_pos.mpr (K_L_ge_one T k D hD0)
+  have hlogK := div_le_div_of_nonneg_right (log2_le_log2 hK_pos hK_le) (Nat.cast_nonneg k.1)
+  have hlogTotal_1 : log2 (Total : ℝ) / (k.1 : ℝ) ≤ R_b T 1 D + ε := by
+    have hb_eq1 : b.1 = 1 := by rw [hb1, pnat_one_val]
+    have hRb_eq : R_b T b D = R_b T 1 D := congrArg (fun x => R_b T x D) hb1
+    rw [hb_eq1, Nat.cast_one, mul_one, div_one, hRb_eq] at hlogTotal_le
+    exact hlogTotal_le
+  exact le_trans h1 (le_trans hlogK hlogTotal_1)
 
 /-- Method of types achievability for positive budgets:
     `R_J(T, D) ≤ R_b(T, b, D) / b` for every `b : ℕ+`, and `R_L(T, D) ≤ R_b(T, 1, D)`. -/
@@ -7975,98 +8091,23 @@ theorem method_of_types_achievability (T : LossTable) (b : ℕ+) (D : ℚ) (hD0 
         field [hk_posR.ne', hb_pos.ne']
       rw [add_div] at hdiv
       linarith only [hdiv, hterm1, hterm2]
-    -- Prove J-bound using `k * b`
-    have hJ_cov : HasJCoverSize T (k * b) D Total := by
-      refine ⟨hTotal_pos, ?_⟩
-      let e_kb : Fin k.1 × Fin b.1 ≃ Fin (k * b).1 :=
-        Fintype.equivFinOfCardEq (by simp only [Fintype.card_prod, Fintype.card_fin, pnat_mul_val])
-      let block : Word T.X (k * b).1 → (Fin k.1 → Word T.X b.1) :=
-        fun u j i => u (e_kb (j, i))
-      let cover : Fin Total → Finset (Word T.X (k * b).1) := fun idx =>
-        Finset.univ.filter (fun u =>
-          block u ∈ TypeSet (e_cov idx).1.1 ∧
-          ∑ j : Fin k.1, (cs_of (e_cov idx).1 (e_cov idx).2 j).1 (block u j) ≤
-            (k.1 : ℝ) * ((b.1 : ℝ) * (D : ℝ)))
-      refine ⟨cover, ?_, ?_⟩
-      · intro u
-        let x : Fin k.1 → Word T.X b.1 := block u
-        let n_u : Word T.X b.1 → ℕ := fun w => countCoord x w
-        have hn_mem : n_u ∈ Types :=
-            Finset.mem_piAntidiag.mpr ⟨sum_countCoord x, fun u _ => Finset.mem_univ u⟩
-        have hx_in_Tn : x ∈ TypeSet n_u := Finset.mem_filter.mpr ⟨Finset.mem_univ _, fun _ => rfl⟩
-        have hn_ne : n_u ∈ Types_ne := Finset.mem_filter.mpr ⟨hn_mem, x, hx_in_Tn⟩
-        obtain ⟨m, hm⟩ := hcs_of ⟨n_u, hn_ne⟩ x hx_in_Tn
-        refine ⟨e_cov.symm ⟨⟨n_u, hn_ne⟩, m⟩, Finset.mem_filter.mpr ⟨Finset.mem_univ _, ?_⟩⟩
-        rw [e_cov.apply_symm_apply]
-        exact ⟨hx_in_Tn, hm⟩
-      · intro idx
-        let n := (e_cov idx).1
-        let m := (e_cov idx).2
-        let dec : JDecoder T (k * b).1 := fun q p =>
-          let jp := e_kb.symm p
-          dec_of (cs_of n m jp.1) (fun i' => q (e_kb (jp.1, i'))) jp.2
-        refine ⟨dec, fun u hu q => ?_⟩
-        have hu_cost : ∑ j : Fin k.1, (cs_of n m j).1 (block u j) ≤
-            (k.1 : ℝ) * ((b.1 : ℝ) * (D : ℝ)) :=
-          (Finset.mem_filter.mp hu).2.2
-        have hsum_eq :
-            ∑ p : Fin (k * b).1, ∑ a : Fin T.A, (dec q p).probs a * (T.c (u p) (q p) a : ℝ) =
-              ∑ j : Fin k.1, ∑ i : Fin b.1, ∑ a : Fin T.A,
-                (dec_of (cs_of n m j) (fun i' => q (e_kb (j, i'))) i).probs a *
-                  (T.c (block u j i) (q (e_kb (j, i))) a : ℝ) := by
-          dsimp only [dec, block]
-          exact sum_block_decoder_eq T k.1 b.1 (k * b).1 e_kb (fun j => dec_of (cs_of n m j)) u q
-        rw [hsum_eq]
-        calc
-          ∑ j : Fin k.1, ∑ i : Fin b.1, ∑ a : Fin T.A,
-              (dec_of (cs_of n m j) (fun i' => q (e_kb (j, i'))) i).probs a *
-                (T.c (block u j i) (q (e_kb (j, i))) a : ℝ)
-              ≤ ∑ j : Fin k.1, (cs_of n m j).1 (block u j) :=
-                Finset.sum_le_sum (fun j _ => hdec_of (cs_of n m j) (block u j) _)
-          _ ≤ (k.1 : ℝ) * ((b.1 : ℝ) * (D : ℝ)) := hu_cost
-          _ = ((k * b).1 : ℝ) * (D : ℝ) := by rw [pnat_mul_val, Nat.cast_mul]; ring
-    have hRJ_eps : R_J T D hD0 ≤ R_b T b D / (b.1 : ℝ) + ε := by
-      have hbdd : BddBelow (Set.range (fun b' : ℕ+ => log2 (K_J T b' D hD0 : ℝ) / (b'.1 : ℝ))) :=
-        ⟨0, by
-          rintro _ ⟨b', rfl⟩
-          exact div_nonneg (log2_nonneg (by exact_mod_cast K_J_ge_one T b' D hD0))
-              (Nat.cast_nonneg _)⟩
-      have h1 := ciInf_le hbdd (k * b)
-      have hK_le : (K_J T (k * b) D hD0 : ℝ) ≤ (Total : ℝ) :=
-        Nat.cast_le.mpr (K_J_le_of_hasJCoverSize hJ_cov)
-      have hK_pos : (0 : ℝ) < (K_J T (k * b) D hD0 : ℝ) :=
-        Nat.cast_pos.mpr (K_J_ge_one T (k * b) D hD0)
-      have hlogK := div_le_div_of_nonneg_right (log2_le_log2 hK_pos hK_le)
-        (Nat.cast_nonneg ((k * b).1))
-      have hkbR : ((k * b).1 : ℝ) = (k.1 : ℝ) * (b.1 : ℝ) := by rw [pnat_mul_val, Nat.cast_mul]
-      rw [hkbR] at h1 hlogK
-      exact le_trans h1 (le_trans hlogK hlogTotal_le)
-    refine ⟨hRJ_eps, fun hb1 => ?_⟩
-    have hb_eq1 : b.1 = 1 := by rw [hb1, pnat_one_val]
-    have hL_cov : HasLCoverSize T k D Total :=
-      hasLCoverSize_of_block_cover T b k D hb1 Types_ne TypeSet
-        (fun _ _ => ⟨fun h => (Finset.mem_filter.mp h).2,
-          fun h => Finset.mem_filter.mpr ⟨Finset.mem_univ _, h⟩⟩)
-        (fun x => Finset.mem_filter.mpr
-          ⟨Finset.mem_piAntidiag.mpr ⟨sum_countCoord x, fun u _ => Finset.mem_univ u⟩,
-            x, Finset.mem_filter.mpr ⟨Finset.mem_univ _, fun _ => rfl⟩⟩)
+    have hTypeSet_iff : ∀ n x, x ∈ TypeSet n ↔ ∀ u, countCoord x u = n u := fun _ _ =>
+      ⟨fun h => (Finset.mem_filter.mp h).2,
+        fun h => Finset.mem_filter.mpr ⟨Finset.mem_univ _, h⟩⟩
+    have hTypes_mem : ∀ x : Fin k.1 → Word T.X b.1, (fun w => countCoord x w) ∈ Types_ne :=
+      fun x => Finset.mem_filter.mpr
+        ⟨Finset.mem_piAntidiag.mpr ⟨sum_countCoord x, fun u _ => Finset.mem_univ u⟩,
+          x, Finset.mem_filter.mpr ⟨Finset.mem_univ _, fun _ => rfl⟩⟩
+    have hJ_cov : HasJCoverSize T (k * b) D Total :=
+      hasJCoverSize_of_block_cover T b k D Types_ne TypeSet hTypeSet_iff hTypes_mem
         M_of cs_of (fun y u => y.1 u) hcs_of dec_of hdec_of hTotal_pos e_cov
-    have hbddL : BddBelow (Set.range (fun b' : ℕ+ => log2 (K_L T b' D hD0 : ℝ) / (b'.1 : ℝ))) :=
-      ⟨0, by
-        rintro _ ⟨b', rfl⟩
-        exact div_nonneg (log2_nonneg (by exact_mod_cast K_L_ge_one T b' D hD0))
-            (Nat.cast_nonneg _)⟩
-    have h1 := ciInf_le hbddL k
-    have hK_le : (K_L T k D hD0 : ℝ) ≤ (Total : ℝ) :=
-      Nat.cast_le.mpr (K_L_le_of_hasLCoverSize (hD := hD0) hL_cov)
-    have hK_pos : (0 : ℝ) < (K_L T k D hD0 : ℝ) :=
-      Nat.cast_pos.mpr (K_L_ge_one T k D hD0)
-    have hlogK := div_le_div_of_nonneg_right (log2_le_log2 hK_pos hK_le) (Nat.cast_nonneg k.1)
-    have hlogTotal_1 : log2 (Total : ℝ) / (k.1 : ℝ) ≤ R_b T 1 D + ε := by
-      have hRb_eq : R_b T b D = R_b T 1 D := congrArg (fun x => R_b T x D) hb1
-      rw [hb_eq1, Nat.cast_one, mul_one, div_one, hRb_eq] at hlogTotal_le
-      exact hlogTotal_le
-    exact le_trans h1 (le_trans hlogK hlogTotal_1)
+    have hRJ_eps : R_J T D hD0 ≤ R_b T b D / (b.1 : ℝ) + ε :=
+      final_J_rate_step T b k D hD0 hJ_cov hlogTotal_le
+    refine ⟨hRJ_eps, fun hb1 => ?_⟩
+    have hL_cov : HasLCoverSize T k D Total :=
+      hasLCoverSize_of_block_cover T b k D hb1 Types_ne TypeSet hTypeSet_iff hTypes_mem
+        M_of cs_of (fun y u => y.1 u) hcs_of dec_of hdec_of hTotal_pos e_cov
+    exact final_L_rate_step T b k D hD0 hb1 hL_cov hlogTotal_le
   refine ⟨le_of_forall_pos_lt_add (fun ε hε => ?_), fun hb1 =>
       le_of_forall_pos_lt_add (fun ε hε => ?_)⟩
   · linarith only [(h_eps (ε / 2) (half_pos hε)).1]
