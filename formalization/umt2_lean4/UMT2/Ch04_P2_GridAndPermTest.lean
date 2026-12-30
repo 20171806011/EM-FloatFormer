@@ -5375,6 +5375,19 @@ lemma permTestToLossTable_h_row_min (T : PermTest) (P : CompilerParams)
       Nat.mod_lt _ hN_pos⟩ : Fin P.N_buf) = bufIdx := by ext; exact hmod
   rw [hdiv, hbuf_eq, haMain, bufCostQ_self, add_zero, zero_div]
 
+def permTestToLossTable_c (T : PermTest) (P : CompilerParams)
+    (x : Fin P.M) (q : Fin (P.M0 * P.M0 + P.M0 ^ P.q))
+    (a : Fin (2 * (P.q * P.N_buf))) : ℚ :=
+  let hN_pos : 0 < P.N_buf := P.N_buf_bounds.1
+  let mainIdx := x.1 / P.N_buf
+  let bufIdx : Fin P.N_buf := ⟨x.1 % P.N_buf, Nat.mod_lt _ hN_pos⟩
+  if a.1 < P.q * P.N_buf then
+    let aMain := a.1 / P.N_buf
+    let aBuf : Fin P.N_buf := ⟨a.1 % P.N_buf, Nat.mod_lt _ hN_pos⟩
+    (mainQuestionCostQ T P mainIdx q.1 aMain + bufCostQ P bufIdx aBuf) / P.denom
+  else
+    P.P0 / P.denom
+
 /-- Explicit §3 + §6 + §7.5 `LossTable` compiled from `T : PermTest` at `(D, r0, rt)`. -/
 def permTestToLossTable (T : PermTest) (D r0 rt : ℚ) : LossTable :=
   let P := compilerParamsOf T D r0 rt
@@ -5391,15 +5404,7 @@ def permTestToLossTable (T : PermTest) (D r0 rt : ℚ) : LossTable :=
     hX := hX_pos
     hQ := hQ_pos
     hA := hA_pos
-    c := fun x q a =>
-      let mainIdx := x.1 / P.N_buf
-      let bufIdx : Fin P.N_buf := ⟨x.1 % P.N_buf, Nat.mod_lt _ hN_pos⟩
-      if a.1 < P.q * P.N_buf then
-        let aMain := a.1 / P.N_buf
-        let aBuf : Fin P.N_buf := ⟨a.1 % P.N_buf, Nat.mod_lt _ hN_pos⟩
-        (mainQuestionCostQ T P mainIdx q.1 aMain + bufCostQ P bufIdx aBuf) / P.denom
-      else
-        P.P0 / P.denom
+    c := permTestToLossTable_c T P
     h_bounds := permTestToLossTable_h_bounds T P rfl rfl rfl hN_pos
     h_row_min := permTestToLossTable_h_row_min T P rfl rfl rfl hN_pos }
 
@@ -5414,6 +5419,53 @@ lemma permTestToLossTable_Q (T : PermTest) (D r0 rt : ℚ) :
 lemma permTestToLossTable_A (T : PermTest) (D r0 rt : ℚ) :
     (permTestToLossTable T D r0 rt).A =
       2 * ((compilerParamsOf T D r0 rt).q * (compilerParamsOf T D r0 rt).N_buf) := rfl
+
+private lemma fin_val_cast {n m : ℕ} (h : n = m) (i : Fin n) : (Fin.cast h i).1 = i.1 := by
+  subst h; rfl
+
+private lemma lossTable_c_cast {X₀ Q₀ A₀ : ℕ} (hX₀ : 0 < X₀) (hQ₀ : 0 < Q₀) (hA₀ : 0 < A₀)
+    (c₀ : Fin X₀ → Fin Q₀ → Fin A₀ → ℚ)
+    (hb : ∀ x q a, 0 ≤ c₀ x q a ∧ c₀ x q a ≤ 1)
+    (hr : ∀ x q, ∃ a, c₀ x q a = 0)
+    (L : LossTable)
+    (hL : L = ⟨X₀, Q₀, A₀, hX₀, hQ₀, hA₀, c₀, hb, hr⟩)
+    (hX : L.X = X₀) (hQ : L.Q = Q₀) (hA : L.A = A₀)
+    (x : Fin L.X) (q : Fin L.Q) (a : Fin L.A) :
+    L.c x q a = c₀ (Fin.cast hX x) (Fin.cast hQ q) (Fin.cast hA a) := by
+  subst hL
+  have hx : Fin.cast hX x = x := Fin.ext rfl
+  have hq : Fin.cast hQ q = q := Fin.ext rfl
+  have ha : Fin.cast hA a = a := Fin.ext rfl
+  rw [hx, hq, ha]
+
+private lemma permTestToLossTable_c_raw (T : PermTest) (D r0 rt : ℚ)
+    {P : CompilerParams} (hP : compilerParamsOf T D r0 rt = P) :
+    ∃ (hX₀ : 0 < P.M) (hQ₀ : 0 < P.M0 * P.M0 + P.M0 ^ P.q) (hA₀ : 0 < 2 * (P.q * P.N_buf))
+      (hb : ∀ x q a, 0 ≤ permTestToLossTable_c T P x q a ∧
+        permTestToLossTable_c T P x q a ≤ 1)
+      (hr : ∀ x q, ∃ a, permTestToLossTable_c T P x q a = 0),
+      permTestToLossTable T D r0 rt =
+        ⟨P.M, P.M0 * P.M0 + P.M0 ^ P.q, 2 * (P.q * P.N_buf), hX₀, hQ₀, hA₀,
+          permTestToLossTable_c T P, hb, hr⟩ := by
+  subst hP
+  have hq_pos : 0 < (compilerParamsOf T D r0 rt).q :=
+    lt_of_lt_of_le (by norm_num) (compilerParamsOf T D r0 rt).q_ge_32
+  have hM0_pos : 0 < (compilerParamsOf T D r0 rt).M0 := by
+    unfold CompilerParams.M0
+    exact Nat.mul_pos (pow_pos hq_pos _) (compilerParamsOf T D r0 rt).T_tag_pos
+  have hN_pos : 0 < (compilerParamsOf T D r0 rt).N_buf :=
+    (compilerParamsOf T D r0 rt).N_buf_bounds.1
+  have hX_pos : 0 < (compilerParamsOf T D r0 rt).M := by
+    unfold CompilerParams.M; exact Nat.mul_pos hM0_pos hN_pos
+  have hQ_pos : 0 < (compilerParamsOf T D r0 rt).M0 * (compilerParamsOf T D r0 rt).M0 +
+      (compilerParamsOf T D r0 rt).M0 ^ (compilerParamsOf T D r0 rt).q := by positivity
+  have hA_pos : 0 < 2 * ((compilerParamsOf T D r0 rt).q *
+      (compilerParamsOf T D r0 rt).N_buf) := by positivity
+  refine ⟨hX_pos, hQ_pos, hA_pos,
+    permTestToLossTable_h_bounds T (compilerParamsOf T D r0 rt) rfl rfl rfl hN_pos,
+    permTestToLossTable_h_row_min T (compilerParamsOf T D r0 rt) rfl rfl rfl hN_pos, ?_⟩
+  unfold permTestToLossTable
+  rfl
 
 lemma permTestToLossTable_c_eq (T : PermTest) (D r0 rt : ℚ)
     {P : CompilerParams} (hP : compilerParamsOf T D r0 rt = P)
@@ -5430,12 +5482,9 @@ lemma permTestToLossTable_c_eq (T : PermTest) (D r0 rt : ℚ)
           bufCostQ P ⟨(Fin.cast hX x).1 % P.N_buf, Nat.mod_lt _ P.N_buf_bounds.1⟩
             ⟨(Fin.cast hA a).1 % P.N_buf, Nat.mod_lt _ P.N_buf_bounds.1⟩) / P.denom
       else P.P0 / P.denom := by
-  subst hP
-  have hx : (Fin.cast hX x).1 = x.1 := rfl
-  have hq : (Fin.cast hQ q).1 = q.1 := rfl
-  have ha : (Fin.cast hA a).1 = a.1 := rfl
-  rw [hx, hq, ha]
-  unfold permTestToLossTable
+  obtain ⟨hX₀, hQ₀, hA₀, hb, hr, hL⟩ := permTestToLossTable_c_raw T D r0 rt hP
+  rw [lossTable_c_cast hX₀ hQ₀ hA₀ (permTestToLossTable_c T P) hb hr
+    (permTestToLossTable T D r0 rt) hL hX hQ hA x q a]
   rfl
 
 /-- Explicit computable §5.5 + §6.5 gap coefficient `L_F(T, D, r0) ≥ 1`, independent of `rt`. -/
@@ -8459,9 +8508,9 @@ private lemma tableEntryRep_entry_eq_params (T : PermTest) (D r0 rt : ℚ) :
   have hr_T : P.numRels = (opRelList T).length := by rw [← hP]; rfl
   have hlP : P.lSig = 3 * (P.nOps - 1) + 1 := rfl
   rw [permTestToLossTable_c_eq T D r0 rt hP hX_eq hQ_eq hA_eq x q a]
-  have hx_val : x.1 = x'.1 := rfl
-  have hq_val : q.1 = q'.1 := rfl
-  have ha_val : a.1 = a'.1 := rfl
+  have hx_val : x.1 = x'.1 := (fin_val_cast hX_eq x).symm
+  have hq_val : q.1 = q'.1 := (fin_val_cast hQ_eq q).symm
+  have ha_val : a.1 = a'.1 := (fin_val_cast hA_eq a).symm
   rw [hx_val, hq_val, ha_val]
   exact tableEntryRep_eq_of_params T P c hmW_T hnO_T hr_T hlP hcn_g hwords_c htt_c hrels_eq
     hmW hnO hlS hqEq hKEq hBEq hTEq hHEq hNEq hN0Eq hM0Eq heps_val hP0_val hden_val x' q' a'

@@ -1854,7 +1854,7 @@ lemma binaryLiftTable_c_apply (T : LossTable) (S : ℕ)
       let az := (finProdEquiv T.A K).symm (Fin.cast (binaryLiftTable_A T S) a')
       let f := (Fintype.equivFin (BalMap K L)).symm qf.2
       if ((f.1 xu.2).1 + az.2.1) % K < lossNum T xu.1 qf.1 az.1 then 1 else 0 := by
-  change (binaryLiftTable T S).c x' q' a' = _; unfold binaryLiftTable; rfl
+  unfold binaryLiftTable; rfl
 private def blX (T : LossTable) (S : ℕ) :
     Fin T.X × Fin (commonDenom T * 2 ^ S) ≃ Fin (binaryLiftTable T S).X :=
   finProdEquiv T.X (commonDenom T * 2 ^ S)
@@ -2654,11 +2654,12 @@ theorem binaryLift_pullback_isUpperVector (T : LossTable) (S : ℕ) (hS : 0 < S)
             let eJ : (Fin b.1 → Fin K) ≃ Fin K × (Fin (b.1 - 1) → Fin K) :=
               { toFun := fun j => (j i, fun m => j ⟨if m.1 < i.1 then m.1 else m.1 + 1, by
                   have hb : 1 ≤ b.1 := b.2; have hm : m.1 < b.1 - 1 := m.2
-                  have hi : i.1 < b.1 := i.2; omega⟩),
+                  have hi : i.1 < b.1 := i.2; split_ifs <;> omega⟩),
                 invFun := fun p t => if ht : t = i then p.1 else
                   p.2 ⟨if t.1 < i.1 then t.1 else t.1 - 1, by
                     have hne : t.1 ≠ i.1 := fun h => ht (Fin.ext h)
-                    have ht_lt : t.1 < b.1 := t.2; have hi_lt : i.1 < b.1 := i.2; omega⟩
+                    have ht_lt : t.1 < b.1 := t.2; have hi_lt : i.1 < b.1 := i.2
+                    split_ifs <;> omega⟩
                 left_inv := fun j => by
                   ext t; by_cases ht : t = i
                   · subst ht; simp
@@ -2676,18 +2677,21 @@ theorem binaryLift_pullback_isUpperVector (T : LossTable) (S : ℕ) (hS : 0 < S)
                   · simp only [Fin.ext_iff]; rename_i m
                     have hi_lt : i.1 < b.1 := i.2; have hm_lt : m.1 < b.1 - 1 := m.2
                     by_cases hm : m.1 < i.1
-                    · have hne : (⟨if m.1 < i.1 then m.1 else m.1 + 1,
-                          by omega⟩ : Fin b.1) ≠ i := by
-                        intro h; have hv := Fin.ext_iff.mp h; dsimp at hv; omega
-                      simp only [hne, ↓reduceDIte, hm, ↓reduceIte]; rfl
-                    · have hne : (⟨if m.1 < i.1 then m.1 else m.1 + 1,
-                          by omega⟩ : Fin b.1) ≠ i := by
-                        intro h; have hv := Fin.ext_iff.mp h; dsimp at hv; omega
-                      have hlt2 : ¬ m.1 + 1 < i.1 := by omega
-                      simp only [hne, ↓reduceDIte, hm, ↓reduceIte, hlt2]
-                      exact Nat.add_sub_cancel m.1 1 }
-            rw [Fintype.sum_equiv eJ _ (fun p => c_res (x i) p.1) (fun _ => rfl),
-              Fintype.sum_prod_type]
+                    · split_ifs with h_eq
+                      · exfalso; have hv := Fin.ext_iff.mp h_eq
+                        simp only [hm, ↓reduceIte] at hv; omega
+                      · simp only [hm, ↓reduceIte]; rfl
+                    · split_ifs with h_eq
+                      · exfalso; have hv := Fin.ext_iff.mp h_eq
+                        simp only [hm, ↓reduceIte] at hv; omega
+                      · have hlt2 : ¬ m.1 + 1 < i.1 := by omega
+                        simp only [hm, ↓reduceIte, hlt2]
+                        exact Nat.add_sub_cancel m.1 1 }
+            trans ∑ p : Fin K × (Fin (b.1 - 1) → Fin K), c_res (x i) p.1
+            · exact Fintype.sum_equiv eJ (fun j => c_res (x i) (j i))
+                (fun p => c_res (x i) p.1) (fun _ => rfl)
+            trans ∑ r : Fin K, ∑ _jt : Fin (b.1 - 1) → Fin K, c_res (x i) r
+            · exact Fintype.sum_prod_type _
             have hconst_r : ∀ r : Fin K,
                 ∑ _jt : Fin (b.1 - 1) → Fin K, c_res (x i) r =
                   (K : ℝ) ^ (b.1 - 1) * c_res (x i) r := by
@@ -2708,14 +2712,15 @@ theorem binaryLift_pullback_isUpperVector (T : LossTable) (S : ℕ) (hS : 0 < S)
             rw [← hcardR]; dsimp [c_res]; simp [Finset.sum_boole]
           rw [hsum_c]; have hUk_cancel : Uk * (K : ℝ) ^ (b.1 - 1) = 1 / (K : ℝ) := by
             dsimp [Uk]; obtain ⟨b', hb'⟩ := Nat.exists_eq_succ_of_ne_zero b.2.ne'
-            rw [hb', Nat.succ_eq_add_one, Nat.add_sub_cancel, pow_succ']; field_simp [hKR.ne']
+            rw [hb', Nat.succ_eq_add_one, Nat.add_sub_cancel, pow_succ', mul_assoc,
+              one_div, inv_pow, inv_mul_cancel₀ (pow_ne_zero _ hKR.ne'), mul_one]
           have hnum_eq : ((Uf * Uk) * ((K : ℝ) ^ (b.1 - 1) *
               (lossNum T (x i) (q_opt i) az.1 : ℝ))) / Uf =
               (lossNum T (x i) (q_opt i) az.1 : ℝ) / (K : ℝ) := by
             calc _ = Uk * (K : ℝ) ^ (b.1 - 1) * (lossNum T (x i) (q_opt i) az.1 : ℝ) := by
                   field_simp [hUf_pos.ne']
               _ = _ := by rw [hUk_cancel]; ring
-          rw [hnum_eq]
+          rw [hnum_eq]; dsimp only [K]
           exact_mod_cast (lossNum_div_commonDenom T (x i) (q_opt i) az.1).symm
         calc (∑ x : Word T.X b.1, ν x * ∑ u : Word N b.1, ∑ j : Fin b.1 → Fin K,
               Qx x u (splitFJ.symm (f, j)) * c_res (x i) (j i)) / Uf
@@ -2773,9 +2778,7 @@ theorem binaryLift_pullback_isUpperVector (T : LossTable) (S : ℕ) (hS : 0 < S)
       rw [← Finset.mul_sum]
       congr 1; rw [Finset.sum_comm]; refine Finset.sum_congr rfl fun u _ => ?_
       rw [← Fintype.sum_equiv splitFJ.symm _ _ (fun _ => rfl), Fintype.sum_prod_type]
-      refine Finset.sum_congr rfl fun f _ => by
-        rw [Finset.mul_sum]; exact Finset.sum_congr rfl fun j _ => by
-          by_cases he : (f i).1 (u i) = j i <;> simp [he, splitFJ]
+      refine Finset.sum_congr rfl fun f _ => Finset.sum_congr rfl fun j _ => rfl
     rw [Finset.sum_comm]; simp_rw [hreord]; rw [Finset.sum_comm]
     refine Finset.sum_le_sum fun x _ => ?_
     rw [← Finset.mul_sum]; exact mul_le_mul_of_nonneg_left ((hQx x).2.2.2) (hν.1 x)
