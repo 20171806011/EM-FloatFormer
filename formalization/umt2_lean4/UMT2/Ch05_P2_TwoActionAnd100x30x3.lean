@@ -1604,7 +1604,7 @@ lemma table100_S1_eq (s : ℝ) (hs : 0 ≤ s) : let z := (2 : ℝ) ^ (s / 3)
               have hmod_ne : ∀ (m : ℤ) (a : Fin 3), (m = 0 ∨ m = 1 ∨ m = -1) → a ≠ f3 m →
                   ((a.1 : ℤ) - m) % 3 ≠ 0 := by
                 intro m a hm hne
-                fin_cases a <;> rcases hm with rfl | rfl | rfl <;> simp [f3] at hne ⊢ <;> omega
+                fin_cases a <;> rcases hm with rfl | rfl | rfl <;> simp [f3] at hne ⊢
               dsimp only [diracSimplex]
               have hsum_dir' : (∑ a : Fin table100.A,
                   (if a = Fin.cast table100_A.symm a0 then (1 : ℝ) else 0) *
