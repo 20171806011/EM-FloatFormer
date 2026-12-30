@@ -988,7 +988,7 @@ theorem eq10a_exponential_deficit_window
       have : (6 : ℝ) ≤ (M : ℝ) := by exact_mod_cast hM
       linarith
     have hsum_ge : Real.sqrt 2 * (M : ℝ) / 6 ≤ (P : ℝ) + Real.sqrt 2 * (Q : ℝ) := by
-      have hP_nonneg : (0 : ℝ) ≤ (P : ℝ) := Int.cast_nonneg.mpr hP0
+      have hP_nonneg : (0 : ℝ) ≤ (P : ℝ) := Int.cast_nonneg.2 hP0
       have hrt : 0 < Real.sqrt 2 := Real.sqrt_pos.mpr (by norm_num)
       nlinarith
     have hsum_pos : 0 < (P : ℝ) + Real.sqrt 2 * (Q : ℝ) := lt_of_lt_of_le (by positivity) hsum_ge
@@ -1209,7 +1209,7 @@ theorem gx2a_finite_cyclic_regimes (M j : ℕ) (hM : 2 ≤ M) (hj : 1 ≤ j) (hj
         nlinarith [Real.pi_pos]
       have h_ratio_ge : (1 / 3 : ℝ) ≤ ((M / 2 : ℕ) : ℝ) / (M : ℝ) := by
         rw [div_le_div_iff₀ (by norm_num) hM_pos]
-        have h3k : M ≤ 3 * (M / 2) := by omega
+        have h3k : 1 * M ≤ (M / 2) * 3 := by omega
         exact_mod_cast h3k
       have hjor := Real.mul_le_sin harg0 harg_le
       have h_lin : 2 / Real.pi * (((M / 2 : ℕ) : ℝ) * Real.pi / (M : ℝ)) =
@@ -1237,8 +1237,9 @@ theorem gx2a_finite_cyclic_regimes (M j : ℕ) (hM : 2 ≤ M) (hj : 1 ≤ j) (hj
       rw [← hT_sq]
       exact pow_le_pow_left₀ hT_pos.le hr_sin 2
     refine ⟨r, hr_ge1, h2r_le, hlow, ?_⟩
-    rcases eq_or_lt_of_le hr_ge1 with rfl | hr_gt1
-    · simpa using hxu
+    rcases eq_or_lt_of_le hr_ge1 with hr_eq1 | hr_gt1
+    · rw [← hr_eq1]
+      simpa using hxu
     · have hr1_mem_icc : r - 1 ∈ Finset.Icc 1 (M / 2) := Finset.mem_Icc.mpr ⟨by omega, by omega⟩
       have hr1_not : r - 1 ∉ S := by
         intro hmem

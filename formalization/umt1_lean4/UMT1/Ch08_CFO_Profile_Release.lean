@@ -119,7 +119,7 @@ theorem cl1_three_obs_gaussian_reduction
                 (![Real.sqrt 2 - 1, -Real.sqrt 2, 1] : Fin 3 → ℝ) i) +
               b * (∑ i : Fin 3, (![0, 1, Real.sqrt 2] : Fin 3 → ℝ) i *
                 (![Real.sqrt 2 - 1, -Real.sqrt 2, 1] : Fin 3 → ℝ) i) := by
-            rw [← Finset.sum_add_distrib, Finset.mul_sum, Finset.mul_sum]
+            rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib]
             refine Finset.sum_congr rfl (fun i _ => by ring)
       _ = 0 := by rw [ho0, ho1]; ring
   have hnorm : ∑ i : Fin 3, (![Real.sqrt 2 - 1, -Real.sqrt 2, 1] : Fin 3 → ℝ) i ^ 2 = kappaThree := by
@@ -236,7 +236,7 @@ Subcritical orders and Pell vs half-Pell dichotomy:
    deduces `1 ≤ M_real`, `c₁ * √A ≤ c₂`, and the bounded-A regime `A ≤ (c₂ / c₁)^2`. -/
 theorem cl2_subcritical_orders_and_pell_subsequences
     (k : ℕ) (hk : 1 ≤ k) {H M_real A G_ratio c₁ c₂ : ℝ}
-    (hH1 : 1 ≤ H) (hHM : H ≤ M_real) (hA_pos : 0 < A) (hc1 : 0 < c₁)
+    (hH1 : 1 ≤ H) (hHM : H ≤ M_real) (hA_pos : 0 < A) (hc1_pos : 0 < c₁)
     (h_sandwich : c₁ * A ≤ G_ratio ∧ G_ratio ≤ c₂ * Real.sqrt A) :
     (pellP (2 * k) % 2 = 1 ∧ pellQ (2 * k) % 2 = 0 ∧ pellQ (2 * k + 1) % 2 = 1) ∧
     (|(pellQ (2 * k + 1) : ℝ) * Real.sqrt 2 - (pellP (2 * k + 1) : ℝ)| = (Real.sqrt 2 - 1) ^ (2 * k + 1)) ∧
@@ -304,7 +304,7 @@ theorem cl2_subcritical_orders_and_pell_subsequences
         _ ≤ c₂ * Real.sqrt A := h_sandwich.2
     exact le_of_mul_le_mul_right hmul hrt_pos_A
   have hA_ub : A ≤ (c₂ / c₁) ^ 2 := by
-    have hrt_le : Real.sqrt A ≤ c₂ / c₁ := (le_div_iff₀ hc1).mpr (by linarith)
+    have hrt_le : Real.sqrt A ≤ c₂ / c₁ := (le_div_iff₀ hc1_pos).mpr (by linarith)
     have hsq := pow_le_pow_left₀ hrt_pos_A.le hrt_le 2
     rwa [Real.sq_sqrt hA_pos.le] at hsq
   exact ⟨⟨hp_even, hq_even, hq_odd⟩, herr_odd, herr_half, hq_pos, hM1, hcA, hA_ub⟩
@@ -1784,20 +1784,28 @@ private lemma d1Approx_bounds :
   have hpi_lo : (3.14159 : ℝ) < Real.pi := by linarith only [Real.pi_gt_d6]
   have hpi_hi : Real.pi < (3.1416 : ℝ) := by linarith only [Real.pi_lt_d6]
   have hx_lo : (2.4673 : ℝ) ≤ Real.pi ^ 2 / 4 := by nlinarith only [hpi_lo]
-  have hx_hi : Real.pi ^ 2 / 4 ≤ (2.4675 : ℝ) := by nlinarith only [hpi_hi]
-  have hexp_lo : ∑ m ∈ Finset.range 7, (2.4673 : ℝ) ^ m / (m.factorial : ℝ) ≤
-      Real.exp (Real.pi ^ 2 / 4) :=
-    (exp_taylor_bounds (x := 2.4673) (by norm_num) (by norm_num) (n := 7) (by norm_num)).1.trans
-      (Real.exp_le_exp.mpr hx_lo)
+  have hx_hi : Real.pi ^ 2 / 4 ≤ (2.4675 : ℝ) := by nlinarith only [hpi_lo, hpi_hi]
+  have hexp_lo : (∑ m ∈ Finset.range 6, (2.4673 / 4 : ℝ) ^ m / (m.factorial : ℝ)) ^ 4 ≤
+      Real.exp (Real.pi ^ 2 / 4) := by
+    have h1 := (exp_taylor_bounds (x := 2.4673 / 4) (by norm_num) (by norm_num) (n := 6) (by norm_num)).1
+    have hpow := pow_le_pow_left₀ (by positivity) h1 4
+    have hmul : Real.exp (2.4673 : ℝ) = Real.exp (2.4673 / 4 : ℝ) ^ 4 := by
+      rw [← Real.exp_nat_mul]; ring_nf
+    rw [← hmul] at hpow
+    exact hpow.trans (Real.exp_le_exp.mpr hx_lo)
   have hexp_hi : Real.exp (Real.pi ^ 2 / 4) ≤
-      (∑ m ∈ Finset.range 7, (2.4675 : ℝ) ^ m / (m.factorial : ℝ)) +
-        (2.4675 : ℝ) ^ 7 * (7 + 1 : ℝ) / (((7 : ℕ).factorial : ℝ) * 7) :=
-    (Real.exp_le_exp.mpr hx_hi).trans
-      (exp_taylor_bounds (x := 2.4675) (by norm_num) (by norm_num) (n := 7) (by norm_num)).2
-  have hnum_lo : (0.09 : ℝ)⁻¹ < ∑ m ∈ Finset.range 7, (2.4673 : ℝ) ^ m / (m.factorial : ℝ) := by
+      ((∑ m ∈ Finset.range 6, (2.4675 / 4 : ℝ) ^ m / (m.factorial : ℝ)) +
+        (2.4675 / 4 : ℝ) ^ 6 * (6 + 1 : ℝ) / (((6 : ℕ).factorial : ℝ) * 6)) ^ 4 := by
+    have h1 := (exp_taylor_bounds (x := 2.4675 / 4) (by norm_num) (by norm_num) (n := 6) (by norm_num)).2
+    have hpow := pow_le_pow_left₀ (Real.exp_pos _).le h1 4
+    have hmul : Real.exp (2.4675 : ℝ) = Real.exp (2.4675 / 4 : ℝ) ^ 4 := by
+      rw [← Real.exp_nat_mul]; ring_nf
+    rw [← hmul] at hpow
+    exact (Real.exp_le_exp.mpr hx_hi).trans hpow
+  have hnum_lo : (0.09 : ℝ)⁻¹ < (∑ m ∈ Finset.range 6, (2.4673 / 4 : ℝ) ^ m / (m.factorial : ℝ)) ^ 4 := by
     norm_num [Finset.sum_range_succ, Nat.factorial]
-  have hnum_hi : (∑ m ∈ Finset.range 7, (2.4675 : ℝ) ^ m / (m.factorial : ℝ)) +
-      (2.4675 : ℝ) ^ 7 * (7 + 1 : ℝ) / (((7 : ℕ).factorial : ℝ) * 7) < (0.08 : ℝ)⁻¹ := by
+  have hnum_hi : ((∑ m ∈ Finset.range 6, (2.4675 / 4 : ℝ) ^ m / (m.factorial : ℝ)) +
+      (2.4675 / 4 : ℝ) ^ 6 * (6 + 1 : ℝ) / (((6 : ℕ).factorial : ℝ) * 6)) ^ 4 < (0.08 : ℝ)⁻¹ := by
     norm_num [Finset.sum_range_succ, Nat.factorial]
   have hq_eq : Real.exp (-(Real.pi ^ 2 / 4)) = (Real.exp (Real.pi ^ 2 / 4))⁻¹ := Real.exp_neg _
   have hq_lo : (0.08 : ℝ) < Real.exp (-(Real.pi ^ 2 / 4)) := by

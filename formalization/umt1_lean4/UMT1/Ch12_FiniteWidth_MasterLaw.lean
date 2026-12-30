@@ -1088,7 +1088,6 @@ theorem um1_joint_variational_optimality {m : ℕ} (p V : Fin m → ℝ)
           _ = ((n - D : ℕ) : ℝ) * (L_bud * (D : ℝ)) := by rw [hm1, hm2]
           _ = L_bud * ((D : ℝ) * ((n - D : ℕ) : ℝ)) := by ring
       rw [hB, hid]
-      exact le_rfl
 
 /-- `UM1a`: Strict separation between relaxed marginal constraints and the joint `(lam, B)`
 constraint, proven for BOTH:

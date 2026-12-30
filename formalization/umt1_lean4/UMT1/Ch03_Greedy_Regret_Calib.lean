@@ -2586,8 +2586,8 @@ lemma ratExpLo_spec {x : ℚ} (hx : 0 ≤ x) {M : ℕ} (hM : 1 ≤ M) :
   have heq : (ratExpLo x M : ℝ) = ∑ m ∈ Finset.range (M + 1), (x : ℝ) ^ m / (m.factorial : ℝ) := by
     unfold ratExpLo
     refine ratExpLoGo_eq x M M le_rfl 1 1 ?_ ?_
-    · simp [Nat.sub_self]
-    · simp [Nat.sub_self]
+    · simp
+    · simp
   rw [heq]
   have hx_r : (0 : ℝ) ≤ (x : ℝ) := Rat.cast_nonneg.mpr hx
   refine ⟨?_, Real.sum_le_exp_of_nonneg hx_r (M + 1)⟩
@@ -2746,9 +2746,8 @@ private lemma gr2b_phi_tangent_le {R m b : ℝ} (hR : 1 ≤ R)
       have hlin : HasDerivAt (fun w : ℝ => 1 - 2 * w) (-2) x := by
         have hm := (hasDerivAt_id' x).const_mul (2 : ℝ)
         simpa only [mul_one, zero_sub] using (hasDerivAt_const x (1 : ℝ)).fun_sub hm
-      have hsq := ((hasDerivAt_pow 2 (1 - 2 * x)).comp x hlin).mul_const (Real.log R)
-      convert hsq using 1
-      ring
+      convert (hlin.pow 2).mul_const (Real.log R) using 1
+      push_cast; ring
     have hd2 : HasDerivAt (fun w : ℝ => 4 * w * (1 - w) * (Real.log w - 1))
         (4 * (1 - 2 * x) * (Real.log x - 1) + 4 * (1 - x)) x := by
       have hpoly : HasDerivAt (fun w : ℝ => 4 * w * (1 - w)) (4 * (1 - 2 * x)) x := by
@@ -2762,8 +2761,8 @@ private lemma gr2b_phi_tangent_le {R m b : ℝ} (hR : 1 ≤ R)
         simpa only [sub_zero] using hl.fun_sub (hasDerivAt_const x (1 : ℝ))
       convert hpoly.fun_mul hlog using 1
       field_simp [hx.ne']
-      ring
-    exact hd1.fun_add hd2
+    convert hd1.fun_add hd2 using 1
+    unfold gr2b_phiDeriv; ring
   have hderiv_mono : MonotoneOn (gr2b_phiDeriv R) (Set.Ioc (0 : ℝ) 1) := by
     refine monotoneOn_of_hasDerivWithinAt_nonneg
       (f' := fun x => 8 * Real.log R - 8 * Real.log x + 4 / x - 4) (convex_Ioc 0 1) ?_ ?_ ?_
@@ -2793,7 +2792,7 @@ private lemma gr2b_phi_tangent_le {R m b : ℝ} (hR : 1 ≤ R)
         convert hs.const_mul (4 : ℝ) using 1
         ring
       have htot := (hd1.fun_add hd2).fun_add hd3
-      exact (htot.congr_deriv (by field_simp [hx_pos.ne']; ring)).continuousAt.continuousWithinAt
+      exact htot.continuousAt.continuousWithinAt
     · intro x hx
       have hx_pos : 0 < x := (interior_subset hx).1
       have hd1 : HasDerivAt (fun w : ℝ => -4 * (1 - 2 * w) * Real.log R) (8 * Real.log R) x := by
@@ -2856,7 +2855,7 @@ private lemma gr2b_phi_tangent_le {R m b : ℝ} (hR : 1 ≤ R)
       have h_le : gr2b_phiDeriv R x ≤ gr2b_phiDeriv R m :=
         hderiv_mono ⟨lt_trans hb0 hx_mem.1, hx_mem.2.le.trans hm1⟩ ⟨hm0, hm1⟩ hx_mem.2.le
       linarith only [h_le]
-    have h0 := hanti ⟨hbm, le_rfl⟩ ⟨le_rfl, hbm⟩ hbm
+    have h0 := hanti ⟨le_rfl, hbm⟩ ⟨hbm, le_rfl⟩ hbm
     rw [hpsi_m] at h0
     dsimp [psi] at h0
     linarith only [h0]
@@ -2879,10 +2878,12 @@ private lemma gr2b_hlo_le_binEnt {x : ℚ} (hx0 : 0 ≤ x) (hx1 : x ≤ 1) :
     have h1x_pos : 0 < 1 - x := sub_pos.mpr hx_lt1
     have hl1 := (ratLog_spec hx_pos 4).2
     have hl2 := (ratLog_spec h1x_pos 4).2
-    have hx_pos_r : (0 : ℝ) < (x : ℝ) := by exact_mod_cast hx_pos
-    have h1x_pos_r : (0 : ℝ) < 1 - (x : ℝ) := by exact_mod_cast h1x_pos
+    have hx_pos_r : (0 : ℝ) < (x : ℝ) := Rat.cast_pos.mpr hx_pos
+    have h1x_pos_r : (0 : ℝ) < 1 - (x : ℝ) := by
+      have h := Rat.cast_pos (K := ℝ).mpr h1x_pos
+      push_cast at h; exact h
+    push_cast at hl2
     unfold binEnt
-    push_cast
     nlinarith only [hl1, hl2, hx_pos_r, h1x_pos_r]
 
 /-- Soundness of `gr2bIntervalOK a b = true`: every point `(r, y, a_par, b_val)` with `r ≥ 256`,
@@ -2898,10 +2899,10 @@ lemma gr2b_interval_U_gt {a_q b_q : ℚ} (hok : gr2bIntervalOK a_q b_q = true) :
     simp only [Bool.and_eq_true, decide_eq_true_eq]
     exact ⟨⟨ha_18, hab_lt⟩, hb_34⟩
   have hcond2 : (a_q < 1 / 2 && 1 / 2 < b_q) = false := by
+    rw [Bool.and_eq_false_iff, decide_eq_false_iff_not, decide_eq_false_iff_not]
     by_cases h1 : a_q < 1 / 2
-    · have h2 : ¬ (1 / 2 < b_q) := fun h2 => hnot_mid ⟨h1, h2⟩
-      simp [h1, h2]
-    · simp [h1]
+    · exact Or.inr (fun h2 => hnot_mid ⟨h1, h2⟩)
+    · exact Or.inl h1
   let ln2_lo := ratLogLo 2 4
   let ln2_hi := ratLogHi 2 4
   let lnR_lo := 8 * ln2_lo
@@ -2952,6 +2953,15 @@ lemma gr2b_interval_U_gt {a_q b_q : ℚ} (hok : gr2bIntervalOK a_q b_q = true) :
     have h28 : (256 : ℝ) = (2 : ℝ) ^ (8 : ℕ) := by norm_num
     rw [h28, Real.log_pow]; push_cast; ring
   have hln2_s := ratLog_spec (q := 2) (by norm_num) 4
+  push_cast at hln2_s
+  have hlnR_le_all : (lnR_lo : ℝ) ≤ Real.log (256 : ℝ) := by
+    rw [h256_log]
+    dsimp [lnR_lo, ln2_lo]; push_cast
+    linarith only [hln2_s.1]
+  have hlnR_ge_all : Real.log (256 : ℝ) ≤ (lnR_hi : ℝ) := by
+    rw [h256_log]
+    dsimp [lnR_hi, ln2_hi]; push_cast
+    linarith only [hln2_s.2]
   have hlnm_s := ratLog_spec hm_pos_q 4
   have hlna_s := ratLog_spec ha_pos_q 4
   have hlnb_s := ratLog_spec hb_pos_q 4
@@ -2960,17 +2970,21 @@ lemma gr2b_interval_U_gt {a_q b_q : ℚ} (hok : gr2bIntervalOK a_q b_q = true) :
   intro r y a_par b hr256 hy0 hy1 ha0 _ha1 hba hbb hmatch
   set s := y * r
   have hr0 : 0 < r := by linarith only [hr256]
-  have ha_r_18 : (1 / 8 : ℝ) ≤ (a_q : ℝ) := by exact_mod_cast ha_18
-  have hb_r_34 : (b_q : ℝ) ≤ (3 / 4 : ℝ) := by exact_mod_cast hb_34
-  have hab_r : (a_q : ℝ) < (b_q : ℝ) := by exact_mod_cast hab_lt
+  have ha_r_18 : (1 / 8 : ℝ) ≤ (a_q : ℝ) := by
+    have h := Rat.cast_le (K := ℝ).mpr ha_18; push_cast at h; exact h
+  have hb_r_34 : (b_q : ℝ) ≤ (3 / 4 : ℝ) := by
+    have h := Rat.cast_le (K := ℝ).mpr hb_34; push_cast at h; exact h
+  have hab_r : (a_q : ℝ) < (b_q : ℝ) := Rat.cast_lt.mpr hab_lt
   have hb0 : 0 < b := lt_of_lt_of_le (by linarith only [ha_r_18]) hba
   have hb1 : b ≤ 3 / 4 := hbb.trans hb_r_34
   have hs_pos : 0 < s := mul_pos hy0 hr0
   have ha_par_pos : 0 < a_par := by
     rcases eq_or_lt_of_le ha0 with rfl | hap
-    · simp only [zero_mul, grF, ↓reduceIte, umt_ite_neg hb0.ne'] at hmatch
+    · have hf0 : grF 0 = 0 := umt_ite_pos rfl
+      have hmatch_0 := hmatch
+      rw [zero_mul, hf0, umt_ite_neg hb0.ne'] at hmatch_0
       have hpos := mul_pos hb0 (grF_pos (div_pos hr0 hb0))
-      linarith only [hmatch, hpos]
+      linarith only [hmatch_0, hpos]
     · exact hap
   have har_pos : 0 < a_par * r := mul_pos ha_par_pos hr0
   have hrb_pos : 0 < r / b := div_pos hr0 hb0
@@ -3000,24 +3014,19 @@ lemma gr2b_interval_U_gt {a_q b_q : ℚ} (hok : gr2bIntervalOK a_q b_q = true) :
         intro t ht
         have ht_mem : t ∈ Set.Ioo (a_q : ℝ) b := by simpa [interior_Icc] using ht
         have ht0 : 0 < t := lt_trans (by linarith only [ha_r_18]) ht_mem.1
-        have ht1 : t < r := lt_of_lt_of_le (lt_of_le_of_lt ht_mem.2.le hb1) (by linarith only [hr256])
+        have ht1 : t < r := (ht_mem.2.trans_le hb1).trans_le (by linarith only [hr256])
         exact Real.log_nonneg ((one_le_div ht0).mpr ht1.le)
       exact hfv_mono ⟨le_rfl, hba⟩ ⟨hba, le_rfl⟩ hba
-    have ha_pos_r : (0 : ℝ) < (a_q : ℝ) := by exact_mod_cast ha_pos_q
+    have ha_pos_r : (0 : ℝ) < (a_q : ℝ) := Rat.cast_pos.mpr ha_pos_q
     have hlog_rb : Real.log (256 : ℝ) - (lna_hi : ℝ) ≤ Real.log (r / (a_q : ℝ)) := by
       rw [Real.log_div hr0.ne' ha_pos_r.ne']
       have h1 := Real.log_le_log (by norm_num) hr256
       have h2 := hlna_s.2
       linarith only [h1, h2]
-    have hlnR_le : (lnR_lo : ℝ) ≤ Real.log (256 : ℝ) := by
-      rw [h256_log]
-      dsimp [lnR_lo, ln2_lo]
-      push_cast
-      linarith only [hln2_s.1]
     have hVa_cast : (Va_q : ℝ) = (a_q : ℝ) * (1 + (lnR_lo : ℝ) - (lna_hi : ℝ)) - 1 := by
       dsimp [Va_q]; push_cast; ring
     rw [hVa_cast]
-    nlinarith only [ha_le_b, ha_pos_r, hlog_rb, hlnR_le]
+    nlinarith only [ha_le_b, ha_pos_r, hlog_rb, hlnR_le_all]
   have hVa_pos_r : (0 : ℝ) < (Va_q : ℝ) := by exact_mod_cast hVa_pos_q
   have hv_pos : 0 < v_true := lt_of_lt_of_le hVa_pos_r hv_ge_Va
   have har_lb : Real.exp v_true - 1 / 2 ≤ a_par * r := by
@@ -3043,7 +3052,7 @@ lemma gr2b_interval_U_gt {a_q b_q : ℚ} (hok : gr2bIntervalOK a_q b_q = true) :
       rw [div_lt_one (by positivity)]; linarith only [hexp1]
     have hrat_le : 1 - 1 / (2 * Real.exp v_true) ≤ a_par * r / (a_par * r + 1 / 2) := by
       have h_id1 : 1 - 1 / (2 * Real.exp v_true) = (Real.exp v_true - 1 / 2) / Real.exp v_true := by
-        field_simp [(Real.exp_pos v_true).ne']; ring
+        field_simp [(Real.exp_pos v_true).ne']
       have h_id2 : a_par * r / (a_par * r + 1 / 2) = 1 - (1 / 2) / (a_par * r + 1 / 2) := by
         field_simp [har_half.ne']; ring
       rw [h_id1, h_id2]
@@ -3052,7 +3061,7 @@ lemma gr2b_interval_U_gt {a_q b_q : ℚ} (hok : gr2bIntervalOK a_q b_q = true) :
         rw [h_half_eq]
         exact div_le_div_of_nonneg_left (by norm_num) (Real.exp_pos v_true) (by linarith only [har_lb])
       have h_eq' : (Real.exp v_true - 1 / 2) / Real.exp v_true = 1 - 1 / (2 * Real.exp v_true) := by
-        field_simp [(Real.exp_pos v_true).ne']; ring
+        field_simp [(Real.exp_pos v_true).ne']
       linarith only [h_eq', hcmp]
     have hlog_sub : Real.log (1 - 1 / (2 * Real.exp v_true)) ≤ Real.log (a_par * r / (a_par * r + 1 / 2)) :=
       Real.log_le_log (by linarith only [hz_lt1]) hrat_le
@@ -3070,7 +3079,8 @@ lemma gr2b_interval_U_gt {a_q b_q : ℚ} (hok : gr2bIntervalOK a_q b_q = true) :
         rw [← Real.log_mul har_half.ne' (div_pos har_pos har_half).ne']
         congr 1; field_simp [har_half.ne']
       have hv_le_half : v_true ≤ Real.log (a_par * r + 1 / 2) := by
-        have hexp := Real.log_le_log (Real.exp_pos v_true) (by linarith only [har_lb])
+        have hexp := Real.log_le_log (Real.exp_pos v_true)
+          (show Real.exp v_true ≤ a_par * r + 1 / 2 by linarith only [har_lb])
         rwa [Real.log_exp] at hexp
       linarith only [h_split, hv_le_half, hlog_sub, hlog_one_sub]
     have h_ab : Real.log (a_par * b) = Real.log (a_par * r) + Real.log b - Real.log r := by
@@ -3116,25 +3126,20 @@ lemma gr2b_interval_U_gt {a_q b_q : ℚ} (hok : gr2bIntervalOK a_q b_q = true) :
         have h1t_nn : 0 ≤ (1 - t) / t := div_nonneg (sub_nonneg.mpr ht_le1) ht0.le
         have htr_nn : 0 ≤ t / r := div_nonneg ht0.le hr0.le
         linarith only [hlog_nn, h1t_nn, htr_nn]
-      exact hgw_anti ⟨hbb, le_rfl⟩ ⟨le_rfl, hbb⟩ hbb
-    have hb_pos_r : (0 : ℝ) < (b_q : ℝ) := by exact_mod_cast hb_pos_q
+      exact hgw_anti ⟨le_rfl, hbb⟩ ⟨hbb, le_rfl⟩ hbb
+    have hb_pos_r : (0 : ℝ) < (b_q : ℝ) := Rat.cast_pos.mpr hb_pos_q
     have hlog_rb : Real.log (256 : ℝ) - (lnb_hi : ℝ) ≤ Real.log (r / (b_q : ℝ)) := by
       rw [Real.log_div hr0.ne' hb_pos_r.ne']
       have h1 := Real.log_le_log (by norm_num) hr256
       have h2 := hlnb_s.2
       linarith only [h1, h2]
-    have hlnR_le : (lnR_lo : ℝ) ≤ Real.log (256 : ℝ) := by
-      rw [h256_log]
-      dsimp [lnR_lo, ln2_lo]
-      push_cast
-      linarith only [hln2_s.1]
     have h1bq : 0 ≤ 1 - (b_q : ℝ) := by linarith only [hb_r_34]
     have h512 : (b_q : ℝ) / (2 * r) ≤ (b_q : ℝ) / 512 :=
       div_le_div_of_nonneg_left hb_pos_r.le (by norm_num) (by linarith only [hr256])
     have hWb_cast : (Wb_q : ℝ) = (1 - (b_q : ℝ)) * ((lnR_lo : ℝ) - (lnb_hi : ℝ)) - (b_q : ℝ) * (1 + (b_q : ℝ) / 512) := by
       dsimp [Wb_q]; push_cast; ring
     rw [hWb_cast]
-    nlinarith only [hb_le_b, h1bq, hlog_rb, hlnR_le, h512, hb_pos_r]
+    nlinarith only [hb_le_b, h1bq, hlog_rb, hlnR_le_all, h512, hb_pos_r]
   have hWb_pos_r : (0 : ℝ) < (Wb_q : ℝ) := by exact_mod_cast hWb_pos_q
   have hw_pos : 0 < w_true := lt_of_lt_of_le hWb_pos_r hw_ge_Wb
   set D : ℝ := Real.exp 1 * a_par * b / 2
@@ -3146,7 +3151,7 @@ lemma gr2b_interval_U_gt {a_q b_q : ℚ} (hok : gr2bIntervalOK a_q b_q = true) :
       Real.log_le_log (mul_pos (Real.exp_pos 1) har_pos) (by linarith only [mul_pos (Real.exp_pos 1) har_pos])
     have hlog_rb_half : Real.log (r / b + 1 / 2) ≤ Real.log (r / b) + b / (2 * r) := by
       have hid : r / b + 1 / 2 = (r / b) * (1 + b / (2 * r)) := by
-        field_simp [hb0.ne', hr0.ne']; ring
+        field_simp [hb0.ne', hr0.ne']
       rw [hid, Real.log_mul hrb_pos.ne' (by positivity)]
       have hlog1 : Real.log (1 + b / (2 * r)) ≤ b / (2 * r) := by
         have h := Real.log_le_sub_one_of_pos (by positivity : 0 < 1 + b / (2 * r))
@@ -3155,7 +3160,9 @@ lemma gr2b_interval_U_gt {a_q b_q : ℚ} (hok : gr2bIntervalOK a_q b_q = true) :
     have h_ear : 1 + Real.log (a_par * r) ≤ b * (1 + Real.log (r / b) + b / (2 * r)) := by
       have h_lhs : 1 + Real.log (a_par * r) = Real.log (Real.exp 1 * (a_par * r)) := by
         rw [Real.log_mul (Real.exp_pos 1).ne' har_pos.ne', Real.log_exp]
-      have hm := mul_le_mul_of_nonneg_left (le_trans h2 (by linarith only [hlog_rb_half])) hb0.le
+      have h2' : grF (r / b) ≤ 1 + (Real.log (r / b) + b / (2 * r)) :=
+        le_trans h2 (add_le_add_left hlog_rb_half 1)
+      have hm := mul_le_mul_of_nonneg_left h2' hb0.le
       linarith only [h_lhs, h3, h1, hmatch', hm]
     have h_eab : Real.log (Real.exp 1 * a_par * b) ≤ -w_true := by
       have h_lhs : Real.log (Real.exp 1 * a_par * b) =
@@ -3188,8 +3195,9 @@ lemma gr2b_interval_U_gt {a_q b_q : ℚ} (hok : gr2bIntervalOK a_q b_q = true) :
         linarith only [hmul, hcan]
       rw [div_le_div_iff₀ h1D (by linarith only [hexp1])]
       nlinarith only [hD_mul]
-    have hid : 1 - (1 - D)⁻¹ = -(D / (1 - D)) := by field_simp [h1D.ne']; ring
-    linarith only [hinv, hid, h_ratio]
+    have hneg : -1 / (2 * Real.exp w_true - 1) ≤ -(D / (1 - D)) := by
+      rw [neg_div]; exact neg_le_neg h_ratio
+    exact le_trans hneg (neg_le.mp hinv)
   -- 3. Combine lower bound on `grU_expr r s a_par b` with weighted log inequality
   set X : ℝ := Real.exp 1 * a_par * s
   have hX_pos : 0 < X := by positivity
@@ -3202,11 +3210,15 @@ lemma gr2b_interval_U_gt {a_q b_q : ℚ} (hok : gr2bIntervalOK a_q b_q = true) :
     have hFsb_ub : b * grF (s / b) ≤ b * (Real.log (X + D) - Real.log (a_par * b)) := by
       have h1 := grF_upper_half_add (div_pos hs_pos hb0)
       have hid : s / b + 1 / 2 = (X + D) / (Real.exp 1 * a_par * b) := by
-        dsimp [X, D]; field_simp [ha_par_pos.ne', hb0.ne', (Real.exp_pos 1).ne']; ring
+        dsimp [X, D]; field_simp [ha_par_pos.ne', hb0.ne', (Real.exp_pos 1).ne']
       rw [hid, Real.log_div (by positivity) (by positivity),
         Real.log_mul (mul_pos (Real.exp_pos 1) ha_par_pos).ne' hb0.ne',
         Real.log_mul (Real.exp_pos 1).ne' ha_par_pos.ne', Real.log_exp] at h1
-      have h2 : grF (s / b) ≤ Real.log (X + D) - Real.log (a_par * b) := by linarith only [h1]
+      have h2 : grF (s / b) ≤ Real.log (X + D) - Real.log (a_par * b) := by
+        rw [Real.log_mul ha_par_pos.ne' hb0.ne']
+        have h_simp : 1 + (Real.log (X + D) - (1 + Real.log a_par + Real.log b)) =
+            Real.log (X + D) - (Real.log a_par + Real.log b) := by ring
+        exact h_simp ▸ h1
       exact mul_le_mul_of_nonneg_left h2 hb0.le
     unfold grU_expr
     rw [umt_ite_neg hb0.ne']
@@ -3217,9 +3229,22 @@ lemma gr2b_interval_U_gt {a_q b_q : ℚ} (hok : gr2bIntervalOK a_q b_q = true) :
       (4 * b / (2 * Real.exp v_true - 1) + (3 - 4 * b) / (2 * Real.exp w_true - 1)) <
       grU_expr r s a_par b := by
     have h_ab_mul := mul_le_mul_of_nonneg_left hlog_ab_lb (by linarith only [hb0] : 0 ≤ 4 * b)
+    have h_ab_eq : 4 * b * ((1 - b) * (Real.log b - Real.log r - 1) - 1 / (2 * Real.exp v_true - 1)) =
+        4 * b * ((1 - b) * (Real.log b - Real.log r - 1)) - 4 * b / (2 * Real.exp v_true - 1) := by ring
+    rw [h_ab_eq] at h_ab_mul
     have h_1D_mul := mul_le_mul_of_nonneg_left hlog_1D_lb (by linarith only [hb1] : 0 ≤ 3 - 4 * b)
+    have h_1D_eq : (3 - 4 * b) * (-1 / (2 * Real.exp w_true - 1)) =
+        -(3 - 4 * b) / (2 * Real.exp w_true - 1) := by ring
+    rw [h_1D_eq] at h_1D_mul
     have h_kappa_mul : 3 * binEnt (4 * b / 3) + (3 - 4 * b) * Real.log (1 - D) ≤
-        3 * Real.log (1 + X) - 4 * b * Real.log (X + D) := by linarith only [hlog_w]
+        3 * Real.log (1 + X) - 4 * b * Real.log (X + D) := by
+      have h3 := mul_le_mul_of_nonneg_left hlog_w (by norm_num : (0 : ℝ) ≤ 3)
+      have h_id_k : 3 * (binEnt (4 * b / 3) + (1 - 4 * b / 3) * Real.log (1 - D)) =
+          3 * binEnt (4 * b / 3) + (3 - 4 * b) * Real.log (1 - D) := by ring
+      have h_id_r : 3 * (Real.log (1 + X) - 4 * b / 3 * Real.log (X + D)) =
+          3 * Real.log (1 + X) - 4 * b * Real.log (X + D) := by ring
+      rw [h_id_k, h_id_r] at h3
+      exact h3
     have h_phi_r_le : gr2b_phi 256 b ≤ (1 - 2 * b) ^ 2 * Real.log r + 4 * b * (1 - b) * (Real.log b - 1) := by
       unfold gr2b_phi
       have hl256 : Real.log (256 : ℝ) ≤ Real.log r := Real.log_le_log (by norm_num) hr256
@@ -3227,6 +3252,13 @@ lemma gr2b_interval_U_gt {a_q b_q : ℚ} (hok : gr2bIntervalOK a_q b_q = true) :
       linarith only [hmul]
     have h_alg : Real.log r + 4 * b * ((1 - b) * (Real.log b - Real.log r - 1)) =
         (1 - 2 * b) ^ 2 * Real.log r + 4 * b * (1 - b) * (Real.log b - 1) := by ring
+    have h_sub_eq : -(3 - 4 * b) / (2 * Real.exp w_true - 1) = -((3 - 4 * b) / (2 * Real.exp w_true - 1)) := by ring
+    rw [h_sub_eq] at h_1D_mul
+    set P_term : ℝ := 4 * b / (2 * Real.exp v_true - 1)
+    set Q_term : ℝ := (3 - 4 * b) / (2 * Real.exp w_true - 1)
+    change 4 * b * ((1 - b) * (Real.log b - Real.log r - 1)) - P_term ≤ 4 * b * Real.log (a_par * b) at h_ab_mul
+    change -Q_term ≤ (3 - 4 * b) * Real.log (1 - D) at h_1D_mul
+    change gr2b_phi 256 b + 3 * binEnt (4 * b / 3) - (P_term + Q_term) < grU_expr r s a_par b
     linarith only [hU_step1, h_ab_mul, h_1D_mul, h_kappa_mul, h_phi_r_le, h_alg]
   -- 4. Compare true penalty against rational `pen_q`
   have hpen_le : 4 * b / (2 * Real.exp v_true - 1) + (3 - 4 * b) / (2 * Real.exp w_true - 1) ≤ (pen_q : ℝ) := by
@@ -3249,41 +3281,39 @@ lemma gr2b_interval_U_gt {a_q b_q : ℚ} (hok : gr2bIntervalOK a_q b_q = true) :
   -- 5. Tangent lower bound on `gr2b_phi 256 b` and concavity of `binEnt (4b/3)` on `[a_q, b_q]`
   set m_r : ℝ := ((a_q : ℝ) + (b_q : ℝ)) / 2
   have hm_cast : (m_q : ℝ) = m_r := by dsimp [m_q, m_r]; push_cast; ring
-  have hm0_r : 0 < m_r := by linarith only [ha_r_18, hab_r]
-  have hm1_r : m_r ≤ 1 := by linarith only [hb_r_34, hab_r]
+  have hm0_r : 0 < m_r := by dsimp [m_r]; linarith only [ha_r_18, hab_r]
+  have hm1_r : m_r ≤ 1 := by dsimp [m_r]; linarith only [hb_r_34, hab_r]
   have htan := gr2b_phi_tangent_le (R := 256) (by norm_num) hm0_r hm1_r hb0 (by linarith only [hb1])
   have hphi_lo_le : (phi_lo : ℝ) ≤ gr2b_phi 256 m_r := by
     have h4m : 0 ≤ 4 * m_r * (1 - m_r) := mul_nonneg (by linarith only [hm0_r]) (by linarith only [hm1_r])
-    have hlnR : (lnR_lo : ℝ) ≤ Real.log (256 : ℝ) := by
-      rw [h256_log]; dsimp [lnR_lo, ln2_lo]; push_cast; linarith only [hln2_s.1]
     have hlnm : (lnm_lo : ℝ) ≤ Real.log m_r := by
       rw [← hm_cast]; exact hlnm_s.1
     have hcast : (phi_lo : ℝ) = (1 - 2 * m_r) ^ 2 * (lnR_lo : ℝ) + 4 * m_r * (1 - m_r) * ((lnm_lo : ℝ) - 1) := by
       dsimp [phi_lo]; push_cast; rw [hm_cast]
     rw [hcast]
     unfold gr2b_phi
-    have h1 := mul_le_mul_of_nonneg_left hlnR (sq_nonneg (1 - 2 * m_r))
+    have h1 := mul_le_mul_of_nonneg_left hlnR_le_all (sq_nonneg (1 - 2 * m_r))
     have h2 := mul_le_mul_of_nonneg_left (by linarith only [hlnm] : (lnm_lo : ℝ) - 1 ≤ Real.log m_r - 1) h4m
     linarith only [h1, h2]
   have hdphi_bounds : (dphi_lo : ℝ) ≤ gr2b_phiDeriv 256 m_r ∧ gr2b_phiDeriv 256 m_r ≤ (dphi_hi : ℝ) := by
-    have hlnR1 : (lnR_lo : ℝ) ≤ Real.log (256 : ℝ) := by
-      rw [h256_log]; dsimp [lnR_lo, ln2_lo]; push_cast; linarith only [hln2_s.1]
-    have hlnR2 : Real.log (256 : ℝ) ≤ (lnR_hi : ℝ) := by
-      rw [h256_log]; dsimp [lnR_hi, ln2_hi]; push_cast; linarith only [hln2_s.2]
     have hlnm1 : (lnm_lo : ℝ) ≤ Real.log m_r := by rw [← hm_cast]; exact hlnm_s.1
     have hlnm2 : Real.log m_r ≤ (lnm_hi : ℝ) := by rw [← hm_cast]; exact hlnm_s.2
     unfold gr2b_phiDeriv
     by_cases hm_half : 0 ≤ 1 - 2 * m_q
-    · have hm_half_r : 0 ≤ 1 - 2 * m_r := by rw [← hm_cast]; exact_mod_cast hm_half
+    · have hm_half_r : 0 ≤ 1 - 2 * m_r := by
+        have h := Rat.cast_nonneg (K := ℝ).mpr hm_half
+        push_cast at h; rw [hm_cast] at h; exact h
       dsimp [dphi_lo, dphi_hi]
       rw [umt_ite_pos hm_half, umt_ite_pos hm_half]
       push_cast; rw [hm_cast]
-      constructor <;> nlinarith only [hm_half_r, hlnR1, hlnR2, hlnm1, hlnm2]
-    · have hm_half_r : 1 - 2 * m_r ≤ 0 := by rw [← hm_cast]; exact (Rat.cast_lt (K := ℝ).mpr (lt_of_not_ge hm_half)).le
+      constructor <;> nlinarith only [hm_half_r, hlnR_le_all, hlnR_ge_all, hlnm1, hlnm2]
+    · have hm_half_r : 1 - 2 * m_r ≤ 0 := by
+        have h := Rat.cast_lt (K := ℝ).mpr (lt_of_not_ge hm_half)
+        push_cast at h; rw [hm_cast] at h; exact h.le
       dsimp [dphi_lo, dphi_hi]
       rw [umt_ite_neg hm_half, umt_ite_neg hm_half]
       push_cast; rw [hm_cast]
-      constructor <;> nlinarith only [hm_half_r, hlnR1, hlnR2, hlnm1, hlnm2]
+      constructor <;> nlinarith only [hm_half_r, hlnR_le_all, hlnR_ge_all, hlnm1, hlnm2]
   have hla_le : (la_q : ℝ) ≤ gr2b_phi 256 m_r + ((a_q : ℝ) - m_r) * gr2b_phiDeriv 256 m_r := by
     have ham : (a_q : ℝ) - m_r ≤ 0 := by dsimp [m_r]; linarith only [hab_r]
     have hmul : ((a_q : ℝ) - m_r) * (dphi_hi : ℝ) ≤ ((a_q : ℝ) - m_r) * gr2b_phiDeriv 256 m_r :=
@@ -3328,8 +3358,10 @@ lemma gr2b_interval_U_gt {a_q b_q : ℚ} (hok : gr2bIntervalOK a_q b_q = true) :
     have heq : b - m_r = (1 - t) * ((a_q : ℝ) - m_r) + t * ((b_q : ℝ) - m_r) := by
       dsimp [t]; field_simp [hba_diff.ne']; ring
     rw [heq]; ring
-  have hva_r : (1 / 16 : ℝ) < (va_q : ℝ) := by exact_mod_cast hva_gt_q
-  have hvb_r : (1 / 16 : ℝ) < (vb_q : ℝ) := by exact_mod_cast hvb_gt_q
+  have hva_r : (1 / 16 : ℝ) < (va_q : ℝ) := by
+    have h := Rat.cast_lt (K := ℝ).mpr hva_gt_q; push_cast at h; exact h
+  have hvb_r : (1 / 16 : ℝ) < (vb_q : ℝ) := by
+    have h := Rat.cast_lt (K := ℝ).mpr hvb_gt_q; push_cast at h; exact h
   have hva_cast : (va_q : ℝ) = (la_q : ℝ) + 3 * ((h_lo (4 * a_q / 3) : ℚ) : ℝ) - (pen_q : ℝ) := by
     dsimp [va_q]; push_cast; ring
   have hvb_cast : (vb_q : ℝ) = (lb_q : ℝ) + 3 * ((h_lo (4 * b_q / 3) : ℚ) : ℝ) - (pen_q : ℝ) := by
@@ -3348,7 +3380,11 @@ lemma gr2b_interval_U_gt {a_q b_q : ℚ} (hok : gr2bIntervalOK a_q b_q = true) :
     rw [hva_cast, hvb_cast]
     linarith only [h1, h2]
   have h16_lt : (1 / 16 : ℝ) < (1 - t) * (va_q : ℝ) + t * (vb_q : ℝ) := by
-    nlinarith only [h1t0, ht0, hva_r, hvb_r]
+    rcases eq_or_lt_of_le ht0 with ht_z | ht_pos
+    · rw [← ht_z, sub_zero, one_mul, zero_mul, add_zero]; exact hva_r
+    · have h1 := mul_le_mul_of_nonneg_left hva_r.le h1t0
+      have h2 := mul_lt_mul_of_pos_left hvb_r ht_pos
+      linarith only [h1, h2]
   linarith only [h16_lt, hcomb_va, hpen_le, hU_step2]
 
 /-- Complete `GR2b` middle-interval positivity (`256 ≤ r`, `1/8 ≤ b ≤ 3/4`) certified by the
@@ -3359,32 +3395,39 @@ lemma gr2b_middle_b_U_gt :
       1 / 8 ≤ b → b ≤ 3 / 4 →
       grF (a * r) = (if b = 0 then 0 else b * grF (r / b)) →
       (1 / 16 : ℝ) < grU_expr r (y * r) a b := by
-  have hcov := gr2b_large_r_middle_b_lower.2.2
+  have hcov : ∀ p ∈
+      ([(1/8, 1/4), (1/4, 3/8), (3/8, 7/16), (7/16, 15/32), (15/32, 1/2),
+        (1/2, 17/32), (17/32, 9/16), (9/16, 19/32), (19/32, 5/8), (5/8, 11/16),
+        (11/16, 3/4)] : List (ℚ × ℚ)), gr2bIntervalOK p.1 p.2 = true :=
+    gr2b_large_r_middle_b_lower.2.2
   intro r y a b hr256 hy0 hy1 ha0 ha1 hb18 hb34 hmatch
-  have step : ∀ p : ℚ × ℚ, p ∈ gr2bIntervals → (p.1 : ℝ) ≤ b → b ≤ (p.2 : ℝ) →
+  have step : ∀ p : ℚ × ℚ, p ∈
+      ([(1/8, 1/4), (1/4, 3/8), (3/8, 7/16), (7/16, 15/32), (15/32, 1/2),
+        (1/2, 17/32), (17/32, 9/16), (9/16, 19/32), (19/32, 5/8), (5/8, 11/16),
+        (11/16, 3/4)] : List (ℚ × ℚ)) → (p.1 : ℝ) ≤ b → b ≤ (p.2 : ℝ) →
       (1 / 16 : ℝ) < grU_expr r (y * r) a b := fun p hp h1 h2 =>
     gr2b_interval_U_gt (hcov p hp) hr256 hy0 hy1 ha0 ha1 h1 h2 hmatch
   rcases le_or_gt b (1 / 4 : ℝ) with h1 | h1
-  · exact step (1 / 8, 1 / 4) (by decide) (by push_cast; linarith only [hb18]) (by push_cast; linarith only [h1])
+  · exact step (1/8, 1/4) (.head _) (by push_cast; linarith only [hb18]) (by push_cast; linarith only [h1])
   · rcases le_or_gt b (3 / 8 : ℝ) with h2 | h2
-    · exact step (1 / 4, 3 / 8) (by decide) (by push_cast; linarith only [h1]) (by push_cast; linarith only [h2])
+    · exact step (1/4, 3/8) (.tail _ (.head _)) (by push_cast; linarith only [h1]) (by push_cast; linarith only [h2])
     · rcases le_or_gt b (7 / 16 : ℝ) with h3 | h3
-      · exact step (3 / 8, 7 / 16) (by decide) (by push_cast; linarith only [h2]) (by push_cast; linarith only [h3])
+      · exact step (3/8, 7/16) (.tail _ (.tail _ (.head _))) (by push_cast; linarith only [h2]) (by push_cast; linarith only [h3])
       · rcases le_or_gt b (15 / 32 : ℝ) with h4 | h4
-        · exact step (7 / 16, 15 / 32) (by decide) (by push_cast; linarith only [h3]) (by push_cast; linarith only [h4])
+        · exact step (7/16, 15/32) (.tail _ (.tail _ (.tail _ (.head _)))) (by push_cast; linarith only [h3]) (by push_cast; linarith only [h4])
         · rcases le_or_gt b (1 / 2 : ℝ) with h5 | h5
-          · exact step (15 / 32, 1 / 2) (by decide) (by push_cast; linarith only [h4]) (by push_cast; linarith only [h5])
+          · exact step (15/32, 1/2) (.tail _ (.tail _ (.tail _ (.tail _ (.head _))))) (by push_cast; linarith only [h4]) (by push_cast; linarith only [h5])
           · rcases le_or_gt b (17 / 32 : ℝ) with h6 | h6
-            · exact step (1 / 2, 17 / 32) (by decide) (by push_cast; linarith only [h5]) (by push_cast; linarith only [h6])
+            · exact step (1/2, 17/32) (.tail _ (.tail _ (.tail _ (.tail _ (.tail _ (.head _)))))) (by push_cast; linarith only [h5]) (by push_cast; linarith only [h6])
             · rcases le_or_gt b (9 / 16 : ℝ) with h7 | h7
-              · exact step (17 / 32, 9 / 16) (by decide) (by push_cast; linarith only [h6]) (by push_cast; linarith only [h7])
+              · exact step (17/32, 9/16) (.tail _ (.tail _ (.tail _ (.tail _ (.tail _ (.tail _ (.head _))))))) (by push_cast; linarith only [h6]) (by push_cast; linarith only [h7])
               · rcases le_or_gt b (19 / 32 : ℝ) with h8 | h8
-                · exact step (9 / 16, 19 / 32) (by decide) (by push_cast; linarith only [h7]) (by push_cast; linarith only [h8])
+                · exact step (9/16, 19/32) (.tail _ (.tail _ (.tail _ (.tail _ (.tail _ (.tail _ (.tail _ (.head _)))))))) (by push_cast; linarith only [h7]) (by push_cast; linarith only [h8])
                 · rcases le_or_gt b (5 / 8 : ℝ) with h9 | h9
-                  · exact step (19 / 32, 5 / 8) (by decide) (by push_cast; linarith only [h8]) (by push_cast; linarith only [h9])
+                  · exact step (19/32, 5/8) (.tail _ (.tail _ (.tail _ (.tail _ (.tail _ (.tail _ (.tail _ (.tail _ (.head _))))))))) (by push_cast; linarith only [h8]) (by push_cast; linarith only [h9])
                   · rcases le_or_gt b (11 / 16 : ℝ) with h10 | h10
-                    · exact step (5 / 8, 11 / 16) (by decide) (by push_cast; linarith only [h9]) (by push_cast; linarith only [h10])
-                    · exact step (11 / 16, 3 / 4) (by decide) (by push_cast; linarith only [h10]) (by push_cast; linarith only [hb34])
+                    · exact step (5/8, 11/16) (.tail _ (.tail _ (.tail _ (.tail _ (.tail _ (.tail _ (.tail _ (.tail _ (.tail _ (.head _)))))))))) (by push_cast; linarith only [h9]) (by push_cast; linarith only [h10])
+                    · exact step (11/16, 3/4) (.tail _ (.tail _ (.tail _ (.tail _ (.tail _ (.tail _ (.tail _ (.tail _ (.tail _ (.tail _ (.head _))))))))))) (by push_cast; linarith only [h10]) (by push_cast; linarith only [hb34])
 
 
 
@@ -3739,6 +3782,7 @@ lemma qrTLo_le {r y : QR} (hr : 0 < r.toRat) (hy : 0 < y.toRat) :
   have hs1 := (ratLog_spec h1r 4).1
   have hs2 := (ratLog_spec h1inv 4).1
   have hf := grF_le_qrFHi (z := y.mul r) (by rw [QR.mul_toRat]; exact mul_pos hy hr)
+  rw [QR.mul_toRat] at hf
   unfold qrTLo
   simp only [QR.sub_toRat, QR.add_toRat, QR.mul_toRat, QR.div_toRat, QR.ofNat_toRat, Nat.cast_one,
     qrLogLo_toRat]
@@ -3779,7 +3823,8 @@ lemma grBoxAccept_qr_sound (bx : QRBox7) (hok : grBoxAccept_qr bx = true) :
   have hr12_r : (bx.rLo.toRat : ℝ) ≤ (bx.rHi.toRat : ℝ) := by exact_mod_cast hr12
   have hy0_r : (0 : ℝ) < (bx.yLo.toRat : ℝ) := by exact_mod_cast hy0
   have hy12_r : (bx.yLo.toRat : ℝ) ≤ (bx.yHi.toRat : ℝ) := by exact_mod_cast hy12
-  have hy34_r : (bx.yHi.toRat : ℝ) ≤ 3 / 4 := by exact_mod_cast hy34
+  have hy34_r : (bx.yHi.toRat : ℝ) ≤ 3 / 4 := by
+    have h := Rat.cast_le (K := ℝ).mpr hy34; push_cast at h; exact h
   have hb0_r : (0 : ℝ) < (bx.bLo.toRat : ℝ) := by exact_mod_cast hb0
   have hb12_r : (bx.bLo.toRat : ℝ) ≤ (bx.bHi.toRat : ℝ) := by exact_mod_cast hb12
   have hb1_r : (bx.bHi.toRat : ℝ) ≤ 1 := by exact_mod_cast hb1
@@ -3926,8 +3971,8 @@ theorem gr2_binary_channel_exchange_ineq {p x a b : ℝ}
             · rcases le_or_gt (3 / 4 : ℝ) b with hb34 | hb34_lt
               · exact (gr2b_large_r_middle_b_lower.2.1 hr256 hy_pos hy_lt1 ha0 ha1 hb0 hb1 hmatch
                   (Or.inr hb34)).le
-              · exact (by linarith only [gr2b_middle_b_U_gt hr256 hy_pos hy_lt1 ha0 ha1
-                  hb18_gt.le hb34_lt.le hmatch] : 0 ≤ grU_expr r (y * r) a b)
+              · exact le_trans (by norm_num)
+                  (gr2b_middle_b_U_gt hr256 hy_pos hy_lt1 ha0 ha1 hb18_gt.le hb34_lt.le hmatch).le
           · obtain ⟨rLo, rHi, yLo, yHi, bLo, bHi, hr1, hr2, hy1', hy2', hb1', hb2', hbox⟩ :=
               hcover hr64_gt hr256_lt hy_pos hy_lt34 hb_pos hb_lt1
             exact (gr2c_compact_box_monotone_bound hbox hr1 hr2 hy1' hy2' hb1' hb2' ha0 ha1 hmatch).le
@@ -10814,7 +10859,7 @@ theorem rg1_active_cell_sign_regrets :
           linarith only [hcA.2, h0]
         refine ⟨⟨hc_nn, le_antisymm hV_ge hV_le⟩, ?_⟩
         rw [hdot_t i]
-        nlinarith only [ht0, hc_plt, hc_le]
+        nlinarith only [ht0, ht1, hc_plt, hc_le]
       by_contra hlt_bad
       have hbad : Δ_val i < lam * dotVec (n i) c := lt_of_not_ge hlt_bad
       set gap := lam * dotVec (n i) c - Δ_val i
@@ -11007,7 +11052,7 @@ theorem rg1_active_cell_sign_regrets :
                 have hdist : dist t_s t0 < del := by
                   rw [Real.dist_eq, abs_lt]
                   have ht_le : t_s ≤ t0 := le_csSup hS_bdd ht_s_mem
-                  exact ⟨by linarith only [ht_s_gt, min_le_left del t0], by linarith only [ht_le]⟩
+                  exact ⟨by linarith only [ht_s_gt, min_le_left del t0], by linarith only [ht_le, _hdel_pos]⟩
                 have hphi_s_lt : |phi t_s| < eps_min := by
                   have h := hdel hdist
                   rw [Real.dist_eq, hphi_t0, sub_zero] at h
@@ -11125,24 +11170,26 @@ theorem rg1_active_cell_sign_regrets :
     have hg_lo : (0.4593 : ℝ) < g := by
       have hc := Rat.cast_lt (K := ℝ).mpr hrat_cert.1
       push_cast at hc
-      dsimp [g]; rw [hbin_q]; linarith only [hc]
+      dsimp [g]; rw [hbin_q]; linarith only [hc, hln2_lo_q, hln2_hi_q, h1615_s.2]
     have hg_hi : g < (0.4594 : ℝ) := by
       have hc := Rat.cast_lt (K := ℝ).mpr hrat_cert.2.1
       push_cast at hc
-      dsimp [g]; rw [hbin_q]; linarith only [hc]
+      dsimp [g]; rw [hbin_q]; linarith only [hc, hln2_lo_q, hln2_hi_q, h1615_s.1]
     have hu_lo : (0.1274 : ℝ) < u := by
       have hc := Rat.cast_lt (K := ℝ).mpr hrat_cert.2.2.1
       push_cast at hc
-      dsimp [u]; rw [hbin_q, hbin_r2]; linarith only [hc]
+      dsimp [u]; rw [hbin_q, hbin_r2]
+      linarith only [hc, hln2_lo_q, hln2_hi_q, h1615_s.1, h1615_s.2, h128113_s.1]
     have hu_hi : u < (0.1275 : ℝ) := by
       have hc := Rat.cast_lt (K := ℝ).mpr hrat_cert.2.2.2
       push_cast at hc
-      dsimp [u]; rw [hbin_q, hbin_r2]; linarith only [hc]
+      dsimp [u]; rw [hbin_q, hbin_r2]
+      linarith only [hc, hln2_lo_q, hln2_hi_q, h1615_s.1, h1615_s.2, h128113_s.2]
     have hlam_pos : 0 < lam := div_pos (by dsimp [q]; norm_num) (by linarith only [hg_lo])
     refine ⟨hg_lo, hg_hi, hu_lo, hu_hi, hlam_pos, fun b _hb0 _hb1 => ?_⟩
-    refine ⟨by linarith only [hu_lo], mul_neg_of_pos_of_neg hlam_pos (by linarith only [hg_hi]), fun c hc0 hcu => ?_,
-      by linarith only [hu_hi, hg_lo], by ring⟩
-    exact ⟨by linarith only [hcu], mul_lt_mul_of_pos_left (by linarith only [hc0]) hlam_pos⟩
+    refine ⟨by linarith only [hg_lo, hu_lo], mul_neg_of_pos_of_neg hlam_pos (by linarith only [hg_hi]),
+      fun c hc0 hcu => ?_, by linarith only [hu_hi, hg_lo], by ring⟩
+    exact ⟨by linarith only [hcu], by nlinarith only [hc0, hlam_pos]⟩
 
 /-- **RG2**: Predictable history-address edge tariffs: additive edge decomposition
 `I_i = ∑_{e ∈ E_i} p_e a_e`, `Δ_i = ∑_{e ∈ E_i} p_e b_e`, and necessity/sufficiency of

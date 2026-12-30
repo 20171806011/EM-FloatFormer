@@ -2431,7 +2431,7 @@ theorem qc3_uniform_quartic_joint_law :
     dsimp only
     linarith
   · intro K H d ϑ f_n_K f_n_L Δ_ord z lam a_K η β δ hϑ hfnK hfnL hΔ hβ0 hβ_ub hδ hη hη_ub hlam hz0 hz_ub _haK
-    intro B_val q_def ξ S_joint
+      B_val q_def ξ S_joint
     have hz_45 : z ≤ 4 / 5 := by linarith only [hz_ub, hβ_ub]
     have hpos_part_le : max 0 (z - lam) ≤ z := max_le hz0 (by linarith only [hlam])
     have hpos_sq_le : max 0 (z - lam) ^ 2 ≤ (4 * β / 3) ^ 2 :=
@@ -3060,26 +3060,27 @@ theorem qc5_uniform_maximal_scheduling_gap :
           rw [← Real.sqrt_sq (Real.exp_pos _).le, sq, ← Real.exp_add, add_halves, Real.exp_log heT_pos]
         linarith only [h1, heq]
       set a := Real.exp 1 + T
+      have ha_nn : 0 ≤ a := by dsimp [a]; linarith only [Real.exp_pos 1, hT_nn]
       set w := Real.sqrt (Real.sqrt a)
       have hy1 : 1 ≤ Real.sqrt a := by rw [← Real.sqrt_one]; exact Real.sqrt_le_sqrt heT_ge1
       have hw1 : 1 ≤ w := by dsimp [w]; rw [← Real.sqrt_one]; exact Real.sqrt_le_sqrt hy1
       have ha_eq : w ^ 4 = a := by
-        have h1 : w ^ 2 = Real.sqrt a := Real.sq_sqrt (by linarith only [heT_pos])
-        have h2 : Real.sqrt a ^ 2 = a := Real.sq_sqrt (by linarith only [heT_pos])
+        have h1 : w ^ 2 = Real.sqrt a := Real.sq_sqrt (Real.sqrt_nonneg _)
+        have h2 : Real.sqrt a ^ 2 = a := Real.sq_sqrt ha_nn
         calc w ^ 4 = (w ^ 2) ^ 2 := by ring
           _ = Real.sqrt a ^ 2 := by rw [h1]
           _ = a := h2
       have hlog_a : Real.log a = 4 * Real.log w := by rw [← ha_eq, Real.log_pow]; push_cast; rfl
       have hlog_w : Real.log w ≤ w - 1 := Real.log_le_sub_one_of_pos (by linarith only [hw1])
       have hquad : 4 * (w - 1) ≤ w ^ 2 := by have h0 : 0 ≤ (w - 2) ^ 2 := sq_nonneg _; linarith only [h0]
-      have hw2_eq : w ^ 2 = Real.sqrt a := Real.sq_sqrt (by linarith only [heT_pos])
+      have hw2_eq : w ^ 2 = Real.sqrt a := Real.sq_sqrt (Real.sqrt_nonneg _)
       have hlog_sqrt : Real.log a ≤ Real.sqrt a := by linarith only [hlog_a, hlog_w, hquad, hw2_eq]
       have hsqrt_3A : Real.sqrt a ≤ 3 * A := by
         dsimp [A, qc5A]
         rw [mul_div_assoc', le_div_iff₀ (by linarith only [hlogT_ge1])]
         have h1 : Real.sqrt a * Real.log a ≤ Real.sqrt a * Real.sqrt a :=
           mul_le_mul_of_nonneg_left hlog_sqrt (Real.sqrt_nonneg _)
-        rw [Real.mul_self_sqrt (by linarith only [heT_pos])] at h1
+        rw [Real.mul_self_sqrt ha_nn] at h1
         linarith only [h1, he_lt3, hT_nn]
       linarith only [hexp_le, hsqrt_3A]
     have h8kA_ge1 : (1 : ℝ) ≤ 8 * (k : ℝ) * A := by nlinarith only [hk_ge1, hA_ge1]
@@ -3142,7 +3143,8 @@ theorem qc5_uniform_maximal_scheduling_gap :
           have hid1 : (1 + Real.log (N : ℝ)) * (1 / (j : ℝ)) = (1 + Real.log (N : ℝ)) / (j : ℝ) := by ring
           have hid2 : (1 + Real.log (N : ℝ)) * (16 * (k : ℝ) * A / (N : ℝ)) =
               16 * (k : ℝ) * A * ((1 + Real.log (N : ℝ)) / (N : ℝ)) := by ring
-          linarith only [hpen_eq, hstep1, hstep2, hid1, hid2, hf_eq]
+          rw [hf_eq]
+          linarith only [hpen_eq, hstep1, hstep2, hid1, hid2]
     refine ⟨16 * (k : ℝ) + 13, by positivity, hj_bound, hA_prop, ?_⟩
     have hB_le := qcOrderedQuarticB_le (L := L) (n := N) (δ := δ) (Δ := Δ) hj_le_L
     have h4exp_le : 4 * Real.exp (T / (2 * A)) ≤ 12 * A := by linarith only [hA_prop]
@@ -3191,7 +3193,7 @@ theorem qc5_uniform_maximal_scheduling_gap :
       have hu_pos : 0 < u := hlogT_pos
       have ht_pos : 0 < t := by dsimp [t]; linarith only [h52_lt_logT]
       have hsum := Real.sum_le_exp_of_nonneg hu_pos.le 5
-      have hs_eq : (∑ i ∈ Finset.range 5, u ^ i / (i ! : ℝ)) =
+      have hs_eq : (∑ i ∈ Finset.range 5, u ^ i / (i.factorial : ℝ)) =
           1 + u + u ^ 2 / 2 + u ^ 3 / 6 + u ^ 4 / 24 := by
         simp only [Finset.sum_range_succ, Finset.range_zero, Finset.sum_empty, zero_add,
           Nat.factorial, Nat.cast_one, Nat.cast_ofNat]
@@ -3228,10 +3230,15 @@ theorem qc5_uniform_maximal_scheduling_gap :
       have h10 : 10 * T ≤ 4 * (N : ℝ) * Real.log T := by
         nlinarith only [hT2_N, h52_lt_logT, hT14]
       linarith only [h10, hT14]
-    have hjs_lt_x1 : (j_star : ℝ) < x_val + 1 := Nat.ceil_lt_add_one hx_pos.le
+    have hjs_def : j_star = Nat.ceil x_val := rfl
+    have hjs_lt_x1 : (j_star : ℝ) < x_val + 1 := by
+      rw [hjs_def]
+      exact Nat.ceil_lt_add_one hx_pos.le
     have hjs_ub : (j_star : ℝ) ≤ (141 / 140 : ℝ) * x_val := by
       linarith only [hjs_lt_x1, hx_ge_10T]
-    have hjs_ge_x : x_val ≤ (j_star : ℝ) := Nat.le_ceil x_val
+    have hjs_ge_x : x_val ≤ (j_star : ℝ) := by
+      rw [hjs_def]
+      exact Nat.le_ceil x_val
     have hjs_ge_NT : (N : ℝ) ≤ (j_star : ℝ) * T := by
       have h1 : (N : ℝ) / T ≤ x_val := by
         dsimp [x_val]
@@ -3243,7 +3250,8 @@ theorem qc5_uniform_maximal_scheduling_gap :
       have h2 : ((j_star : ℝ) * T) ^ 2 ≤ (j_star : ℝ) ^ 2 * (N : ℝ) := by
         rw [mul_pow]
         exact mul_le_mul_of_nonneg_left hT2_N (sq_nonneg _)
-      exact le_of_mul_le_mul_right (by nlinarith only [hsq, h2]) hN_pos
+      rw [sq] at hsq
+      exact le_of_mul_le_mul_right (le_trans hsq h2) hN_pos
     have hlog_js_lo : (1 / 2 : ℝ) * Real.log (N : ℝ) ≤ Real.log (j_star : ℝ) := by
       have hl := Real.log_le_log hN_pos hN_le_js2
       rw [Real.log_pow] at hl
@@ -3253,16 +3261,17 @@ theorem qc5_uniform_maximal_scheduling_gap :
       linarith only [hlog_js_lo]
     have hnum_nn : 0 ≤ (1 / 2 : ℝ) * (1 + Real.log (N : ℝ)) := by
       linarith only [Real.log_nonneg hN_ge1]
+    have hjs_ge1_r : (1 : ℝ) ≤ (j_star : ℝ) := by exact_mod_cast hjs_ge1
+    have hjs_pos_r : (0 : ℝ) < (j_star : ℝ) := by linarith only [hjs_ge1_r]
     have hpen_js_lo1 : (1 / 2 : ℝ) * (1 + Real.log (N : ℝ)) / ((141 / 140 : ℝ) * x_val) ≤
         qcLogDepthPenalty N j_star := by
       rw [hpen_js_eq]
-      exact div_le_div₀ hnum_nn hnum_lo (by positivity) hjs_ub
+      exact div_le_div₀ (by linarith only [hnum_nn, hnum_lo]) hnum_lo hjs_pos_r hjs_ub
     have hpen_js_id : (1 / 2 : ℝ) * (1 + Real.log (N : ℝ)) / ((141 / 140 : ℝ) * x_val) =
         (35 / 282 : ℝ) * (T / Real.log T) * qcLogDepthPenalty N L := by
       rw [hpen_L_eq]
       dsimp [x_val]
-      field_simp [hN_pos.ne', hlogT_pos.ne', hT_pos.ne']
-      ring
+      field_simp [hN_pos.ne', hlogT_pos.ne', hT_pos.ne']; ring
     have hA_le : A ≤ (15 / 14 : ℝ) * (T / Real.log T) := by
       dsimp [A, qc5A]
       have h1T : 1 + T ≤ (15 / 14 : ℝ) * T := by linarith only [hT14]
@@ -3302,8 +3311,10 @@ theorem qc5_uniform_maximal_scheduling_gap :
       have hterm_cmp : δ * (Δ (L - j_star)) ^ 2 ≤ δ * (Δ (L - j)) ^ 2 :=
         mul_le_mul_of_nonneg_left hsq_cmp hδ.le
       have hAf_nn : 0 ≤ A * qcLogDepthPenalty N L := mul_nonneg hA_nn hf_nn
-      have h17_10 : (1 / 17 : ℝ) * (A * qcLogDepthPenalty N L) ≤ (1 / 10 : ℝ) * (A * qcLogDepthPenalty N L) := by
-        linarith only [hAf_nn]
+      have h17_10 : (1 / 17 : ℝ) * A * qcLogDepthPenalty N L ≤ (1 / 10 : ℝ) * A * qcLogDepthPenalty N L := by
+        have hid1 : (1 / 17 : ℝ) * A * qcLogDepthPenalty N L = (1 / 17 : ℝ) * (A * qcLogDepthPenalty N L) := by ring
+        have hid2 : (1 / 10 : ℝ) * A * qcLogDepthPenalty N L = (1 / 10 : ℝ) * (A * qcLogDepthPenalty N L) := by ring
+        linarith only [hAf_nn, hid1, hid2]
       linarith only [hj_eq, hpen_nn, hΔ_jump, hterm_cmp, h17_10]
 
 end JointQuarticLawAndSchedulingGap
@@ -3757,11 +3768,12 @@ theorem zr3_conditional_bank_margin
         have hrat : Real.exp 1 ≤ (1 - q) / q := by
           rw [le_div_iff₀ hq0]
           nlinarith only [he_lt3, hq0, hq1]
-        rw [← Real.log_exp 1]
-        exact Real.log_le_log (Real.exp_pos 1) hrat
+        calc (1 : ℝ) = Real.log (Real.exp 1) := (Real.log_exp 1).symm
+          _ ≤ Real.log ((1 - q) / q) := Real.log_le_log (Real.exp_pos 1) hrat
       have h1 : q - D_n_plus ≤ Real.log ((1 - q) / q) * (q - D_n_plus) := by
         have hm := mul_le_mul_of_nonneg_right hlog_gt1 (by linarith only [hDq])
-        linarith only [hm]
+        rw [one_mul] at hm
+        exact hm
       linarith only [h1, hlin_le]
   have hpt_decomp : ∀ ω : Ω,
       dist.prob ω * (b' ω) ^ 2 - dist.prob ω * ((1 - R_P ω) * clippedQuadGain lam (b' ω)) =
@@ -4244,9 +4256,8 @@ theorem zr1_all_deployment_reserve_law :
         s_ach = ϑ + f_n_K + max 0 (a_K ^ 2 - z ^ 2) + C_k + δ := by
       intro hno
       dsimp [s_ach, B_val]
-      split_ifs with hcond
-      · exact absurd hcond hno
-      · rw [min_eq_left (by linarith only [hδ] : δ ≤ 1 + δ)]
+      split_ifs
+      rw [min_eq_left (by linarith only [hδ] : δ ≤ 1 + δ)]
     exact ⟨hD_mix, hs_nn, hach_le, hach_out⟩
 
 /-- Binary crossover denominator rate
@@ -4366,7 +4377,7 @@ theorem zr5_binary_reserve_crossover_at_inv_k :
       have h2 : (4 : ℝ) ≤ Real.exp 1 * Real.exp 1 := by nlinarith only [h1]
       have h4 : Real.exp 4 = (Real.exp 1 * Real.exp 1) * (Real.exp 1 * Real.exp 1) := by
         have harg : (4 : ℝ) = (1 + 1) + (1 + 1) := by norm_num
-        rw [harg, Real.exp_add, Real.exp_add, Real.exp_add]
+        rw [harg, Real.exp_add, Real.exp_add]
       nlinarith only [h2, h4]
     have hterm_bounds : ∀ ω : Ω,
         (16 / 17 : ℝ) * (4 * Q_ab) ≤ 4 * Q_ab / (1 + Real.exp (-(4 * (a * v ω) ^ 2))) ∧
