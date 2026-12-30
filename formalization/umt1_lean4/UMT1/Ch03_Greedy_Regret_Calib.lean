@@ -19221,20 +19221,21 @@ private lemma pc1b_lam_star_bound_aux {p A0 lc h l u t0 C_gap L_u K_y K_kl m_kl 
 
 private lemma pc1b_kl_lc_eq_aux {p A0 lc : ℝ} (hp0 : 0 < p)
     (h1p : 0 < 1 - p) (hA0_eq : A0 = Real.log ((1 - p) / p))
-    (hlc_eq : lc = p ^ 2 / (p ^ 2 + (1 - p) ^ 2)) (h_den_lc : 0 < p ^ 2 + (1 - p) ^ 2) :
+    (hlc_eq : lc = p ^ 2 / (p ^ 2 + (1 - p) ^ 2)) :
     binKL (1 / 2) lc = Real.log (Real.cosh A0) := by
+  have h_den_ne : p ^ 2 + (1 - p) ^ 2 ≠ 0 := (add_pos (pow_pos hp0 2) (pow_pos h1p 2)).ne'
   have heA0 : Real.exp A0 = (1 - p) / p := by rw [hA0_eq]; exact Real.exp_log (div_pos h1p hp0)
   have he_nA0 : Real.exp (-A0) = p / (1 - p) := by rw [Real.exp_neg, heA0, inv_div]
   have hcosh_eq : Real.cosh A0 = (p ^ 2 + (1 - p) ^ 2) / (2 * p * (1 - p)) := by
     rw [Real.cosh_eq, heA0, he_nA0]; field_simp [hp0.ne', h1p.ne']; ring
   have h1mlc : 1 - lc = (1 - p) ^ 2 / (p ^ 2 + (1 - p) ^ 2) := by
-    rw [hlc_eq]; field_simp [h_den_lc.ne']; ring
+    rw [hlc_eq]; field_simp [h_den_ne]; ring
   unfold binKL
   rw [show (1 : ℝ) - 1 / 2 = 1 / 2 by ring, hcosh_eq]
   have hid_1 : (1 / 2 : ℝ) / lc = (p ^ 2 + (1 - p) ^ 2) / (2 * p ^ 2) := by
-    rw [hlc_eq]; field_simp [hp0.ne', h_den_lc.ne']
+    rw [hlc_eq]; field_simp [hp0.ne', h_den_ne]
   have hid_2 : (1 / 2 : ℝ) / (1 - lc) = (p ^ 2 + (1 - p) ^ 2) / (2 * (1 - p) ^ 2) := by
-    rw [h1mlc]; field_simp [h1p.ne', h_den_lc.ne']
+    rw [h1mlc]; field_simp [h1p.ne', h_den_ne]
   rw [hid_1, hid_2]
   have hmul : (p ^ 2 + (1 - p) ^ 2) / (2 * p ^ 2) * ((p ^ 2 + (1 - p) ^ 2) / (2 * (1 - p) ^ 2)) =
       ((p ^ 2 + (1 - p) ^ 2) / (2 * p * (1 - p))) ^ 2 := by
@@ -19363,7 +19364,7 @@ theorem pc1b_first_crossing_slope {p : ℝ} (hp0 : 0 < p) (hp12 : p < 1 / 2) :
     linarith only [hid, hpos]
   have hlc_lt_12 : lc < 1 / 2 := lt_trans hlc_lt_p hp12
   have hkl_lc_eq : binKL (1 / 2) lc = Real.log (Real.cosh A0) :=
-    pc1b_kl_lc_eq_aux hp0 h1p rfl rfl h_den_lc
+    pc1b_kl_lc_eq_aux hp0 h1p rfl rfl
   -- Pick explicit `delta > 0`
   let delta : ℝ := min (lc / 4) (min (1 - 2 * p) (min (1 / 4) (binKL (1 / 2) p / (2 * (A0 + 1)))))
   have hdel_pos : 0 < delta := lt_min (by linarith only [hlc_pos]) (lt_min (by linarith only [hp12]) (lt_min (by norm_num)
@@ -19386,6 +19387,7 @@ theorem pc1b_first_crossing_slope {p : ℝ} (hp0 : 0 < p) (hp12 : p < 1 / 2) :
   have hh0 : 0 < h := sub_pos.mpr hBA0
   have hh_lt_del : h < delta := by dsimp [h]; linarith only [hB_ub]
   have hh_lt_lc4 : h < lc / 4 := lt_of_lt_of_le hh_lt_del (min_le_left _ _)
+  have hh_lt_12p : h < 1 - 2 * p := lt_of_lt_of_le hh_lt_del (le_trans (min_le_right _ _) (min_le_left _ _))
   have hh_lt_14 : h < 1 / 4 :=
     lt_of_lt_of_le hh_lt_del (le_trans (min_le_right _ _) (le_trans (min_le_right _ _) (min_le_left _ _)))
   have hh_lt_kl : h < binKL (1 / 2) p / (2 * (A0 + 1)) :=
@@ -19476,7 +19478,7 @@ theorem pc1b_first_crossing_slope {p : ℝ} (hp0 : 0 < p) (hp12 : p < 1 / 2) :
       · rw [heq]
       · exact (pc_tanh_strictMono hlt).le
     linarith only [hle_tanh]
-  have hpu1_neg : p + u - 1 < 0 := by linarith only [hlp, hlu]
+  have hpu1_neg : p + u - 1 < 0 := by linarith only [h2u1_hi, hh0, hh_lt_12p]
   -- Since `B > A0`, `1 - 2p < tanh(B/2)` holds:
   have hmx : 1 - 2 * p < Real.tanh (B / 2) := by
     have hv_eq : (1 / 2 : ℝ) * Real.log ((1 + (1 - 2 * p)) / (1 - (1 - 2 * p))) = A0 / 2 := by
@@ -23968,10 +23970,12 @@ private lemma pc4_minimax_regime3_aux {r l : ℝ} (hr0 : 0 ≤ r) (hr1 : r < 1) 
       set x' := r - d_step
       have hx'_lt_r : x' < r := by dsimp [x']; linarith only [hd_pos]
       have hx'_gt0 : 0 < x' := by
-        have hmin := le_trans (min_le_left _ _) (min_le_left (r / 2) ((3 * r - 1) / 2))
+        have hmin := le_trans (min_le_left (min (r / 2) ((3 * r - 1) / 2)) ((1 + r) * (l - l3) / (2 * l)))
+          (min_le_left (r / 2) ((3 * r - 1) / 2))
         dsimp [x']; linarith only [hmin, hr_pos]
       have hx'_not_left : ¬(x' ≤ 1 - 2 * r) := by
-        have hmin := le_trans (min_le_left _ _) (min_le_right (r / 2) ((3 * r - 1) / 2))
+        have hmin := le_trans (min_le_left (min (r / 2) ((3 * r - 1) / 2)) ((1 + r) * (l - l3) / (2 * l)))
+          (min_le_right (r / 2) ((3 * r - 1) / 2))
         dsimp [x']; linarith only [hmin]
       have hUx' : pc4U r x' = (1 - r) * x' / (1 + x') := by unfold pc4U; rw [umt_ite_neg hx'_not_left]
       have hge := h_diff_ge x' r ⟨hx'_gt0.le, by linarith only [hx'_lt_r, hr1]⟩ ⟨hr0, hr1.le⟩
@@ -24838,12 +24842,12 @@ private lemma pc4_LB_hi_pair_ub_aux {B x r_pk p' r' l_best lam_p : ℝ}
       ∑ i, s1.w i * (2 * (1 - x ^ 2) * (s1.x i - p') / x) ^ 2) =
       (x / (1 - x ^ 2)) * (∑ i, s1.w i * max 0 (2 * (1 - x ^ 2) * (s1.x i - p') / x - r') -
         l_best * ∑ i, s1.w i * (2 * (1 - x ^ 2) * (s1.x i - p') / x) ^ 2) := by
-    rw [he1.2.2.2.1, hlam_eq]; field_simp [hx_pos.ne', h1x2.ne']; ring
+    rw [he1.2.2.1, hlam_eq]; field_simp [hx_pos.ne', h1x2.ne']; ring
   have h_id2 : pcDelta p' s2 - lam_p * (x ^ 2 / (2 * (1 - x ^ 2) ^ 2) *
       ∑ i, s2.w i * (2 * (1 - x ^ 2) * (s2.x i - p') / x) ^ 2) =
       (x / (1 - x ^ 2)) * (∑ i, s2.w i * max 0 (2 * (1 - x ^ 2) * (s2.x i - p') / x - r') -
         l_best * ∑ i, s2.w i * (2 * (1 - x ^ 2) * (s2.x i - p') / x) ^ 2) := by
-    rw [he2.2.2.2.1, hlam_eq]; field_simp [hx_pos.ne', h1x2.ne']; ring
+    rw [he2.2.2.1, hlam_eq]; field_simp [hx_pos.ne', h1x2.ne']; ring
   have h_diff_scaled : (pcDelta p' s1 - lam_p * (x ^ 2 / (2 * (1 - x ^ 2) ^ 2) *
         ∑ i, s1.w i * (2 * (1 - x ^ 2) * (s1.x i - p') / x) ^ 2)) -
       (pcDelta p' s2 - lam_p * (x ^ 2 / (2 * (1 - x ^ 2) ^ 2) *
