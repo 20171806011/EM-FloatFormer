@@ -2699,7 +2699,7 @@ theorem sparse_cyclic_bounded_band_12 (η : ℕ → ℚ) (B : ℚ)
             simp only [hxu, ↓reduceIte, Rat.cast_zero, mul_zero, zero_add]
             linarith
           · simp only [hxu, hxv, ↓reduceIte, Rat.cast_zero, mul_zero, add_zero]
-            linarith [Rat.cast_nonneg.mpr hD2_pos]
+            linarith [(Rat.cast_nonneg (K := ℝ)).mpr hD2_pos]
       exact Nat.find_min' (exists_exact_J_cover T 1 D2 hD2_pos)
         ⟨Nat.one_le_pow 1 T.X T.hX, hfeas⟩
     have hbdd : BddBelow (Set.range (fun b' : ℕ+ => log2 (K_J T b' D2 hD2_pos : ℝ) / (b'.1 : ℝ))) :=
@@ -3034,8 +3034,8 @@ lemma le_cycPsi {h b : ℕ} (hM : 0 < 2 ^ h) (W₀ : Fin (2 ^ h) → ℤ)
     ⟨(hF.choose, hF.choose), Finset.mem_product.mpr ⟨hF.choose_spec, hF.choose_spec⟩⟩
   let f : Word (2 ^ h) b × Word (2 ^ h) b → ℝ :=
     fun p => ∑ i : Fin b, (W₀ (cycSub hM (p.1 i) (p.2 i)) : ℝ)
-  exact (@Finset.sup'_le_iff _ ℝ _ (F ×ˢ F) H f ((F ×ˢ F).sup' H f)).1 le_rfl (u, v)
-    (Finset.mem_product.mpr ⟨hu, hv⟩)
+  exact (@Finset.sup'_le_iff ℝ (Word (2 ^ h) b × Word (2 ^ h) b) _
+    (F ×ˢ F) H f ((F ×ˢ F).sup' H f)).1 le_rfl (u, v) (Finset.mem_product.mpr ⟨hu, hv⟩)
 
 lemma cycPsi_le_of_forall {h b : ℕ} (hM : 0 < 2 ^ h) (W₀ : Fin (2 ^ h) → ℤ)
     {F : Finset (Word (2 ^ h) b)} (hF : F.Nonempty) {C : ℝ}
@@ -3368,7 +3368,7 @@ theorem sparse_cyclic_upper_12_3 (h J : ℕ) (hh : 1 ≤ h) (hJ : 1 ≤ J)
                     μ z * μ z' * (W₀ (cycSub hM (proj (z i)) (proj (z' i))) : ℝ)
                   else 0 := by
               intro x y
-              rw [Finset.sum_mul]
+              rw [Finset.sum_mul, Finset.sum_mul]
               have hinner : ∀ z : Word N b'.1,
                   (if z i = x then μ z else 0) *
                     (∑ z' : Word N b'.1, if z' i = y then μ z' else 0) *
@@ -3642,7 +3642,7 @@ theorem sparse_cyclic_upper_12_3 (h J : ℕ) (hh : 1 ≤ h) (hJ : 1 ≤ J)
             _ = (b'.1 : ℝ) * ((1 / 4 : ℚ) : ℝ) := add_zero _
         refine le_trans (Finset.sum_le_sum (fun i _ => ?_)) h_goal_step
         exact le_of_eq (congrArg (g T_cyc) (funext (fun x =>
-          Finset.sum_congr rfl (fun z _ => by by_cases hz : z i = x <;> simp [hz]))))
+          Finset.sum_congr rfl (fun z _ => by split_ifs <;> first | rfl | contradiction))))
       · refine ⟨fun _ _ => diracSimplex T_cyc.hA ⟨0, T_cyc.hA⟩, fun z hz => ?_⟩
         exact False.elim (hne_c ⟨z, hz⟩)
     let P_cov : ℝ := (F'.card : ℝ) / ((M : ℝ) ^ b'.1)
@@ -3776,9 +3776,12 @@ theorem sparse_cyclic_upper_12_3 (h J : ℕ) (hh : 1 ≤ h) (hJ : 1 ≤ J)
       refine ⟨e_kb (fun _ => u0), Finset.mem_image.mpr ⟨fun _ => u0, ?_, rfl⟩⟩
       exact Fintype.mem_piFinset.mpr (fun _ => hF.choose_spec)
     have hFk_card : Fk.card = F.card ^ k.1 := by
-      dsimp [Fk]
-      rw [Finset.card_image_of_injective _ e_kb.injective, Fintype.card_piFinset,
-        Finset.prod_const, Finset.card_fin]
+      calc
+        Fk.card = (Finset.image e_kb (Fintype.piFinset (fun _ : Fin k.1 => F))).card := rfl
+        _ = (Fintype.piFinset (fun _ : Fin k.1 => F)).card :=
+            Finset.card_image_of_injective _ e_kb.injective
+        _ = F.card ^ k.1 := by
+            rw [Fintype.card_piFinset, Finset.prod_const, Finset.card_fin]
     have hFk_psi : cycPsi hM W₀ Fk ≤ 0 := by
       refine cycPsi_le_of_forall hM W₀ hFk_ne (fun u1 hu1 u2 hu2 => ?_)
       obtain ⟨w1, hw1, hpw1⟩ := Finset.mem_image.mp hu1
@@ -3831,7 +3834,7 @@ theorem sparse_cyclic_upper_12_3 (h J : ℕ) (hh : 1 ≤ h) (hJ : 1 ≤ J)
       have hlog_eq : Real.log ((N : ℝ) ^ kb.1) = (k.1 : ℝ) * ((b.1 : ℝ) * Real.log (N : ℝ)) := by
         rw [Real.log_pow]
         have hkb_eq : (kb.1 : ℝ) = (k.1 : ℝ) * (b.1 : ℝ) := by
-          dsimp [kb]; exact_mod_cast PNat.mul_coe k b
+          rw [show kb.1 = k.1 * b.1 from PNat.mul_coe k b, Nat.cast_mul]
         rw [hkb_eq]; ring
       have h12 : 1 + Real.log ((N : ℝ) ^ kb.1) + 1 ≤ A0 * (k.1 : ℝ) := by
         rw [hlog_eq]
@@ -3857,7 +3860,7 @@ theorem sparse_cyclic_upper_12_3 (h J : ℕ) (hh : 1 ≤ h) (hJ : 1 ≤ J)
     have hkb_pos : (0 : ℝ) < (kb.1 : ℝ) := Nat.cast_pos.mpr kb.2
     have hdiv := div_le_div_of_nonneg_right hlogK hkb_pos.le
     have hkb_eq : (kb.1 : ℝ) = (k.1 : ℝ) * (b.1 : ℝ) := by
-      dsimp [kb]; exact_mod_cast PNat.mul_coe k b
+      rw [show kb.1 = k.1 * b.1 from PNat.mul_coe k b, Nat.cast_mul]
     have hlogFk : log2 (Fk.card : ℝ) / (kb.1 : ℝ) = log2 (F.card : ℝ) / (b.1 : ℝ) := by
       rw [hFk_card, hkb_eq]
       have hcast : ((F.card ^ k.1 : ℕ) : ℝ) = (F.card : ℝ) ^ k.1 := by push_cast; rfl
@@ -3888,7 +3891,7 @@ theorem sparse_cyclic_upper_12_3 (h J : ℕ) (hh : 1 ≤ h) (hJ : 1 ≤ J)
           ring
         linarith [Real.log_le_sub_one_of_pos hsq]
       have hrtA : Real.sqrt A0 ≤ A0 := by
-        have hA1 : 1 ≤ A0 := by dsimp [A0]; linarith
+        have hA1 : 1 ≤ A0 := by dsimp [A0]; linarith [mul_nonneg hb_pos.le hlogN_nn]
         rw [Real.sqrt_le_left (by positivity)]
         nlinarith
       have hlog_ub : Real.log (A0 * (k.1 : ℝ)) ≤ 2 * A0 * Real.sqrt (k.1 : ℝ) := by
@@ -3906,7 +3909,7 @@ theorem sparse_cyclic_upper_12_3 (h J : ℕ) (hh : 1 ≤ h) (hJ : 1 ≤ J)
               div_le_div_of_nonneg_right hlog_ub (by positivity)
         _ = (2 * A0 / (Real.log 2 * (b.1 : ℝ))) / Real.sqrt (k.1 : ℝ) := by
               conv_lhs => rw [hk_sq]
-              field_simp [hsqrt_pos.ne', log_two_pos.ne', hb_pos.ne']
+              field [hsqrt_pos.ne', log_two_pos.ne', hb_pos.ne']
         _ ≤ ε := by
               rw [div_le_iff₀ hsqrt_pos]
               have h1 : 2 * A0 / (ε * (b.1 : ℝ) * Real.log 2) ≤ Real.sqrt (k.1 : ℝ) := by linarith
@@ -3927,6 +3930,7 @@ theorem sparse_cyclic_upper_12_3 (h J : ℕ) (hh : 1 ≤ h) (hJ : 1 ≤ J)
         field [hkb_pos.ne']
       rw [hdiv2, hlogFk] at hdiv
       linarith
+    unfold R_J
     linarith
   have hle_diff : cycAW h W₀ ≤ (h : ℝ) - R_J T_cyc (1 / 4) (by norm_num) := by
     refine csSup_le (cycAW_nonempty W₀ hW_zero) ?_
@@ -4058,8 +4062,7 @@ theorem sparse_cyclic_lower_12_3 (h J : ℕ) (hh : 1 ≤ h) (hJ : 1 ≤ J)
           by_cases hww' : w i = w' i
           · simp only [hww', ↓reduceIte]
             have hμi_nn : ∀ x : Fin N, 0 ≤ margμ i x := fun x =>
-              Finset.sum_nonneg (fun z _ => by
-                dsimp [margμ]; split_ifs <;> [exact hμ.1 z; exact le_rfl])
+              Finset.sum_nonneg (fun z _ => by split_ifs <;> [exact hμ.1 z; exact le_rfl])
             exact g_nonneg T_cyc hμi_nn
           · simp only [hww', ↓reduceIte]
             let q : Fin (N * N) := finProdFinEquiv (w i, w' i)
@@ -4078,7 +4081,8 @@ theorem sparse_cyclic_lower_12_3 (h J : ℕ) (hh : 1 ≤ h) (hJ : 1 ≤ J)
                   _ ≤ ∑ z : Word N b.1,
                         @ite ℝ (z i = w i) (instDecidableEqFin N (z i) (w i)) (μ z) 0 :=
                       Finset.single_le_sum (fun z _ => hterm_nn z) (Finset.mem_univ w)
-              have hmw : (1 / 2 : ℝ) ≤ μ w := by dsimp [μ]; split_ifs <;> norm_num
+              have hmw : (1 / 2 : ℝ) ≤ μ w := by
+                dsimp [μ]; split_ifs <;> first | norm_num | contradiction
               linarith
             have hm_ge2 : (1 / 2 : ℝ) ≤ μ_i (w' i) := by
               have hterm_nn : ∀ z : Word N b.1,
@@ -4092,7 +4096,8 @@ theorem sparse_cyclic_lower_12_3 (h J : ℕ) (hh : 1 ≤ h) (hJ : 1 ≤ J)
                   _ ≤ ∑ z : Word N b.1,
                         @ite ℝ (z i = w' i) (instDecidableEqFin N (z i) (w' i)) (μ z) 0 :=
                       Finset.single_le_sum (fun z _ => hterm_nn z) (Finset.mem_univ w')
-              have hmw' : (1 / 2 : ℝ) ≤ μ w' := by dsimp [μ]; split_ifs <;> norm_num
+              have hmw' : (1 / 2 : ℝ) ≤ μ w' := by
+                dsimp [μ]; split_ifs <;> first | norm_num | contradiction
               linarith
             have hdist_eq : (sparseCycDist h J W₀ (w i) (w' i) : ℝ) =
                 (1 / 2 : ℝ) + (W₀ (cycSub hM (u i) (v i)) : ℝ) / (2 * (J : ℝ)) := by
@@ -4115,8 +4120,9 @@ theorem sparse_cyclic_lower_12_3 (h J : ℕ) (hh : 1 ≤ h) (hJ : 1 ≤ J)
                 rw [div_le_div_iff₀ (mul_pos two_pos hJ_posR) (by positivity)]
                 linarith
               have hdiv : -(1 / 10 : ℝ) ≤ (W₀ (cycSub hM (u i) (v i)) : ℝ) / (2 * (J : ℝ)) := by
-                have := div_le_div_of_nonneg_right hWb (mul_pos two_pos hJ_posR).le
-                linarith [neg_div (B_int : ℝ) (2 * (J : ℝ))]
+                have hdiv_le := div_le_div_of_nonneg_right hWb (mul_pos two_pos hJ_posR).le
+                rw [neg_div] at hdiv_le
+                linarith [hBJ]
               rw [hdist_eq]
               linarith
             have hhq_ge : (1 / 4 : ℝ) + (W₀ (cycSub hM (u i) (v i)) : ℝ) / (4 * (J : ℝ)) ≤
@@ -4142,13 +4148,12 @@ theorem sparse_cyclic_lower_12_3 (h J : ℕ) (hh : 1 ≤ h) (hJ : 1 ≤ J)
                     · simp only [hx, ↓reduceIte, Rat.cast_zero, mul_zero]
                   simp_rw [hterm, Finset.sum_ite_eq']
                   simp only [Finset.mem_univ, ↓reduceIte]
-                rw [hsum_a]
                 have h1 := mul_le_mul_of_nonneg_right hm_ge1 hdist_nn
                 rw [hdist_eq] at h1
                 rw [show (1 / 2 : ℝ) *
                     ((1 / 2 : ℝ) + (W₀ (cycSub hM (u i) (v i)) : ℝ) / (2 * (J : ℝ))) =
                     (1 / 4 : ℝ) + (W₀ (cycSub hM (u i) (v i)) : ℝ) / (4 * (J : ℝ)) by ring] at h1
-                exact h1
+                exact le_trans h1 (hsum_a.symm.trans rfl)
               · have hsum_a : ∑ x : Fin N, μ_i x * (T_cyc.c x q a : ℝ) =
                     μ_i (w' i) * (sparseCycDist h J W₀ (w i) (w' i) : ℝ) := by
                   have ha_ne : a.1 ≠ 0 := by omega
@@ -4167,13 +4172,12 @@ theorem sparse_cyclic_lower_12_3 (h J : ℕ) (hh : 1 ≤ h) (hJ : 1 ≤ J)
                     · simp only [hx, ↓reduceIte, Rat.cast_zero, mul_zero]
                   simp_rw [hterm, Finset.sum_ite_eq']
                   simp only [Finset.mem_univ, ↓reduceIte]
-                rw [hsum_a]
                 have h1 := mul_le_mul_of_nonneg_right hm_ge2 hdist_nn
                 rw [hdist_eq] at h1
                 rw [show (1 / 2 : ℝ) *
                     ((1 / 2 : ℝ) + (W₀ (cycSub hM (u i) (v i)) : ℝ) / (2 * (J : ℝ))) =
                     (1 / 4 : ℝ) + (W₀ (cycSub hM (u i) (v i)) : ℝ) / (4 * (J : ℝ)) by ring] at h1
-                exact h1
+                exact le_trans h1 (hsum_a.symm.trans rfl)
             have hg_le : h_q T_cyc μ_i q ≤ g T_cyc μ_i :=
               Finset.le_sup' (fun q' => h_q T_cyc μ_i q') (Finset.mem_univ q)
             exact le_trans hhq_ge hg_le
@@ -5230,7 +5234,7 @@ theorem base54_rate_formula :
             have hv : x.1 ≠ 1 := fun h => hx1 (Fin.ext h)
             have hc0 : base54.c x ⟨0, base54.hQ⟩ ⟨1, by decide⟩ = 0 := by
               dsimp [base54]
-              split_ifs <;> first | (exfalso; omega) | rfl
+              split_ifs <;> first | rfl | (exfalso; simp_all)
             rw [hc0, Rat.cast_zero]
           · refine ⟨⟨0, base54.hA⟩, fun x hx => ?_,
               fun x => by exact_mod_cast (base54.h_bounds x ⟨0, base54.hQ⟩ ⟨0, base54.hA⟩).2⟩
@@ -5238,7 +5242,7 @@ theorem base54_rate_formula :
             have hv : x.1 ≠ 0 := fun h => hx0 (Fin.ext h)
             have hc0 : base54.c x ⟨0, base54.hQ⟩ ⟨0, base54.hA⟩ = 0 := by
               dsimp [base54]
-              split_ifs <;> first | (exfalso; omega) | rfl
+              split_ifs <;> first | rfl | (exfalso; simp_all)
             rw [hc0, Rat.cast_zero]
         · by_cases h1 : (⟨1, by decide⟩ : Fin base54.X) ∈ S
           · refine ⟨⟨1, by decide⟩, fun x hx => ?_,
@@ -5251,7 +5255,7 @@ theorem base54_rate_formula :
             have hv : x.1 ≠ 2 := fun h => hx2 (Fin.ext h)
             have hc0 : base54.c x ⟨1, by decide⟩ ⟨1, by decide⟩ = 0 := by
               dsimp [base54]
-              split_ifs <;> first | (exfalso; omega) | rfl
+              split_ifs <;> first | rfl | (exfalso; simp_all)
             rw [hc0, Rat.cast_zero]
           · refine ⟨⟨0, base54.hA⟩, fun x hx => ?_,
               fun x => by exact_mod_cast (base54.h_bounds x ⟨1, by decide⟩ ⟨0, base54.hA⟩).2⟩
@@ -5259,7 +5263,7 @@ theorem base54_rate_formula :
             have hv : x.1 ≠ 1 := fun h => hx1 (Fin.ext h)
             have hc0 : base54.c x ⟨1, by decide⟩ ⟨0, base54.hA⟩ = 0 := by
               dsimp [base54]
-              split_ifs <;> first | (exfalso; omega) | rfl
+              split_ifs <;> first | rfl | (exfalso; simp_all)
             rw [hc0, Rat.cast_zero]
       hunif_half := fun q => by
         refine ⟨fun _ => 1 / 2, ⟨fun _ => by norm_num, ?_⟩, fun x => ?_⟩
@@ -5275,9 +5279,15 @@ theorem base54_rate_formula :
             rcases hv with rfl | rfl | rfl <;>
               [left; (right; left); (right; right)] <;> rfl
           change ∑ a : Fin 2, (1 / 2 : ℝ) * (base54.c x q a : ℝ) ≤ 1 / 2
+          have hq_le :
+              (1 / 2 : ℚ) * base54.c x q 0 + (1 / 2 : ℚ) * base54.c x q 1 ≤ 1 / 2 := by
+            rcases hq_eq with rfl | rfl <;> rcases hx_eq with rfl | rfl | rfl <;> decide
+          have hr_le : ((1 / 2 : ℚ) : ℝ) * (base54.c x q 0 : ℝ) +
+              ((1 / 2 : ℚ) : ℝ) * (base54.c x q 1 : ℝ) ≤ ((1 / 2 : ℚ) : ℝ) := by
+            exact_mod_cast hq_le
           rw [Fin.sum_univ_two]
-          rcases hq_eq with rfl | rfl <;> rcases hx_eq with rfl | rfl | rfl <;>
-            dsimp [base54] <;> norm_num
+          push_cast at hr_le
+          linarith }
   obtain ⟨hRJ, hRC, hRL, hRb⟩ :=
     theorem_G_full base54 1 one_pos 2 hspec (2 / 5) (by norm_num) (by norm_num)
   have hFt : F_t 2 (((2 / 5 : ℚ) : ℝ) / 1) = 1 - binEntropy (2 / 5) := by
@@ -5295,11 +5305,14 @@ theorem base54_rate_formula :
         binEntropy (2 / 5) = -((2 / 5 : ℝ) * log2 (2 / 5) + (3 / 5 : ℝ) * log2 (3 / 5)) := by
       unfold binEntropy shannonEntropy
       rw [Fintype.sum_bool]
+      have ht : (if (true : Bool) then (2 / 5 : ℝ) else 1 - 2 / 5) = 2 / 5 := rfl
+      have hf : (if (false : Bool) then (2 / 5 : ℝ) else 1 - 2 / 5) = 3 / 5 := by
+        rw [show (if (false : Bool) then (2 / 5 : ℝ) else 1 - 2 / 5) = 1 - 2 / 5 from rfl]
+        norm_num
+      rw [ht, hf]
       have h1 : (2 / 5 : ℝ) ≠ 0 := by norm_num
-      have h2 : (1 - (2 / 5 : ℝ)) ≠ 0 := by norm_num
-      have h35 : (1 - (2 / 5 : ℝ)) = 3 / 5 := by norm_num
-      simp only [Bool.false_eq_true, h1, h2, ↓reduceIte]
-      rw [h35]
+      have h2 : (3 / 5 : ℝ) ≠ 0 := by norm_num
+      simp only [h1, h2, ↓reduceIte]
     have h5 : 5 * (1 - binEntropy (2 / 5)) = log2 ((3456 : ℝ) / 3125) := by
       rw [hbin, log2_div_sub (by norm_num) (by norm_num),
         log2_div_sub (by norm_num) (by norm_num),
