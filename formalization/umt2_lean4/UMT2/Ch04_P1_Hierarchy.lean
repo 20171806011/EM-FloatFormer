@@ -4044,12 +4044,10 @@ lemma V_b_lt_iff_exists_checkVbLt (T : LossTable) {d : LossTableData}
               push_cast
               have h1 : (0 : ℝ) ≤ (ratRepToRat (false, pCounts.getD idx.1 0, N_P) : ℝ) := by
                 rw [Rat.cast_nonneg]
-                simp only [ratRepToRat]
-                split_ifs
-                · exact le_rfl
-                · exact div_nonneg
-                    (Nat.cast_nonneg (pCounts.getD idx.1 0) : (0 : ℚ) ≤ _)
-                    (Nat.cast_nonneg N_P : (0 : ℚ) ≤ _)
+                simp only [ratRepToRat, hNP.ne', Bool.false_eq_true, ↓reduceIte]
+                exact div_nonneg
+                  (Nat.cast_nonneg (pCounts.getD idx.1 0) : (0 : ℚ) ≤ _)
+                  (Nat.cast_nonneg N_P : (0 : ℚ) ≤ _)
               have hyu_eq : yU.getD (g * Xb + idx.1) (false, 0, 1) = yU_fn g idx.1 := by
                 rw [hyU_props.2.2 g hg idx.1 idx.2 (false, 0, 1)]
                 rw [List.getD_eq_getElem?_getD, List.getElem?_map, List.getElem?_range idx.2]
@@ -6189,8 +6187,11 @@ lemma R_b_div_lt_iff_exists_checkRbDivLt (T : LossTable) {d : LossTableData}
           simp [ratRepToRat, hNs.ne']
         have hs_nn : ratRepLe (false, 0, 1) (false, k, N_s) = true := by
           rw [ratRepLe_iff]
-          simp [ratRepToRat, hNs.ne']
-          positivity
+          have h0 : ratRepToRat (false, 0, 1) = 0 := by simp [ratRepToRat]
+          have hk : ratRepToRat (false, k, N_s) = (k : ℚ) / (N_s : ℚ) := by
+            simp [ratRepToRat, hNs.ne']
+          rw [h0, hk]
+          exact div_nonneg (Nat.cast_nonneg k : (0 : ℚ) ≤ _) (Nat.cast_nonneg N_s : (0 : ℚ) ≤ _)
         have hθ_posQ : 0 < ratRepToRat (θ_fn k) := by
           have hposR : 0 < (ratRepToRat (θ_fn k) : ℝ) := lt_trans (by positivity) (hθ_spec k).2.2
           exact Rat.cast_pos.mp hposR
@@ -6377,8 +6378,12 @@ lemma R_b_div_lt_iff_exists_checkRbDivLt (T : LossTable) {d : LossTableData}
               linarith
             have hs_nn : ratRepLe (false, 0, 1) (false, k.1, N_s) = true := by
               rw [ratRepLe_iff]
-              simp [ratRepToRat, hNs.ne']
-              positivity
+              have h0 : ratRepToRat (false, 0, 1) = 0 := by simp [ratRepToRat]
+              have hk : ratRepToRat (false, k.1, N_s) = (k.1 : ℚ) / (N_s : ℚ) := by
+                simp [ratRepToRat, hNs.ne']
+              rw [h0, hk]
+              exact div_nonneg
+                (Nat.cast_nonneg k.1 : (0 : ℚ) ≤ _) (Nat.cast_nonneg N_s : (0 : ℚ) ≤ _)
             have hVb := (V_b_gt_iff_exists_checkVbGt T hd b hs_nn hNs hθ_posQ).mpr
               ⟨wL.getD k.1 0, hwVb⟩
             have hs_eq : (ratRepToRat (false, k.1, N_s) : ℝ) = (k.1 : ℝ) / (N_s : ℝ) := by
