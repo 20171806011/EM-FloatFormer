@@ -708,7 +708,8 @@ private lemma factorial_lower_exp_ch05 (m : ℕ) :
           rw [add_mul, one_mul, one_div_mul_cancel hm_pos.ne']
         calc ((m + 1 : ℕ) : ℝ) ^ (m + 1)
             = ((m + 1 : ℕ) : ℝ) ^ m * ((m + 1 : ℕ) : ℝ) := pow_succ _ m
-          _ = ((1 + 1 / (m : ℝ)) * (m : ℝ)) ^ m * ((m : ℝ) + 1) := by rw [hbase, Nat.cast_succ]
+          _ = ((1 + 1 / (m : ℝ)) * (m : ℝ)) ^ m * ((1 + 1 / (m : ℝ)) * (m : ℝ)) := by rw [hbase]
+          _ = ((1 + 1 / (m : ℝ)) * (m : ℝ)) ^ m * ((m : ℝ) + 1) := by rw [← hbase, Nat.cast_succ]
           _ = (1 + 1 / (m : ℝ)) ^ m * (m : ℝ) ^ m * ((m : ℝ) + 1) := by rw [mul_pow]
       rw [hdecomp]
       have hstep : (1 + 1 / (m : ℝ)) ^ m * (m : ℝ) ^ m * ((m : ℝ) + 1) ≤
@@ -931,7 +932,9 @@ theorem ar1f_noncritical_theta_profile {ε c_gamma p : ℝ} (hε0 : 0 < ε) (hε
         rw [Real.log_div hklo_pos.ne' hk_pos.ne'] at hmul_log
         have heq_sub : k * (k_lo / k - 1) = k_lo - k := by
           rw [mul_sub, mul_div_cancel₀ _ hk_pos.ne', mul_one]
-        linarith only [hmul_log, heq_sub]
+        have hdiff_nn : 0 ≤ (k_lo - k) * Real.log k :=
+          mul_nonneg (sub_nonneg.mpr hk_le) (Real.log_nonneg hk1)
+        linarith only [hmul_log, heq_sub, hdiff_nn]
       have heklo : 1 / ε ≤ Real.exp 1 * k_lo := by
         dsimp [k_lo]
         have heq : Real.exp 1 * ((A / 2) * (Real.log (1 / ε) / ε)) =
@@ -1268,11 +1271,11 @@ theorem ar5d_return_to_indep_coords {k : ℕ} {α : Fin k → Type*}
       have hratio : P_joint.prob x / prodQ x =
           (P_joint.prob x / prodP x) * ∏ i : Fin k, ((P_marg i).prob (x i) / (Q_marg i).prob (x i)) := by
         have hdiv_prod :
-            (∏ i : Fin k, (P_marg i).prob (x i) / (Q_marg i).prob (x i)) = prodP x / prodQ x :=
-          Finset.prod_div_distrib
+            (∏ i : Fin k, (P_marg i).prob (x i) / (Q_marg i).prob (x i)) = prodP x / prodQ x := by
+          dsimp [prodP, prodQ]
+          exact Finset.prod_div_distrib
         rw [hdiv_prod]
         field_simp [hpP.ne', hpQ.ne']
-        ring
       have hlog : Real.log (P_joint.prob x / prodQ x) =
           Real.log (P_joint.prob x / prodP x) +
           ∑ i : Fin k, Real.log ((P_marg i).prob (x i) / (Q_marg i).prob (x i)) := by
@@ -1304,12 +1307,13 @@ theorem ar5d_return_to_indep_coords {k : ℕ} {α : Fin k → Type*}
       _ = ∑ x : (∀ j : Fin k, α j),
             P_joint.prob x * Real.log ((P_marg i).prob (x i) / (Q_marg i).prob (x i)) := by
           refine Finset.sum_congr rfl (fun x _ => ?_)
-          exact Finset.sum_eq_single (x i)
-            (fun a _ hne => by
-              split_ifs with h
-              · exact (hne h.symm).elim
-              · rfl)
-            (fun h => (h (Finset.mem_univ _)).elim)
+          apply Finset.sum_eq_single (x i)
+          · intro a _ hne
+            split_ifs with h
+            · exact (hne h.symm).elim
+            · rfl
+          · intro h
+            exact (h (Finset.mem_univ _)).elim
   have hdecomp : klDiv P_joint.prob prodQ =
       (∑ i : Fin k, klDiv (P_marg i).prob (Q_marg i).prob) + klDiv P_joint.prob prodP := by
     change (∑ x : (∀ i : Fin k, α i), P_joint.prob x * Real.log (P_joint.prob x / prodQ x)) =
@@ -2695,8 +2699,10 @@ theorem ar9b_same_distance_successor_count {d0 b : ℝ}
     nlinarith only [sq_nonneg (T_0 + R_0), sq_nonneg (T_0 + R_1), sq_nonneg (R_0 - R_1)]
   have hm_nn : (0 : ℝ) ≤ (m : ℝ) := Nat.cast_nonneg m
   have hsum_bd : 3 * (T_0 ^ 2 + R_0 ^ 2 + R_1 ^ 2) ≤ 18 * (m : ℝ) * (1 + K_X + σ) := by
+    have hmK : 0 ≤ (m : ℝ) * K_X := mul_nonneg hm_nn hKX
+    have hmS : 0 ≤ (m : ℝ) * σ := mul_nonneg hm_nn hσ
     have h1 : T_0 ^ 2 + R_0 ^ 2 + R_1 ^ 2 ≤ 6 * (m : ℝ) * (1 + K_X + σ) := by
-      linarith only [hT0, hR0, hR1]
+      linarith only [hT0, hR0, hR1, hmK, hmS]
     linarith only [h1]
   have hY_var : (Y_cnt - (m : ℝ) * θ) ^ 2 ≤ 24 * (m : ℝ) * (1 + K_X + σ) := by
     have hsq_eq : ((1 - 2 * b) * (Y_cnt - (m : ℝ) * θ)) ^ 2 =
@@ -3387,7 +3393,7 @@ theorem ra0a_finite_thinning_cost_3kl (N m' n K : ℕ) (hN : 1 ≤ N) (hm' : m' 
     have h1 : (1 + 11881 / 13920 : ℝ) * (∑ h : Fin K, M_h h * x_h h) ≤
         (1 + 11881 / 13920 : ℝ) * (J / (63 / 100)) :=
       mul_le_mul_of_nonneg_left hcount (by norm_num)
-    linarith only [h1, hunproc]
+    linarith only [h1, hunproc, hJ]
   exact ⟨hinsp, hcount, hweight, hunproc, hfinal⟩
 
 /-- **RA1**: Uniform fiber cut on the `RA1` rectangle `p_0 ∈ [0.17240, 0.17241],
@@ -3989,7 +3995,7 @@ exact Bayes reference-shift inequality `binKL t q ≤ binCrossEnt e q - binCross
 theorem ra9a_four_kl_excess_neg40_140 (n : ℕ) (hn : 65536 ≤ n)
     (p q d e : ℝ)
     (hp_lo : (17240 / 100000 : ℝ) ≤ p) (hp_hi : p ≤ (17241 / 100000 : ℝ))
-    (hq_lo : (6237 / 100000 : ℝ) ≤ q) (hq_hi : q ≤ (6239 / 100000 : ℝ))
+    (_hq_lo : (6237 / 100000 : ℝ) ≤ q) (hq_hi : q ≤ (6239 / 100000 : ℝ))
     (ht_lo : (6237 / 100000 : ℝ) ≤ min d q)
     (he0 : 0 < e) (he1 : e < 1)
     (he_cap : min d q = q ∨ e ≤ min d q)

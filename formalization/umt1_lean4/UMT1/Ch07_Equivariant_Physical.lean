@@ -988,7 +988,7 @@ theorem eq10a_exponential_deficit_window
       have : (6 : ℝ) ≤ (M : ℝ) := by exact_mod_cast hM
       linarith
     have hsum_ge : Real.sqrt 2 * (M : ℝ) / 6 ≤ (P : ℝ) + Real.sqrt 2 * (Q : ℝ) := by
-      have hP_nonneg : (0 : ℝ) ≤ (P : ℝ) := Int.cast_nonneg.2 hP0
+      have hP_nonneg : (0 : ℝ) ≤ (P : ℝ) := by exact_mod_cast hP0
       have hrt : 0 < Real.sqrt 2 := Real.sqrt_pos.mpr (by norm_num)
       nlinarith
     have hsum_pos : 0 < (P : ℝ) + Real.sqrt 2 * (Q : ℝ) := lt_of_lt_of_le (by positivity) hsum_ge
@@ -1284,7 +1284,8 @@ theorem gx2a_finite_cyclic_regimes (M j : ℕ) (hM : 2 ≤ M) (hj : 1 ≤ j) (hj
       have hr_sq_lt : (Real.sin ((r : ℝ) * Real.pi / (M : ℝ))) ^ 2 ≤ (2 * T) ^ 2 :=
         pow_le_pow_left₀ hr_nn hr_lt_2T.le 2
       have h2T_sq : (2 * T) ^ 2 = 1 / (1 + s_g) := by
-        rw [mul_pow, hT_sq]; ring
+        rw [mul_pow, hT_sq, mul_div_assoc', div_eq_div_iff (by linarith) (by linarith)]
+        ring
       rw [h2T_sq] at hr_sq_lt
       calc
         s_g * (Real.sin ((r : ℝ) * Real.pi / (M : ℝ))) ^ 2

@@ -7564,7 +7564,7 @@ private lemma bk5d_cutoff_params {c : ℝ} (hc0 : 0 < c) (hc716 : c < 7 / 16) :
     have hδ_sq : (bk5dDelta c) ^ 2 ≤ (1 / 4 : ℝ) * bk5dDelta c := by
       nlinarith only [hδ0, hδ_le_qtr]
     have hδ_def : bk5dDelta c = (7 / 16 - c) / 4 := rfl
-    linarith only [hδ_sq, hδ_def]
+    linarith only [hδ_sq, hδ_def, hc716]
   have hρ_le1 : bk5dRho c ≤ 1 := by
     unfold bk5dRho; linarith only [sq_nonneg (1 - 1 / (4 * (1 + bk5dEps c)))]
   have hu0 : 0 < bk5dU c := by
@@ -7584,8 +7584,9 @@ private lemma bk5d_cutoff_params {c : ℝ} (hc0 : 0 < c) (hc716 : c < 7 / 16) :
     have hlog_u : Real.log (1 / bk5dU c) ≤ 1 / bk5dU c - 1 :=
       Real.log_le_sub_one_of_pos (one_div_pos.mpr hu0)
     have hκ1 : bk5dKappa c ≤ 11 * bk5dU c := by
-      unfold bk5dKappa bk5dT
+      unfold bk5dKappa
       rw [hlog_eq]
+      unfold bk5dT
       have h1 : 4 * (bk5dU c) ^ 2 * (3 + 2 * Real.log (1 / bk5dU c)) ≤
           4 * (bk5dU c) ^ 2 * (3 + 2 * (1 / bk5dU c - 1)) :=
         mul_le_mul_of_nonneg_left (by linarith only [hlog_u]) (by positivity)
@@ -7605,10 +7606,11 @@ private lemma bk5d_cutoff_params {c : ℝ} (hc0 : 0 < c) (hc716 : c < 7 / 16) :
       have hδ_sq : (bk5dDelta c) ^ 2 ≤ (1 / 4 : ℝ) * bk5dDelta c := by
         nlinarith only [hδ0, hδ_le_qtr]
       have hδ_def : bk5dDelta c = (7 / 16 - c) / 4 := rfl
-      linarith only [hδ_sq, hδ_def]
+      linarith only [hδ_sq, hδ_def, hc716]
     have hck : c * bk5dKappa c ≤ c * (11 * bk5dU c) :=
       mul_le_mul_of_nonneg_left hκ1 hc0.le
-    linarith only [hck, hcu_le, hgap_le]
+    have hcu0 : 0 ≤ c * bk5dU c := mul_nonneg hc0.le hu0.le
+    linarith only [hck, hcu_le, hgap_le, hcu0]
   have hρ0 : 0 < bk5dRho c := lt_trans hc0 hρ_gt
   have h1pk_pos : 0 < 1 + bk5dRho c * bk5dKappa c := by
     have hmul : 0 ≤ bk5dRho c * bk5dKappa c := mul_nonneg hρ0.le hκ0
@@ -7710,8 +7712,6 @@ theorem bk5d_binary_two_read_cutoff_kernel (c : ℝ) (hc0 : 0 < c) (hc716 : c < 
     have hdiff0 : 0 ≤ G₁ - G₀ := by linarith only [hG0, hG1]
     have hdiff1 : 0 ≤ G₂ - G₁ := by linarith only [hG12]
     have hX : (1 : ℝ) ≤ 4 * (1 + bk5dEps c) := by linarith only [hε0]
-    have h0_eq : ((0 : Fin 2) = 0) := rfl
-    have h1_ne : ((1 : Fin 2) ≠ 0) := by decide
     have hG_recur_2 : ∀ (ρ X E : ℝ), 1 ≤ X → ρ = 1 - (1 - 1 / X) ^ 2 →
         O₂ - G₀ ≤ X * (G₁ - G₀) + E → O₂ - G₁ ≤ X * (G₂ - G₁) + E →
         ρ * (O₂ - E) ≤ G₂ := by
@@ -7733,8 +7733,6 @@ theorem bk5d_binary_two_read_cutoff_kernel (c : ℝ) (hc0 : 0 < c) (hc716 : c < 
           Real.exp (2 * (bk5dA c / (2 + B)) * B) ≤ 1 + bk5dEps c := hrow.2.2.1
       have hrec0 := hDiam 0; have hrec1 := hDiam 1
       dsimp at hrec0 hrec1
-      rw [ite_eq_left h0_eq] at hrec0
-      rw [ite_eq_right h1_ne] at hrec1
       set b_d := 1 + (1 + (1 + bk5dA c / (2 + B)) / (1 - bk5dA c / (2 + B)) *
         Real.exp (2 * (bk5dA c / (2 + B)) * B)) / (bk5dA c / (2 + B))
       have hrec0' : O₂ - G₀ ≤ 4 * (1 + bk5dEps c) * (G₁ - G₀) + b_d * d₀ := by
@@ -7782,8 +7780,6 @@ theorem bk5d_binary_two_read_cutoff_kernel (c : ℝ) (hc0 : 0 < c) (hc716 : c < 
       have hlog2_lt1 : Real.log 2 < 1 := by linarith only [log_two_bounds.2]
       have hrec0 := hBud 0; have hrec1 := hBud 1
       dsimp at hrec0 hrec1
-      rw [ite_eq_left h0_eq] at hrec0
-      rw [ite_eq_right h1_ne] at hrec1
       set η_b := bk5dA c / (2 + Real.log (1 / θ_b))
       set C_b := (1 + η_b) / (1 - η_b) * Real.exp (2 * η_b * Real.log (1 / θ_b))
       set b_b := 1 + (1 + C_b) / η_b
@@ -7855,8 +7851,6 @@ theorem bk5d_binary_two_read_cutoff_kernel (c : ℝ) (hc0 : 0 < c) (hc716 : c < 
         push_cast; ring
       have hrec0 := hPri 0; have hrec1 := hPri 1
       dsimp at hrec0 hrec1
-      rw [ite_eq_left h0_eq] at hrec0
-      rw [ite_eq_right h1_ne] at hrec1
       set η_p := bk5dA c / (2 + Real.log (1 / θ_p))
       set C_p := (1 + η_p) / (1 - η_p) * Real.exp (2 * η_p * Real.log (1 / θ_p))
       set b_p := 1 + (1 + C_p) / η_p
@@ -8944,7 +8938,7 @@ private lemma condSubLaw_valid {Obs : Type*} {n : ℕ} [Fintype Obs]
     · exact div_nonneg (hP0 _) (Finset.sum_nonneg (fun x _ => by split_ifs <;> [exact hP0 x; exact le_rfl]))
   · dsimp [condSubLaw]
     by_cases hM : histMass P U hist = 0
-    · simp_rw [ite_eq_left hM]
+    · simp_rw [ite_eq_left hM, ← Finset.univ_eq_attach]
       rw [← Fintype.prod_sum (fun (u : {i : Fin n // i ∈ U}) (y : Obs) => Q u.1 y)]
       exact Finset.prod_eq_one (fun u _ => hQ1 u.1)
     · simp_rw [ite_eq_right hM]
@@ -8966,7 +8960,9 @@ private lemma subMarg_condSubLaw {Obs : Type*} {n : ℕ} [Fintype Obs]
       (if v ⟨e, he⟩ = z then P (liftWord U hist v) else 0) / histMass P U hist := by
     intro v
     rw [ite_eq_right hM]
-    split_ifs <;> simp
+    by_cases hv : v ⟨e, he⟩ = z
+    · rw [ite_eq_left hv, ite_eq_left hv]
+    · rw [ite_eq_right hv, ite_eq_right hv, zero_div]
   simp_rw [hite]
   rw [sum_div_eq]
   congr 1
@@ -9055,7 +9051,7 @@ private lemma replayOne_score_eq {Obs : Type*} {n : ℕ} [Fintype Obs]
   | leaf _ =>
       intro U hist
       dsimp [replayOne, visitedCoords]
-      rw [Finset.empty_union]
+      simp_rw [Finset.empty_union]
       exact hcont_eq U hist
   | branch e next ih =>
       intro U hist
@@ -9073,9 +9069,9 @@ private lemma replayOne_score_eq {Obs : Type*} {n : ℕ} [Fintype Obs]
                 Finset.single_le_sum
                   (f := fun x' : Fin n → Obs => if matchHist U hist x' then P x' else 0)
                   (fun x' _ => by
-                    by_cases hx' : matchHist U hist x'
-                    · rw [ite_eq_left hx']; exact hP0 x'
-                    · rw [ite_eq_right hx']; exact le_rfl)
+                    split_ifs
+                    · exact hP0 x'
+                    · exact le_rfl)
                   (Finset.mem_univ x)
               change (if matchHist U hist x then P x else 0) ≤ histMass P U hist at hle
               rw [ite_eq_left hx] at hle
@@ -9149,8 +9145,8 @@ private lemma replayOne_score_eq {Obs : Type*} {n : ℕ} [Fintype Obs]
                     P x * ∑ e' ∈ (U.erase e) ∩ (visitedCoords (next (x e)) x ∪ S_cont x), f e' (x e') else 0 := fun z => by
                 rw [matchHist_updateHist U hist he z x]
                 by_cases hzx : z = x e
-                · subst hzx; simp [hx]
-                · simp [hx, Ne.symm hzx]
+                · subst hzx; rw [ite_eq_left ⟨hx, rfl⟩, ite_eq_left rfl]
+                · rw [ite_eq_right (fun h => hzx h.2.symm), ite_eq_right hzx]
               rw [ite_eq_left hx]
               simp_rw [hite]
               simp only [Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
@@ -9181,7 +9177,7 @@ private lemma replayOne_score_eq {Obs : Type*} {n : ℕ} [Fintype Obs]
         rw [ih (hist e he) U hist]
         refine Finset.sum_congr rfl (fun x _ => ?_)
         by_cases hx : matchHist U hist x
-        · rw [ite_eq_left hx, ite_eq_left hx, hx e he]
+        · rw [ite_eq_left hx, ite_eq_left hx, ← hx e he]
           have hset : U ∩ (visitedCoords (.branch e next) x ∪ S_cont x) =
               U ∩ (visitedCoords (next (x e)) x ∪ S_cont x) := by
             ext a
@@ -9253,7 +9249,7 @@ private lemma klDiv_prod_bool :
       have hsplit : klDiv (fun a : Fin (M + 1) → Bool => ∏ i : Fin (M + 1), if a i then p i else 1 - p i)
             (fun a : Fin (M + 1) → Bool => ∏ i : Fin (M + 1), if a i then r i else 1 - r i) =
           klDiv p0 r0 + klDiv P' R' := by
-        dsimp [klDiv]
+        conv_lhs => dsimp [klDiv]
         rw [Fintype.sum_equiv boolCons
           (fun a => (∏ i, if a i then p i else 1 - p i) *
             Real.log ((∏ i, if a i then p i else 1 - p i) / ∏ i, if a i then r i else 1 - r i))
@@ -9303,7 +9299,6 @@ private lemma klDiv_prod_bool :
               rw [hrat, Real.log_mul (div_pos hp0_pos hr0_pos).ne' (div_pos hP_pos hR'_pos).ne']
               ring
         simp_rw [hterm, Finset.sum_add_distrib]
-        rw [Finset.sum_add_distrib]
         have h1sum : (∑ b : Bool, ∑ a' : Fin M → Bool, P' a' * (p0 b * Real.log (p0 b / r0 b))) =
             ∑ b : Bool, p0 b * Real.log (p0 b / r0 b) := by
           refine Finset.sum_congr rfl (fun b _ => ?_)
@@ -9314,6 +9309,7 @@ private lemma klDiv_prod_bool :
           refine Finset.sum_congr rfl (fun a' _ => ?_)
           rw [← Finset.sum_mul, hp0_sum, one_mul]
         rw [h1sum, h2sum]
+        rfl
       have hk_first : klDiv p0 r0 = binKL (p 0) (r 0) := by
         simp [klDiv, binKL, p0, r0]
       have hk_tail := klDiv_prod_bool M (fun i => p i.succ) (fun i => r i.succ)
@@ -9522,16 +9518,32 @@ theorem bk7a_competing_replay_refs {M : ℕ} {Obs : Type*} {n : ℕ}
       | nil => simp
       | cons i l' ihl =>
           by_cases hai : a i = true
-          · simp only [List.filterMap_cons, ite_eq_left hai, List.foldr_cons, Finset.mem_union,
-              List.mem_cons, exists_eq_or_imp, hai, true_and]
+          · have hfm : (i :: l').filterMap (fun j => if a j then some (prog j) else none) =
+                prog i :: l'.filterMap (fun j => if a j then some (prog j) else none) := by
+              dsimp only [List.filterMap]
+              rw [ite_eq_left hai]
+            rw [hfm, List.foldr_cons, Finset.mem_union]
             constructor
             · rintro (he_i | he_rest)
-              · left; exact he_i
-              · right; rcases ihl.mp he_rest with ⟨j, hj_mem, hj_a, hj_e⟩; exact ⟨j, hj_mem, hj_a, hj_e⟩
-            · rintro (he_i | ⟨j, hj_mem, hj_a, hj_e⟩)
-              · left; exact he_i
-              · right; exact ihl.mpr ⟨j, hj_mem, hj_a, hj_e⟩
-          · simp [hai, ihl]
+              · exact ⟨i, List.Mem.head _, hai, he_i⟩
+              · rcases ihl.mp he_rest with ⟨j, hj_mem, hj_a, hj_e⟩
+                exact ⟨j, List.Mem.tail _ hj_mem, hj_a, hj_e⟩
+            · rintro ⟨j, hj_mem, hj_a, hj_e⟩
+              rcases List.mem_cons.mp hj_mem with rfl | hj_rest
+              · left; exact hj_e
+              · right; exact ihl.mpr ⟨j, hj_rest, hj_a, hj_e⟩
+          · have hfm : (i :: l').filterMap (fun j => if a j then some (prog j) else none) =
+                l'.filterMap (fun j => if a j then some (prog j) else none) := by
+              dsimp only [List.filterMap]
+              rw [ite_eq_right hai]
+            rw [hfm, ihl]
+            constructor
+            · rintro ⟨j, hj_mem, hj_a, hj_e⟩
+              exact ⟨j, List.Mem.tail _ hj_mem, hj_a, hj_e⟩
+            · rintro ⟨j, hj_mem, hj_a, hj_e⟩
+              rcases List.mem_cons.mp hj_mem with rfl | hj_rest
+              · exact absurd hj_a hai
+              · exact ⟨j, hj_rest, hj_a, hj_e⟩
     simpa [activeList, List.mem_finRange] using hgen (List.finRange M)
   have hmatch_univ : ∀ x : Fin n → Obs, matchHist Finset.univ emptyHist x :=
     fun _ _ he => absurd (Finset.mem_univ _) he
@@ -9604,6 +9616,7 @@ theorem bk7a_competing_replay_refs {M : ℕ} {Obs : Type*} {n : ℕ}
     have hq := replayQueue_score_eq (P_X_given_A a) (hPXA_nn a) Q_ref f_coord
       (activeList a) Finset.univ emptyHist
     rw [hhistMass_eq1 (P_X_given_A a) (hPXA_sum1 a), one_mul] at hq
+    dsimp [EZ_of, tree_A]
     rw [hq]
     refine Finset.sum_congr rfl (fun x _ => ?_)
     rw [ite_eq_left (hmatch_univ x)]
@@ -9646,6 +9659,7 @@ theorem bk7a_competing_replay_refs {M : ℕ} {Obs : Type*} {n : ℕ}
     have hq := replayQueue_score_eq (P_X_given_A a) (hPXA_nn a) Q_ref (fun _ _ => (1 : ℝ))
       (activeList a) Finset.univ emptyHist
     rw [hhistMass_eq1 (P_X_given_A a) (hPXA_sum1 a), one_mul] at hq
+    dsimp [tree_A]
     rw [hq]
     refine Finset.sum_congr rfl (fun x _ => ?_)
     rw [ite_eq_left (hmatch_univ x)]
@@ -9694,6 +9708,7 @@ theorem bk7a_competing_replay_refs {M : ℕ} {Obs : Type*} {n : ℕ}
       have hQp_eq : (∏ u : {u : Fin n // u ∈ (Finset.univ : Finset (Fin n))}, Q_ref u.1 (v u)) =
           Q_prod (eW v) := by
         dsimp [Q_prod, eW, liftWord]
+        rw [← Finset.univ_eq_attach]
         let eI : {u : Fin n // u ∈ (Finset.univ : Finset (Fin n))} ≃ Fin n :=
           { toFun := fun u => u.1
             invFun := fun e => ⟨e, Finset.mem_univ e⟩
@@ -9752,7 +9767,6 @@ theorem bk7a_competing_replay_refs {M : ℕ} {Obs : Type*} {n : ℕ}
               rw [Finset.mul_sum]
               refine Finset.sum_congr rfl (fun e _ => ?_)
               rw [Finset.sum_mul, Finset.mul_sum]
-              exact Finset.sum_congr rfl (fun a _ => by ring)
     rw [hinner]
     congr 1
     exact Finset.sum_congr rfl (fun e _ => by rw [hincl_prob x e])
@@ -9885,6 +9899,19 @@ theorem bk7a_competing_replay_refs {M : ℕ} {Obs : Type*} {n : ℕ}
         klDiv (flagCond x) flagRef = ∑ i : Fin M,
           binKL (1 - Real.exp (-θ i * h_score i x)) (1 - Real.exp (-θ i)) := by
       intro x
+      have hfc_eq : flagCond x = fun a : Fin M → Bool =>
+          ∏ i : Fin M, if a i then (1 - Real.exp (-θ i * h_score i x)) else
+            1 - (1 - Real.exp (-θ i * h_score i x)) := by
+        funext a; dsimp [flagCond]
+        refine Finset.prod_congr rfl (fun i _ => ?_)
+        split_ifs <;> ring
+      have hfr_eq : flagRef = fun a : Fin M → Bool =>
+          ∏ i : Fin M, if a i then (1 - Real.exp (-θ i)) else
+            1 - (1 - Real.exp (-θ i)) := by
+        funext a; dsimp [flagRef]
+        refine Finset.prod_congr rfl (fun i _ => ?_)
+        split_ifs <;> ring
+      rw [hfc_eq, hfr_eq]
       exact klDiv_prod_bool M (fun i => 1 - Real.exp (-θ i * h_score i x)) (fun i => 1 - Real.exp (-θ i))
         (fun i => ⟨sub_nonneg.mpr (Real.exp_le_one_iff.mpr (by nlinarith [hθ0 i, (hh_range i x).1])),
           by linarith [Real.exp_pos (-θ i * h_score i x)]⟩)

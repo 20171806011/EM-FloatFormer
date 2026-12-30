@@ -2761,6 +2761,8 @@ private lemma gr2b_phi_tangent_le {R m b : ℝ} (hR : 1 ≤ R)
         simpa only [sub_zero] using hl.fun_sub (hasDerivAt_const x (1 : ℝ))
       convert hpoly.fun_mul hlog using 1
       field_simp [hx.ne']
+    change HasDerivAt (fun w : ℝ => (1 - 2 * w) ^ 2 * Real.log R + 4 * w * (1 - w) * (Real.log w - 1))
+      (gr2b_phiDeriv R x) x
     convert hd1.fun_add hd2 using 1
     unfold gr2b_phiDeriv; ring
   have hderiv_mono : MonotoneOn (gr2b_phiDeriv R) (Set.Ioc (0 : ℝ) 1) := by
@@ -2882,7 +2884,7 @@ private lemma gr2b_hlo_le_binEnt {x : ℚ} (hx0 : 0 ≤ x) (hx1 : x ≤ 1) :
     have h1x_pos_r : (0 : ℝ) < 1 - (x : ℝ) := by
       have h := Rat.cast_pos (K := ℝ).mpr h1x_pos
       push_cast at h; exact h
-    push_cast at hl2
+    push_cast at hl2 ⊢
     unfold binEnt
     nlinarith only [hl1, hl2, hx_pos_r, h1x_pos_r]
 
@@ -3082,6 +3084,7 @@ lemma gr2b_interval_U_gt {a_q b_q : ℚ} (hok : gr2bIntervalOK a_q b_q = true) :
         have hexp := Real.log_le_log (Real.exp_pos v_true)
           (show Real.exp v_true ≤ a_par * r + 1 / 2 by linarith only [har_lb])
         rwa [Real.log_exp] at hexp
+      rw [neg_div] at hlog_one_sub
       linarith only [h_split, hv_le_half, hlog_sub, hlog_one_sub]
     have h_ab : Real.log (a_par * b) = Real.log (a_par * r) + Real.log b - Real.log r := by
       rw [Real.log_mul ha_par_pos.ne' hr0.ne', Real.log_mul ha_par_pos.ne' hb0.ne']; ring
@@ -3161,7 +3164,7 @@ lemma gr2b_interval_U_gt {a_q b_q : ℚ} (hok : gr2bIntervalOK a_q b_q = true) :
       have h_lhs : 1 + Real.log (a_par * r) = Real.log (Real.exp 1 * (a_par * r)) := by
         rw [Real.log_mul (Real.exp_pos 1).ne' har_pos.ne', Real.log_exp]
       have h2' : grF (r / b) ≤ 1 + (Real.log (r / b) + b / (2 * r)) :=
-        le_trans h2 (add_le_add_left hlog_rb_half 1)
+        le_trans h2 (add_le_add (le_refl (1 : ℝ)) hlog_rb_half)
       have hm := mul_le_mul_of_nonneg_left h2' hb0.le
       linarith only [h_lhs, h3, h1, hmatch', hm]
     have h_eab : Real.log (Real.exp 1 * a_par * b) ≤ -w_true := by
@@ -3197,6 +3200,8 @@ lemma gr2b_interval_U_gt {a_q b_q : ℚ} (hok : gr2bIntervalOK a_q b_q = true) :
       nlinarith only [hD_mul]
     have hneg : -1 / (2 * Real.exp w_true - 1) ≤ -(D / (1 - D)) := by
       rw [neg_div]; exact neg_le_neg h_ratio
+    have hid : (1 - D)⁻¹ - 1 = D / (1 - D) := by field_simp [h1D.ne']; ring
+    rw [hid] at hinv
     exact le_trans hneg (neg_le.mp hinv)
   -- 3. Combine lower bound on `grU_expr r s a_par b` with weighted log inequality
   set X : ℝ := Real.exp 1 * a_par * s
@@ -3789,7 +3794,12 @@ lemma qrTLo_le {r y : QR} (hr : 0 < r.toRat) (hy : 0 < y.toRat) :
   unfold grT grU grL grL_fn
   rw [umt_ite_neg hr_r.ne']
   push_cast at hs1 hs2 hf ⊢
-  nlinarith only [hs1, hs2, hf, hr_r, hy_r]
+  have hyr_pos : 0 < (y.toRat : ℝ) * (r.toRat : ℝ) := mul_pos hy_r hr_r
+  have hmid : (y.toRat : ℝ) * (r.toRat : ℝ) * ((ratLogLo (1 + 1 / r.toRat) 4 : ℚ) : ℝ) ≤
+      (y.toRat : ℝ) * ((r.toRat : ℝ) * Real.log (1 + 1 / (r.toRat : ℝ))) := by
+    rw [← mul_assoc]
+    exact mul_le_mul_of_nonneg_left hs2 hyr_pos.le
+  linarith only [hs1, hmid, hf]
 
 structure QRBox7 where
   rLo : QR

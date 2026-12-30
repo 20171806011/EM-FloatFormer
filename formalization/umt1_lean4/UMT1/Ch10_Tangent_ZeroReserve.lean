@@ -3196,7 +3196,7 @@ theorem qc5_uniform_maximal_scheduling_gap :
       have hs_eq : (∑ i ∈ Finset.range 5, u ^ i / (i.factorial : ℝ)) =
           1 + u + u ^ 2 / 2 + u ^ 3 / 6 + u ^ 4 / 24 := by
         simp only [Finset.sum_range_succ, Finset.range_zero, Finset.sum_empty, zero_add,
-          Nat.factorial, Nat.cast_one, Nat.cast_ofNat]
+          Nat.factorial, Nat.cast_one]
         ring
       have hexp_u : Real.exp u = T := Real.exp_log hT_pos
       have hpoly : 4 * u < 1 + u + u ^ 2 / 2 + u ^ 3 / 6 + u ^ 4 / 24 := by
@@ -3227,9 +3227,7 @@ theorem qc5_uniform_maximal_scheduling_gap :
     have hx_ge_10T : 140 ≤ x_val := by
       dsimp [x_val]
       rw [le_div_iff₀ hT_pos]
-      have h10 : 10 * T ≤ 4 * (N : ℝ) * Real.log T := by
-        nlinarith only [hT2_N, h52_lt_logT, hT14]
-      linarith only [h10, hT14]
+      nlinarith only [hT2_N, h52_lt_logT, hT14, hT_pos, hlogT_pos]
     have hjs_def : j_star = Nat.ceil x_val := rfl
     have hjs_lt_x1 : (j_star : ℝ) < x_val + 1 := by
       rw [hjs_def]
@@ -3771,7 +3769,7 @@ theorem zr3_conditional_bank_margin
         calc (1 : ℝ) = Real.log (Real.exp 1) := (Real.log_exp 1).symm
           _ ≤ Real.log ((1 - q) / q) := Real.log_le_log (Real.exp_pos 1) hrat
       have h1 : q - D_n_plus ≤ Real.log ((1 - q) / q) * (q - D_n_plus) := by
-        have hm := mul_le_mul_of_nonneg_right hlog_gt1 (by linarith only [hDq])
+        have hm := mul_le_mul_of_nonneg_right hlog_gt1 (sub_nonneg.mpr hDq.le)
         rw [one_mul] at hm
         exact hm
       linarith only [h1, hlin_le]
