@@ -4133,7 +4133,7 @@ theorem sparse_cyclic_lower_12_3 (h J : ℕ) (hh : 1 ≤ h) (hJ : 1 ≤ J)
                       Finset.single_le_sum (fun z _ => hterm_nn z) (Finset.mem_univ w)
               have hmw : (1 / 2 : ℝ) ≤ μ w := by
                 dsimp [μ]
-                split_ifs with h1 h2 <;> first | exact absurd rfl h1 | (norm_num; done)
+                split_ifs with h1 h2 <;> first | exact absurd rfl h1 | norm_num
               linarith
             have hm_ge2 : (1 / 2 : ℝ) ≤ μ_i (w' i) := by
               have hterm_nn : ∀ z : Word N b.1,
@@ -4151,10 +4151,7 @@ theorem sparse_cyclic_lower_12_3 (h J : ℕ) (hh : 1 ≤ h) (hJ : 1 ≤ J)
                 dsimp [μ]
                 have h0 : (0 : ℝ) ≤ 1 / 2 * (if w' = w then (1 : ℝ) else 0) := by
                   split_ifs <;> norm_num
-                have h1 : (if w' = w' then (1 : ℝ) else 0) = 1 := by
-                  by_cases h : w' = w'
-                  · simp only [h, ↓reduceIte]
-                  · exact absurd rfl h
+                have h1 : (if w' = w' then (1 : ℝ) else 0) = 1 := by simp
                 rw [h1]
                 linarith
               linarith
@@ -5338,26 +5335,7 @@ theorem base54_rate_formula :
           rw [Fin.sum_univ_two]; norm_num
         · change ∑ a : Fin 2, (1 / 2 : ℝ) * (base54.c x q a : ℝ) ≤ 1 / 2
           have hsum_q : base54.c x q ⟨0, base54.hA⟩ + base54.c x q ⟨1, by decide⟩ ≤ 1 := by
-            dsimp [base54]
-            by_cases hq0 : q.1 = 0
-            · simp only [hq0, ↓reduceIte]
-              split_ifs with h1 h2
-              · exfalso
-                rcases h1 with ⟨_, hx0⟩ | ⟨h01, _⟩
-                · rcases h2 with ⟨h10, _⟩ | ⟨_, hx1⟩ <;> omega
-                · omega
-              · norm_num
-              · norm_num
-              · norm_num
-            · simp only [hq0, ↓reduceIte]
-              split_ifs with h1 h2
-              · exfalso
-                rcases h1 with ⟨_, hx1⟩ | ⟨h01, _⟩
-                · rcases h2 with ⟨h10, _⟩ | ⟨_, hx2⟩ <;> omega
-                · omega
-              · norm_num
-              · norm_num
-              · norm_num
+            fin_cases x <;> fin_cases q <;> simp [base54]
           have hsum_r : (1 / 2 : ℝ) * (base54.c x q ⟨0, base54.hA⟩ : ℝ) +
               (1 / 2 : ℝ) * (base54.c x q ⟨1, by decide⟩ : ℝ) ≤ 1 / 2 := by
             have h1 : (base54.c x q ⟨0, base54.hA⟩ : ℝ) +

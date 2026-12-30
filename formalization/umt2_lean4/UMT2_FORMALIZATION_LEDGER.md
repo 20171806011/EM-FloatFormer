@@ -124,6 +124,13 @@ in the `Ch04` chain).
 
 ### 3.5 `UMT2.Ch05_BinaryLiftAndTwoPrices` — Binary Lift, Dichotomy & Two-Price Minimality
 
+`UMT2.Ch05_BinaryLiftAndTwoPrices` aggregates and re-exports four modular sub-files:
+`UMT2.Ch05_P1_BinaryLift` (balanced partition coupling & binary lift exact transfer),
+`UMT2.Ch05_P2_TwoActionAnd100x30x3` (two-action binary additivity, §19.5 curves & `100x30x3`
+witness), `UMT2.Ch05_P3_Witness50x18x2` (two-price `50x18x2` witness & restricted minimality),
+and `UMT2.Ch05_P4_ScaledGuardAndCriticalScale` (scaled guard `T_s`, three-threshold path &
+§21.3 unconditional `1/2` critical-scale threshold).
+
 | Lean Constant | Classification | Summary of Formalized Claim |
 |---|---|---|
 | `UMT2.sharp_balanced_size_test`, `UMT2.bipartite_hall_coupling`, `UMT2.balanced_partition_coupling` | `[Full General]` | Sharp size condition, Hall coupling on weighted bipartite graphs, and balanced partition coupling. |

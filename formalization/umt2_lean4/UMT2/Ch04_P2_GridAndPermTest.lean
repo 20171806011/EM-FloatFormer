@@ -5403,6 +5403,41 @@ def permTestToLossTable (T : PermTest) (D r0 rt : ℚ) : LossTable :=
     h_bounds := permTestToLossTable_h_bounds T P rfl rfl rfl hN_pos
     h_row_min := permTestToLossTable_h_row_min T P rfl rfl rfl hN_pos }
 
+lemma permTestToLossTable_X (T : PermTest) (D r0 rt : ℚ) :
+    (permTestToLossTable T D r0 rt).X = (compilerParamsOf T D r0 rt).M := rfl
+
+lemma permTestToLossTable_Q (T : PermTest) (D r0 rt : ℚ) :
+    (permTestToLossTable T D r0 rt).Q =
+      (compilerParamsOf T D r0 rt).M0 * (compilerParamsOf T D r0 rt).M0 +
+        (compilerParamsOf T D r0 rt).M0 ^ (compilerParamsOf T D r0 rt).q := rfl
+
+lemma permTestToLossTable_A (T : PermTest) (D r0 rt : ℚ) :
+    (permTestToLossTable T D r0 rt).A =
+      2 * ((compilerParamsOf T D r0 rt).q * (compilerParamsOf T D r0 rt).N_buf) := rfl
+
+lemma permTestToLossTable_c_eq (T : PermTest) (D r0 rt : ℚ)
+    {P : CompilerParams} (hP : compilerParamsOf T D r0 rt = P)
+    (hX : (permTestToLossTable T D r0 rt).X = P.M)
+    (hQ : (permTestToLossTable T D r0 rt).Q = P.M0 * P.M0 + P.M0 ^ P.q)
+    (hA : (permTestToLossTable T D r0 rt).A = 2 * (P.q * P.N_buf))
+    (x : Fin (permTestToLossTable T D r0 rt).X)
+    (q : Fin (permTestToLossTable T D r0 rt).Q)
+    (a : Fin (permTestToLossTable T D r0 rt).A) :
+    (permTestToLossTable T D r0 rt).c x q a =
+      if (Fin.cast hA a).1 < P.q * P.N_buf then
+        (mainQuestionCostQ T P ((Fin.cast hX x).1 / P.N_buf) (Fin.cast hQ q).1
+            ((Fin.cast hA a).1 / P.N_buf) +
+          bufCostQ P ⟨(Fin.cast hX x).1 % P.N_buf, Nat.mod_lt _ P.N_buf_bounds.1⟩
+            ⟨(Fin.cast hA a).1 % P.N_buf, Nat.mod_lt _ P.N_buf_bounds.1⟩) / P.denom
+      else P.P0 / P.denom := by
+  subst hP
+  have hx : (Fin.cast hX x).1 = x.1 := rfl
+  have hq : (Fin.cast hQ q).1 = q.1 := rfl
+  have ha : (Fin.cast hA a).1 = a.1 := rfl
+  rw [hx, hq, ha]
+  unfold permTestToLossTable
+  rfl
+
 /-- Explicit computable §5.5 + §6.5 gap coefficient `L_F(T, D, r0) ≥ 1`, independent of `rt`. -/
 def permTestLF (T : PermTest) (D r0 : ℚ) : ℚ :=
   let P := compilerParamsOf T D r0 (effR0 r0)
@@ -8341,13 +8376,18 @@ private lemma tableEntryRep_dims_eq_params (T : PermTest) (D r0 rt : ℚ) :
   · rw [hM0Eq, hqEq]; rfl
   · rw [hqEq, hNEq]; rfl
 
-private lemma tableEntryRep_entry_eq_params (T : PermTest) (D r0 rt : ℚ) :
+private lemma tableEntryRep_ctx_vals (T : PermTest) (D r0 rt : ℚ)
+    {P : CompilerParams} (hP : compilerParamsOf T D r0 rt = P) :
     let c := makeCtx (ratToRatRep D) (ratToRatRep r0) (encodePermTest T) (ratToRatRep rt)
-    let L := permTestToLossTable T D r0 rt
-    ∀ (x : Fin L.X) (q : Fin L.Q) (a : Fin L.A),
-      encodeRatRep (tableEntryRep c x.1 q.1 a.1) = encodeRat (L.c x q a) := by
-  intro c L x q a
-  let P := compilerParamsOf T D r0 rt
+    cn_g (ctx_cn c) = T.numGens ∧
+    ctx_words c = T.words.map (List.map intToIntRep) ∧
+    ctx_tt c = (List.range (2 ^ T.words.length)).map
+      (fun m => T.accept (maskToBoolList T.words.length m)) ∧
+    ctx_rels c = opRelList T ∧
+    ratRepToRat (ctx_eps c) = P.eps ∧
+    ratRepToRat (ctx_P0 c) = P.P0 ∧
+    ratRepToRat (ctx_denom c) = P.denom := by
+  intro c
   have hf := decodePermTest_fields_of_encode T
   have hrels_eq : ctx_rels c = opRelList T := by
     dsimp only [c, makeCtx, ctx_rels]
@@ -8363,13 +8403,11 @@ private lemma tableEntryRep_entry_eq_params (T : PermTest) (D r0 rt : ℚ) :
       (fun m => T.accept (maskToBoolList T.words.length m)) := by
     dsimp only [c, makeCtx, ctx_tt]; exact hf.2.2
   have hbp := buildCompiledNums_eq_params T D r0 rt
-  rw [← hcn_eq] at hbp
-  rcases hbp with ⟨hmW, hnO, hlS, _hkP, hqEq, _hSaEq, hKEq, hepsEq, hBEq, hTEq, _hs0Eq, _hhEq,
-    hHEq, hNEq, hN0Eq, hM0Eq, _hMEq, hP0Eq⟩
+  rw [← hcn_eq, hP] at hbp
+  rcases hbp with ⟨_, _, _, _, _, _, _, hepsEq, _, _, _, _, _, _, _, _, _, hP0Eq⟩
   have heps_val : ratRepToRat (ctx_eps c) = P.eps := by
     have : ctx_eps c = (false, 1, cn_epsInv (ctx_cn c)) := rfl
-    have heps_eq : (compilerParamsOf T D r0 rt).epsInv = P.epsInv := rfl
-    rw [this, hepsEq, heps_eq]
+    rw [this, hepsEq]
     unfold CompilerParams.eps ratRepToRat
     have hpos : P.epsInv ≠ 0 := P.epsInv_pos.ne'
     simp [hpos]
@@ -8377,24 +8415,56 @@ private lemma tableEntryRep_entry_eq_params (T : PermTest) (D r0 rt : ℚ) :
     have : ctx_P0 c = (false, cn_P0_nat (ctx_cn c), 1) := rfl
     rw [this, hP0Eq]
     unfold CompilerParams.P0 ratRepToRat
-    simp
-    rfl
+    simp only [Nat.one_ne_zero, ↓reduceIte, Bool.false_eq_true, Nat.cast_one, div_one]
+  have hrt_eq : effRt r0 rt = P.rt := by rw [← hP]; rfl
+  have hD_eq : effD D = P.D := by rw [← hP]; rfl
   have hden_val : ratRepToRat (ctx_denom c) = P.denom := by
     have : ctx_denom c = ratRepDiv (ratRepSub (ctx_P0 c)
         (effRtRep (ratToRatRep r0) (ratToRatRep rt))) (effDRep (ratToRatRep D)) := rfl
     rw [this, ratRepToRat_div, ratRepToRat_sub, hP0_val, ratRepToRat_effRtRep,
       ratRepToRat_effDRep]
     simp only [ratRepToRat_ratToRatRep]
+    rw [hrt_eq, hD_eq]
     rfl
-  have hL_c : L.c x q a =
-      if a.1 < P.q * P.N_buf then
-        (mainQuestionCostQ T P (x.1 / P.N_buf) q.1 (a.1 / P.N_buf) +
-          bufCostQ P ⟨x.1 % P.N_buf, Nat.mod_lt _ P.N_buf_bounds.1⟩
-            ⟨a.1 % P.N_buf, Nat.mod_lt _ P.N_buf_bounds.1⟩) / P.denom
-      else P.P0 / P.denom := rfl
-  rw [hL_c]
-  exact tableEntryRep_eq_of_params T P c rfl rfl rfl rfl hcn_g hwords_c htt_c hrels_eq hmW hnO
-    hlS hqEq hKEq hBEq hTEq hHEq hNEq hN0Eq hM0Eq heps_val hP0_val hden_val x q a
+  exact ⟨hcn_g, hwords_c, htt_c, hrels_eq, heps_val, hP0_val, hden_val⟩
+
+private lemma tableEntryRep_entry_eq_params (T : PermTest) (D r0 rt : ℚ) :
+    let c := makeCtx (ratToRatRep D) (ratToRatRep r0) (encodePermTest T) (ratToRatRep rt)
+    let L := permTestToLossTable T D r0 rt
+    ∀ (x : Fin L.X) (q : Fin L.Q) (a : Fin L.A),
+      encodeRatRep (tableEntryRep c x.1 q.1 a.1) = encodeRat (L.c x q a) := by
+  intro c L x q a
+  obtain ⟨P, hP⟩ : ∃ P : CompilerParams, compilerParamsOf T D r0 rt = P := ⟨_, rfl⟩
+  have hX_eq : L.X = P.M := by rw [← hP]; exact permTestToLossTable_X T D r0 rt
+  have hQ_eq : L.Q = P.M0 * P.M0 + P.M0 ^ P.q := by
+    rw [← hP]; exact permTestToLossTable_Q T D r0 rt
+  have hA_eq : L.A = 2 * (P.q * P.N_buf) := by
+    rw [← hP]; exact permTestToLossTable_A T D r0 rt
+  let x' : Fin P.M := Fin.cast hX_eq x
+  let q' : Fin (P.M0 * P.M0 + P.M0 ^ P.q) := Fin.cast hQ_eq q
+  let a' : Fin (2 * (P.q * P.N_buf)) := Fin.cast hA_eq a
+  have hctx := tableEntryRep_ctx_vals T D r0 rt hP
+  rcases hctx with ⟨hcn_g, hwords_c, htt_c, hrels_eq, heps_val, hP0_val, hden_val⟩
+  have hf := decodePermTest_fields_of_encode T
+  have hcn_eq : ctx_cn c = buildCompiledNums (ratToRatRep D) (ratToRatRep r0) T.numGens
+      (T.words.map (List.map intToIntRep)) (opRelList T) (ratToRatRep rt) := by
+    dsimp only [c, makeCtx, ctx_cn]
+    rw [hf.1, hf.2.1]; rfl
+  have hbp := buildCompiledNums_eq_params T D r0 rt
+  rw [← hcn_eq, hP] at hbp
+  rcases hbp with ⟨hmW, hnO, hlS, _hkP, hqEq, _hSaEq, hKEq, _hepsEq, hBEq, hTEq, _hs0Eq, _hhEq,
+    hHEq, hNEq, hN0Eq, hM0Eq, _hMEq, _hP0Eq⟩
+  have hmW_T : P.mWords = T.words.length := by rw [← hP]; rfl
+  have hnO_T : P.nOps = totalOps T := by rw [← hP]; rfl
+  have hr_T : P.numRels = (opRelList T).length := by rw [← hP]; rfl
+  have hlP : P.lSig = 3 * (P.nOps - 1) + 1 := rfl
+  rw [permTestToLossTable_c_eq T D r0 rt hP hX_eq hQ_eq hA_eq x q a]
+  have hx_val : x.1 = x'.1 := rfl
+  have hq_val : q.1 = q'.1 := rfl
+  have ha_val : a.1 = a'.1 := rfl
+  rw [hx_val, hq_val, ha_val]
+  exact tableEntryRep_eq_of_params T P c hmW_T hnO_T hr_T hlP hcn_g hwords_c htt_c hrels_eq
+    hmW hnO hlS hqEq hKEq hBEq hTEq hHEq hNEq hN0Eq hM0Eq heps_val hP0_val hden_val x' q' a'
 
 /-- Value equivalence between `tableEntryRep` on encoded `T` and `(permTestToLossTable T ...).c`. -/
 lemma tableEntryRep_eq_permTestToLossTable (T : PermTest) (D r0 rt : ℚ) :

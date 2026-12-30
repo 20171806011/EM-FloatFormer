@@ -27,6 +27,22 @@ CHAPTER_MODULES = [
     "Ch07_CutpointSeparationBelowL",
 ]
 
+CHAPTER_SUBMODULES: dict[str, list[str]] = {
+    "Ch04_ArithmeticHierarchyAndS": [
+        "Ch04_P0_Coding",
+        "Ch04_P1_Hierarchy",
+        "Ch04_P2_GridAndPermTest",
+        "Ch04_P3_Combinatorics",
+        "Ch04_P4_Soundness",
+    ],
+    "Ch05_BinaryLiftAndTwoPrices": [
+        "Ch05_P1_BinaryLift",
+        "Ch05_P2_TwoActionAnd100x30x3",
+        "Ch05_P3_Witness50x18x2",
+        "Ch05_P4_ScaledGuardAndCriticalScale",
+    ],
+}
+
 ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 
 TRACKED_SUFFIXES = {".lean", ".toml", ".json", ".md", ".yml", ".yaml", ".gitattributes", ".py"}
@@ -331,6 +347,17 @@ def audit_lean_sources(umt2_dir: Path, mode: str, repo_root: Path) -> int:
                 root_stripped,
             ), f"UMT2.lean must import UMT2.{mod}"
             exported_theorems.update(extract_exported_theorems(stripped_by_file[mod_file], mod))
+        for parent_mod, submods in CHAPTER_SUBMODULES.items():
+            parent_file = umt2_dir / "UMT2" / f"{parent_mod}.lean"
+            assert parent_file.exists(), f"Missing parent umbrella UMT2/{parent_mod}.lean"
+            parent_stripped = stripped_by_file[parent_file]
+            for submod in submods:
+                sub_file = umt2_dir / "UMT2" / f"{submod}.lean"
+                assert sub_file.exists(), f"Missing submodule UMT2/{submod}.lean"
+                assert re.search(
+                    rf"(?m)^\s*(?:(?:public|meta)\s+)*import\s+UMT2\.{re.escape(submod)}\b",
+                    parent_stripped,
+                ), f"UMT2/{parent_mod}.lean must import UMT2.{submod}"
 
     axiom_prints = re.findall(r"(?m)^\s*#print\s+axioms\s+(\S+)", root_stripped)
     min_axioms = MIN_AXIOMS_STAGE0 if mode == "stage0" else MIN_AXIOMS_FULL
