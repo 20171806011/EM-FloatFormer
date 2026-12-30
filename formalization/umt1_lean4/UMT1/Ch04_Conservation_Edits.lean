@@ -8811,7 +8811,7 @@ private lemma ge8_branch4_aux {r lam1 lamc lam : ℝ} (hr0 : 0 < r) (hr1 : r < 1
     · have hpq_pos : 0 < p_star + q_star := add_pos (lt_trans hlam_pos hp_gt_lam) hq_b.1
       have h1 : 1 - q_star / (p_star + q_star) = p_star / (p_star + q_star) := by
         rw [one_sub_div hpq_pos.ne']; congr 1; ring
-      dsimp [v]; rw [h1]; ring
+      rw [h1]; ring
     · have hpq_pos : 0 < p_star + q_star := add_pos (lt_trans hlam_pos hp_gt_lam) hq_b.1
       rw [max_eq_right (lt_trans hlam_pos hp_gt_lam).le, max_eq_left (by linarith [hq_b.1])]
       have hc1 : clippedQuadGain lam p_star = 2 * lam * p_star - lam ^ 2 := by
@@ -8829,7 +8829,7 @@ private lemma ge8_branch4_aux {r lam1 lamc lam : ℝ} (hr0 : 0 < r) (hr1 : r < 1
     · rw [phiCap_even]; have hpq_pos : 0 < p_star + q_star := add_pos (lt_trans hlam_pos hp_gt_lam) hq_b.1
       have h1 : 1 - q_star / (p_star + q_star) = p_star / (p_star + q_star) := by
         rw [one_sub_div hpq_pos.ne']; congr 1; ring
-      dsimp [v, R_opt]; rw [h1]; ring
+      rw [h1]; ring
   · rintro p' ⟨hp'_gt, hp'_lt1, hp'_eq, _⟩
     by_contra hne
     rcases lt_or_gt_of_ne hne with hlt | hgt
@@ -13195,6 +13195,63 @@ private lemma ge9_strip_fwd_pt_aux {m j d0' : ℕ}
     exact mul_le_mul h_mode_prod h_exp_kl (by positivity) (by positivity)
   exact ⟨he0'_range, h_fwd_le, h_abs_iota⟩
 
+private lemma ge9_d_pos_valid_aux {m j : ℕ} {p_min_ab d0 : ℝ}
+    (hp_min_pos : 0 < p_min_ab) (h_sqrt_pos : 0 < Real.sqrt (m : ℝ))
+    (h_d0_lo : p_min_ab * (5 / 12) * (m : ℝ) ≤ d0)
+    (h_d0_hi : d0 ≤ ((m - j : ℕ) : ℝ) - p_min_ab * (5 / 12) * (m : ℝ))
+    (h_sqrt_small : Real.sqrt (m : ℝ) / 4 + 2 ≤ p_min_ab * (5 / 12) * (m : ℝ))
+    {d0' : ℕ}
+    (hd0' : d0' ∈ Finset.Icc (Nat.ceil (d0 + Real.sqrt (m : ℝ) / 8)) (Nat.floor (d0 + Real.sqrt (m : ℝ) / 4))) :
+    Real.sqrt (m : ℝ) / 8 ≤ (d0' : ℝ) - d0 ∧ (d0' : ℝ) - d0 ≤ Real.sqrt (m : ℝ) / 4 ∧
+      1 ≤ d0' ∧ d0' ≤ m - j - 1 := by
+  rw [Finset.mem_Icc] at hd0'
+  have hm_p_nn : 0 ≤ p_min_ab * (5 / 12) * (m : ℝ) :=
+    mul_nonneg (mul_nonneg hp_min_pos.le (by norm_num)) (Nat.cast_nonneg m)
+  have hd0_nn : 0 ≤ d0 := le_trans hm_p_nn h_d0_lo
+  have h_lo_r : d0 + Real.sqrt (m : ℝ) / 8 ≤ (d0' : ℝ) :=
+    le_trans (Nat.le_ceil _) (Nat.cast_le.mpr hd0'.1)
+  have h_hi_r : (d0' : ℝ) ≤ d0 + Real.sqrt (m : ℝ) / 4 :=
+    le_trans (Nat.cast_le.mpr hd0'.2) (Nat.floor_le (add_nonneg hd0_nn (div_nonneg h_sqrt_pos.le (by norm_num))))
+  have hd_1 : 1 ≤ d0' := by
+    by_contra hlt
+    have hd0' : (d0' : ℝ) = 0 := by
+      have : d0' = 0 := by omega
+      rw [this, Nat.cast_zero]
+    linarith only [h_lo_r, h_d0_lo, h_sqrt_pos, hd0', hm_p_nn]
+  have hd_mj : d0' ≤ m - j - 1 := by
+    by_contra hgt
+    have h_ge : ((m - j : ℕ) : ℝ) ≤ (d0' : ℝ) := by exact_mod_cast (by omega : m - j ≤ d0')
+    linarith only [h_hi_r, h_d0_hi, h_sqrt_small, h_ge]
+  refine ⟨by linarith only [h_lo_r], by linarith only [h_hi_r], hd_1, hd_mj⟩
+
+private lemma ge9_d_neg_valid_aux {m j : ℕ} {p_min_ab d0 : ℝ}
+    (hp_min_pos : 0 < p_min_ab) (h_sqrt_pos : 0 < Real.sqrt (m : ℝ))
+    (h_d0_lo : p_min_ab * (5 / 12) * (m : ℝ) ≤ d0)
+    (h_d0_hi : d0 ≤ ((m - j : ℕ) : ℝ) - p_min_ab * (5 / 12) * (m : ℝ))
+    (h_sqrt_small : Real.sqrt (m : ℝ) / 4 + 2 ≤ p_min_ab * (5 / 12) * (m : ℝ))
+    {d0' : ℕ}
+    (hd0' : d0' ∈ Finset.Icc (Nat.ceil (d0 - Real.sqrt (m : ℝ) / 4)) (Nat.floor (d0 - Real.sqrt (m : ℝ) / 8))) :
+    Real.sqrt (m : ℝ) / 8 ≤ d0 - (d0' : ℝ) ∧ d0 - (d0' : ℝ) ≤ Real.sqrt (m : ℝ) / 4 ∧
+      1 ≤ d0' ∧ d0' ≤ m - j - 1 := by
+  rw [Finset.mem_Icc] at hd0'
+  have hm_p_nn : 0 ≤ p_min_ab * (5 / 12) * (m : ℝ) :=
+    mul_nonneg (mul_nonneg hp_min_pos.le (by norm_num)) (Nat.cast_nonneg m)
+  have h_lo_r : d0 - Real.sqrt (m : ℝ) / 4 ≤ (d0' : ℝ) :=
+    le_trans (Nat.le_ceil _) (Nat.cast_le.mpr hd0'.1)
+  have h_hi_r : (d0' : ℝ) ≤ d0 - Real.sqrt (m : ℝ) / 8 :=
+    le_trans (Nat.cast_le.mpr hd0'.2) (Nat.floor_le (by linarith only [h_d0_lo, h_sqrt_small, h_sqrt_pos, hm_p_nn]))
+  have hd_1 : 1 ≤ d0' := by
+    by_contra hlt
+    have hd0' : (d0' : ℝ) = 0 := by
+      have : d0' = 0 := by omega
+      rw [this, Nat.cast_zero]
+    linarith only [h_lo_r, h_d0_lo, h_sqrt_small, hd0', hm_p_nn]
+  have hd_mj : d0' ≤ m - j - 1 := by
+    by_contra hgt
+    have h_ge : ((m - j : ℕ) : ℝ) ≤ (d0' : ℝ) := by exact_mod_cast (by omega : m - j ≤ d0')
+    linarith only [h_hi_r, h_d0_hi, h_sqrt_pos, h_ge]
+  refine ⟨by linarith only [h_hi_r], by linarith only [h_lo_r], hd_1, hd_mj⟩
+
 open Classical in
 lemma ge9_strip_hit_lower {p_min_ab C_slope : ℝ}
     (hp_min_pos : 0 < p_min_ab) (hp_min_le_half : p_min_ab ≤ 1 / 2) (hC_slope_pos : 0 < C_slope) :
@@ -13563,45 +13620,12 @@ lemma ge9_strip_hit_lower {p_min_ab C_slope : ℝ}
     exact Real.sqrt_le_sqrt this
   have h_d_pos_valid : ∀ d0' ∈ D_pos_set,
       Real.sqrt (m : ℝ) / 8 ≤ (d0' : ℝ) - d0 ∧ (d0' : ℝ) - d0 ≤ Real.sqrt (m : ℝ) / 4 ∧
-      1 ≤ d0' ∧ d0' ≤ m - j - 1 := by
-    intro d0' hd0'
-    rw [Finset.mem_Icc] at hd0'
-    have h_lo_r : d0 + Real.sqrt (m : ℝ) / 8 ≤ (d0' : ℝ) :=
-      le_trans (Nat.le_ceil _) (Nat.cast_le.mpr hd0'.1)
-    have h_hi_r : (d0' : ℝ) ≤ d0 + Real.sqrt (m : ℝ) / 4 :=
-      le_trans (Nat.cast_le.mpr hd0'.2) (Nat.floor_le (by positivity))
-    have hm_p_nn : 0 ≤ p_min_ab * (5 / 12) * (m : ℝ) := by positivity
-    have hd_1 : 1 ≤ d0' := by
-      by_contra hlt
-      have hd0' : (d0' : ℝ) = 0 := by
-        have : d0' = 0 := by omega
-        rw [this, Nat.cast_zero]
-      linarith only [h_lo_r, h_d0_lo, h_sqrt_pos, hd0', hm_p_nn]
-    have hd_mj : d0' ≤ m - j - 1 := by
-      by_contra hgt
-      have h_ge : ((m - j : ℕ) : ℝ) ≤ (d0' : ℝ) := by exact_mod_cast (by omega : m - j ≤ d0')
-      linarith only [h_hi_r, h_d0_hi, h_sqrt_small, h_ge]
-    refine ⟨by linarith only [h_lo_r], by linarith only [h_hi_r], hd_1, hd_mj⟩
+      1 ≤ d0' ∧ d0' ≤ m - j - 1 := fun d0' hd0' =>
+    ge9_d_pos_valid_aux hp_min_pos h_sqrt_pos h_d0_lo h_d0_hi h_sqrt_small hd0'
   have h_d_neg_valid : ∀ d0' ∈ D_neg_set,
       Real.sqrt (m : ℝ) / 8 ≤ d0 - (d0' : ℝ) ∧ d0 - (d0' : ℝ) ≤ Real.sqrt (m : ℝ) / 4 ∧
-      1 ≤ d0' ∧ d0' ≤ m - j - 1 := by
-    intro d0' hd0'
-    rw [Finset.mem_Icc] at hd0'
-    have h_lo_r : d0 - Real.sqrt (m : ℝ) / 4 ≤ (d0' : ℝ) :=
-      le_trans (Nat.le_ceil _) (Nat.cast_le.mpr hd0'.1)
-    have h_hi_r : (d0' : ℝ) ≤ d0 - Real.sqrt (m : ℝ) / 8 :=
-      le_trans (Nat.cast_le.mpr hd0'.2) (Nat.floor_le (by linarith only [h_d0_lo, h_sqrt_small, h_sqrt_pos, hm_p_nn]))
-    have hd_1 : 1 ≤ d0' := by
-      by_contra hlt
-      have hd0' : (d0' : ℝ) = 0 := by
-        have : d0' = 0 := by omega
-        rw [this, Nat.cast_zero]
-      linarith only [h_lo_r, h_d0_lo, h_sqrt_small, hd0', hm_p_nn]
-    have hd_mj : d0' ≤ m - j - 1 := by
-      by_contra hgt
-      have h_ge : ((m - j : ℕ) : ℝ) ≤ (d0' : ℝ) := by exact_mod_cast (by omega : m - j ≤ d0')
-      linarith only [h_hi_r, h_d0_hi, h_sqrt_pos, h_ge]
-    refine ⟨by linarith only [h_hi_r], by linarith only [h_lo_r], hd_1, hd_mj⟩
+      1 ≤ d0' ∧ d0' ≤ m - j - 1 := fun d0' hd0' =>
+    ge9_d_neg_valid_aux hp_min_pos h_sqrt_pos h_d0_lo h_d0_hi h_sqrt_small hd0'
   have h_Icc_card_ge : ∀ a_r b_r : ℝ, 0 ≤ a_r → Real.sqrt (m : ℝ) / 8 ≤ b_r - a_r →
       Real.sqrt (m : ℝ) / 16 ≤ ((Finset.Icc (Nat.ceil a_r) (Nat.floor b_r)).card : ℝ) :=
     fun a_r b_r ha0' hgap => ge9_strip_icc_card_aux m h_sqrt_ge32 a_r b_r ha0' hgap
@@ -15158,7 +15182,8 @@ lemma ge9_deterministic_upper_bound {r lam_a : ℝ} (hr0 : 0 < r) (hr1 : r < 1)
       have hk_le : ((k_res : ℝ)) * Real.log 2 ≤ ((k_res + M0 : ℕ) : ℝ) * Real.log 2 := by
         have h1 : (k_res : ℝ) ≤ ((k_res + M0 : ℕ) : ℝ) := by exact_mod_cast Nat.le_add_right k_res M0
         exact mul_le_mul_of_nonneg_right h1 (Real.log_nonneg (by norm_num))
-      rw [hlog_prod]; dsimp [C_hi]; linarith only [hN_log_bd, hD_avg, hm_R, h_log_m_le, hk_le]
+      rw [hD_avg] at hN_log_bd
+      rw [hlog_prod]; dsimp [C_hi]; linarith only [hN_log_bd, hm_R, h_log_m_le, hk_le]
 
 private lemma ge9_n_ent_bd {r : ℝ} (hr0 : 0 < r) (hr1 : r < 1) {n : ℕ} (hn2 : 2 ≤ n)
     (hrn4 : 4 ≤ r ^ 2 * (n : ℝ) ^ 2) :
@@ -15217,14 +15242,14 @@ private lemma ge9_n_ent_bd {r : ℝ} (hr0 : 0 < r) (hr1 : r < 1) {n : ℕ} (hn2 
           div_le_div_of_nonneg_right h_num (by positivity)
       _ = 2 * (Real.log (1 / r ^ 2) + 2) / r ^ 2 := by
           have hn2 : (n : ℝ) ^ 2 ≠ 0 := (sq_pos_of_pos hn_pos).ne'
-          rw [mul_comm (r ^ 2) ((n : ℝ) ^ 2), mul_div_mul_right _ _ hn2]
+          rw [mul_div_mul_right _ _ hn2]
   have h_t2 : (n : ℝ) * (4 * u) ≤ 4 / r ^ 2 := by
     have hn1 : (1 : ℝ) ≤ (n : ℝ) := by exact_mod_cast (by omega : 1 ≤ n)
     dsimp [u]
     calc (n : ℝ) * (4 * (1 / (r ^ 2 * (n : ℝ) ^ 2)))
         = 4 * (n : ℝ) / ((n : ℝ) * (r ^ 2 * (n : ℝ))) := by ring
       _ = 4 / (r ^ 2 * (n : ℝ)) := mul_div_mul_left _ _ hn_pos.ne'
-      _ ≤ 4 / (r ^ 2 * 1) := div_le_div_of_nonneg_left (by norm_num) (sq_pos_of_pos hr0) (by nlinarith only [hr0, hn1])
+      _ ≤ 4 / (r ^ 2 * 1) := div_le_div_of_nonneg_left (by norm_num) (by positivity) (by nlinarith only [hr0, hn1])
       _ = 4 / r ^ 2 := by ring
   have h_mul := mul_le_mul_of_nonneg_left h_ent_le hn_pos.le
   rw [mul_add] at h_mul
