@@ -46,6 +46,9 @@ CHAPTER_SUBMODULES: dict[str, list[str]] = {
         "Ch04_P4B_QRoleAndExtraction",
         "Ch04_P4C_RigidityAndSoundness",
     ],
+    "Ch04_P4B_QRoleAndExtraction": [
+        "Ch04_P4B1_QRoleMaskVar",
+    ],
     "Ch05_BinaryLiftAndTwoPrices": [
         "Ch05_P1_BinaryLift",
         "Ch05_P2_TwoActionAnd100x30x3",
