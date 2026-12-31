@@ -3582,7 +3582,8 @@ lemma oneRole_fib_coupling_and_H_bound (P : CompilerParams) (b : ℕ+)
   -- Key pointwise bound for `tvDist p0 ideal` AND for `shannonEntropy p0`!
   have htv_pt_bound : ∀ R k,
       (∑ y : ∀ j : Fin (b.1 * (P.lSig + 1)), stepAlpha P b.1 j, pFib R y *
-        tvDist (stepCondAt _ _ _ (pFib R) k y) (idealFibStepMarg P b.1 (S_mask R) (pFib R) k)) ≤
+        tvDist (stepCondAt (b.1 * (P.lSig + 1)) (stepAlpha P b.1) (stepAlphaInhab P b.1)
+          (pFib R) k y) (idealFibStepMarg P b.1 (S_mask R) (pFib R) k)) ≤
       ordTerm R k + excTerm R k + modeTerm R k := by
     intro R k
     let γp := buildStepCoupling (b.1 * (P.lSig + 1)) (stepAlpha P b.1) (stepAlphaInhab P b.1)
@@ -3590,8 +3591,10 @@ lemma oneRole_fib_coupling_and_H_bound (P : CompilerParams) (b : ℕ+)
     have hγp := buildStepCoupling_prop (b.1 * (P.lSig + 1)) (stepAlpha P b.1) (stepAlphaInhab P b.1)
       (pFib R) (pFib R) (hpFib R) (hpFib R) (by norm_num) (opSlack R) (hopSlack R)
     have hmarg1 : ∑ y, pFib R y *
-        tvDist (stepCondAt _ _ _ (pFib R) k y) (idealFibStepMarg P b.1 (S_mask R) (pFib R) k) =
-        ∑ yy', γp yy' * tvDist (stepCondAt _ _ _ (pFib R) k yy'.1)
+        tvDist (stepCondAt (b.1 * (P.lSig + 1)) (stepAlpha P b.1) (stepAlphaInhab P b.1)
+          (pFib R) k y) (idealFibStepMarg P b.1 (S_mask R) (pFib R) k) =
+        ∑ yy', γp yy' * tvDist (stepCondAt (b.1 * (P.lSig + 1)) (stepAlpha P b.1)
+            (stepAlphaInhab P b.1) (pFib R) k yy'.1)
           (idealFibStepMarg P b.1 (S_mask R) (pFib R) k) := by
       rw [Fintype.sum_prod_type]
       refine Finset.sum_congr rfl (fun y₁ _ => ?_)
@@ -3605,20 +3608,25 @@ lemma oneRole_fib_coupling_and_H_bound (P : CompilerParams) (b : ℕ+)
           if hs : s < P.lSig then
             let e := stepAlphaEquivSig P b.1 hs
             let cStar := stepDetCenter P b.1 (S_mask R) (pFib R) k
-            if (3 / 4 : ℝ) ≤ stepCondAt _ _ _ (pFib R) k yy'.1 (e.symm cStar) then 0 else 1
+            if (3 / 4 : ℝ) ≤ stepCondAt (b.1 * (P.lSig + 1)) (stepAlpha P b.1)
+              (stepAlphaInhab P b.1) (pFib R) k yy'.1 (e.symm cStar) then 0 else 1
           else 0
         else 0 := by
       let i : Fin b.1 := ⟨k.1 / (P.lSig + 1),
           Nat.div_lt_of_lt_mul (Nat.lt_of_lt_of_eq k.2 (Nat.mul_comm _ _))⟩
       by_cases hm : S_mask R i = true
-      · by_cases hs : k.1 % (P.lSig + 1) < P.lSig
-        · dsimp [modeTerm]; simp only [hm, ↓reduceDIte, hs]
+      · have hm' : S_mask R ⟨k.1 / (P.lSig + 1),
+            Nat.div_lt_of_lt_mul (Nat.lt_of_lt_of_eq k.2 (Nat.mul_comm _ _))⟩ = true := hm
+        by_cases hs : k.1 % (P.lSig + 1) < P.lSig
+        · dsimp [modeTerm]; simp only [hm', ↓reduceDIte, hs]
           rw [Fintype.sum_prod_type]
           have hsub : ∀ y₁, (∑ y₂, γp (y₁, y₂) *
-              if (3 / 4 : ℝ) ≤ stepCondAt _ _ _ (pFib R) k y₁
+              if (3 / 4 : ℝ) ≤ stepCondAt (b.1 * (P.lSig + 1)) (stepAlpha P b.1)
+                (stepAlphaInhab P b.1) (pFib R) k y₁
                 ((stepAlphaEquivSig P b.1 hs).symm (stepDetCenter P b.1 (S_mask R) (pFib R) k))
               then (0 : ℝ) else 1) =
-              pFib R y₁ * (1 - if (3 / 4 : ℝ) ≤ stepCondAt _ _ _ (pFib R) k y₁
+              pFib R y₁ * (1 - if (3 / 4 : ℝ) ≤ stepCondAt (b.1 * (P.lSig + 1)) (stepAlpha P b.1)
+                (stepAlphaInhab P b.1) (pFib R) k y₁
                 ((stepAlphaEquivSig P b.1 hs).symm (stepDetCenter P b.1 (S_mask R) (pFib R) k))
                 then 1 else 0) := by
             intro y₁
@@ -3626,32 +3634,39 @@ lemma oneRole_fib_coupling_and_H_bound (P : CompilerParams) (b : ℕ+)
             rw [← Finset.sum_mul, hm1]
             split_ifs <;> ring
           simp_rw [hsub, mul_sub, mul_one, Finset.sum_sub_distrib, (hpFib R).2]
-        · dsimp [modeTerm]; simp [hm, hs]
+        · dsimp [modeTerm]; simp [hm', hs]
       · have hmf : S_mask R i = false := Bool.eq_false_iff.mpr hm
-        dsimp [modeTerm]; simp [hmf]
+        have hmf' : S_mask R ⟨k.1 / (P.lSig + 1),
+            Nat.div_lt_of_lt_mul (Nat.lt_of_lt_of_eq k.2 (Nat.mul_comm _ _))⟩ = false := hmf
+        dsimp [modeTerm]; simp [hmf']
     rw [hmarg1, hmode_marg]
     dsimp [ordTerm, excTerm]
     rw [← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
     refine Finset.sum_le_sum (fun yy' _ => ?_)
     have hγ_nn : 0 ≤ γp yy' := hγp.1.1 yy'
-    have htv_le1 : tvDist (stepCondAt _ _ _ (pFib R) k yy'.1)
+    have htv_le1 : tvDist (stepCondAt (b.1 * (P.lSig + 1)) (stepAlpha P b.1)
+          (stepAlphaInhab P b.1) (pFib R) k yy'.1)
         (idealFibStepMarg P b.1 (S_mask R) (pFib R) k) ≤ 1 := by
       have hp0 := stepCondAt_isProbDist (b.1 * (P.lSig + 1)) (stepAlpha P b.1)
         (stepAlphaInhab P b.1) (pFib R) (hpFib R) k yy'.1
       have hq0 := idealFibStepMarg_isProbDist P b.1 (S_mask R) (pFib R) k
       unfold tvDist
       have hsum_abs : ∑ x : stepAlpha P b.1 k,
-          |stepCondAt _ _ _ (pFib R) k yy'.1 x -
+          |stepCondAt (b.1 * (P.lSig + 1)) (stepAlpha P b.1) (stepAlphaInhab P b.1)
+              (pFib R) k yy'.1 x -
             idealFibStepMarg P b.1 (S_mask R) (pFib R) k x| ≤
           ∑ x : stepAlpha P b.1 k,
-            (stepCondAt _ _ _ (pFib R) k yy'.1 x +
+            (stepCondAt (b.1 * (P.lSig + 1)) (stepAlpha P b.1) (stepAlphaInhab P b.1)
+                (pFib R) k yy'.1 x +
               idealFibStepMarg P b.1 (S_mask R) (pFib R) k x) := by
         refine Finset.sum_le_sum (fun x _ => ?_)
         exact le_trans (abs_sub _ _) (by rw [abs_of_nonneg (hp0.1 x), abs_of_nonneg (hq0.1 x)])
       rw [Finset.sum_add_distrib, hp0.2, hq0.2] at hsum_abs
       linarith
-    set p0 := stepCondAt _ _ _ (pFib R) k yy'.1
-    set q0 := stepCondAt _ _ _ (pFib R) k yy'.2
+    set p0 := stepCondAt (b.1 * (P.lSig + 1)) (stepAlpha P b.1) (stepAlphaInhab P b.1)
+      (pFib R) k yy'.1
+    set q0 := stepCondAt (b.1 * (P.lSig + 1)) (stepAlpha P b.1) (stepAlphaInhab P b.1)
+      (pFib R) k yy'.2
     have hp0 := stepCondAt_isProbDist (b.1 * (P.lSig + 1)) (stepAlpha P b.1)
       (stepAlphaInhab P b.1) (pFib R) (hpFib R) k yy'.1
     have hq0 := stepCondAt_isProbDist (b.1 * (P.lSig + 1)) (stepAlpha P b.1)
@@ -3661,8 +3676,10 @@ lemma oneRole_fib_coupling_and_H_bound (P : CompilerParams) (b : ℕ+)
     rw [← mul_add, ← mul_add]
     refine mul_le_mul_of_nonneg_left ?_ hγ_nn
     by_cases hm : S_mask R i = true
-    · by_cases hs : k.1 % (P.lSig + 1) < P.lSig
-      · simp only [hm, ↓reduceDIte, hs]
+    · have hm' : S_mask R ⟨k.1 / (P.lSig + 1),
+          Nat.div_lt_of_lt_mul (Nat.lt_of_lt_of_eq k.2 (Nat.mul_comm _ _))⟩ = true := hm
+      by_cases hs : k.1 % (P.lSig + 1) < P.lSig
+      · simp only [hm', ↓reduceDIte, hs]
         set cStar := stepDetCenter P b.1 (S_mask R) (pFib R) k
         set e := stepAlphaEquivSig P b.1 hs
         by_cases hc1 : 3 / 4 ≤ p0 (e.symm cStar)
@@ -3687,10 +3704,12 @@ lemma oneRole_fib_coupling_and_H_bound (P : CompilerParams) (b : ℕ+)
             split_ifs <;> first | linarith [htv_le1] | contradiction
         · simp only [hc1, false_and, ↓reduceIte, zero_add]
           split_ifs with hno <;> linarith [htv_le1]
-      · simp only [hm, ↓reduceDIte, hs, add_zero]
+      · simp only [hm', ↓reduceDIte, hs, add_zero]
         split_ifs with h1 <;> linarith [htv_le1]
     · have hmf : S_mask R i = false := Bool.eq_false_iff.mpr hm
-      simp [hmf]
+      have hmf' : S_mask R ⟨k.1 / (P.lSig + 1),
+          Nat.div_lt_of_lt_mul (Nat.lt_of_lt_of_eq k.2 (Nat.mul_comm _ _))⟩ = false := hmf
+      simp only [hmf', Bool.false_eq_true, ↓reduceDIte, add_zero, le_rfl]
   -- Now prove the two required bounds: (1) expected Hamming edits on fiber ≤ b*(lSig+7)*u
   have hfib_hamming : (∑ R : Fin b.1 → Fin 4 → Fin P.q, pRaw R *
       ∑ yy' : (∀ k : Fin (b.1 * (P.lSig + 1)), stepAlpha P b.1 k) ×
@@ -3701,7 +3720,8 @@ lemma oneRole_fib_coupling_and_H_bound (P : CompilerParams) (b : ℕ+)
     have hR_rew : ∀ R, (∑ yy', γFib R yy' * ∑ k : Fin (b.1 * (P.lSig + 1)),
         (if yy'.1 k ≠ yy'.2 k then (1 : ℝ) else 0)) =
         ∑ k : Fin (b.1 * (P.lSig + 1)), ∑ y, pFib R y *
-          tvDist (stepCondAt _ _ _ (pFib R) k y) (idealFibStepMarg P b.1 (S_mask R) (pFib R) k) :=
+          tvDist (stepCondAt (b.1 * (P.lSig + 1)) (stepAlpha P b.1) (stepAlphaInhab P b.1)
+            (pFib R) k y) (idealFibStepMarg P b.1 (S_mask R) (pFib R) k) :=
               by
       intro R
       have hp_ev := expectedStepSum_pair_eval (b.1 * (P.lSig + 1)) (stepAlpha P b.1)
@@ -3740,8 +3760,10 @@ lemma oneRole_fib_coupling_and_H_bound (P : CompilerParams) (b : ℕ+)
       dsimp only at hleft
       rw [hp_ev, htv1, hrc, ← hleft, Fintype.sum_prod_type]
       have hm_eq : ∀ y₁, (∑ y₂, γFib R (y₁, y₂) * ∑ k,
-          tvDist (stepCondAt _ _ _ (pFib R) k y₁) (idealFibStepMarg P b.1 (S_mask R) (pFib R) k)) =
-          pFib R y₁ * ∑ k, tvDist (stepCondAt _ _ _ (pFib R) k y₁)
+          tvDist (stepCondAt (b.1 * (P.lSig + 1)) (stepAlpha P b.1) (stepAlphaInhab P b.1)
+            (pFib R) k y₁) (idealFibStepMarg P b.1 (S_mask R) (pFib R) k)) =
+          pFib R y₁ * ∑ k, tvDist (stepCondAt (b.1 * (P.lSig + 1)) (stepAlpha P b.1)
+              (stepAlphaInhab P b.1) (pFib R) k y₁)
             (idealFibStepMarg P b.1 (S_mask R) (pFib R) k) := fun y₁ => by
         rw [← Finset.sum_mul]
         have hm1 : ∑ y₂, γFib R (y₁, y₂) = pFib R y₁ := by rw [← (hγFib_prop R).2.1]; rfl
@@ -3749,7 +3771,8 @@ lemma oneRole_fib_coupling_and_H_bound (P : CompilerParams) (b : ℕ+)
       simp_rw [hm_eq, Finset.mul_sum]; exact Finset.sum_comm
     have hsum_le : (∑ R : Fin b.1 → Fin 4 → Fin P.q, pRaw R *
         ∑ k : Fin (b.1 * (P.lSig + 1)), ∑ y, pFib R y *
-          tvDist (stepCondAt _ _ _ (pFib R) k y) (idealFibStepMarg P b.1 (S_mask R) (pFib R) k)) ≤
+          tvDist (stepCondAt (b.1 * (P.lSig + 1)) (stepAlpha P b.1) (stepAlphaInhab P b.1)
+            (pFib R) k y) (idealFibStepMarg P b.1 (S_mask R) (pFib R) k)) ≤
         (∑ R, pRaw R * ∑ k, ordTerm R k) + (∑ R, pRaw R * ∑ k, excTerm R k) +
         (∑ R, pRaw R * ∑ k, modeTerm R k) := by
       calc
@@ -4095,7 +4118,8 @@ lemma oneRole_fib_coupling_and_H_bound (P : CompilerParams) (b : ℕ+)
           permTestRa P * ∑ i : Fin b.1, (if S_mask R i then (1 : ℝ) else 0) +
         ∑ ℓ : Fin P.lSig, (P.aSig ℓ.1 : ℝ) * ∑ i : Fin b.1,
           (if S_mask R i then ∑ y, pFib R y *
-            tvDist (stepCondAt _ _ _ (pFib R) (prodStepEquiv P b.1 (i, ℓ.castSucc)) y)
+            tvDist (stepCondAt (b.1 * (P.lSig + 1)) (stepAlpha P b.1) (stepAlphaInhab P b.1)
+                (pFib R) (prodStepEquiv P b.1 (i, ℓ.castSucc)) y)
               (idealFibStepMarg P b.1 (S_mask R) (pFib R) (prodStepEquiv P b.1 (i, ℓ.castSucc)))
           else 0) := by
       intro R
@@ -4111,17 +4135,22 @@ lemma oneRole_fib_coupling_and_H_bound (P : CompilerParams) (b : ℕ+)
           1)) (stepAlpha P b.1) (stepAlphaInhab P b.1)
         (pFib R) (pFib R) (hpFib R) (hpFib R) (by norm_num) (opSlack R) (hopSlack R)
       have hm_rew : shannonEntropy (pFib R) = ∑ k : Fin (b.1 * (P.lSig + 1)), ∑ y, pFib R y *
-          shannonEntropy (stepCondAt _ _ _ (pFib R) k y) := by
+          shannonEntropy (stepCondAt (b.1 * (P.lSig + 1)) (stepAlpha P b.1)
+            (stepAlphaInhab P b.1) (pFib R) k y) := by
         rw [← hH_eq, ← hstep_eq, Fintype.sum_prod_type]
-        have h1 : ∀ y₁, (∑ y₂, γp (y₁, y₂) * ∑ k, shannonEntropy (stepCondAt _ _ _ (pFib R) k y₁)) =
-            pFib R y₁ * ∑ k, shannonEntropy (stepCondAt _ _ _ (pFib R) k y₁) := fun y₁ => by
+        have h1 : ∀ y₁, (∑ y₂, γp (y₁, y₂) * ∑ k, shannonEntropy
+              (stepCondAt (b.1 * (P.lSig + 1)) (stepAlpha P b.1) (stepAlphaInhab P b.1)
+                (pFib R) k y₁)) =
+            pFib R y₁ * ∑ k, shannonEntropy (stepCondAt (b.1 * (P.lSig + 1)) (stepAlpha P b.1)
+              (stepAlphaInhab P b.1) (pFib R) k y₁) := fun y₁ => by
           rw [← Finset.sum_mul]
           have hm1 : ∑ y₂, γp (y₁, y₂) = pFib R y₁ := by rw [← hγp.2.1]; rfl
           rw [hm1]
         simp_rw [h1, Finset.mul_sum]; exact Finset.sum_comm
       rw [hm_rew]
       have hsum_k : ∑ k : Fin (b.1 * (P.lSig + 1)), ∑ y, pFib R y *
-          shannonEntropy (stepCondAt _ _ _ (pFib R) k y) ≤
+          shannonEntropy (stepCondAt (b.1 * (P.lSig + 1)) (stepAlpha P b.1)
+            (stepAlphaInhab P b.1) (pFib R) k y) ≤
           ∑ k : Fin (b.1 * (P.lSig + 1)), ∑ y, pFib R y *
             let i : Fin b.1 := ⟨k.1 / (P.lSig + 1),
                 Nat.div_lt_of_lt_mul (Nat.lt_of_lt_of_eq k.2 (Nat.mul_comm _ _))⟩
@@ -4129,7 +4158,8 @@ lemma oneRole_fib_coupling_and_H_bound (P : CompilerParams) (b : ℕ+)
             if hm : S_mask R i then
               if hs : s < P.lSig then
                 log2 (gibbsSigZ P ⟨s, hs⟩) + ds_step ⟨s, hs⟩ +
-                  (P.aSig s : ℝ) * tvDist (stepCondAt _ _ _ (pFib R) k y)
+                  (P.aSig s : ℝ) * tvDist (stepCondAt (b.1 * (P.lSig + 1)) (stepAlpha P b.1)
+                      (stepAlphaInhab P b.1) (pFib R) k y)
                     (idealFibStepMarg P b.1 (S_mask R) (pFib R) k)
               else log2 (P.T_tag : ℝ)
             else (if s < P.lSig then (P.kPow : ℝ) else log2 (P.T_tag : ℝ)) :=
@@ -4145,7 +4175,8 @@ lemma oneRole_fib_coupling_and_H_bound (P : CompilerParams) (b : ℕ+)
           if hm : S_mask R i' then
             if hs : s' < P.lSig then
               log2 (gibbsSigZ P ⟨s', hs⟩) + ds_step ⟨s', hs⟩ +
-                (P.aSig s' : ℝ) * tvDist (stepCondAt _ _ _ (pFib R) k y)
+                (P.aSig s' : ℝ) * tvDist (stepCondAt (b.1 * (P.lSig + 1)) (stepAlpha P b.1)
+                    (stepAlphaInhab P b.1) (pFib R) k y)
                   (idealFibStepMarg P b.1 (S_mask R) (pFib R) k)
             else log2 (P.T_tag : ℝ)
           else (if s' < P.lSig then (P.kPow : ℝ) else log2 (P.T_tag : ℝ))) =
@@ -4153,7 +4184,8 @@ lemma oneRole_fib_coupling_and_H_bound (P : CompilerParams) (b : ℕ+)
             (if S_mask R i then permTestRa P else 0) +
           ∑ ℓ : Fin P.lSig, (P.aSig ℓ.1 : ℝ) *
             (if S_mask R i then ∑ y, pFib R y *
-              tvDist (stepCondAt _ _ _ (pFib R) (prodStepEquiv P b.1 (i, ℓ.castSucc)) y)
+              tvDist (stepCondAt (b.1 * (P.lSig + 1)) (stepAlpha P b.1) (stepAlphaInhab P b.1)
+                  (pFib R) (prodStepEquiv P b.1 (i, ℓ.castSucc)) y)
                 (idealFibStepMarg P b.1 (S_mask R) (pFib R) (prodStepEquiv P b.1 (i, ℓ.castSucc)))
             else 0) := by
         intro i
@@ -4181,13 +4213,15 @@ lemma oneRole_fib_coupling_and_H_bound (P : CompilerParams) (b : ℕ+)
               if hm' : S_mask R i' then
                 if hs : s' < P.lSig then
                   log2 (gibbsSigZ P ⟨s', hs⟩) + ds_step ⟨s', hs⟩ +
-                    (P.aSig s' : ℝ) * tvDist (stepCondAt _ _ _ (pFib R) k y)
+                    (P.aSig s' : ℝ) * tvDist (stepCondAt (b.1 * (P.lSig + 1)) (stepAlpha P b.1)
+                        (stepAlphaInhab P b.1) (pFib R) k y)
                       (idealFibStepMarg P b.1 (S_mask R) (pFib R) k)
                 else log2 (P.T_tag : ℝ)
               else (if s' < P.lSig then (P.kPow : ℝ) else log2 (P.T_tag : ℝ))) =
               (∑ ℓ : Fin P.lSig, log2 (gibbsSigZ P ℓ)) + permTestDs P +
               ∑ ℓ : Fin P.lSig, (P.aSig ℓ.1 : ℝ) * ∑ y, pFib R y *
-                tvDist (stepCondAt _ _ _ (pFib R) (prodStepEquiv P b.1 (i, ℓ.castSucc)) y)
+                tvDist (stepCondAt (b.1 * (P.lSig + 1)) (stepAlpha P b.1) (stepAlphaInhab P b.1)
+                    (pFib R) (prodStepEquiv P b.1 (i, ℓ.castSucc)) y)
                   (idealFibStepMarg P b.1 (S_mask R) (pFib R)
                     (prodStepEquiv P b.1 (i, ℓ.castSucc))) := by
             have hpt : ∀ j : Fin P.lSig, (∑ y, pFib R y *
@@ -4198,19 +4232,20 @@ lemma oneRole_fib_coupling_and_H_bound (P : CompilerParams) (b : ℕ+)
                 if hm' : S_mask R i' then
                   if hs : s' < P.lSig then
                     log2 (gibbsSigZ P ⟨s', hs⟩) + ds_step ⟨s', hs⟩ +
-                      (P.aSig s' : ℝ) * tvDist (stepCondAt _ _ _ (pFib R) k y)
+                      (P.aSig s' : ℝ) * tvDist (stepCondAt (b.1 * (P.lSig + 1)) (stepAlpha P b.1)
+                          (stepAlphaInhab P b.1) (pFib R) k y)
                         (idealFibStepMarg P b.1 (S_mask R) (pFib R) k)
                   else log2 (P.T_tag : ℝ)
                 else (if s' < P.lSig then (P.kPow : ℝ) else log2 (P.T_tag : ℝ))) =
                 log2 (gibbsSigZ P j) + ds_step j +
                   (P.aSig j.1 : ℝ) * ∑ y, pFib R y *
-                    tvDist (stepCondAt _ _ _ (pFib R) (prodStepEquiv P b.1 (i, j.castSucc)) y)
+                    tvDist (stepCondAt (b.1 * (P.lSig + 1)) (stepAlpha P b.1)
+                        (stepAlphaInhab P b.1) (pFib R) (prodStepEquiv P b.1 (i, j.castSucc)) y)
                       (idealFibStepMarg P b.1 (S_mask R) (pFib R)
                         (prodStepEquiv P b.1 (i, j.castSucc))) := fun j => by
               dsimp only
               rw [hi_eq j.castSucc, hk_mod j.castSucc]
-              simp only [hm, ↓reduceDIte, j.2]
-              have hfin : (⟨j.1, j.2⟩ : Fin P.lSig) = j := rfl
+              simp only [hm, ↓reduceDIte, Fin.val_castSucc, j.2]
               simp_rw [mul_add, Finset.sum_add_distrib, ← Finset.sum_mul, (hpFib R).2, one_mul,
                 ← mul_assoc, ← Finset.mul_sum]
               rfl
@@ -4225,14 +4260,16 @@ lemma oneRole_fib_coupling_and_H_bound (P : CompilerParams) (b : ℕ+)
               if hm' : S_mask R i' then
                 if hs : s' < P.lSig then
                   log2 (gibbsSigZ P ⟨s', hs⟩) + ds_step ⟨s', hs⟩ +
-                    (P.aSig s' : ℝ) * tvDist (stepCondAt _ _ _ (pFib R) k y)
+                    (P.aSig s' : ℝ) * tvDist (stepCondAt (b.1 * (P.lSig + 1)) (stepAlpha P b.1)
+                        (stepAlphaInhab P b.1) (pFib R) k y)
                       (idealFibStepMarg P b.1 (S_mask R) (pFib R) k)
                 else log2 (P.T_tag : ℝ)
               else (if s' < P.lSig then (P.kPow : ℝ) else log2 (P.T_tag : ℝ))) =
               log2 (P.T_tag : ℝ) := by
             dsimp only
             rw [hi_eq (Fin.last P.lSig), hk_mod (Fin.last P.lSig)]
-            simp only [hm, ↓reduceDIte, Nat.lt_irrefl, ← Finset.sum_mul, (hpFib R).2, one_mul]
+            simp only [hm, ↓reduceDIte, Fin.val_last, Nat.lt_irrefl, ← Finset.sum_mul,
+              (hpFib R).2, one_mul]
           rw [hhead, hlast]
           simp only [hm, ↓reduceIte]
           linarith [hM0_sub_4k, hRa_eq]
@@ -4245,7 +4282,8 @@ lemma oneRole_fib_coupling_and_H_bound (P : CompilerParams) (b : ℕ+)
               if hm' : S_mask R i' then
                 if hs : s' < P.lSig then
                   log2 (gibbsSigZ P ⟨s', hs⟩) + ds_step ⟨s', hs⟩ +
-                    (P.aSig s' : ℝ) * tvDist (stepCondAt _ _ _ (pFib R) k y)
+                    (P.aSig s' : ℝ) * tvDist (stepCondAt (b.1 * (P.lSig + 1)) (stepAlpha P b.1)
+                        (stepAlphaInhab P b.1) (pFib R) k y)
                       (idealFibStepMarg P b.1 (S_mask R) (pFib R) k)
                 else log2 (P.T_tag : ℝ)
               else (if s' < P.lSig then (P.kPow : ℝ) else log2 (P.T_tag : ℝ))) =
@@ -4258,14 +4296,15 @@ lemma oneRole_fib_coupling_and_H_bound (P : CompilerParams) (b : ℕ+)
                 if hm' : S_mask R i' then
                   if hs : s' < P.lSig then
                     log2 (gibbsSigZ P ⟨s', hs⟩) + ds_step ⟨s', hs⟩ +
-                      (P.aSig s' : ℝ) * tvDist (stepCondAt _ _ _ (pFib R) k y)
+                      (P.aSig s' : ℝ) * tvDist (stepCondAt (b.1 * (P.lSig + 1)) (stepAlpha P b.1)
+                          (stepAlphaInhab P b.1) (pFib R) k y)
                         (idealFibStepMarg P b.1 (S_mask R) (pFib R) k)
                   else log2 (P.T_tag : ℝ)
                 else (if s' < P.lSig then (P.kPow : ℝ) else log2 (P.T_tag : ℝ))) =
                 (P.kPow : ℝ) :=
               fun j => by
                 dsimp only; rw [hi_eq j.castSucc, hk_mod j.castSucc]
-                simp only [hmf, Bool.false_eq_true, ↓reduceDIte, j.2, ↓reduceIte,
+                simp only [hmf, Bool.false_eq_true, ↓reduceDIte, Fin.val_castSucc, j.2, ↓reduceIte,
                   ← Finset.sum_mul, (hpFib R).2, one_mul]
             rw [Finset.sum_congr rfl (fun j _ => hpt j), Finset.sum_const, Finset.card_fin,
               nsmul_eq_mul]
@@ -4277,14 +4316,15 @@ lemma oneRole_fib_coupling_and_H_bound (P : CompilerParams) (b : ℕ+)
               if hm' : S_mask R i' then
                 if hs : s' < P.lSig then
                   log2 (gibbsSigZ P ⟨s', hs⟩) + ds_step ⟨s', hs⟩ +
-                    (P.aSig s' : ℝ) * tvDist (stepCondAt _ _ _ (pFib R) k y)
+                    (P.aSig s' : ℝ) * tvDist (stepCondAt (b.1 * (P.lSig + 1)) (stepAlpha P b.1)
+                        (stepAlphaInhab P b.1) (pFib R) k y)
                       (idealFibStepMarg P b.1 (S_mask R) (pFib R) k)
                 else log2 (P.T_tag : ℝ)
               else (if s' < P.lSig then (P.kPow : ℝ) else log2 (P.T_tag : ℝ))) =
               log2 (P.T_tag : ℝ) := by
             dsimp only; rw [hi_eq (Fin.last P.lSig), hk_mod (Fin.last P.lSig)]
-            simp only [hmf, Bool.false_eq_true, ↓reduceDIte, Nat.lt_irrefl, ↓reduceIte,
-              ← Finset.sum_mul, (hpFib R).2, one_mul]
+            simp only [hmf, Bool.false_eq_true, ↓reduceDIte, Fin.val_last, Nat.lt_irrefl,
+              ↓reduceIte, ← Finset.sum_mul, (hpFib R).2, one_mul]
           rw [hhead, hlast]
           simp [hmf, hM0_sub_4k]
       rw [Finset.sum_congr rfl (fun i _ => hrow_eq i), Finset.sum_add_distrib,
@@ -4302,7 +4342,8 @@ lemma oneRole_fib_coupling_and_H_bound (P : CompilerParams) (b : ℕ+)
     have hSa_sum : ∑ R : Fin b.1 → Fin 4 → Fin P.q, pRaw R *
         ∑ ℓ : Fin P.lSig, (P.aSig ℓ.1 : ℝ) * ∑ i : Fin b.1,
           (if S_mask R i then ∑ y, pFib R y *
-            tvDist (stepCondAt _ _ _ (pFib R) (prodStepEquiv P b.1 (i, ℓ.castSucc)) y)
+            tvDist (stepCondAt (b.1 * (P.lSig + 1)) (stepAlpha P b.1) (stepAlphaInhab P b.1)
+                (pFib R) (prodStepEquiv P b.1 (i, ℓ.castSucc)) y)
               (idealFibStepMarg P b.1 (S_mask R) (pFib R) (prodStepEquiv P b.1 (i, ℓ.castSucc)))
           else 0) ≤
         (b.1 : ℝ) * (P.Sa : ℝ) * ((P.lSig : ℝ) + 5) * u := by
@@ -4316,7 +4357,8 @@ lemma oneRole_fib_coupling_and_H_bound (P : CompilerParams) (b : ℕ+)
       have hSa_eq : ∑ ℓ : Fin P.lSig, (P.aSig ℓ.1 : ℝ) = (P.Sa : ℝ) := by
         unfold CompilerParams.Sa; rw [Fin.sum_univ_eq_sum_range]; push_cast; rfl
       have hpt_tv : ∀ R ℓ i, (if S_mask R i then ∑ y, pFib R y *
-            tvDist (stepCondAt _ _ _ (pFib R) (prodStepEquiv P b.1 (i, ℓ.castSucc)) y)
+            tvDist (stepCondAt (b.1 * (P.lSig + 1)) (stepAlpha P b.1) (stepAlphaInhab P b.1)
+                (pFib R) (prodStepEquiv P b.1 (i, ℓ.castSucc)) y)
               (idealFibStepMarg P b.1 (S_mask R) (pFib R) (prodStepEquiv P b.1 (i, ℓ.castSucc)))
           else 0) ≤ ordTerm R (prodStepEquiv P b.1 (i, ℓ.castSucc)) +
             excTerm R (prodStepEquiv P b.1 (i, ℓ.castSucc)) +
@@ -4327,7 +4369,8 @@ lemma oneRole_fib_coupling_and_H_bound (P : CompilerParams) (b : ℕ+)
           exact add_nonneg (add_nonneg (hordSq_le R _).1 (hexc_le R _).1) (hmode_le R _).1
       have hsplit3 : (∑ R, pRaw R * ∑ ℓ : Fin P.lSig, (P.aSig ℓ.1 : ℝ) * ∑ i : Fin b.1,
           (if S_mask R i then ∑ y, pFib R y *
-            tvDist (stepCondAt _ _ _ (pFib R) (prodStepEquiv P b.1 (i, ℓ.castSucc)) y)
+            tvDist (stepCondAt (b.1 * (P.lSig + 1)) (stepAlpha P b.1) (stepAlphaInhab P b.1)
+                (pFib R) (prodStepEquiv P b.1 (i, ℓ.castSucc)) y)
               (idealFibStepMarg P b.1 (S_mask R) (pFib R) (prodStepEquiv P b.1 (i, ℓ.castSucc)))
           else 0)) ≤
           (∑ ℓ : Fin P.lSig, (P.aSig ℓ.1 : ℝ) * ∑ R, pRaw R * ∑ i : Fin b.1,
@@ -4336,7 +4379,8 @@ lemma oneRole_fib_coupling_and_H_bound (P : CompilerParams) (b : ℕ+)
           (P.Sa : ℝ) * (∑ R, pRaw R * ∑ k, modeTerm R k) := by
         have hstep1 : (∑ R, pRaw R * ∑ ℓ : Fin P.lSig, (P.aSig ℓ.1 : ℝ) * ∑ i : Fin b.1,
               (if S_mask R i then ∑ y, pFib R y *
-                tvDist (stepCondAt _ _ _ (pFib R) (prodStepEquiv P b.1 (i, ℓ.castSucc)) y)
+                tvDist (stepCondAt (b.1 * (P.lSig + 1)) (stepAlpha P b.1) (stepAlphaInhab P b.1)
+                    (pFib R) (prodStepEquiv P b.1 (i, ℓ.castSucc)) y)
                   (idealFibStepMarg P b.1 (S_mask R) (pFib R)
                     (prodStepEquiv P b.1 (i, ℓ.castSucc)))
               else 0)) ≤
