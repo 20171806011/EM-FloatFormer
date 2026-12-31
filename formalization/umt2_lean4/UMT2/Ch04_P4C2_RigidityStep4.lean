@@ -144,7 +144,7 @@ private lemma permTest_step4_find_j (P : CompilerParams)
   have hmIdx_val : (⟨P.lSig - 1, Nat.sub_lt P.lSig_pos zero_lt_one⟩ : Fin P.lSig) = mIdx := by
     ext; by_contra hne
     have hlt : mIdx.1 < P.lSig - 1 := by
-      have hne_val : mIdx.1 ≠ P.lSig - 1 := fun h => hne (Fin.ext h.symm)
+      have hne_val : mIdx.1 ≠ P.lSig - 1 := fun h => hne h.symm
       have := mIdx.2; omega
     have hs := hmIdx_slot
     unfold sigRawSlot at hs
@@ -162,12 +162,12 @@ private lemma permTest_step4_find_j (P : CompilerParams)
     let t_err : Fin P.q := Rq r_c i 3
     have hobs : ∀ t : Fin P.q, t ≠ t_err →
         probeObservedMarker P xs t.1 = affineMarker P.q (j_i i) (γ_i i) t.1 := by
-      intro t ht; obtain ⟨r, hr⟩ := h3_bij.2 t
+      intro t ht; obtain ⟨r, hr⟩ := h3_bij.2 t; dsimp only at hr
       have hrc : r ≠ r_c := fun h => ht (by rw [← hr, h])
       have huniq : ∀ r' : Fin P.q, ((mainRaw P (xs r').1 3).1 = t.1) ↔ r' = r := by
         intro r'; have := congrFun (hraw_eq 3) r'
         rw [this]; constructor <;> intro h
-        · exact h3_bij.1 (hr.symm ▸ Fin.ext h).symm
+        · exact h3_bij.1 ((Fin.ext h).trans hr.symm)
         · subst h; rw [hr]
       have hfind : (List.finRange P.q).find?
           (fun r' => decide ((mainRaw P (xs r').1 3).1 = t.1)) = some r := by
@@ -181,11 +181,10 @@ private lemma permTest_step4_find_j (P : CompilerParams)
           exact hsplit.symm
         · have hlt : r'.1 < r.1 := by
             rcases List.mem_take_iff_getElem.mp hr' with ⟨k', hk', hkr⟩
-            have hlt_k : k' < r.1 := lt_of_lt_of_le hk' (Nat.min_le_left _ _)
-            simp only [List.getElem_finRange, Fin.ext_iff] at hkr
-            omega
+            rw [List.getElem_finRange] at hkr; rw [← hkr]
+            exact lt_of_lt_of_le hk' (Nat.min_le_left _ _)
           have hne' : r' ≠ r := fun h => by subst h; omega
-          exact Bool.not_eq_true'.mpr (decide_eq_false (by rw [huniq r']; exact hne'))
+          rw [Bool.not_eq_true', decide_eq_false_iff_not, huniq r']; exact hne'
       unfold probeObservedMarker; rw [hfind]; dsimp only; rw [hmIdx_val]
       have hsig_r : mainSig P (xs r).1 mIdx =
           applyDisjointErr (fun r' => C4 (Rq r') Unit.unit i mIdx) (η.1 mIdx) r :=
@@ -194,8 +193,7 @@ private lemma permTest_step4_find_j (P : CompilerParams)
       have hc4 : (C4 (Rq r) Unit.unit i mIdx).1 =
           affineMarker P.q (j_i i) (γ_i i) t.1 := by
         dsimp [C4]
-        have hr' : Rq r i 3 = t := hr
-        rw [hπ3_mIdx, Equiv.Perm.coe_one, id_eq, hmIdx_slot, hr']
+        rw [hπ3_mIdx, Equiv.Perm.coe_one, id_eq, hmIdx_slot, hr]
         exact hσ4_mIdx i t
       cases hηm : η.1 mIdx with
       | none => dsimp [applyDisjointErr]; exact hc4
@@ -216,12 +214,12 @@ private lemma permTest_step4_find_j (P : CompilerParams)
     let t_err : Fin P.q := Rq r_c i 3
     have hobs : ∀ t : Fin P.q, t ≠ t_err →
         probeObservedMarker P xs t.1 = affineMarker P.q (j_i i) (γ_i i) t.1 := by
-      intro t ht; obtain ⟨r, hr⟩ := h3_bij.2 t
+      intro t ht; obtain ⟨r, hr⟩ := h3_bij.2 t; dsimp only at hr
       have hrc : r ≠ r_c := fun h => ht (by rw [← hr, h])
       have huniq : ∀ r' : Fin P.q, ((mainRaw P (xs r').1 3).1 = t.1) ↔ r' = r := by
         intro r'; have := congrFun (hraw_eq 3) r'
         rw [this]; constructor <;> intro h
-        · exact h3_bij.1 (hr.symm ▸ Fin.ext h).symm
+        · exact h3_bij.1 ((Fin.ext h).trans hr.symm)
         · subst h; rw [hr]
       have hfind : (List.finRange P.q).find?
           (fun r' => decide ((mainRaw P (xs r').1 3).1 = t.1)) = some r := by
@@ -235,11 +233,10 @@ private lemma permTest_step4_find_j (P : CompilerParams)
           exact hsplit.symm
         · have hlt : r'.1 < r.1 := by
             rcases List.mem_take_iff_getElem.mp hr' with ⟨k', hk', hkr⟩
-            have hlt_k : k' < r.1 := lt_of_lt_of_le hk' (Nat.min_le_left _ _)
-            simp only [List.getElem_finRange, Fin.ext_iff] at hkr
-            omega
+            rw [List.getElem_finRange] at hkr; rw [← hkr]
+            exact lt_of_lt_of_le hk' (Nat.min_le_left _ _)
           have hne' : r' ≠ r := fun h => by subst h; omega
-          exact Bool.not_eq_true'.mpr (decide_eq_false (by rw [huniq r']; exact hne'))
+          rw [Bool.not_eq_true', decide_eq_false_iff_not, huniq r']; exact hne'
       unfold probeObservedMarker; rw [hfind]; dsimp only; rw [hmIdx_val]
       have hsig_r : mainSig P (xs r).1 mIdx =
           applyDisjointErr (fun r' => C4 (Rq r') Unit.unit i mIdx) (η.1 mIdx) r :=
@@ -248,8 +245,7 @@ private lemma permTest_step4_find_j (P : CompilerParams)
       have hc4 : (C4 (Rq r) Unit.unit i mIdx).1 =
           affineMarker P.q (j_i i) (γ_i i) t.1 := by
         dsimp [C4]
-        have hr' : Rq r i 3 = t := hr
-        rw [hπ3_mIdx, Equiv.Perm.coe_one, id_eq, hmIdx_slot, hr']
+        rw [hπ3_mIdx, Equiv.Perm.coe_one, id_eq, hmIdx_slot, hr]
         exact hσ4_mIdx i t
       cases hηm : η.1 mIdx with
       | none => dsimp [applyDisjointErr]; exact hc4
@@ -352,6 +348,174 @@ private noncomputable def ptCTerm (T : PermTest) (P : CompilerParams) {n_len : �
               zBool (z2 (π_op0 (wordNameIdx T rc.1.1) 2 i))) -
           cEq * zBool (z0 i) * (zBool (z1 i) - zBool (z2 i))))
 
+private lemma permTestJMask_slot_nz (P : CompilerParams) {n_len : ℕ}
+    (z : Fin n_len → Fin 4 → Bool) (Rq : Fin P.q → Fin n_len → Fin 4 → Fin P.q)
+    (hJnz : permTestJMask P z Rq ≠ 0) (i : Fin n_len) (s : Fin 4) :
+    maskSlotDist P.q (z i s) (fun r => Rq r i s) ≠ 0 := by
+  intro h0; apply hJnz; unfold permTestJMask
+  have hprod_i : (∏ s' : Fin 4, maskSlotDist P.q (z i s') (fun r => Rq r i s')) = 0 :=
+    Finset.prod_eq_zero (Finset.mem_univ s) h0
+  exact Finset.prod_eq_zero (Finset.mem_univ i) hprod_i
+
+private lemma permTest_step4_psi_eq (T : PermTest) (P : CompilerParams)
+    (hm : P.mWords = T.words.length) (hn : P.nOps = totalOps T)
+    (hr : P.numRels = (opRelList T).length) (hq : 0 < P.q) (hq32 : 32 ≤ P.q)
+    (n_len : ℕ) (π_op3 : Fin P.lSig → Equiv.Perm (Fin n_len))
+    (σ4 : Fin n_len → Fin P.lSig → Equiv.Perm (Fin P.q))
+    (mIdx : Fin P.lSig) (hmIdx_slot : sigRawSlot P mIdx = 3) (hπ3_mIdx : π_op3 mIdx = 1)
+    (j_i γ_i : Fin n_len → ℕ) (hjγ_lt : ∀ i, j_i i < 9 ^ P.mWords ∧ γ_i i < P.q)
+    (hσ4_mIdx : ∀ i t, (σ4 i mIdx t).1 = affineMarker P.q (j_i i) (γ_i i) t.1)
+    (z0 z1 z2 : Fin n_len → Bool) (Rq : Fin P.q → Fin n_len → Fin 4 → Fin P.q)
+    (hJnz : permTestJMask P (fun i s =>
+      if s = 0 then z0 i else if s = 1 then z1 i else if s = 2 then z2 i else true) Rq ≠ 0)
+    (i : Fin n_len) (η : ProbeNoiseSpace P) :
+    (probePsiQ T P (probeNoiseTuple P (fun r => Rq r i)
+      (fun ℓ r => σ4 i ℓ (Rq r (π_op3 ℓ i) (sigRawSlot P ℓ))) η) : ℝ) =
+    (if i ∈ ptDFail T P j_i then (1 : ℝ) else 0) +
+    (∑ r : Fin P.mWords, if colorMatchBit (j_i i) r.1 then
+      (ptZB (z0 (ptP0 P π_op3 (wordNameIdx T r.1) 0 i)) - ptZB (z0 i)) ^ 2 else 0) +
+    ptCTerm T P π_op3 j_i z0 z1 z2 i := by
+  classical
+  have hnear_PL := permTest_near_PL P hq
+  have hread1 := permTest_read1 P
+  have hdet_sig_eval := permTest_det_sig_eval T P hq n_len
+  let C4 : (Fin n_len → Fin 4 → Fin P.q) → Unit → Fin n_len → Fin P.lSig → Fin P.q :=
+    fun R _ i ℓ => σ4 i ℓ (R (π_op3 ℓ i) (sigRawSlot P ℓ))
+  let π_op0 := ptP0 P π_op3
+  let zBool := ptZB
+  let zBoolQ := ptZBQ
+  let D_fail_set := ptDFail T P j_i
+  let z : Fin n_len → Fin 4 → Bool := fun i s =>
+    if s = 0 then z0 i else if s = 1 then z1 i else if s = 2 then z2 i else true
+  unfold probePsiQ
+  set xs := probeNoiseTuple P (fun r => Rq r i) (fun ℓ r => C4 (Rq r) Unit.unit i ℓ) η
+  have hnear : ∀ ℓ : Fin P.lSig,
+      isNearPrototypeQ P.q (fun r => mainSig P (xs r).1 ℓ) = true ∧
+      F_empQ P.q (fun r => mainSig P (xs r).1 ℓ) =
+        if z (π_op3 ℓ i) (sigRawSlot P ℓ) then 1 else 0 := fun ℓ => by
+    have hsig_eq : (fun r => mainSig P (xs r).1 ℓ) =
+        applyDisjointErr (fun r => C4 (Rq r) Unit.unit i ℓ) (η.1 ℓ) := by
+      funext r; exact mainSig_mainIdxEncode P _ _ _ ℓ
+    have hdet := hdet_sig_eval (fun i ℓ => (π_op3 ℓ i, sigRawSlot P ℓ)) σ4 z Rq hJnz i ℓ
+    rw [hsig_eq]
+    have hpl := hnear_PL _ (η.1 ℓ) hdet.1
+    rw [hdet.2.1] at hpl; exact hpl
+  have hnearAll : (List.finRange P.lSig).all (fun ℓ =>
+      isNearPrototypeQ P.q (fun r => mainSig P (xs r).1 ℓ)) = true := by
+    rw [List.all_eq_true]; intro ℓ _; exact (hnear ℓ).1
+  have hraw_eq : ∀ s : Fin 4, (fun r => mainRaw P (xs r).1 s) = fun r => Rq r i s := by
+    intro s; funext r; exact mainRaw_mainIdxEncode P _ _ _ s
+  have hz_raw_eq : ∀ k : Fin 3,
+      F_empQ P.q (fun r => mainRaw P (xs r).1 ⟨k.1, by omega⟩) =
+      zBoolQ (z i ⟨k.1, by omega⟩) := fun k => by
+    rw [hraw_eq]
+    have hk := (maskSlotDist_props hq (z i ⟨k.1, by omega⟩)).2.2 _
+      (permTestJMask_slot_nz P z Rq hJnz i ⟨k.1, by omega⟩)
+    cases hz_k : z i ⟨k.1, by omega⟩
+    · simp only [hz_k, Bool.false_eq_true, ↓reduceIte] at hk
+      simp [zBoolQ, ptZBQ, hz_k, ((V_empQ_pure_latin_and_err hq32 _).1 hk).2.2]
+    · simp only [hz_k, ↓reduceIte] at hk
+      simp [zBoolQ, ptZBQ, hz_k, ((V_empQ_pure_latin_and_err hq32 _).2.1 hk).2.2]
+  have hlat3 : isLatinTuple P.q (fun r => Rq r i 3) = true :=
+    (maskSlotDist_props hq true).2.2 _
+      (by simpa [z] using permTestJMask_slot_nz P z Rq hJnz i 3)
+  have h3_bij : Function.Bijective (fun r => Rq r i 3) :=
+    (Fintype.bijective_iff_surjective_and_card _).mpr ⟨of_decide_eq_true hlat3, rfl⟩
+  have hnp3 : isPureTuple P.q hq (fun r => mainRaw P (xs r).1 3) = false := by
+    rw [hraw_eq 3]; by_contra hnt
+    have hp : isPureTuple P.q hq (fun r => Rq r i 3) = true :=
+      Bool.eq_true_of_ne_false hnt
+    have hV := V_empQ_pure_latin_and_err hq32 (fun r => Rq r i 3)
+    linarith [(hV.1 hp).2.2, (hV.2.1 hlat3).2.2]
+  have hfind_j := permTest_step4_find_j P hq hq32 n_len π_op3 σ4 mIdx hmIdx_slot
+    hπ3_mIdx j_i γ_i hjγ_lt hσ4_mIdx Rq i η h3_bij
+  dsimp only [C4] at hfind_j
+  simp only [hnearAll, Bool.not_true, Bool.false_eq_true, ↓reduceIte, hnp3, hfind_j]
+  unfold psiPolyQ; dsimp only; simp only [↓reduceIte]
+  have hread_eq : ∀ u (hu : u < P.nOps) (k : Fin 3),
+      (if u = 0 then F_empQ P.q (fun r => mainRaw P (xs r).1 ⟨k.1, by omega⟩)
+       else if h : 3 * (u - 1) + k.1 < 3 * (P.nOps - 1) + 1 then
+         F_empQ P.q (fun r => mainSig P (xs r).1 ⟨3 * (u - 1) + k.1, by
+           unfold CompilerParams.lSig; exact h⟩) else 0) =
+      zBoolQ (match k with
+        | 0 => z0 (π_op0 u 0 i)
+        | 1 => z1 (π_op0 u 1 i)
+        | 2 => z2 (π_op0 u 2 i)) := fun u hu k => by
+    have hk3 : k.1 < 3 := k.2
+    rw [hread1 _ _ u hu k]; split_ifs with h1u
+    · have hlt_m : 3 * (u - 1) + k.1 < P.lSig - 1 := by
+        have : u - 1 ≤ P.nOps - 2 := by omega
+        have : k.1 ≤ 2 := by omega
+        unfold CompilerParams.lSig; omega
+      have hℓ_eq := (hnear ⟨3 * (u - 1) + k.1, by unfold CompilerParams.lSig; omega⟩).2
+      have hs_eq : sigRawSlot P ⟨3 * (u - 1) + k.1, by unfold CompilerParams.lSig; omega⟩ =
+          ⟨k.1, by omega⟩ := by
+        unfold sigRawSlot; simp only [hlt_m, ↓reduceDIte]
+        ext; omega
+      rw [hℓ_eq, hs_eq]
+      have hπ_eq : π_op0 u k i = π_op3 ⟨3 * (u - 1) + k.1, by
+          unfold CompilerParams.lSig; omega⟩ i := by
+        dsimp [π_op0, ptP0]; simp only [h1u, hlt_m, and_self, ↓reduceDIte]
+      rw [hπ_eq]; fin_cases k <;> simp [z, zBoolQ, ptZBQ]
+    · rw [hz_raw_eq k]
+      have hπ0 : π_op0 u k i = i := by
+        have hu0 : u = 0 := by omega
+        subst hu0; simp [π_op0, ptP0]
+      rw [hπ0]; fin_cases k <;> simp [z, zBoolQ, ptZBQ]
+  have hpsi_eq_Q : probePsiQ T P xs =
+      (if i ∈ D_fail_set then (1 : ℚ) else 0) +
+      (∑ r : Fin P.mWords, if colorMatchBit (j_i i) r.1 then
+        (zBoolQ (z0 (π_op0 (wordNameIdx T r.1) 0 i)) - zBoolQ (z0 i)) ^ 2 else 0) +
+      ((∑ idx : Fin (opRelList T).length, ((2 ^ idx.1 : ℕ) : ℚ) *
+          (zBoolQ (z0 (π_op0 (opRelList T)[idx].1 0 i)) *
+              zBoolQ (z1 (π_op0 (opRelList T)[idx].2.1 1 i)) -
+            zBoolQ (z0 (π_op0 (opRelList T)[idx].2.2 0 i)) * zBoolQ (z1 i))) +
+       (∑ u : Fin P.nOps, ((2 ^ ((opRelList T).length + u.1) : ℕ) : ℚ) *
+          (zBoolQ (z0 (π_op0 u.1 0 i)) * zBoolQ (z2 (π_op0 u.1 2 i)) -
+            zBoolQ (z0 i) * zBoolQ (z2 i))) +
+       (∑ rc : Fin P.mWords × Fin 3,
+          let p := colorPairAt (j_i i) rc.1.1
+          let bEq : ℚ := if p.2 = rc.2 then 1 else 0
+          let cEq : ℚ := if p.1 = rc.2 then 1 else 0
+          ((2 ^ ((opRelList T).length + P.nOps + 3 * rc.1.1 + rc.2.1) : ℕ) : ℚ) *
+            (bEq * zBoolQ (z0 (π_op0 (wordNameIdx T rc.1.1) 0 i)) *
+                (zBoolQ (z1 (π_op0 (wordNameIdx T rc.1.1) 1 i)) -
+                  zBoolQ (z2 (π_op0 (wordNameIdx T rc.1.1) 2 i))) -
+              cEq * zBoolQ (z0 i) * (zBoolQ (z1 i) - zBoolQ (z2 i))))) := by
+    unfold psiPolyQ; dsimp only; simp only [↓reduceIte]
+    have h0_eq : ∀ k : Fin 3, F_empQ P.q (fun r => mainRaw P (xs r).1 ⟨k.1, by omega⟩) =
+        zBoolQ (match k with | 0 => z0 i | 1 => z1 i | 2 => z2 i) := fun k => by
+      rw [hz_raw_eq k]; fin_cases k <;> simp [z]
+    have hacc : (1 - if T.accept (colorMatchVec P.mWords (j_i i)) then (1 : ℚ) else 0) =
+        if i ∈ D_fail_set then 1 else 0 := by
+      by_cases ha : T.accept (colorMatchVec P.mWords (j_i i)) = true <;>
+        simp [D_fail_set, ptDFail, ha]
+    rw [hacc]
+    congr 1; congr 1
+    · congr 1; refine Finset.sum_congr rfl (fun r _ => ?_)
+      by_cases hb : colorMatchBit (j_i i) r.1
+      · simp [hb]; rw [hread_eq _ (wordNameIdx_lt T r.1) 0, h0_eq 0]
+      · simp [hb]
+    · congr 1
+      · congr 1
+        · refine Finset.sum_congr rfl (fun idx _ => ?_)
+          have hlt := opRelList_lt T ((opRelList T)[idx]) (List.getElem_mem idx.2)
+          rw [hread_eq _ hlt.1 0, hread_eq _ hlt.2.1 1, hread_eq _ hlt.2.2 0, h0_eq 1]
+        · refine Finset.sum_congr rfl (fun u _ => ?_)
+          rw [hread_eq u.1 u.2 0, hread_eq u.1 u.2 2, h0_eq 0, h0_eq 2]
+      · refine Finset.sum_congr rfl (fun rc _ => ?_)
+        have hw := wordNameIdx_lt T rc.1.1
+        rw [hread_eq _ hw 0, hread_eq _ hw 1, hread_eq _ hw 2, h0_eq 0, h0_eq 1, h0_eq 2]
+  rw [hpsi_eq_Q]
+  have hz_cast : ∀ b : Bool, ((zBoolQ b : ℚ) : ℝ) = zBool b := fun b => by
+    cases b <;> simp [zBoolQ, ptZBQ, zBool]
+  push_cast; simp_rw [hz_cast]
+  have h0_pi : ∀ k : Fin 3, π_op0 0 k i = i := fun k => by simp [π_op0, ptP0]
+  simp only [h0_pi]
+  have hite_c : ∀ b : Prop, ∀ [Decidable b], ((if b then (1 : ℚ) else 0 : ℚ) : ℝ) =
+      if b then (1 : ℝ) else 0 := fun _ => by split_ifs <;> norm_num
+  simp_rw [hite_c]; dsimp [ptCTerm]; rfl
+
 private lemma permTest_step4_DZ_C_le (T : PermTest) (P : CompilerParams)
     (hm : P.mWords = T.words.length) (hn : P.nOps = totalOps T)
     (hr : P.numRels = (opRelList T).length) (hq : 0 < P.q) (hq32 : 32 ≤ P.q)
@@ -373,16 +537,11 @@ private lemma permTest_step4_DZ_C_le (T : PermTest) (P : CompilerParams)
   have hepsInv_pos : 0 < (P.epsInv : ℝ) := by exact_mod_cast P.epsInv_pos
   have heps_inv : (P.eps : ℝ) * (P.epsInv : ℝ) = 1 := by
     unfold CompilerParams.eps; push_cast; exact one_div_mul_cancel hepsInv_pos.ne'
-  have hnear_PL := permTest_near_PL P hq
-  have hread1 := permTest_read1 P
-  have hdet_sig_eval := permTest_det_sig_eval T P hq n_len
   have hM2_signal0 := permTest_M2_signal0 T P hq n_len
   let C4 : (Fin n_len → Fin 4 → Fin P.q) → Unit → Fin n_len → Fin P.lSig → Fin P.q :=
     fun R _ i ℓ => σ4 i ℓ (R (π_op3 ℓ i) (sigRawSlot P ℓ))
-  let ν : ℝ := (m4 : ℝ) * (P.epsInv : ℝ) * e0
   let π_op0 := ptP0 P π_op3
   let zBool := ptZB
-  let zBoolQ := ptZBQ
   let D_fail_set := ptDFail T P j_i
   let D_fail : ℝ := (D_fail_set.card : ℝ)
   let Z_fn := ptZFn T P π_op3 j_i
@@ -422,147 +581,8 @@ private lemma permTest_step4_DZ_C_le (T : PermTest) (P : CompilerParams)
       rw [Finset.sum_congr rfl (fun i _ => hrow_eq i), Finset.sum_add_distrib, hsig0, zero_add,
         ← Finset.mul_sum]
     rw [hprob_sum]; refine mul_le_mul_of_nonneg_left ?_ heps_pos.le
-    have hpsi_eq : ∀ (i : Fin n_len) (η : ProbeNoiseSpace P),
-        (probePsiQ T P (probeNoiseTuple P (fun r => Rq r i)
-          (fun ℓ r => C4 (Rq r) Unit.unit i ℓ) η) : ℝ) =
-        (if i ∈ D_fail_set then (1 : ℝ) else 0) +
-        (∑ r : Fin P.mWords, if colorMatchBit (j_i i) r.1 then
-          (zBool (z0 (π_op0 (wordNameIdx T r.1) 0 i)) - zBool (z0 i)) ^ 2 else 0) +
-        ptCTerm T P π_op3 j_i z0 z1 z2 i := by
-      intro i η
-      unfold probePsiQ
-      set xs := probeNoiseTuple P (fun r => Rq r i) (fun ℓ r => C4 (Rq r) Unit.unit i ℓ) η
-      have hnear : ∀ ℓ : Fin P.lSig,
-          isNearPrototypeQ P.q (fun r => mainSig P (xs r).1 ℓ) = true ∧
-          F_empQ P.q (fun r => mainSig P (xs r).1 ℓ) =
-            if z (π_op3 ℓ i) (sigRawSlot P ℓ) then 1 else 0 := fun ℓ => by
-        have hsig_eq : (fun r => mainSig P (xs r).1 ℓ) =
-            applyDisjointErr (fun r => C4 (Rq r) Unit.unit i ℓ) (η.1 ℓ) := by
-          ext r; exact mainSig_mainIdxEncode P _ _ _ ℓ
-        have hdet := hdet_sig_eval (fun i ℓ => (π_op3 ℓ i, sigRawSlot P ℓ)) σ4 z Rq hJnz i ℓ
-        rw [hsig_eq]
-        have hpl := hnear_PL _ (η.1 ℓ) hdet.1
-        rw [hdet.2.1] at hpl; exact hpl
-      have hnearAll : (List.finRange P.lSig).all (fun ℓ =>
-          isNearPrototypeQ P.q (fun r => mainSig P (xs r).1 ℓ)) = true := by
-        rw [List.all_eq_true]; intro ℓ _; exact (hnear ℓ).1
-      have hraw_eq : ∀ s : Fin 4, (fun r => mainRaw P (xs r).1 s) = fun r => Rq r i s := by
-        intro s; funext r; exact mainRaw_mainIdxEncode P _ _ _ s
-      have hz_raw_eq : ∀ k : Fin 3,
-          F_empQ P.q (fun r => mainRaw P (xs r).1 ⟨k.1, by omega⟩) =
-          zBoolQ (z i ⟨k.1, by omega⟩) := fun k => by
-        rw [hraw_eq]
-        have hk := (maskSlotDist_props hq (z i ⟨k.1, by omega⟩)).2.2 _ (by
-          intro h0; apply hJnz; unfold permTestJMask
-          exact Finset.prod_eq_zero (Finset.mem_univ i)
-            (Finset.prod_eq_zero (Finset.mem_univ ⟨k.1, by omega⟩) h0))
-        cases hz_k : z i ⟨k.1, by omega⟩
-        · simp only [hz_k, Bool.false_eq_true, ↓reduceIte] at hk
-          simp [zBoolQ, ptZBQ, hz_k, ((V_empQ_pure_latin_and_err hq32 _).1 hk).2.2]
-        · simp only [hz_k, ↓reduceIte] at hk
-          simp [zBoolQ, ptZBQ, hz_k, ((V_empQ_pure_latin_and_err hq32 _).2.1 hk).2.2]
-      have hlat3 : isLatinTuple P.q (fun r => Rq r i 3) = true :=
-        (maskSlotDist_props hq true).2.2 _ (by
-          intro h0; apply hJnz; unfold permTestJMask
-          exact Finset.prod_eq_zero (Finset.mem_univ i)
-            (Finset.prod_eq_zero (Finset.mem_univ 3) (by simpa [z] using h0)))
-      have h3_bij : Function.Bijective (fun r => Rq r i 3) :=
-        (Fintype.bijective_iff_surjective_and_card _).mpr ⟨of_decide_eq_true hlat3, rfl⟩
-      have hnp3 : isPureTuple P.q hq (fun r => mainRaw P (xs r).1 3) = false := by
-        rw [hraw_eq 3]; by_contra hnt
-        have hp : isPureTuple P.q hq (fun r => Rq r i 3) = true :=
-          Bool.eq_true_of_ne_false hnt
-        have hV := V_empQ_pure_latin_and_err hq32 (fun r => Rq r i 3)
-        linarith [(hV.1 hp).2.2, (hV.2.1 hlat3).2.2]
-      -- FindAffineDatum returns `some (j_i i)` even with 1 error!
-      have hfind_j := permTest_step4_find_j P hq hq32 n_len π_op3 σ4 mIdx hmIdx_slot
-        hπ3_mIdx j_i γ_i hjγ_lt hσ4_mIdx Rq i η h3_bij
-      dsimp only [C4] at hfind_j
-      simp only [hnearAll, Bool.not_true, Bool.false_eq_true, ↓reduceIte, hnp3, hfind_j]
-      unfold psiPolyQ; dsimp only; simp only [↓reduceIte]
-      have hread_eq : ∀ u (hu : u < P.nOps) (k : Fin 3),
-          (if u = 0 then F_empQ P.q (fun r => mainRaw P (xs r).1 ⟨k.1, by omega⟩)
-           else if h : 3 * (u - 1) + k.1 < 3 * (P.nOps - 1) + 1 then
-             F_empQ P.q (fun r => mainSig P (xs r).1 ⟨3 * (u - 1) + k.1, by
-               unfold CompilerParams.lSig; exact h⟩) else 0) =
-          zBoolQ (match k with
-            | 0 => z0 (π_op0 u 0 i)
-            | 1 => z1 (π_op0 u 1 i)
-            | 2 => z2 (π_op0 u 2 i)) := fun u hu k => by
-        have hk3 : k.1 < 3 := k.2
-        rw [hread1 _ _ u hu k]; split_ifs with h1u
-        · have hlt_m : 3 * (u - 1) + k.1 < P.lSig - 1 := by
-            have : u - 1 ≤ P.nOps - 2 := by omega
-            have : k.1 ≤ 2 := by omega
-            unfold CompilerParams.lSig; omega
-          have hℓ_eq := (hnear ⟨3 * (u - 1) + k.1, by unfold CompilerParams.lSig; omega⟩).2
-          have hs_eq : sigRawSlot P ⟨3 * (u - 1) + k.1, by unfold CompilerParams.lSig; omega⟩ =
-              ⟨k.1, by omega⟩ := by
-            unfold sigRawSlot; simp only [hlt_m, ↓reduceDIte]
-            ext; omega
-          rw [hℓ_eq, hs_eq]
-          have hπ_eq : π_op0 u k i = π_op3 ⟨3 * (u - 1) + k.1, by
-              unfold CompilerParams.lSig; omega⟩ i := by
-            dsimp [π_op0, ptP0]; simp only [h1u, hlt_m, and_self, ↓reduceDIte]
-          rw [hπ_eq]; fin_cases k <;> simp [z, zBoolQ, ptZBQ]
-        · rw [hz_raw_eq k]
-          have hπ0 : π_op0 u k i = i := by
-            have hu0 : u = 0 := by omega
-            subst hu0; simp [π_op0, ptP0]
-          rw [hπ0]; fin_cases k <;> simp [z, zBoolQ, ptZBQ]
-      have hpsi_eq_Q : probePsiQ T P xs =
-          (if i ∈ D_fail_set then (1 : ℚ) else 0) +
-          (∑ r : Fin P.mWords, if colorMatchBit (j_i i) r.1 then
-            (zBoolQ (z0 (π_op0 (wordNameIdx T r.1) 0 i)) - zBoolQ (z0 i)) ^ 2 else 0) +
-          ((∑ idx : Fin (opRelList T).length, ((2 ^ idx.1 : ℕ) : ℚ) *
-              (zBoolQ (z0 (π_op0 (opRelList T)[idx].1 0 i)) *
-                  zBoolQ (z1 (π_op0 (opRelList T)[idx].2.1 1 i)) -
-                zBoolQ (z0 (π_op0 (opRelList T)[idx].2.2 0 i)) * zBoolQ (z1 i))) +
-           (∑ u : Fin P.nOps, ((2 ^ ((opRelList T).length + u.1) : ℕ) : ℚ) *
-              (zBoolQ (z0 (π_op0 u.1 0 i)) * zBoolQ (z2 (π_op0 u.1 2 i)) -
-                zBoolQ (z0 i) * zBoolQ (z2 i))) +
-           (∑ rc : Fin P.mWords × Fin 3,
-              let p := colorPairAt (j_i i) rc.1.1
-              let bEq : ℚ := if p.2 = rc.2 then 1 else 0
-              let cEq : ℚ := if p.1 = rc.2 then 1 else 0
-              ((2 ^ ((opRelList T).length + P.nOps + 3 * rc.1.1 + rc.2.1) : ℕ) : ℚ) *
-                (bEq * zBoolQ (z0 (π_op0 (wordNameIdx T rc.1.1) 0 i)) *
-                    (zBoolQ (z1 (π_op0 (wordNameIdx T rc.1.1) 1 i)) -
-                      zBoolQ (z2 (π_op0 (wordNameIdx T rc.1.1) 2 i))) -
-                  cEq * zBoolQ (z0 i) * (zBoolQ (z1 i) - zBoolQ (z2 i))))) := by
-        unfold psiPolyQ; dsimp only; simp only [↓reduceIte]
-        have h0_eq : ∀ k : Fin 3, F_empQ P.q (fun r => mainRaw P (xs r).1 ⟨k.1, by omega⟩) =
-            zBoolQ (match k with | 0 => z0 i | 1 => z1 i | 2 => z2 i) := fun k => by
-          rw [hz_raw_eq k]; fin_cases k <;> simp [z]
-        have hacc : (1 - if T.accept (colorMatchVec P.mWords (j_i i)) then (1 : ℚ) else 0) =
-            if i ∈ D_fail_set then 1 else 0 := by
-          by_cases ha : T.accept (colorMatchVec P.mWords (j_i i)) = true <;>
-            simp [D_fail_set, ptDFail, ha]
-        rw [hacc]
-        congr 1; congr 1
-        · congr 1; refine Finset.sum_congr rfl (fun r _ => ?_)
-          by_cases hb : colorMatchBit (j_i i) r.1
-          · simp [hb]; rw [hread_eq _ (wordNameIdx_lt T r.1) 0, h0_eq 0]
-          · simp [hb]
-        · congr 1
-          · congr 1
-            · refine Finset.sum_congr rfl (fun idx _ => ?_)
-              have hlt := opRelList_lt T ((opRelList T)[idx]) (List.getElem_mem idx.2)
-              rw [hread_eq _ hlt.1 0, hread_eq _ hlt.2.1 1, hread_eq _ hlt.2.2 0, h0_eq 1]
-            · refine Finset.sum_congr rfl (fun u _ => ?_)
-              rw [hread_eq u.1 u.2 0, hread_eq u.1 u.2 2, h0_eq 0, h0_eq 2]
-          · refine Finset.sum_congr rfl (fun rc _ => ?_)
-            have hw := wordNameIdx_lt T rc.1.1
-            rw [hread_eq _ hw 0, hread_eq _ hw 1, hread_eq _ hw 2, h0_eq 0, h0_eq 1, h0_eq 2]
-      rw [hpsi_eq_Q]
-      have hz_cast : ∀ b : Bool, ((zBoolQ b : ℚ) : ℝ) = zBool b := fun b => by
-        cases b <;> simp [zBoolQ, ptZBQ, zBool]
-      push_cast; simp_rw [hz_cast]
-      have h0_pi : ∀ k : Fin 3, π_op0 0 k i = i := fun k => by simp [π_op0, ptP0]
-      simp only [h0_pi]
-      have hite_c : ∀ b : Prop, ∀ [Decidable b], ((if b then (1 : ℚ) else 0 : ℚ) : ℝ) =
-          if b then (1 : ℝ) else 0 := fun _ => by split_ifs <;> norm_num
-      simp_rw [hite_c]; dsimp [ptCTerm]; rfl
+    have hpsi_eq := fun i η => permTest_step4_psi_eq T P hm hn hr hq hq32 n_len π_op3 σ4 mIdx
+      hmIdx_slot hπ3_mIdx j_i γ_i hjγ_lt hσ4_mIdx z0 z1 z2 Rq hJnz i η
     have hsum_i : (∑ i : Fin n_len, ∑ η : ProbeNoiseSpace P, probeNoiseProb P η *
         (probePsiQ T P (probeNoiseTuple P (fun r => Rq r i)
           (fun ℓ r => C4 (Rq r) Unit.unit i ℓ) η) : ℝ)) =
@@ -634,7 +654,8 @@ private lemma permTest_step4_C_neg (T : PermTest) (P : CompilerParams) {n_len : 
     have hrearr : ∀ a1 a2 a3 b1 b2 b3 : ℝ,
         (a1 + a2 + a3) + (b1 + b2 + b3) = (a1 + b1) + (a2 + b2) + (a3 + b3) :=
       fun _ _ _ _ _ _ => by ring
-    simp_rw [Finset.sum_add_distrib]
+    rw [Finset.sum_add_distrib, Finset.sum_add_distrib, Finset.sum_add_distrib,
+      Finset.sum_add_distrib]
     rw [hrearr]
     have hrel :
         (∑ i : Fin n_len, ∑ idx : Fin (opRelList T).length, ((2 ^ idx.1 : ℕ) : ℝ) *
@@ -661,7 +682,7 @@ private lemma permTest_step4_C_neg (T : PermTest) (P : CompilerParams) {n_len : 
       have hbi1 := (Equiv.sum_comp (π_op0 (opRelList T)[idx].1 0) (fun j => zBool (z0 j))).symm
       have hbi2 := (Equiv.sum_comp (π_op0 (opRelList T)[idx].2.2 0) (fun j => zBool (z0
           j))).symm
-      dsimp only at hbi1 hbi2; rw [hbi1, hbi2, sub_self, mul_zero]
+      rw [hbi1, hbi2, sub_self, mul_zero]
     have hdiag :
         (∑ i : Fin n_len, ∑ u : Fin P.nOps, ((2 ^ ((opRelList T).length + u.1) : ℕ) : ℝ) *
           (zBool (z0 (π_op0 u.1 0 i)) * zBool (!(z2 (π_op0 u.1 2 i))) -
@@ -683,7 +704,7 @@ private lemma permTest_step4_C_neg (T : PermTest) (P : CompilerParams) {n_len : 
       simp_rw [hpt, ← Finset.mul_sum, Finset.sum_sub_distrib]
       have hbi1 := (Equiv.sum_comp (π_op0 u.1 0) (fun j => zBool (z0 j))).symm
       have hbi2 := (Equiv.sum_comp (π_op0 0 0) (fun j => zBool (z0 j))).symm
-      dsimp only at hbi1 hbi2; rw [hbi1, hbi2, sub_self, mul_zero]
+      rw [hbi1, hbi2, sub_self, mul_zero]
     have hcol :
         (∑ i : Fin n_len, ∑ rc : Fin P.mWords × Fin 3,
           ((2 ^ ((opRelList T).length + P.nOps + 3 * rc.1.1 + rc.2.1) : ℕ) : ℝ) *
@@ -892,7 +913,7 @@ private lemma permTest_step4_rowSum_L1 (T : PermTest) (P : CompilerParams) {n_le
         have h2 := (Equiv.sum_comp (π_op0 (opRelList T)[idx].2.2 0).symm (fun i =>
           ((2 ^ idx.1 : ℕ) : ℝ) * (zBool (z0 (π_op0 (opRelList T)[idx].2.2 0 i)) *
             zBool (z1 (π_op0 0 1 i))))).symm
-        dsimp only at h1 h2; rw [h1, h2, hπ01]
+        rw [h1, h2, hπ01]
         simp only [Equiv.apply_symm_apply, Equiv.Perm.one_apply]
         rw [← Finset.sum_sub_distrib]; refine Finset.sum_congr rfl (fun k _ => ?_)
         dsimp [c_row, ptCRow]; rw [show ptP0 P π_op3 = π_op0 from rfl]
@@ -906,9 +927,9 @@ private lemma permTest_step4_rowSum_L1 (T : PermTest) (P : CompilerParams) {n_le
         ((2 ^ ((opRelList T).length + P.nOps + 3 * rc.1.1 + rc.2.1) : ℕ) : ℝ) *
           ((if (colorPairAt (j_i i) rc.1.1).2 = rc.2 then (1 : ℝ) else 0) *
               zBool (z0 (π_op0 (wordNameIdx T rc.1.1) 0 i)) *
-              (zBool (z1 (π_op0 (wordNameIdx T rc.1.1) 1 i)) - 0) -
+              zBool (z1 (π_op0 (wordNameIdx T rc.1.1) 1 i)) -
             (if (colorPairAt (j_i i) rc.1.1).1 = rc.2 then (1 : ℝ) else 0) *
-              zBool (z0 (π_op0 0 0 i)) * (zBool (z1 (π_op0 0 1 i)) - 0))) =
+              zBool (z0 (π_op0 0 0 i)) * zBool (z1 (π_op0 0 1 i)))) =
         ∑ k : Fin n_len, zBool (z0 k) * ∑ t ∈ Finset.range (3 * P.mWords),
           ((2 ^ ((opRelList T).length + P.nOps + t) : ℕ) : ℝ) *
             (c_row z1 k ((opRelList T).length + P.nOps + t) : ℝ) := by
@@ -918,13 +939,13 @@ private lemma permTest_step4_rowSum_L1 (T : PermTest) (P : CompilerParams) {n_le
               rc.2.1) : ℕ) : ℝ) *
             ((if (colorPairAt (j_i i) rc.1.1).2 = rc.2 then (1 : ℝ) else 0) *
                 zBool (z0 (π_op0 (wordNameIdx T rc.1.1) 0 i)) *
-                (zBool (z1 (π_op0 (wordNameIdx T rc.1.1) 1 i)) - 0) -
+                zBool (z1 (π_op0 (wordNameIdx T rc.1.1) 1 i)) -
               (if (colorPairAt (j_i i) rc.1.1).1 = rc.2 then (1 : ℝ) else 0) *
-                zBool (z0 (π_op0 0 0 i)) * (zBool (z1 (π_op0 0 1 i)) - 0))) =
+                zBool (z0 (π_op0 0 0 i)) * zBool (z1 (π_op0 0 1 i)))) =
           ∑ k : Fin n_len, zBool (z0 k) *
             (((2 ^ ((opRelList T).length + P.nOps + (3 * rc.1.1 + rc.2.1)) : ℕ) : ℝ) *
               (c_row z1 k ((opRelList T).length + P.nOps + (3 * rc.1.1 + rc.2.1)) : ℝ)) := by
-        intro rc; simp_rw [sub_zero, mul_sub, Finset.sum_sub_distrib]
+        intro rc; simp_rw [mul_sub, Finset.sum_sub_distrib]
         have hπ00 : π_op0 0 0 = 1 := by simp [π_op0, ptP0]
         have hπ01 : π_op0 0 1 = 1 := by simp [π_op0, ptP0]
         have h1 := (Equiv.sum_comp (π_op0 (wordNameIdx T rc.1.1) 0).symm (fun i =>
@@ -932,7 +953,7 @@ private lemma permTest_step4_rowSum_L1 (T : PermTest) (P : CompilerParams) {n_le
             ((if (colorPairAt (j_i i) rc.1.1).2 = rc.2 then (1 : ℝ) else 0) *
               zBool (z0 (π_op0 (wordNameIdx T rc.1.1) 0 i)) *
               zBool (z1 (π_op0 (wordNameIdx T rc.1.1) 1 i))))).symm
-        dsimp only at h1; rw [h1, hπ00, hπ01]
+        rw [h1, hπ00, hπ01]
         simp only [Equiv.apply_symm_apply, Equiv.Perm.one_apply]
         rw [← Finset.sum_sub_distrib]; refine Finset.sum_congr rfl (fun k _ => ?_)
         let m := (opRelList T).length + P.nOps + (3 * rc.1.1 + rc.2.1)
@@ -959,7 +980,7 @@ private lemma permTest_step4_rowSum_L1 (T : PermTest) (P : CompilerParams) {n_le
         rw [show (opRelList T).length + P.nOps + 3 * rc.1.1 + rc.2.1 = m from by dsimp [m]; omega]
         ring
       simp_rw [hrc]; rw [Finset.sum_comm]; refine Finset.sum_congr rfl (fun k _ => ?_)
-      rw [Finset.mul_sum]; congr 1
+      rw [← Finset.mul_sum]; refine congrArg (zBool (z0 k) * ·) ?_
       rw [Fintype.sum_prod_type]; dsimp only
       have hind : ∀ (m_cnt : ℕ) (f : ℕ → ℝ),
           (∑ r : Fin m_cnt, ∑ c : Fin 3, f (3 * r.1 + c.1)) =
@@ -1061,23 +1082,21 @@ private lemma permTest_step4_MFP_and_rel (T : PermTest) (P : CompilerParams) {n_
       refine hrow_nz (fun _ => true) k ⟨m0, hm3, ?_⟩
       have hm1 : ¬ m0 < (opRelList T).length := by omega
       have hm2 : ¬ m0 < (opRelList T).length + P.nOps := by omega
+      have hm0_sub : m0 - ((opRelList T).length + P.nOps) = d.1 + r.1 * 3 := by
+        dsimp [m0]; omega
       have hdiv : (m0 - ((opRelList T).length + P.nOps)) / 3 = r.1 := by
-        dsimp [m0]; have := d.2
-        rw [Nat.add_sub_cancel_left, add_comm, mul_comm,
-          Nat.add_mul_div_left _ _ (by omega : 0 < 3), Nat.div_eq_of_lt d.2, zero_add]
+        rw [hm0_sub, Nat.add_mul_div_left _ _ (by omega : 0 < 3), Nat.div_eq_of_lt d.2, zero_add]
       have hmod : (⟨(m0 - ((opRelList T).length + P.nOps)) % 3,
           Nat.mod_lt _ (by omega)⟩ : Fin 3) = d := by
-        ext; dsimp [m0]; rw [Nat.add_sub_cancel_left, add_comm, mul_comm,
-          Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt d.2]
+        ext; rw [hm0_sub, Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt d.2]
       dsimp only [N_tot] at hm3; dsimp [c_row, ptCRow]
       rw [show ptP0 P π_op3 = π_op0 from rfl]
-      simp only [hm1, hm2, hm3, ↓reduceDIte]
+      simp only [hm1, hm2, hm3]
       rw [hdiv, hmod, hfix]
       have hne_p : (colorPairAt (j_i k) r.1).2 ≠ d := by
         intro h; apply Bool.eq_false_iff.mp hcb
         unfold colorMatchBit; rw [decide_eq_true_eq]; exact h.symm
       have heq_p : (colorPairAt (j_i k) r.1).1 = d := rfl
-      dsimp only
       simp only [hne_p, heq_p, ↓reduceIte]; norm_num
     calc (MissedFPSet.card : ℝ)
         = ∑ _k ∈ MissedFPSet, (1 : ℝ) := by simp
@@ -1111,7 +1130,9 @@ private lemma permTest_step4_MFP_and_rel (T : PermTest) (P : CompilerParams) {n_
       let pB := (π_op0 (opRelList T)[idx].2.2 0).symm k
       have hge : ∀ z1, (if z1 pA ≠ z1 pB then (1 : ℝ) else 0) ≤ |rowSum z1 k| := fun z1 => by
         by_cases hneq : z1 pA ≠ z1 pB
-        · simp only [hneq, ↓reduceIte]; refine hrow_nz z1 k ⟨idx.1, by omega, ?_⟩
+        · have hite : (if z1 pA ≠ z1 pB then (1 : ℝ) else 0) = 1 := by
+            split_ifs <;> first | rfl | contradiction
+          rw [hite]; refine hrow_nz z1 k ⟨idx.1, by omega, ?_⟩
           dsimp [c_row, ptCRow]; rw [show ptP0 P π_op3 = π_op0 from rfl]
           simp only [idx.2, ↓reduceDIte, Fin.getElem_fin]
           dsimp [pA, pB] at hneq
@@ -1136,12 +1157,14 @@ private lemma permTest_step4_MFP_and_rel (T : PermTest) (P : CompilerParams) {n_
           rw [← Finset.sum_add_distrib]
           have h1 : ∀ z1, pZ1 z1 * (if z1 pA ≠ z1 pB then (1 : ℝ) else 0) +
               pZ1 z1 * (if eF z1 pA ≠ eF z1 pB then (1 : ℝ) else 0) = pZ1 z1 := fun z1 => by
-            dsimp [eF]; rw [Function.update_self, Function.update_of_ne (Ne.symm hne)]
+            dsimp [eF]; simp only [Function.update_self, Function.update_of_ne (Ne.symm hne)]
             cases z1 pA <;> cases z1 pB <;> simp
           simp_rw [h1, hpZ1.2]
+        have heF_inv : ∀ z1, eF (eF z1) = z1 := eF.left_inv
         have heq_f : (∑ z1, pZ1 z1 * (if eF z1 pA ≠ eF z1 pB then (1 : ℝ) else 0)) =
             ∑ z1, pZ1 z1 * (if z1 pA ≠ z1 pB then (1 : ℝ) else 0) := by
-          rw [← Equiv.sum_comp eF]; refine Finset.sum_congr rfl (fun z1 _ => by simp only [pZ1])
+          rw [← Equiv.sum_comp eF]; refine Finset.sum_congr rfl (fun z1 _ => by
+            dsimp only [pZ1]; rw [heF_inv])
         linarith
       calc (1 / 2 : ℝ) = _ := hprob_half.symm
         _ ≤ _ := Finset.sum_le_sum (s := Finset.univ)
@@ -1195,8 +1218,9 @@ private lemma permTest_step4_letter_dis (T : PermTest) (P : CompilerParams)
     have hrew : (Finset.univ.filter (fun k : Fin n_len =>
         (π_op0 u 0).symm k ≠ (π_op0 v 1).symm ((π_op0 w 0).symm k))) =
         Finset.univ.filter (fun k : Fin n_len =>
-          π_op0 (opRelList T)[idx].2.1 1 ((π_op0 (opRelList T)[idx].1 0).symm k) ≠
-            (π_op0 (opRelList T)[idx].2.2 0).symm k) := by
+          π_op0 ((opRelList T)[idx]'hidx.1).2.1 1
+            ((π_op0 ((opRelList T)[idx]'hidx.1).1 0).symm k) ≠
+            (π_op0 ((opRelList T)[idx]'hidx.1).2.2 0).symm k) := by
       ext k; simp only [Finset.mem_filter, Finset.mem_univ, true_and, hiff]
       have heq := hidx.2; rw [heq]
     rw [hrew]; exact h1
@@ -1212,7 +1236,8 @@ private lemma permTest_step4_letter_dis (T : PermTest) (P : CompilerParams)
       simp only [List.mem_append, List.mem_map, List.mem_range]
       exact Or.inl (Or.inl ⟨u, by simpa [totalOps] using hu, rfl⟩)
     have h1 := hmem_opRel u u 0 hmem
-    have h0 : (π_op0 0 0).symm = 1 := by simp [π_op0, ptP0]
+    have h0 : (π_op0 0 0).symm = 1 := by
+      rw [show π_op0 0 0 = 1 from by simp [π_op0, ptP0]]; rfl
     simpa [h0] using h1
   have hletter_dis : ∀ z : ℤ, ((Finset.univ.filter (fun k : Fin n_len =>
       (π_op0 (letterNameIdx T.numGens z) 1).symm k ≠ evalLetter M_fin.gens z k)).card : ℝ) ≤
@@ -1229,7 +1254,7 @@ private lemma permTest_step4_letter_dis (T : PermTest) (P : CompilerParams)
             · exact absurd (Int.ofNat.inj h) hn0
             · exact h
           have hn_gt : ¬ n ≤ T.numGens := by omega
-          simp only [intToIntRep, eq_self_iff_true, hn0, hn_gt, ↓reduceIte]
+          simp only [intToIntRep, hn0, hn_gt, ↓reduceIte]
         | negSucc n =>
           have hgt : T.numGens < n + 1 := by
             rcases h0 with h | h
@@ -1246,7 +1271,8 @@ private lemma permTest_step4_letter_dis (T : PermTest) (P : CompilerParams)
       rw [hl, hπ0, he]
       have hcard0 : (Finset.univ.filter (fun k : Fin n_len =>
           (1 : Equiv.Perm (Fin n_len)).symm k ≠ (1 : Equiv.Perm (Fin n_len)) k)).card = 0 :=
-        Finset.card_eq_zero.mpr (Finset.filter_eq_empty_iff.mpr (fun k _ => by simp))
+        Finset.card_eq_zero.mpr (Finset.filter_eq_empty_iff.mpr (fun k _ => by
+          intro h; exact h rfl))
       rw [hcard0, Nat.cast_zero]; positivity
     · have hz_nz : z ≠ 0 := fun h => h0 (Or.inl h)
       have hle_g : z.natAbs ≤ T.numGens := Nat.le_of_not_lt (fun h => h0 (Or.inr h))
@@ -1256,9 +1282,9 @@ private lemma permTest_step4_letter_dis (T : PermTest) (P : CompilerParams)
       · have hl : letterNameIdx T.numGens z = 1 + s := by
           unfold letterNameIdx letterNameIdxRep; cases z with
           | ofNat n =>
-            have hn0 : n ≠ 0 := by omega
-            have hle' : n ≤ T.numGens := by omega
-            simp only [intToIntRep, eq_self_iff_true, hn0, hle', ↓reduceIte]; rfl
+            have hn0 : n ≠ 0 := fun h => hz_nz (by subst h; rfl)
+            have hle' : n ≤ T.numGens := by simpa using hle_g
+            simp only [intToIntRep, hn0, hle', ↓reduceIte]; rfl
           | negSucc n => exact False.elim (not_lt.mpr (Int.negSucc_lt_zero n).le hpos)
         have he : evalLetter M_fin.gens z = M_fin.gens ⟨s, hs⟩ := by
           unfold evalLetter; simp only [hz_nz, hle_g, hpos, ↓reduceDIte, ↓reduceIte]; rfl
@@ -1278,7 +1304,7 @@ private lemma permTest_step4_letter_dis (T : PermTest) (P : CompilerParams)
             simp only [intToIntRep, Bool.true_eq_false, hle', ↓reduceIte]; rfl
         have he : evalLetter M_fin.gens z = (M_fin.gens ⟨s, hs⟩).symm := by
           unfold evalLetter; simp only [hz_nz, hle_g, hpos, ↓reduceDIte, ↓reduceIte]; rfl
-        rw [hl, he]; dsimp [M_fin]; simp only [inv_inv]
+        rw [hl, he]; dsimp [M_fin]; simp only [Equiv.symm_symm]
         have hinv_mem : (0, 1 + T.numGens + s, 1 + s) ∈ opRelList T := by
           unfold opRelList opRelListRep
           simp only [List.mem_append, List.mem_flatMap, List.mem_range, List.mem_cons,
@@ -1288,7 +1314,8 @@ private lemma permTest_step4_letter_dis (T : PermTest) (P : CompilerParams)
             (π_op0 (1 + T.numGens + s) 1).symm ((π_op0 (1 + s) 0).symm k) ≠ k)).card : ℝ) ≤
             4 * (n_len : ℝ) * ν := by
           have h0 := hmem_opRel 0 (1 + T.numGens + s) (1 + s) hinv_mem
-          have h0_id : (π_op0 0 0).symm = 1 := by simp [π_op0, ptP0]
+          have h0_id : (π_op0 0 0).symm = 1 := by
+            rw [show π_op0 0 0 = 1 from by simp [π_op0, ptP0]]; rfl
           rw [h0_id] at h0
           have hsymm : ∀ k, (k ≠ (π_op0 (1 + T.numGens + s) 1).symm ((π_op0 (1 + s) 0).symm k)) ↔
               ((π_op0 (1 + T.numGens + s) 1).symm ((π_op0 (1 + s) 0).symm k) ≠ k) :=
@@ -1360,12 +1387,13 @@ private lemma permTest_step4_word_dis (T : PermTest) (P : CompilerParams)
           unfold suffixNameIdx suffixNameIdxData
           have hget : (T.words.map List.length).getD r.1 0 = T.words[r].length := by
             rw [List.getD_eq_getElem?_getD, List.getElem?_map, List.getElem?_eq_getElem r.2]; simp
-          simp [hget]
+          rw [hget]; simp only [lt_irrefl, ↓reduceIte]
         have hπ00 : π_op0 0 0 = 1 := by simp [π_op0, ptP0]
         rw [hs0, hπ00]
         have hcard0 : (Finset.univ.filter (fun k : Fin n_len =>
-            (1 : Equiv.Perm (Fin n_len)).symm k ≠ k)).card = 0 :=
-          Finset.card_eq_zero.mpr (Finset.filter_eq_empty_iff.mpr (fun k _ => by simp))
+            (1 : Equiv.Perm (Fin n_len)).symm k ≠ (1 : Equiv.Perm (Fin n_len)) k)).card = 0 :=
+          Finset.card_eq_zero.mpr (Finset.filter_eq_empty_iff.mpr (fun k _ => by
+            intro h; exact h rfl))
         rw [hcard0, Nat.cast_zero]; positivity
       | succ d ih =>
         intro hd
@@ -1376,10 +1404,11 @@ private lemma permTest_step4_word_dis (T : PermTest) (P : CompilerParams)
         have hstep_mem : (suffixNameIdx T r.1 p, letterNameIdx T.numGens T.words[r][p],
             suffixNameIdx T r.1 (p + 1)) ∈ opRelList T := by
           unfold opRelList opRelListRep suffixNameIdx
-          simp only [List.mem_append, List.mem_flatMap, List.mem_range, List.length_map]
-          refine Or.inr ⟨r.1, r.2, p, by
-            rw [List.getD_eq_getElem?_getD, List.getElem?_map, List.getElem?_eq_getElem r.2]
-            simpa using hp_lt, ?_⟩
+          simp only [List.mem_append, List.mem_flatMap, List.mem_range]
+          refine Or.inr ⟨r.1, by simpa using r.2, ?_⟩
+          dsimp only; rw [List.mem_map]; refine ⟨p, List.mem_range.mpr ?_, ?_⟩
+          · rw [List.getD_eq_getElem?_getD, List.getElem?_map, List.getElem?_eq_getElem r.2]
+            simpa using hp_lt
           have hw : ((T.words.map (List.map intToIntRep)).getD r.1 []).getD p (false, 0) =
               intToIntRep T.words[r][p] := by
             rw [List.getD_eq_getElem?_getD, List.getElem?_map, List.getElem?_eq_getElem r.2]
@@ -1391,7 +1420,9 @@ private lemma permTest_step4_word_dis (T : PermTest) (P : CompilerParams)
         have h_rel := hmem_opRel _ _ _ hstep_mem
         have h_let := hletter_dis T.words[r][p]
         have h_ih := ih (by omega)
-        have hp1_eq : T.words[r].length - d = p + 1 := by dsimp [p]; omega
+        have hp1_eq : T.words[r].length - d = p + 1 := by
+          have h1 : 1 ≤ T.words[r].length - d := Nat.sub_pos_of_lt hd
+          dsimp [p]; rw [← Nat.sub_sub, Nat.sub_add_cancel h1]
         rw [hp1_eq] at h_ih
         have h_tri : ∀ k : Fin n_len,
             ((π_op0 (suffixNameIdx T r.1 p) 0).symm k ≠ evalWord M_fin.gens (T.words[r].drop p)
@@ -1434,16 +1465,29 @@ private lemma permTest_step4_word_dis (T : PermTest) (P : CompilerParams)
         have hc_le_sum := (Finset.card_le_card hsub).trans ((Finset.card_union_le _ _).trans
           (Nat.add_le_add_left (Finset.card_union_le _ _) _))
         have hS2' : S2'.card ≤ S2.card := Finset.card_image_le
+        have hcast_nat : (Finset.univ.filter (fun k : Fin n_len =>
+            (π_op0 (suffixNameIdx T r.1 p) 0).symm k ≠
+              evalWord M_fin.gens (T.words[r].drop p) k)).card ≤
+            S1.card + S2.card + S3.card := by omega
         have hcast : ((Finset.univ.filter (fun k : Fin n_len =>
             (π_op0 (suffixNameIdx T r.1 p) 0).symm k ≠
               evalWord M_fin.gens (T.words[r].drop p) k)).card : ℝ) ≤
-            (S1.card : ℝ) + (S2.card : ℝ) + (S3.card : ℝ) := by exact_mod_cast (by omega)
+            (S1.card : ℝ) + (S2.card : ℝ) + (S3.card : ℝ) := by
+          have h := Nat.cast_le (α := ℝ).mpr hcast_nat
+          push_cast at h; exact h
         push_cast
         rw [show 16 * ((d : ℝ) + 1) * (n_len : ℝ) * ν =
           4 * (n_len : ℝ) * ν + 12 * (n_len : ℝ) * ν + 16 * (d : ℝ) * (n_len : ℝ) * ν by ring]
         linarith
     have h0 := hsuff T.words[r].length le_rfl
-    simpa [wordNameIdx] using h0
+    have hset : Finset.univ.filter (fun k : Fin n_len =>
+          (π_op0 (wordNameIdx T r.1) 0).symm k ≠ evalWord M_fin.gens T.words[r] k) =
+        Finset.univ.filter (fun k : Fin n_len =>
+          (π_op0 (suffixNameIdx T r.1 (T.words[r].length - T.words[r].length)) 0).symm k ≠
+            evalWord M_fin.gens
+              (T.words[r].drop (T.words[r].length - T.words[r].length)) k) := by
+      ext k; simp [wordNameIdx]
+    rw [hset]; exact h0
   exact hword_dis
 
 lemma permTest_soundness_step4 (T : PermTest) (P : CompilerParams)
@@ -1519,7 +1563,9 @@ lemma permTest_soundness_step4 (T : PermTest) (P : CompilerParams)
       simp only [List.getElem_map, List.getElem_range]
       let rf : Fin T.words.length := ⟨r, by simp only [List.length_map] at hr1; exact hr1⟩
       let rm : Fin P.mWords := ⟨r, hm ▸ rf.2⟩
-      rw [← h4 rf]
+      have h4r := h4 rf
+      simp only [Fin.getElem_fin] at h4r; dsimp [rf] at h4r
+      rw [← h4r]
       cases hcb : colorMatchBit (j_i k) r
       · rw [decide_eq_false_iff_not]; intro hfix; apply h3
         exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, rm, hfix, hcb⟩
@@ -1539,9 +1585,14 @@ lemma permTest_soundness_step4 (T : PermTest) (P : CompilerParams)
         Finset.card_biUnion_le))
     have hcast : (BadVerts.card : ℝ) ≤ D_fail + (FalsePosSet.card : ℝ) + (MissedFPSet.card : ℝ) +
         ∑ r : Fin T.words.length, ((Finset.univ.filter (fun k : Fin n_len =>
-          (π_op0 (wordNameIdx T r.1) 0).symm k ≠ evalWord M_fin.gens T.words[r] k)).card : ℝ) :=
-              by
-      exact_mod_cast hcard_nat
+          (π_op0 (wordNameIdx T r.1) 0).symm k ≠ evalWord M_fin.gens T.words[r] k)).card : ℝ) := by
+      have hle : (BadVerts.card : ℝ) ≤
+          ((D_fail_set.card + FalsePosSet.card + MissedFPSet.card +
+            ∑ r : Fin T.words.length, (Finset.univ.filter (fun k : Fin n_len =>
+              (π_op0 (wordNameIdx T r.1) 0).symm k ≠
+                evalWord M_fin.gens T.words[r] k)).card : ℕ) : ℝ) :=
+        Nat.cast_le.mpr hcard_nat
+      push_cast at hle; exact hle
     have hsum_w : ∑ r : Fin T.words.length, ((Finset.univ.filter (fun k : Fin n_len =>
         (π_op0 (wordNameIdx T r.1) 0).symm k ≠ evalWord M_fin.gens T.words[r] k)).card : ℝ) ≤
         ∑ r : Fin T.words.length, 16 * (T.words[r].length : ℝ) * (n_len : ℝ) * ν :=
@@ -1590,7 +1641,12 @@ lemma permTest_soundness_step4 (T : PermTest) (P : CompilerParams)
         ext v; simp [BadVerts]
       rw [hbad_eq, Finset.card_univ, Fintype.card_fin] at hc; exact hc
     have hcast : ((Finset.univ.filter (fun v => vertexPasses T M_fin v = true)).card : ℝ) =
-        (n_len : ℝ) - (BadVerts.card : ℝ) := by exact_mod_cast (by omega)
+        (n_len : ℝ) - (BadVerts.card : ℝ) := by
+      have hpartR : ((Finset.univ.filter (fun v => vertexPasses T M_fin v = true)).card : ℝ) +
+          (BadVerts.card : ℝ) = (n_len : ℝ) := by
+        have h := congrArg (Nat.cast (R := ℝ)) hpart
+        push_cast at h; exact h
+      linarith only [hpartR]
     push_cast; rw [hcast, one_sub_div hn_posR.ne', sub_sub_cancel]
   have hdiv_le : (BadVerts.card : ℝ) / (n_len : ℝ) ≤
       (2 + ∑ r : Fin T.words.length, (14 + 16 * (T.words[r].length : ℝ))) * ν := by
