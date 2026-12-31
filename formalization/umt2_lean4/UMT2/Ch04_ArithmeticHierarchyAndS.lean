@@ -1568,7 +1568,7 @@ private lemma sigma02_reduces_to_finiteEnumSet (L : ℕ → Prop)
       exact absurd hgeB (not_le_of_gt hltB)
 
 private lemma computable_blockSel_to_approx (D : ℚ) (hD0 : 0 < D) (hD1 : D < 1)
-    (e : ℚ) (he : 0 < e) (bSel : ℕ → ℕ+) (hb_comp : Computable (fun x => (bSel x).1))
+    (e : ℚ) (bSel : ℕ → ℕ+) (hb_comp : Computable (fun x => (bSel x).1))
     (hsel : ∀ T : LossTable,
       R_b T (bSel (encodeLossTable T)) D / ((bSel (encodeLossTable T)).1 : ℝ) ≤
         R_J T D hD0.le + (e : ℝ) / 2) :
@@ -1799,7 +1799,7 @@ theorem attaining_block_Sigma02_direct (D : ℚ) (hD0 : 0 < D) (hD1 : D < 1) :
           |(q : ℝ) - R_J T D hD0.le| ≤ (e : ℝ)) := by
   refine ⟨⟨attaining_block_in_Sigma02 D hD0 hD1.le, fun T => ?_⟩,
     ⟨finiteEnumSet_in_Sigma02, sigma02_reduces_to_finiteEnumSet⟩,
-    fun e he bSel hb_comp hsel => computable_blockSel_to_approx D hD0 hD1 e he bSel hb_comp hsel⟩
+    fun e _he bSel hb_comp hsel => computable_blockSel_to_approx D hD0 hD1 e bSel hb_comp hsel⟩
   have hbridge := (operational_bridge_R_C_eq_R_L_eq_R_1 T D hD0.le hD1.le).2.2
   have hbdd : BddBelow (Set.range fun n : ℕ+ => R_b T n D / (n.1 : ℝ)) := by
     refine ⟨0, ?_⟩

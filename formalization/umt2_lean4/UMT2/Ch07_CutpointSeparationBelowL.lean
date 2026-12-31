@@ -503,7 +503,7 @@ theorem dedup_questions_preserves_R_J (T : LossTable) :
 def M_star (r D L : ℚ) : ℕ :=
   2 ^ (Nat.ceil ((r + 1) / (1 - D / L)) + 1)
 
-lemma M_star_cutoff_gt (r D L H : ℚ) (hr : 0 < r) (hD0 : 0 ≤ D) (hDL : D < L)
+lemma M_star_cutoff_gt (r D L H : ℚ) (_hr : 0 < r) (hD0 : 0 ≤ D) (hDL : D < L)
     (T : MetricLossTable) (hT : InMetricClassLH L H T) (hbig : M_star r D L ≤ T.X) :
     (r : ℝ) < R_J T.toLossTable D hD0 := by
   have hL_pos : 0 < L := lt_of_le_of_lt hD0 hDL
@@ -1848,7 +1848,7 @@ lemma two_scale_mode2_K_J_le (ρ : LossTable)
     (hbin : ∀ x q a, ρ.c x q a = 0 ∨ ρ.c x q a = 1)
     (L H : ℚ) (hL : 0 < L) (hLH : L < H) (hH2L : H ≤ 2 * L) (hH1 : H ≤ 1)
     (K M1 : ℕ) (hK : 0 < K) (hM1 : 0 < M1)
-    (d0 : ℚ) (hd0 : 0 ≤ d0) (hd01 : d0 ≤ 1) (b : ℕ+) :
+    (d0 : ℚ) (hd0 : 0 ≤ d0) (_hd01 : d0 ≤ 1) (b : ℕ+) :
     let Tplus := buildTwoScaleMetric ρ hbin L H hL hLH hH2L hH1 K M1 hK hM1
     let D2 : ℚ := L + (H - L) * d0
     have hD2 : 0 ≤ D2 := by nlinarith [hL, hLH, hd0]
@@ -2219,19 +2219,19 @@ lemma step5_caseA_symbolic (p q S_star c_K c_M L_scale logMt logK logM1 : ℝ)
     (hlogMt : L_scale ≤ logMt) (hlogK : c_K * L_scale ≤ logK) (hlogM1 : c_M * L_scale ≤ logM1)
     (hS_mid : c_K + c_M + 1 ≤ S_star * ((p + q) / 2))
     (hS_q : c_K + c_M + 1 ≤ S_star * q)
-    (b_U a_max g_val H_val : ℝ) (hbU0 : 0 ≤ b_U) (hbU12 : b_U ≤ 1 / 2)
+    (b_U a_max g_val H_val : ℝ) (_hbU0 : 0 ≤ b_U) (hbU12 : b_U ≤ 1 / 2)
     (ham0 : 0 ≤ a_max) (ham1 : a_max ≤ 1)
     (hg_lb : min (q * (1 - a_max)) (q - b_U * (q - p)) ≤ g_val)
     (hH_ub : H_val ≤ 1 + (1 - a_max) * (logMt + logK + logM1)) :
     (c_K + c_M + 1) * L_scale - 1 ≤
       (logMt + logK + logM1) + (S_star * L_scale) * g_val - H_val := by
   let logN : ℝ := logMt + logK + logM1
-  have hcKM_pos : 0 < c_K + c_M + 1 := by linarith
+  have hcKM_pos : 0 < c_K + c_M + 1 := by linarith [hcK0, hcM0]
   have hS_nn : 0 ≤ S_star := by
     have hq_pos : 0 < q := lt_trans hp hpq
     nlinarith
   have hlogN_ge : (c_K + c_M + 1) * L_scale ≤ logN := by
-    dsimp [logN]; linarith
+    dsimp [logN]; linarith [hlogMt, hlogK, hlogM1]
   have hnet_slack : a_max * ((c_K + c_M + 1) * L_scale) ≤ a_max * logN :=
     mul_le_mul_of_nonneg_left hlogN_ge ham0
   have hlogN_sub_H : a_max * ((c_K + c_M + 1) * L_scale) - 1 ≤ logN - H_val := by
@@ -2252,7 +2252,7 @@ lemma step5_caseA_symbolic (p q S_star c_K c_M L_scale logMt logK logM1 : ℝ)
         linarith
       have hS_ge : c_K + c_M + 1 ≤ S_star * g_val := by
         have h2 := mul_le_mul_of_nonneg_left hmid_le hS_nn
-        linarith
+        linarith [hS_mid]
       have hle_am : (1 - a_max) * (c_K + c_M + 1) ≤ 1 * (c_K + c_M + 1) :=
         mul_le_mul_of_nonneg_right (by linarith) hcKM_pos.le
       linarith
@@ -3167,6 +3167,242 @@ private lemma step5_u0_entropy_ub2 (ρ : LossTable) {M1 : ℕ} (hM1 : 0 < M1)
   rw [hch]
   linarith
 
+private lemma step5_caseB_live_lb (ρ : LossTable)
+    (hbin : ∀ x q a, ρ.c x q a = 0 ∨ ρ.c x q a = 1)
+    (p q : ℕ) (hp : 0 < p) (hpq : p < q)
+    (Δ0 L H : ℚ) (hΔ0 : 0 < Δ0)
+    (hL_eq : L = (p : ℚ) * Δ0) (hH_eq : H = (q : ℚ) * Δ0)
+    (hL : 0 < L) (hLH : L < H) (hH2L : H ≤ 2 * L) (hH1 : H ≤ 1)
+    (K M1 : ℕ) (hK : 0 < K) (hM1 : 0 < M1) (d0 : ℚ)
+    (L_scale c_K c_M S_star r_eff s_bit : ℝ) (hLs : 0 < L_scale)
+    (hcK0 : 0 ≤ c_K) (hcM0 : 0 ≤ c_M) (hS_nn : 0 ≤ S_star)
+    (hs_bit_eq : s_bit = S_star * ((q : ℝ) - (p : ℝ)))
+    (hcM_eq : c_M = S_star * ((p : ℝ) + ((q : ℝ) - (p : ℝ)) * (d0 : ℝ)) - (1 - r_eff))
+    (hS_mid : c_K + c_M + 1 ≤ S_star * (((p : ℝ) + (q : ℝ)) / 2))
+    (hS_q : c_K + c_M + 1 ≤ S_star * (q : ℝ))
+    (hlog_m : L_scale ≤ log2 (ρ.X : ℝ))
+    (hlog_K : c_K * L_scale ≤ log2 (K : ℝ))
+    (hlog_M1 : c_M * L_scale ≤ log2 (M1 : ℝ))
+    (r1_tilde : ℝ → ℝ)
+    (hr1_bounds : ∀ tg, 0 ≤ tg → tg ≤ 1 → 0 ≤ r1_tilde tg ∧ r1_tilde tg ≤ 1)
+    (hr1_line : ∀ tg, 0 ≤ tg → tg ≤ 1 → r_eff + s_bit * ((d0 : ℝ) - tg) ≤ r1_tilde tg)
+    (hρ_ent : ∀ ν : Fin ρ.X → ℝ, IsProbDist ν →
+      shannonEntropy ν ≤ log2 (ρ.X : ℝ) - L_scale * r1_tilde (g ρ ν))
+    (ν : Fin (buildTwoScaleMetric ρ hbin L H hL hLH hH2L hH1 K M1 hK hM1).X → ℝ)
+    (νL : (Fin ρ.X × Fin K) × Fin M1 → ℝ) (hνL : IsProbDist νL)
+    (hH_eq_nu : shannonEntropy ν = shannonEntropy νL)
+    (hg_sum_split : ∀ (q0 : Fin ρ.Q)
+      (z : Fin (buildTwoScaleMetric ρ hbin L H hL hLH hH2L hH1 K M1 hK hM1).A),
+      ∑ y : Fin (buildTwoScaleMetric ρ hbin L H hL hLH hH2L hH1 K M1 hK hM1).X,
+        ν y * ((buildTwoScaleMetric ρ hbin L H hL hLH hH2L hH1 K M1 hK hM1).c y q0 z : ℝ) =
+      ∑ xuv : (Fin ρ.X × Fin K) × Fin M1, νL xuv *
+        ((buildTwoScaleMetric ρ hbin L H hL hLH hH2L hH1 K M1 hK hM1).c
+          (twoScaleLive ρ.X K M1 ρ.A xuv.1.1 xuv.1.2 xuv.2) q0 z : ℝ))
+    (liveCard : ℕ) (hLive_card : liveCard = ρ.X * K * M1)
+    (hlogLive : log2 (liveCard : ℝ) = log2 (ρ.X : ℝ) + log2 (K : ℝ) + log2 (M1 : ℝ))
+    (p_u : Fin K → ℝ) (hp_u : IsProbDist p_u) (u₀ : Fin K)
+    (hbU_gt : 1 / 2 < p_u u₀) (hbU_1 : p_u u₀ ≤ 1)
+    (hp_u_def : p_u = fun u => ∑ x : Fin ρ.X, ∑ v : Fin M1, νL ((x, u), v))
+    (haux_cost : ∀ (q0 : Fin ρ.Q) (act : Fin ρ.A) (u' : Fin K),
+      (Δ0 : ℝ) * ((q : ℝ) - p_u u' * ((q : ℝ) - (p : ℝ))) ≤
+        ∑ y : Fin (buildTwoScaleMetric ρ hbin L H hL hLH hH2L hH1 K M1 hK hM1).X,
+          ν y * ((buildTwoScaleMetric ρ hbin L H hL hLH hH2L hH1 K M1 hK hM1).c y q0
+            (twoScaleAux ρ.X K M1 ρ.A act u') : ℝ))
+    (hlive_cost : ∀ (q0 : Fin ρ.Q) (x' : Fin ρ.X) (u' : Fin K) (v' : Fin M1),
+      (Δ0 : ℝ) * ((q : ℝ) * (1 - νL ((x', u'), v'))) =
+        ∑ y : Fin (buildTwoScaleMetric ρ hbin L H hL hLH hH2L hH1 K M1 hK hM1).X,
+          ν y * ((buildTwoScaleMetric ρ hbin L H hL hLH hH2L hH1 K M1 hK hM1).c y q0
+            (twoScaleLive ρ.X K M1 ρ.A x' u' v') : ℝ)) :
+    let Tplus := buildTwoScaleMetric ρ hbin L H hL hLH hH2L hH1 K M1 hK hM1
+    (c_K + c_M + 1) * L_scale - 2 ≤
+      log2 (liveCard : ℝ) + (S_star * L_scale / (Δ0 : ℝ)) * g Tplus.toLossTable ν -
+        shannonEntropy ν := by
+  intro Tplus
+  let b_U : ℝ := p_u u₀
+  have hbU_0 : 0 ≤ b_U := hp_u.1 u₀
+  have hbU_pos : 0 < b_U := by dsimp [b_U]; linarith
+  have hsum_u0 : ∑ x : Fin ρ.X, ∑ v : Fin M1, νL ((x, u₀), v) = b_U := by
+    dsimp [b_U]; exact (congrFun hp_u_def u₀).symm
+  let cond_u0 : Fin ρ.X × Fin M1 → ℝ := fun xv => νL ((xv.1, u₀), xv.2) / b_U
+  have hcond_u0 : IsProbDist cond_u0 := by
+    refine ⟨fun xv => div_nonneg (hνL.1 _) hbU_pos.le, ?_⟩
+    dsimp [cond_u0]
+    simp_rw [div_eq_mul_inv]
+    rw [← Finset.sum_mul, ← div_eq_mul_inv, Fintype.sum_prod_type, hsum_u0,
+      div_self hbU_pos.ne']
+  obtain ⟨xv_max, _, hxv_max⟩ := Finset.exists_mem_eq_sup' Finset.univ_nonempty cond_u0
+  let a0 : ℝ := cond_u0 xv_max
+  have ha0_0 : 0 ≤ a0 := hcond_u0.1 xv_max
+  have ha0_1 : a0 ≤ 1 := isProbDist_le_one hcond_u0 xv_max
+  have hcond_le : ∀ xv, cond_u0 xv ≤ a0 := fun xv => by
+    dsimp [a0]; rw [← hxv_max]; exact Finset.le_sup' cond_u0 (Finset.mem_univ xv)
+  have hνL_in_u0_le : ∀ x v, νL ((x, u₀), v) ≤ a0 * b_U := fun x v => by
+    have h1 := hcond_le (x, v)
+    dsimp [cond_u0] at h1
+    exact (div_le_iff₀ hbU_pos).mp h1
+  let OutSet : Finset ((Fin ρ.X × Fin K) × Fin M1) :=
+    Finset.univ.filter (fun xuv => xuv.1.2 ≠ u₀)
+  let a_out : ℝ := if hne : OutSet.Nonempty then OutSet.sup' hne νL else 0
+  have haout_0 : 0 ≤ a_out := by
+    dsimp [a_out]
+    split_ifs with hne
+    · obtain ⟨w, hw⟩ := hne
+      exact le_trans (hνL.1 w) (Finset.le_sup' νL hw)
+    · exact le_rfl
+  have hOut_sum : ∑ xuv ∈ OutSet, νL xuv = 1 - b_U := by
+    have hsplit := fin_pred_sum_split νL OutSet
+    have hin_sum : ∑ xuv ∈ Finset.univ \ OutSet, νL xuv = b_U := by
+      have hf : Finset.univ \ OutSet =
+          Finset.univ.filter (fun xuv : (Fin ρ.X × Fin K) × Fin M1 => xuv.1.2 = u₀) := by
+        ext xuv; simp [OutSet]
+      rw [hf]
+      have heq_in : ∑ xuv ∈ Finset.univ.filter (fun xuv : (Fin ρ.X × Fin K) × Fin M1 =>
+          xuv.1.2 = u₀), νL xuv =
+          ∑ x : Fin ρ.X, ∑ v : Fin M1, νL ((x, u₀), v) := by
+        let f : Fin ρ.X × Fin M1 → (Fin ρ.X × Fin K) × Fin M1 := fun xv => ((xv.1, u₀), xv.2)
+        have hinj : Function.Injective f := fun a b hab => by
+          have h1 := congrArg (fun z => z.1.1) hab
+          have h2 := congrArg Prod.snd hab
+          exact Prod.ext h1 h2
+        have himg : (Finset.univ : Finset (Fin ρ.X × Fin M1)).image f =
+            Finset.univ.filter (fun xuv : (Fin ρ.X × Fin K) × Fin M1 => xuv.1.2 = u₀) := by
+          ext ⟨⟨x, u⟩, v⟩
+          simp only [Finset.mem_image, Finset.mem_univ, true_and, Finset.mem_filter, f]
+          constructor
+          · rintro ⟨⟨x', v'⟩, h⟩
+            have h2 := congrArg (fun z => z.1.2) h
+            exact h2.symm
+          · intro hu
+            exact ⟨(x, v), by subst hu; rfl⟩
+        rw [← himg, Finset.sum_image (fun a _ b _ hab => hinj hab), Fintype.sum_prod_type]
+      rw [heq_in, hsum_u0]
+    linarith [hνL.2]
+  have haout_ub : a_out ≤ 1 - b_U := by
+    dsimp [a_out]
+    split_ifs with hne
+    · refine Finset.sup'_le hne _ (fun w hw => ?_)
+      have hle := Finset.single_le_sum (fun x _ => hνL.1 x) hw
+      linarith
+    · linarith
+  have hνL_out_le : ∀ x u v, u ≠ u₀ → νL ((x, u), v) ≤ a_out := fun x u v hu => by
+    have hmem : ((x, u), v) ∈ OutSet := Finset.mem_filter.mpr ⟨Finset.mem_univ _, hu⟩
+    have hne : OutSet.Nonempty := ⟨_, hmem⟩
+    dsimp [a_out]
+    simp only [hne, ↓reduceDIte]
+    exact Finset.le_sup' νL hmem
+  let ν_tilde : Fin ρ.X → ℝ := fun x => ∑ v : Fin M1, cond_u0 (x, v)
+  have hν_tilde : IsProbDist ν_tilde := by
+    refine ⟨fun x => Finset.sum_nonneg (fun v _ => hcond_u0.1 _), ?_⟩
+    dsimp [ν_tilde]
+    exact (Fintype.sum_prod_type cond_u0).symm.trans hcond_u0.2
+  let tg : ℝ := g ρ ν_tilde
+  have htg0 : 0 ≤ tg := g_nonneg ρ hν_tilde.1
+  have htg1 : tg ≤ 1 := g_le_one ρ hν_tilde
+  let r1_val : ℝ := r1_tilde tg
+  have hr1_b := hr1_bounds tg htg0 htg1
+  have hr1_l := hr1_line tg htg0 htg1
+  have hr1_line_S : c_M + 1 - r1_val ≤ S_star * ((p : ℝ) + ((q : ℝ) - (p : ℝ)) * tg) := by
+    have heq : S_star * ((p : ℝ) + ((q : ℝ) - (p : ℝ)) * tg) =
+        (c_M + 1) - (r_eff + s_bit * ((d0 : ℝ) - tg)) := by
+      rw [hcM_eq, hs_bit_eq]; ring
+    linarith
+  have hg_ge : (Δ0 : ℝ) * min ((q : ℝ) * (1 - a0 * b_U))
+      (min ((q : ℝ) * (1 - a_out))
+        (min ((q : ℝ) - (1 - b_U) * ((q : ℝ) - (p : ℝ)))
+          ((q : ℝ) - b_U * ((q : ℝ) - (p : ℝ)) * (1 - tg)))) ≤ g Tplus.toLossTable ν :=
+    step5_caseB_hg_ge ρ hbin p q hp hpq Δ0 L H hΔ0 hL_eq hH_eq hL hLH hH2L hH1 K M1 hK hM1
+      ν νL hg_sum_split p_u hp_u u₀ b_U hbU_pos rfl hp_u_def haux_cost hlive_cost a0
+      hνL_in_u0_le a_out hνL_out_le ν_tilde (fun x => by
+        dsimp [ν_tilde, cond_u0]
+        rw [← Finset.mul_sum]
+        refine Finset.sum_congr rfl (fun v _ => ?_)
+        field [hbU_pos.ne'])
+      hν_tilde.2 tg rfl
+  let s_raw : ℝ := S_star * L_scale / (Δ0 : ℝ)
+  have hΔ0R : (0 : ℝ) < (Δ0 : ℝ) := Rat.cast_pos.mpr hΔ0
+  have hs_raw_nn : 0 ≤ s_raw := div_nonneg (mul_nonneg hS_nn hLs.le) hΔ0R.le
+  have hs_g : (S_star * L_scale) * min ((q : ℝ) * (1 - a0 * b_U))
+      (min ((q : ℝ) * (1 - a_out))
+        (min ((q : ℝ) - (1 - b_U) * ((q : ℝ) - (p : ℝ)))
+          ((q : ℝ) - b_U * ((q : ℝ) - (p : ℝ)) * (1 - tg)))) ≤
+        s_raw * g Tplus.toLossTable ν := by
+    have hmul := mul_le_mul_of_nonneg_left hg_ge hs_raw_nn
+    have heq : s_raw * ((Δ0 : ℝ) * min ((q : ℝ) * (1 - a0 * b_U))
+        (min ((q : ℝ) * (1 - a_out))
+          (min ((q : ℝ) - (1 - b_U) * ((q : ℝ) - (p : ℝ)))
+            ((q : ℝ) - b_U * ((q : ℝ) - (p : ℝ)) * (1 - tg))))) =
+        (S_star * L_scale) * min ((q : ℝ) * (1 - a0 * b_U))
+          (min ((q : ℝ) * (1 - a_out))
+            (min ((q : ℝ) - (1 - b_U) * ((q : ℝ) - (p : ℝ)))
+              ((q : ℝ) - b_U * ((q : ℝ) - (p : ℝ)) * (1 - tg)))) := by
+      dsimp [s_raw]; field [hΔ0R.ne']
+    linarith
+  let logMt : ℝ := log2 (ρ.X : ℝ)
+  let logK : ℝ := log2 (K : ℝ)
+  let logM1 : ℝ := log2 (M1 : ℝ)
+  have hH_split_u : shannonEntropy νL = binEntropy b_U +
+      b_U * shannonEntropy cond_u0 +
+      (-(∑ xuv ∈ OutSet, if νL xuv = 0 then 0 else νL xuv * log2 (νL xuv)) -
+        (if 1 - b_U = 0 then 0 else (1 - b_U) * log2 (1 - b_U))) :=
+    step5_entropy_split_u u₀ OutSet rfl νL hνL b_U hbU_pos hsum_u0.symm cond_u0 rfl
+  have hlog_card_eq : log2 (Fintype.card ((Fin ρ.X × Fin K) × Fin M1) : ℝ) =
+      logMt + logK + logM1 := by
+    have hcard_eq : (Fintype.card ((Fin ρ.X × Fin K) × Fin M1) : ℝ) =
+        (liveCard : ℝ) := by
+      rw [hLive_card, Fintype.card_prod, Fintype.card_prod, Fintype.card_fin,
+        Fintype.card_fin, Fintype.card_fin]
+    rw [hcard_eq, hlogLive]
+  have hH_out_ub :
+      (-(∑ xuv ∈ OutSet, if νL xuv = 0 then 0 else νL xuv * log2 (νL xuv)) -
+        (if 1 - b_U = 0 then 0 else (1 - b_U) * log2 (1 - b_U))) ≤
+      (1 - b_U) + (1 - b_U - a_out) * (logMt + logK + logM1) :=
+    step5_out_entropy_ub OutSet νL hνL b_U a_out logMt logK logM1 hbU_1 haout_0 haout_ub
+      hOut_sum (fun hne => by dsimp [a_out]; simp only [hne, ↓reduceDIte]) hlog_card_eq
+  have hH_u0_ub1 : shannonEntropy cond_u0 ≤ 1 + (1 - a0) * (logMt + logM1) := by
+    have h1 := shannonEntropy_le_one_add_one_sub_max hcond_u0 xv_max
+    have hcard : log2 (Fintype.card (Fin ρ.X × Fin M1) : ℝ) = logMt + logM1 := by
+      rw [Fintype.card_prod, Fintype.card_fin, Fintype.card_fin]
+      have hcast : ((ρ.X * M1 : ℕ) : ℝ) = (ρ.X : ℝ) * (M1 : ℝ) := by push_cast; rfl
+      rw [hcast, log2_mul_add (Nat.cast_pos.mpr ρ.hX) (Nat.cast_pos.mpr hM1)]
+    rw [hcard] at h1
+    exact h1
+  have hH_u0_ub2 : shannonEntropy cond_u0 ≤
+      1 + (1 - a0) * logM1 + (1 - r1_val) * logMt :=
+    step5_u0_entropy_ub2 ρ hM1 L_scale logMt logM1 a0 r1_val rfl rfl hlog_m
+      cond_u0 hcond_u0 xv_max le_rfl ν_tilde rfl hν_tilde r1_tilde rfl hr1_b.1 hρ_ent
+  have hbin_le1 : binEntropy b_U ≤ 1 := (binEntropy_bounds ⟨hbU_0, hbU_1⟩).2
+  have hH_ub1 : shannonEntropy ν ≤ 2 + b_U * ((1 - a0) * (logMt + logM1)) +
+      (1 - b_U - a_out) * (logMt + logK + logM1) := by
+    rw [hH_eq_nu, hH_split_u]
+    have hm := mul_le_mul_of_nonneg_left hH_u0_ub1 hbU_pos.le
+    linarith
+  have hH_ub2 : shannonEntropy ν ≤ 2 + b_U * ((1 - a0) * logM1 + (1 - r1_val) * logMt) +
+      (1 - b_U - a_out) * (logMt + logK + logM1) := by
+    rw [hH_eq_nu, hH_split_u]
+    have hm := mul_le_mul_of_nonneg_left hH_u0_ub2 hbU_pos.le
+    linarith
+  have hpR : (0 : ℝ) < (p : ℝ) := Nat.cast_pos.mpr hp
+  have hpqR : (p : ℝ) < (q : ℝ) := Nat.cast_lt.mpr hpq
+  have hS_mid_strong : c_K / 2 + c_M + 1 ≤ S_star * (((p : ℝ) + (q : ℝ)) / 2) := by
+    linarith [hcK0, hS_mid]
+  have hPhi_nn := step5_caseB_phi_nonneg_symbolic (p : ℝ) (q : ℝ) S_star c_K c_M
+    b_U a0 a_out tg r1_val hpR hpqR hcK0 hcM0 hbU_gt.le hbU_1 ha0_0 ha0_1
+    haout_0 haout_ub htg0 htg1 hr1_b.2 hS_q hS_mid_strong hr1_line_S
+  have hslack := step5_caseB_ceiling_slack_symbolic (p : ℝ) (q : ℝ) S_star c_K c_M
+    L_scale logMt logK logM1 b_U a0 a_out tg r1_val
+    (min ((q : ℝ) * (1 - a0 * b_U))
+      (min ((q : ℝ) * (1 - a_out))
+        (min ((q : ℝ) - (1 - b_U) * ((q : ℝ) - (p : ℝ)))
+          ((q : ℝ) - b_U * ((q : ℝ) - (p : ℝ)) * (1 - tg)))))
+    (shannonEntropy ν) hLs hS_nn hlog_m hlog_K hlog_M1 hbU_pos.le ha0_0 haout_0
+    hr1_b.1 hr1_b.2 le_rfl hH_ub1 hH_ub2
+  have hPhi_mul : (c_K + c_M + 1) * L_scale ≤
+      (c_K + c_M + 1 + phiExpr (p : ℝ) (q : ℝ) S_star c_K c_M b_U a0 a_out tg r1_val) *
+        L_scale := by
+    nlinarith
+  rw [hlogLive]
+  linarith
+
 /-- Step 5 `(21.8)–(21.9)` converse on `T⁺ = buildTwoScaleMetric ρ ...`:
     given ANY binary `ρ` satisfying the 1-letter `(21.5)` entropy-rate lower bound
     `(log2 ρ.X - H(ν̃)) / L_scale ≥ r1_tilde (g ρ ν̃)` with `0 ≤ r1_tilde ≤ 1` and
@@ -3179,7 +3415,7 @@ theorem step5_phi_positivity_and_ceiling_slack (ρ : LossTable)
     (Δ0 D L H : ℚ) (hΔ0 : 0 < Δ0)
     (hL_eq : L = (p : ℚ) * Δ0) (hH_eq : H = (q : ℚ) * Δ0)
     (hD0 : 0 < D) (hDL : D < L) (hH2L : H ≤ 2 * L) (hH1 : H ≤ 1)
-    (d d0 : ℚ) (hd_eq : D = d * Δ0) (hd0 : 0 < d0) (hd0_lt : d0 < 1 / 2)
+    (d d0 : ℚ) (hd_eq : D = d * Δ0) (_hd0 : 0 < d0) (_hd0_lt : d0 < 1 / 2)
     (K M1 : ℕ) (hK : 0 < K) (hM1 : 0 < M1)
     (L_scale c_K c_M S_star r_eff s_bit : ℝ) (hLs : 0 < L_scale)
     (hcK0 : 0 ≤ c_K) (hcM0 : 0 ≤ c_M)
@@ -3246,7 +3482,7 @@ theorem step5_phi_positivity_and_ceiling_slack (ρ : LossTable)
       dsimp [LiveSet]
       exact (Finset.sum_image (fun a _ b _ hab => hlive_inj hab)).symm
     have hνL : IsProbDist νL := ⟨fun xuv => hν.1 (liveMap xuv), hνL_sum⟩
-    have hH_eq : shannonEntropy ν = shannonEntropy νL := by
+    have hH_nu_eq : shannonEntropy ν = shannonEntropy νL := by
       rw [shannonEntropy_restrict_eq LiveSet (fun z hz => by simp [hsupp z hz])]
       unfold shannonEntropy
       congr 1
@@ -3376,7 +3612,7 @@ theorem step5_phi_positivity_and_ceiling_slack (ρ : LossTable)
       have hνL_le : ∀ xuv, νL xuv ≤ a_max := fun xuv => by
         dsimp [a_max]; rw [← hxuv_max]; exact Finset.le_sup' νL (Finset.mem_univ xuv)
       have hH_ub : shannonEntropy ν ≤ 1 + (1 - a_max) * (logMt + logK + logM1) := by
-        rw [hH_eq]
+        rw [hH_nu_eq]
         have hle := shannonEntropy_le_one_add_one_sub_max hνL xuv_max
         have hcard_eq : (Fintype.card ((Fin ρ.X × Fin K) × Fin M1) : ℝ) =
             (LiveSet.card : ℝ) := by
@@ -3428,180 +3664,11 @@ theorem step5_phi_positivity_and_ceiling_slack (ρ : LossTable)
         (shannonEntropy ν) hbU_0 hbU_case ham0 ham1 le_rfl hH_ub
       rw [hlogLive]
       linarith
-    · have hbU_gt : 1 / 2 < b_U := not_le.mp hbU_case
-      have hbU_pos : 0 < b_U := by linarith
-      let cond_u0 : Fin ρ.X × Fin M1 → ℝ := fun xv => νL ((xv.1, u₀), xv.2) / b_U
-      have hcond_u0 : IsProbDist cond_u0 := by
-        refine ⟨fun xv => div_nonneg (hνL.1 _) hbU_pos.le, ?_⟩
-        dsimp [cond_u0]
-        simp_rw [div_eq_mul_inv]
-        rw [← Finset.sum_mul, ← div_eq_mul_inv, Fintype.sum_prod_type]
-        have hsum_u0 : ∑ x : Fin ρ.X, ∑ v : Fin M1, νL ((x, u₀), v) = b_U := rfl
-        rw [hsum_u0, div_self hbU_pos.ne']
-      obtain ⟨xv_max, _, hxv_max⟩ := Finset.exists_mem_eq_sup' Finset.univ_nonempty cond_u0
-      let a0 : ℝ := cond_u0 xv_max
-      have ha0_0 : 0 ≤ a0 := hcond_u0.1 xv_max
-      have ha0_1 : a0 ≤ 1 := isProbDist_le_one hcond_u0 xv_max
-      have hcond_le : ∀ xv, cond_u0 xv ≤ a0 := fun xv => by
-        dsimp [a0]; rw [← hxv_max]; exact Finset.le_sup' cond_u0 (Finset.mem_univ xv)
-      have hνL_in_u0_le : ∀ x v, νL ((x, u₀), v) ≤ a0 * b_U := fun x v => by
-        have h1 := hcond_le (x, v)
-        dsimp [cond_u0] at h1
-        exact (div_le_iff₀ hbU_pos).mp h1
-      let OutSet : Finset ((Fin ρ.X × Fin K) × Fin M1) :=
-        Finset.univ.filter (fun xuv => xuv.1.2 ≠ u₀)
-      let a_out : ℝ := if hne : OutSet.Nonempty then OutSet.sup' hne νL else 0
-      have haout_0 : 0 ≤ a_out := by
-        dsimp [a_out]
-        split_ifs with hne
-        · obtain ⟨w, hw⟩ := hne
-          exact le_trans (hνL.1 w) (Finset.le_sup' νL hw)
-        · exact le_rfl
-      have hOut_sum : ∑ xuv ∈ OutSet, νL xuv = 1 - b_U := by
-        have hsplit := fin_pred_sum_split νL OutSet
-        have hin_sum : ∑ xuv ∈ Finset.univ \ OutSet, νL xuv = b_U := by
-          have hf : Finset.univ \ OutSet =
-              Finset.univ.filter (fun xuv : (Fin ρ.X × Fin K) × Fin M1 => xuv.1.2 = u₀) := by
-            ext xuv; simp [OutSet]
-          rw [hf]
-          have heq_in : ∑ xuv ∈ Finset.univ.filter (fun xuv : (Fin ρ.X × Fin K) × Fin M1 =>
-              xuv.1.2 = u₀), νL xuv =
-              ∑ x : Fin ρ.X, ∑ v : Fin M1, νL ((x, u₀), v) := by
-            let f : Fin ρ.X × Fin M1 → (Fin ρ.X × Fin K) × Fin M1 := fun xv => ((xv.1, u₀), xv.2)
-            have hinj : Function.Injective f := fun a b hab => by
-              have h1 := congrArg (fun z => z.1.1) hab
-              have h2 := congrArg Prod.snd hab
-              exact Prod.ext h1 h2
-            have himg : (Finset.univ : Finset (Fin ρ.X × Fin M1)).image f =
-                Finset.univ.filter (fun xuv : (Fin ρ.X × Fin K) × Fin M1 => xuv.1.2 = u₀) := by
-              ext ⟨⟨x, u⟩, v⟩
-              simp only [Finset.mem_image, Finset.mem_univ, true_and, Finset.mem_filter, f]
-              constructor
-              · rintro ⟨⟨x', v'⟩, h⟩
-                have h2 := congrArg (fun z => z.1.2) h
-                exact h2.symm
-              · intro hu
-                exact ⟨(x, v), by subst hu; rfl⟩
-            rw [← himg, Finset.sum_image (fun a _ b _ hab => hinj hab), Fintype.sum_prod_type]
-          rw [heq_in]
-        linarith [hνL.2]
-      have haout_ub : a_out ≤ 1 - b_U := by
-        dsimp [a_out]
-        split_ifs with hne
-        · refine Finset.sup'_le hne _ (fun w hw => ?_)
-          have hle := Finset.single_le_sum (fun x _ => hνL.1 x) hw
-          linarith
-        · linarith
-      have hνL_out_le : ∀ x u v, u ≠ u₀ → νL ((x, u), v) ≤ a_out := fun x u v hu => by
-        have hmem : ((x, u), v) ∈ OutSet := Finset.mem_filter.mpr ⟨Finset.mem_univ _, hu⟩
-        have hne : OutSet.Nonempty := ⟨_, hmem⟩
-        dsimp [a_out]
-        simp only [hne, ↓reduceDIte]
-        exact Finset.le_sup' νL hmem
-      let ν_tilde : Fin ρ.X → ℝ := fun x => ∑ v : Fin M1, cond_u0 (x, v)
-      have hν_tilde : IsProbDist ν_tilde := by
-        refine ⟨fun x => Finset.sum_nonneg (fun v _ => hcond_u0.1 _), ?_⟩
-        dsimp [ν_tilde]
-        exact (Fintype.sum_prod_type cond_u0).symm.trans hcond_u0.2
-      let tg : ℝ := g ρ ν_tilde
-      have htg0 : 0 ≤ tg := g_nonneg ρ hν_tilde.1
-      have htg1 : tg ≤ 1 := g_le_one ρ hν_tilde
-      let r1_val : ℝ := r1_tilde tg
-      have hr1_b := hr1_bounds tg htg0 htg1
-      have hr1_l := hr1_line tg htg0 htg1
-      have hr1_line_S : c_M + 1 - r1_val ≤ S_star * ((p : ℝ) + ((q : ℝ) - (p : ℝ)) * tg) := by
-        have heq : S_star * ((p : ℝ) + ((q : ℝ) - (p : ℝ)) * tg) =
-            (c_M + 1) - (r_eff + s_bit * ((d0 : ℝ) - tg)) := by
-          rw [hcM_eq, hs_bit_eq]; ring
-        linarith
-      have hg_ge : (Δ0 : ℝ) * min ((q : ℝ) * (1 - a0 * b_U))
-          (min ((q : ℝ) * (1 - a_out))
-            (min ((q : ℝ) - (1 - b_U) * ((q : ℝ) - (p : ℝ)))
-              ((q : ℝ) - b_U * ((q : ℝ) - (p : ℝ)) * (1 - tg)))) ≤ g Tplus.toLossTable ν :=
-        step5_caseB_hg_ge ρ hbin p q hp hpq Δ0 L H hΔ0 hL_eq hH_eq hL hLH hH2L hH1 K M1 hK hM1
-          ν νL hg_sum_split p_u hp_u u₀ b_U hbU_pos rfl rfl haux_cost hlive_cost a0 hνL_in_u0_le
-          a_out hνL_out_le ν_tilde (fun x => by
-            dsimp [ν_tilde, cond_u0]
-            rw [← Finset.mul_sum]
-            refine Finset.sum_congr rfl (fun v _ => ?_)
-            field [hbU_pos.ne'])
-          hν_tilde.2 tg rfl
-      have hs_g : (S_star * L_scale) * min ((q : ℝ) * (1 - a0 * b_U))
-          (min ((q : ℝ) * (1 - a_out))
-            (min ((q : ℝ) - (1 - b_U) * ((q : ℝ) - (p : ℝ)))
-              ((q : ℝ) - b_U * ((q : ℝ) - (p : ℝ)) * (1 - tg)))) ≤
-            s_raw * g Tplus.toLossTable ν := by
-        have hmul := mul_le_mul_of_nonneg_left hg_ge hs_raw_nn
-        have heq : s_raw * ((Δ0 : ℝ) * min ((q : ℝ) * (1 - a0 * b_U))
-            (min ((q : ℝ) * (1 - a_out))
-              (min ((q : ℝ) - (1 - b_U) * ((q : ℝ) - (p : ℝ)))
-                ((q : ℝ) - b_U * ((q : ℝ) - (p : ℝ)) * (1 - tg))))) =
-            (S_star * L_scale) * min ((q : ℝ) * (1 - a0 * b_U))
-              (min ((q : ℝ) * (1 - a_out))
-                (min ((q : ℝ) - (1 - b_U) * ((q : ℝ) - (p : ℝ)))
-                  ((q : ℝ) - b_U * ((q : ℝ) - (p : ℝ)) * (1 - tg)))) := by
-          dsimp [s_raw]; field [hΔ0R.ne']
-        linarith
-      have hH_split_u : shannonEntropy νL = binEntropy b_U +
-          b_U * shannonEntropy cond_u0 +
-          (-(∑ xuv ∈ OutSet, if νL xuv = 0 then 0 else νL xuv * log2 (νL xuv)) -
-            (if 1 - b_U = 0 then 0 else (1 - b_U) * log2 (1 - b_U))) :=
-        step5_entropy_split_u u₀ OutSet rfl νL hνL b_U hbU_pos rfl cond_u0 rfl
-      have hlog_card_eq : log2 (Fintype.card ((Fin ρ.X × Fin K) × Fin M1) : ℝ) =
-          logMt + logK + logM1 := by
-        have hcard_eq : (Fintype.card ((Fin ρ.X × Fin K) × Fin M1) : ℝ) =
-            (LiveSet.card : ℝ) := by
-          rw [hLive_card, Fintype.card_prod, Fintype.card_prod, Fintype.card_fin,
-            Fintype.card_fin, Fintype.card_fin]
-        rw [hcard_eq, hlogLive]
-      have hH_out_ub :
-          (-(∑ xuv ∈ OutSet, if νL xuv = 0 then 0 else νL xuv * log2 (νL xuv)) -
-            (if 1 - b_U = 0 then 0 else (1 - b_U) * log2 (1 - b_U))) ≤
-          (1 - b_U) + (1 - b_U - a_out) * (logMt + logK + logM1) :=
-        step5_out_entropy_ub OutSet νL hνL b_U a_out logMt logK logM1 hbU_1 haout_0 haout_ub
-          hOut_sum (fun hne => by dsimp [a_out]; simp only [hne, ↓reduceDIte]) hlog_card_eq
-      have hH_u0_ub1 : shannonEntropy cond_u0 ≤ 1 + (1 - a0) * (logMt + logM1) := by
-        have h1 := shannonEntropy_le_one_add_one_sub_max hcond_u0 xv_max
-        have hcard : log2 (Fintype.card (Fin ρ.X × Fin M1) : ℝ) = logMt + logM1 := by
-          rw [Fintype.card_prod, Fintype.card_fin, Fintype.card_fin]
-          have hcast : ((ρ.X * M1 : ℕ) : ℝ) = (ρ.X : ℝ) * (M1 : ℝ) := by push_cast; rfl
-          rw [hcast, log2_mul_add (Nat.cast_pos.mpr ρ.hX) (Nat.cast_pos.mpr hM1)]
-        rw [hcard] at h1
-        exact h1
-      have hH_u0_ub2 : shannonEntropy cond_u0 ≤
-          1 + (1 - a0) * logM1 + (1 - r1_val) * logMt :=
-        step5_u0_entropy_ub2 ρ hM1 L_scale logMt logM1 a0 r1_val rfl rfl hlog_m
-          cond_u0 hcond_u0 xv_max le_rfl ν_tilde rfl hν_tilde r1_tilde rfl hr1_b.1 hρ_ent
-      have hbin_le1 : binEntropy b_U ≤ 1 := (binEntropy_bounds ⟨hbU_0, hbU_1⟩).2
-      have hH_ub1 : shannonEntropy ν ≤ 2 + b_U * ((1 - a0) * (logMt + logM1)) +
-          (1 - b_U - a_out) * (logMt + logK + logM1) := by
-        rw [hH_eq, hH_split_u]
-        have hm := mul_le_mul_of_nonneg_left hH_u0_ub1 hbU_pos.le
-        linarith
-      have hH_ub2 : shannonEntropy ν ≤ 2 + b_U * ((1 - a0) * logM1 + (1 - r1_val) * logMt) +
-          (1 - b_U - a_out) * (logMt + logK + logM1) := by
-        rw [hH_eq, hH_split_u]
-        have hm := mul_le_mul_of_nonneg_left hH_u0_ub2 hbU_pos.le
-        linarith
-      have hS_mid_strong : c_K / 2 + c_M + 1 ≤ S_star * (((p : ℝ) + (q : ℝ)) / 2) := by
-        linarith [hcK0]
-      have hPhi_nn := step5_caseB_phi_nonneg_symbolic (p : ℝ) (q : ℝ) S_star c_K c_M
-        b_U a0 a_out tg r1_val hpR hpqR hcK0 hcM0 hbU_gt.le hbU_1 ha0_0 ha0_1
-        haout_0 haout_ub htg0 htg1 hr1_b.2 hS_q hS_mid_strong hr1_line_S
-      have hslack := step5_caseB_ceiling_slack_symbolic (p : ℝ) (q : ℝ) S_star c_K c_M
-        L_scale logMt logK logM1 b_U a0 a_out tg r1_val
-        (min ((q : ℝ) * (1 - a0 * b_U))
-          (min ((q : ℝ) * (1 - a_out))
-            (min ((q : ℝ) - (1 - b_U) * ((q : ℝ) - (p : ℝ)))
-              ((q : ℝ) - b_U * ((q : ℝ) - (p : ℝ)) * (1 - tg)))))
-        (shannonEntropy ν) hLs hS_nn hlog_m hlog_K hlog_M1 hbU_pos.le ha0_0 haout_0
-        hr1_b.1 hr1_b.2 le_rfl hH_ub1 hH_ub2
-      have hPhi_mul : (c_K + c_M + 1) * L_scale ≤
-          (c_K + c_M + 1 + phiExpr (p : ℝ) (q : ℝ) S_star c_K c_M b_U a0 a_out tg r1_val) *
-            L_scale := by
-        nlinarith
-      rw [hlogLive]
-      linarith
+    · exact step5_caseB_live_lb ρ hbin p q hp hpq Δ0 L H hΔ0 hL_eq hH_eq hL hLH hH2L hH1
+        K M1 hK hM1 d0 L_scale c_K c_M S_star r_eff s_bit hLs hcK0 hcM0 hS_nn hs_bit_eq
+        hcM_eq hS_mid hS_q hlog_m hlog_K hlog_M1 r1_tilde hr1_bounds hr1_line hρ_ent ν νL
+        hνL hH_nu_eq hg_sum_split LiveSet.card hLive_card hlogLive p_u hp_u u₀
+        (not_le.mp hbU_case) hbU_1 rfl haux_cost hlive_cost
   have hgibbs := gibbs_live_subset_rate_lower Tplus.toLossTable LiveSet hLive_ne D hD0.le hD_le1
     s_raw ((c_K + c_M + 1) * L_scale - 2) hs_raw_nn hsingle
   have hs_D : s_raw * (D : ℝ) = (d : ℝ) * S_star * L_scale := by
@@ -4788,7 +4855,7 @@ private lemma step6_per_e_slope_conds (p q : ℕ) (c0 ovh P0 : ℚ) (L_nat : ℕ
   have hqpQ : (0 : ℚ) < (q : ℚ) - (p : ℚ) := by
     have : (p : ℚ) < (q : ℚ) := Nat.cast_lt.mpr hpq; linarith
   have hLnat_posR : (0 : ℝ) < (L_nat : ℝ) := Nat.cast_pos.mpr hLnat_pos
-  have hP0_gt1R : (1 : ℝ) < (P0 : ℝ) := by exact_mod_cast (by linarith : 1 < P0)
+  have hP0_gt1R : (1 : ℝ) < (P0 : ℝ) := by exact_mod_cast (by linarith [hP0_ge2] : 1 < P0)
   have hqpR : (0 : ℝ) < (q : ℝ) - (p : ℝ) := by exact_mod_cast hqpQ
   have hd0R : (0 : ℝ) < (d0 : ℝ) := by norm_num
   have hry0R : 0 ≤ (r_yesQ : ℝ) := by dsimp [r_yesQ]; positivity
