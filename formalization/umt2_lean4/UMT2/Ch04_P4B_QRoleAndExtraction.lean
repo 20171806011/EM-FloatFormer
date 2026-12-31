@@ -2050,16 +2050,19 @@ private abbrev QRolePosChoice (P : CompilerParams) : Type :=
 private abbrev QRoleKappaAll (P : CompilerParams) (b : ℕ+) : Type :=
   QRolePermSpace P b × (Fin P.q → QRoleSeedRaw P b) × (Fin b.1 → QRolePosChoice P)
 
+@[instance_reducible]
 private noncomputable def fintypeQRolePermSpace (P : CompilerParams) (b : ℕ+) :
     Fintype (QRolePermSpace P b) := by
   classical
   exact inferInstance
 
+@[instance_reducible]
 private noncomputable def fintypeQRoleSeedRaw (P : CompilerParams) (b : ℕ+) :
     Fintype (QRoleSeedRaw P b) := by
   classical
   exact inferInstance
 
+@[instance_reducible]
 private noncomputable def fintypeQRolePosChoice (P : CompilerParams) :
     Fintype (QRolePosChoice P) := by
   classical
@@ -2149,12 +2152,12 @@ private lemma qRole_perm_pair (q : ℕ) (hq : 2 ≤ q) (b : ℕ+)
     by_cases hg : ∀ k, g k r0 = x k ∧ g k r1 = x' k
     · have hg' : (fun i s => ePermFlat g i s r0) = (rawSlotFlatEquiv q b.1).symm x ∧
           (fun i s => ePermFlat g i s r1) = (rawSlotFlatEquiv q b.1).symm x' := hiff_g.mpr hg
-      simp only [hg', hg, ↓reduceIte, mul_one, Finset.prod_const, Finset.card_fin, hc_eq,
-        one_div_pow]
+      simp only [hg', hg, and_self, ↓reduceIte, mul_one, Finset.prod_const, Finset.card_fin,
+        hc_eq, one_div_pow]
     · have hg' : ¬ ((fun i s => ePermFlat g i s r0) = (rawSlotFlatEquiv q b.1).symm x ∧
           (fun i s => ePermFlat g i s r1) = (rawSlotFlatEquiv q b.1).symm x') :=
         fun h => hg (hiff_g.mp h)
-      simp only [hg', hg, ↓reduceIte, mul_zero]
+      simp only [hg', ↓reduceIte, mul_zero]
       have hex : ∃ k0, ¬ (g k0 r0 = x k0 ∧ g k0 r1 = x' k0) := by
         by_contra hall; apply hg; intro k; by_contra hne; exact hall ⟨k, hne⟩
       obtain ⟨k0, hk0⟩ := hex
@@ -2170,7 +2173,7 @@ private lemma qRole_perm_pair (q : ℕ) (hq : 2 ≤ q) (b : ℕ+)
     rw [perm_two_coord_offdiag hq r0 r1 hne01 (x k) (x' k)]
     split_ifs <;> simp [div_eq_mul_inv, mul_comm]
   simp_rw [hpt, Finset.prod_mul_distrib, Finset.prod_const, Finset.card_fin, one_div,
-    ← zpow_neg, zpow_natCast, inv_pow, ← zpow_neg]
+    inv_pow, ← zpow_natCast, ← zpow_neg]
   rfl
 
 private lemma qRole_perm_unif (q : ℕ) (hq : 0 < q) (r x : Fin q) :
@@ -2286,6 +2289,336 @@ private lemma permTestE0_lower (P : CompilerParams) :
   have hq32R : (32 : ℝ) ≤ (P.q : ℝ) := by exact_mod_cast P.q_ge_32
   have hBq : (4 : ℝ) ≤ 2 * (P.B : ℝ) * (P.q : ℝ) := by nlinarith
   push_cast; nlinarith
+
+private lemma qRole_anova_coord_bound (q : ℕ) (hq32 : 32 ≤ q) (b : ℕ+)
+    (S_mask : (Fin b.1 → Fin 4 → Fin q) → Fin b.1 → Bool)
+    (pRaw uRaw : (Fin b.1 → Fin 4 → Fin q) → ℝ)
+    (pSeedRaw : ((Fin b.1 → Fin 4 → Fin q) → Fin b.1 → Fin 4 → Fin q) → ℝ)
+    (γRaw : (Fin b.1 → Fin 4 → Fin q) × (Fin b.1 → Fin 4 → Fin q) → ℝ)
+    (pPerm : (Fin b.1 → Fin 4 → Equiv.Perm (Fin q)) → ℝ)
+    (hpPerm_nn : ∀ π, 0 ≤ pPerm π)
+    (hpPerm_eq : ∀ π, pPerm π =
+      1 / ((Fintype.card (Fin b.1 → Fin 4 → Equiv.Perm (Fin q)) : ℕ) : ℝ))
+    (hraw_left : margLeft γRaw = pRaw)
+    (hcondRaw : (∀ b0, IsProbDist (condRightDist γRaw b0)) ∧
+      (∀ a, ∑ b0 : Fin b.1 → Fin 4 → Fin q,
+        margRight γRaw b0 * condRightDist γRaw b0 a = margLeft γRaw a))
+    (hpSeedRaw : IsProbDist pSeedRaw)
+    (huRaw_eq : ∀ R, uRaw R = 1 / ((q ^ (b.1 * 4) : ℕ) : ℝ))
+    (huRaw_mr : uRaw = margRight γRaw)
+    (hseed_marg : ∀ R_id R_tr : Fin b.1 → Fin 4 → Fin q,
+      (∑ f : (Fin b.1 → Fin 4 → Fin q) → Fin b.1 → Fin 4 → Fin q,
+        if f R_id = R_tr then pSeedRaw f else 0) = condRightDist γRaw R_id R_tr)
+    (i : Fin b.1) (p_mask_i : ℝ)
+    (hp_mask_i : p_mask_i =
+      ∑ R : Fin b.1 → Fin 4 → Fin q, pRaw R * (if S_mask R i then (1 : ℝ) else 0)) :
+    let PermSpace := Fin b.1 → Fin 4 → Equiv.Perm (Fin q)
+    let SeedRaw := (Fin b.1 → Fin 4 → Fin q) → Fin b.1 → Fin 4 → Fin q
+    p_mask_i * (1 - p_mask_i) ≤
+      ∑ π : PermSpace, pPerm π * ∑ fs : Fin q → SeedRaw, (∏ r : Fin q, pSeedRaw (fs r)) *
+        (if 0 < ((1 / (q : ℝ)) * ∑ r : Fin q,
+            (if S_mask (fs r (fun i' s => (π i' s) r)) i then (1 : ℝ) else 0)) ∧
+          ((1 / (q : ℝ)) * ∑ r : Fin q,
+            (if S_mask (fs r (fun i' s => (π i' s) r)) i then (1 : ℝ) else 0)) < 1
+        then (1 : ℝ) else 0) := by
+  intro PermSpace SeedRaw
+  have hq : 0 < q := by omega
+  have hqR : (0 : ℝ) < (q : ℝ) := Nat.cast_pos.mpr hq
+  let : Nonempty SeedRaw := ⟨id⟩
+  let r0 : Fin q := ⟨0, hq⟩
+  let r1 : Fin q := ⟨1, by omega⟩
+  have hne01 : r0 ≠ r1 := fun h => absurd (congrArg Fin.val h) (by norm_num)
+  have hq_pow_eq : ((q : ℝ) ^ (-((b.1 * 4 : ℕ) : ℤ))) = 1 / ((q ^ (b.1 * 4) : ℕ) : ℝ) := by
+    rw [zpow_neg, zpow_natCast, one_div, Nat.cast_pow]
+  have hperm_pair : ∀ x x' : Fin (b.1 * 4) → Fin q,
+      (∑ π : PermSpace, pPerm π *
+        (if (fun i s => (π i s) r0) = (rawSlotFlatEquiv q b.1).symm x ∧
+            (fun i s => (π i s) r1) = (rawSlotFlatEquiv q b.1).symm x' then (1 : ℝ) else 0)) =
+      (q : ℝ) ^ (-((b.1 * 4 : ℕ) : ℤ)) *
+        ∏ k : Fin (b.1 * 4), if x' k ≠ x k then 1 / ((q - 1 : ℕ) : ℝ) else 0 := fun x x' => by
+    rw [Finset.sum_congr rfl (fun π _ => by rw [hpPerm_eq π])]
+    exact qRole_perm_pair q (by omega) b r0 r1 hne01 x x'
+  let f_i : (Fin (b.1 * 4) → Fin q) → SeedRaw → ℝ := fun x s =>
+    if S_mask (s ((rawSlotFlatEquiv q b.1).symm x)) i then (1 : ℝ) else 0
+  have hf01 : ∀ x s, f_i x s = 0 ∨ f_i x s = 1 := fun x s => by
+    dsimp [f_i]; split_ifs <;> simp
+  have hba := boolean_anova_offdiag_corr hq32 hpSeedRaw f_i hf01
+  have hp_eq : (∑ x : Fin (b.1 * 4) → Fin q, ∑ s : SeedRaw,
+      (q : ℝ) ^ (-((b.1 * 4 : ℕ) : ℤ)) * pSeedRaw s * f_i x s) = p_mask_i := by
+    rw [← Equiv.sum_comp (rawSlotFlatEquiv q b.1), Finset.sum_comm]
+    have h1 : ∀ R_id, (∑ s : SeedRaw, (q : ℝ) ^ (-((b.1 * 4 : ℕ) : ℤ)) * pSeedRaw s *
+        f_i (rawSlotFlatEquiv q b.1 R_id) s) =
+        uRaw R_id * ∑ R_tr, condRightDist γRaw R_id R_tr *
+          (if S_mask R_tr i then (1 : ℝ) else 0) := fun R_id => by
+      rw [hq_pow_eq]; dsimp [f_i]; rw [huRaw_eq]
+      simp only [(rawSlotFlatEquiv q b.1).symm_apply_apply]
+      have hpt_s : ∀ s : SeedRaw, uRaw R_id * pSeedRaw s *
+          (if S_mask (s R_id) i then (1 : ℝ) else 0) =
+          ∑ R_tr, (if s R_id = R_tr then pSeedRaw s else 0) *
+            (uRaw R_id * (if S_mask R_tr i then (1 : ℝ) else 0)) := fun s => by
+        rw [Finset.sum_eq_single (s R_id)]
+        · simp only [↓reduceIte]; ring
+        · intro R_tr _ hne; simp [hne.symm]
+        · intro hk; exact (hk (Finset.mem_univ _)).elim
+      have hpt2 : (∑ s : SeedRaw, (1 / ((q ^ (b.1 * 4) : ℕ) : ℝ)) * pSeedRaw s *
+          (if S_mask (s R_id) i then (1 : ℝ) else 0)) =
+          ∑ s : SeedRaw, uRaw R_id * pSeedRaw s *
+            (if S_mask (s R_id) i then (1 : ℝ) else 0) :=
+        Finset.sum_congr rfl (fun s _ => by rw [huRaw_eq])
+      rw [hpt2, Finset.sum_congr rfl (fun s _ => hpt_s s), Finset.sum_comm]
+      rw [Finset.sum_congr rfl (fun R_tr _ => by rw [← Finset.sum_mul, hseed_marg R_id R_tr])]
+      rw [Finset.mul_sum]
+      refine Finset.sum_congr rfl (fun R_tr _ => by ring)
+    simp_rw [h1, Finset.mul_sum]
+    rw [Finset.sum_comm]
+    refine Eq.trans (Finset.sum_congr rfl (fun R_tr _ => ?_)) hp_mask_i.symm
+    rw [← Finset.sum_mul]
+    have hsum_R : (∑ R_id, uRaw R_id * condRightDist γRaw R_id R_tr) = pRaw R_tr := by
+      rw [huRaw_mr, hcondRaw.2 R_tr, hraw_left]
+    have hrew : (∑ R_id, uRaw R_id * (condRightDist γRaw R_id R_tr *
+        (if S_mask R_tr i then (1 : ℝ) else 0))) =
+        (∑ R_id, uRaw R_id * condRightDist γRaw R_id R_tr) *
+          (if S_mask R_tr i then (1 : ℝ) else 0) := by
+      rw [Finset.sum_mul]; refine Finset.sum_congr rfl (fun R_id _ => by ring)
+    rw [hrew, hsum_R]
+  have hη_eq : (∑ x : Fin (b.1 * 4) → Fin q, ∑ x' : Fin (b.1 * 4) → Fin q,
+      ∑ s : SeedRaw, ∑ s' : SeedRaw, (q : ℝ) ^ (-((b.1 * 4 : ℕ) : ℤ)) *
+        (∏ k : Fin (b.1 * 4), if x' k ≠ x k then 1 / ((q - 1 : ℕ) : ℝ) else 0) *
+        pSeedRaw s * pSeedRaw s' * (if f_i x s ≠ f_i x' s' then (1 : ℝ) else 0)) =
+      ∑ π : PermSpace, pPerm π * ∑ fs : Fin q → SeedRaw, (∏ r, pSeedRaw (fs r)) *
+        (if S_mask (fs r0 (fun i' s => (π i' s) r0)) i ≠
+            S_mask (fs r1 (fun i' s => (π i' s) r1)) i then (1 : ℝ) else 0) := by
+    have hsplit_fs : ∀ π : PermSpace,
+        (∑ fs : Fin q → SeedRaw, (∏ r, pSeedRaw (fs r)) *
+          (if S_mask (fs r0 (fun i' s => (π i' s) r0)) i ≠
+              S_mask (fs r1 (fun i' s => (π i' s) r1)) i then (1 : ℝ) else 0)) =
+        ∑ s : SeedRaw, ∑ s' : SeedRaw, pSeedRaw s * pSeedRaw s' *
+          (if S_mask (s (fun i' s0 => (π i' s0) r0)) i ≠
+              S_mask (s' (fun i' s0 => (π i' s0) r1)) i then (1 : ℝ) else 0) := by
+      intro π
+      have hpt : ∀ fs : Fin q → SeedRaw,
+          (∏ r, pSeedRaw (fs r)) *
+            (if S_mask (fs r0 (fun i' s => (π i' s) r0)) i ≠
+                S_mask (fs r1 (fun i' s => (π i' s) r1)) i then (1 : ℝ) else 0) =
+          ∑ s : SeedRaw, ∑ s' : SeedRaw,
+            (if fs r0 = s ∧ fs r1 = s' then ∏ r, pSeedRaw (fs r) else 0) *
+              (if S_mask (s (fun i' s0 => (π i' s0) r0)) i ≠
+                  S_mask (s' (fun i' s0 => (π i' s0) r1)) i then (1 : ℝ) else 0) := by
+        intro fs
+        rw [Finset.sum_eq_single (fs r0)]
+        · rw [Finset.sum_eq_single (fs r1)]
+          · simp
+          · intro s' _ hne; simp [hne.symm]
+          · intro hk; exact (hk (Finset.mem_univ _)).elim
+        · intro s _ hne
+          refine Finset.sum_eq_zero (fun s' _ => by simp [hne.symm])
+        · intro hk; exact (hk (Finset.mem_univ _)).elim
+      rw [Finset.sum_congr rfl (fun fs _ => hpt fs), Finset.sum_comm]
+      refine Finset.sum_congr rfl (fun s _ => ?_)
+      rw [Finset.sum_comm]
+      refine Finset.sum_congr rfl (fun s' _ => ?_)
+      rw [← Finset.sum_mul]
+      refine congrArg (· * _) ?_
+      have hprod_split : ∀ fs : Fin q → SeedRaw,
+          (if fs r0 = s ∧ fs r1 = s' then ∏ r, pSeedRaw (fs r) else 0) =
+          ∏ r : Fin q, if r = r0 then (if fs r = s then pSeedRaw s else 0)
+            else if r = r1 then (if fs r = s' then pSeedRaw s' else 0)
+            else pSeedRaw (fs r) := fun fs => by
+        by_cases h01 : fs r0 = s ∧ fs r1 = s'
+        · simp only [h01, ↓reduceIte]
+          refine Finset.prod_congr rfl (fun r _ => ?_)
+          split_ifs with h0 h1
+          · subst h0; rw [h01.1]
+          · subst h1; rw [h01.2]
+          · rfl
+        · simp only [h01, ↓reduceIte]
+          by_cases h0 : fs r0 = s
+          · have h1 : fs r1 ≠ s' := fun h => h01 ⟨h0, h⟩
+            symm; refine Finset.prod_eq_zero (Finset.mem_univ r1) ?_
+            simp [hne01.symm, h1]
+          · symm; refine Finset.prod_eq_zero (Finset.mem_univ r0) ?_
+            simp [h0]
+      rw [Finset.sum_congr rfl (fun fs _ => hprod_split fs), ← Fintype.prod_sum]
+      have hfac : ∀ r : Fin q, (∑ sr : SeedRaw, if r = r0 then
+          (if sr = s then pSeedRaw s else 0) else if r = r1 then
+          (if sr = s' then pSeedRaw s' else 0) else pSeedRaw sr) =
+          if r = r0 then pSeedRaw s else if r = r1 then pSeedRaw s' else 1 := fun r => by
+        split_ifs <;> simp [hpSeedRaw.2]
+      simp_rw [hfac]
+      rw [← Finset.mul_prod_erase Finset.univ _ (Finset.mem_univ r0)]
+      simp only [↓reduceIte]
+      have hmem1 : r1 ∈ Finset.univ.erase r0 := Finset.mem_erase.mpr ⟨hne01.symm,
+          Finset.mem_univ _⟩
+      rw [← Finset.mul_prod_erase (Finset.univ.erase r0) _ hmem1]
+      simp only [hne01.symm, ↓reduceIte]
+      have hrest : ∏ r ∈ (Finset.univ.erase r0).erase r1,
+          (if r = r0 then pSeedRaw s else if r = r1 then pSeedRaw s' else (1 : ℝ)) = 1 := by
+        refine Finset.prod_eq_one (fun r hr => ?_)
+        have hr1 := Finset.mem_erase.mp hr
+        have hr0 := Finset.mem_erase.mp hr1.2
+        simp [hr0.1, hr1.1]
+      rw [hrest, mul_one]
+    simp_rw [hsplit_fs]
+    have hswap_all : (∑ π : PermSpace, pPerm π * ∑ s : SeedRaw, ∑ s' : SeedRaw,
+        pSeedRaw s * pSeedRaw s' *
+          (if S_mask (s (fun i' s0 => (π i' s0) r0)) i ≠
+              S_mask (s' (fun i' s0 => (π i' s0) r1)) i then (1 : ℝ) else 0)) =
+        ∑ s : SeedRaw, ∑ s' : SeedRaw, ∑ π : PermSpace, pPerm π *
+          (pSeedRaw s * pSeedRaw s' *
+            (if S_mask (s (fun i' s0 => (π i' s0) r0)) i ≠
+                S_mask (s' (fun i' s0 => (π i' s0) r1)) i then (1 : ℝ) else 0)) := by
+      simp_rw [Finset.mul_sum]
+      rw [Finset.sum_comm]; refine Finset.sum_congr rfl (fun s _ => Finset.sum_comm)
+    have hswap_s : (∑ s : SeedRaw, ∑ s' : SeedRaw, ∑ π : PermSpace, pPerm π *
+        (pSeedRaw s * pSeedRaw s' *
+          (if S_mask (s (fun i' s0 => (π i' s0) r0)) i ≠
+              S_mask (s' (fun i' s0 => (π i' s0) r1)) i then (1 : ℝ) else 0))) =
+        ∑ s : SeedRaw, ∑ s' : SeedRaw, ∑ x : Fin (b.1 * 4) → Fin q,
+          ∑ x' : Fin (b.1 * 4) → Fin q,
+          (∑ π : PermSpace, pPerm π *
+            (if (fun i' s0 => (π i' s0) r0) = (rawSlotFlatEquiv q b.1).symm x ∧
+                (fun i' s0 => (π i' s0) r1) = (rawSlotFlatEquiv q b.1).symm x'
+             then (1 : ℝ) else 0)) *
+            (pSeedRaw s * pSeedRaw s' * (if f_i x s ≠ f_i x' s' then (1 : ℝ) else 0)) := by
+      refine Finset.sum_congr rfl (fun s _ => Finset.sum_congr rfl (fun s' _ => ?_))
+      have hpt_π : ∀ π : PermSpace, pPerm π * (pSeedRaw s * pSeedRaw s' *
+          (if S_mask (s (fun i' s0 => (π i' s0) r0)) i ≠
+              S_mask (s' (fun i' s0 => (π i' s0) r1)) i then (1 : ℝ) else 0)) =
+          ∑ x : Fin (b.1 * 4) → Fin q, ∑ x' : Fin (b.1 * 4) → Fin q,
+            (pPerm π * (if (fun i' s0 => (π i' s0) r0) = (rawSlotFlatEquiv q b.1).symm x ∧
+                (fun i' s0 => (π i' s0) r1) = (rawSlotFlatEquiv q b.1).symm x'
+              then (1 : ℝ) else 0)) *
+              (pSeedRaw s * pSeedRaw s' * (if f_i x s ≠ f_i x' s' then (1 : ℝ) else 0)) := by
+        intro π
+        let x0 := rawSlotFlatEquiv q b.1 (fun i' s0 => (π i' s0) r0)
+        let x1 := rawSlotFlatEquiv q b.1 (fun i' s0 => (π i' s0) r1)
+        rw [Finset.sum_eq_single x0]
+        · rw [Finset.sum_eq_single x1]
+          · simp [x0, x1, f_i]
+          · intro x' _ hne; have hne' : (fun i' s0 => (π i' s0) r1) ≠
+              (rawSlotFlatEquiv q b.1).symm x' := fun h => hne (by
+              have := congrArg (rawSlotFlatEquiv q b.1) h
+              simpa [x1] using this.symm)
+            simp [hne']
+          · intro hk; exact (hk (Finset.mem_univ _)).elim
+        · intro x _ hne
+          refine Finset.sum_eq_zero (fun x' _ => ?_)
+          have hne' : (fun i' s0 => (π i' s0) r0) ≠ (rawSlotFlatEquiv q b.1).symm x :=
+            fun h => hne (by
+              have := congrArg (rawSlotFlatEquiv q b.1) h
+              simpa [x0] using this.symm)
+          simp [hne']
+        · intro hk; exact (hk (Finset.mem_univ _)).elim
+      rw [Finset.sum_congr rfl (fun π _ => hpt_π π), Finset.sum_comm]
+      refine Finset.sum_congr rfl (fun x _ => ?_)
+      rw [Finset.sum_comm]
+      refine Finset.sum_congr rfl (fun x' _ => (Finset.sum_mul _ _ _).symm)
+    have hswap_out : (∑ s : SeedRaw, ∑ s' : SeedRaw, ∑ x : Fin (b.1 * 4) → Fin q,
+        ∑ x' : Fin (b.1 * 4) → Fin q,
+          (∑ π : PermSpace, pPerm π *
+            (if (fun i' s0 => (π i' s0) r0) = (rawSlotFlatEquiv q b.1).symm x ∧
+                (fun i' s0 => (π i' s0) r1) = (rawSlotFlatEquiv q b.1).symm x'
+             then (1 : ℝ) else 0)) *
+            (pSeedRaw s * pSeedRaw s' * (if f_i x s ≠ f_i x' s' then (1 : ℝ) else 0))) =
+        ∑ x : Fin (b.1 * 4) → Fin q, ∑ x' : Fin (b.1 * 4) → Fin q,
+          ∑ s : SeedRaw, ∑ s' : SeedRaw,
+          (q : ℝ) ^ (-((b.1 * 4 : ℕ) : ℤ)) *
+            (∏ k : Fin (b.1 * 4), if x' k ≠ x k then 1 / ((q - 1 : ℕ) : ℝ) else 0) *
+            pSeedRaw s * pSeedRaw s' * (if f_i x s ≠ f_i x' s' then (1 : ℝ) else 0) := by
+      simp_rw [hperm_pair]
+      have h1 : (∑ s : SeedRaw, ∑ s' : SeedRaw, ∑ x : Fin (b.1 * 4) → Fin q,
+          ∑ x' : Fin (b.1 * 4) → Fin q,
+            (q : ℝ) ^ (-((b.1 * 4 : ℕ) : ℤ)) *
+              (∏ k : Fin (b.1 * 4), if x' k ≠ x k then 1 / ((q - 1 : ℕ) : ℝ) else 0) *
+              (pSeedRaw s * pSeedRaw s' * (if f_i x s ≠ f_i x' s' then (1 : ℝ) else 0))) =
+          ∑ s : SeedRaw, ∑ x : Fin (b.1 * 4) → Fin q, ∑ s' : SeedRaw,
+            ∑ x' : Fin (b.1 * 4) → Fin q,
+            (q : ℝ) ^ (-((b.1 * 4 : ℕ) : ℤ)) *
+              (∏ k : Fin (b.1 * 4), if x' k ≠ x k then 1 / ((q - 1 : ℕ) : ℝ) else 0) *
+              (pSeedRaw s * pSeedRaw s' * (if f_i x s ≠ f_i x' s' then (1 : ℝ) else 0)) :=
+        Finset.sum_congr rfl (fun _ _ => Finset.sum_comm)
+      rw [h1, Finset.sum_comm]
+      refine Finset.sum_congr rfl (fun x _ => ?_)
+      have h2 : (∑ s : SeedRaw, ∑ s' : SeedRaw, ∑ x' : Fin (b.1 * 4) → Fin q,
+          (q : ℝ) ^ (-((b.1 * 4 : ℕ) : ℤ)) *
+            (∏ k : Fin (b.1 * 4), if x' k ≠ x k then 1 / ((q - 1 : ℕ) : ℝ) else 0) *
+            (pSeedRaw s * pSeedRaw s' * (if f_i x s ≠ f_i x' s' then (1 : ℝ) else 0))) =
+          ∑ s : SeedRaw, ∑ x' : Fin (b.1 * 4) → Fin q, ∑ s' : SeedRaw,
+            (q : ℝ) ^ (-((b.1 * 4 : ℕ) : ℤ)) *
+              (∏ k : Fin (b.1 * 4), if x' k ≠ x k then 1 / ((q - 1 : ℕ) : ℝ) else 0) *
+              (pSeedRaw s * pSeedRaw s' * (if f_i x s ≠ f_i x' s' then (1 : ℝ) else 0)) :=
+        Finset.sum_congr rfl (fun _ _ => Finset.sum_comm)
+      rw [h2, Finset.sum_comm]
+      refine Finset.sum_congr rfl (fun x' _ => Finset.sum_congr rfl (fun s _ =>
+        Finset.sum_congr rfl (fun s' _ => by ring)))
+    rw [hswap_all, hswap_s, hswap_out]
+  have hη_le_mix : (∑ π : PermSpace, pPerm π * ∑ fs : Fin q → SeedRaw, (∏ r, pSeedRaw (fs r)) *
+      (if S_mask (fs r0 (fun i' s => (π i' s) r0)) i ≠
+          S_mask (fs r1 (fun i' s => (π i' s) r1)) i then (1 : ℝ) else 0)) ≤
+      ∑ π : PermSpace, pPerm π * ∑ fs : Fin q → SeedRaw, (∏ r, pSeedRaw (fs r)) *
+        (if 0 < ((1 / (q : ℝ)) * ∑ r : Fin q,
+            (if S_mask (fs r (fun i' s => (π i' s) r)) i then (1 : ℝ) else 0)) ∧
+          ((1 / (q : ℝ)) * ∑ r : Fin q,
+            (if S_mask (fs r (fun i' s => (π i' s) r)) i then (1 : ℝ) else 0)) < 1
+        then (1 : ℝ) else 0) := by
+    refine Finset.sum_le_sum (fun π _ => mul_le_mul_of_nonneg_left
+      (Finset.sum_le_sum (fun fs _ => mul_le_mul_of_nonneg_left ?_
+        (Finset.prod_nonneg (fun r _ => hpSeedRaw.1 _)))) (hpPerm_nn π))
+    by_cases hneq : S_mask (fs r0 (fun i' s => (π i' s) r0)) i ≠
+        S_mask (fs r1 (fun i' s => (π i' s) r1)) i
+    · simp only [hneq, ↓reduceIte]
+      have hex_t : ∃ r, S_mask (fs r (fun i' s => (π i' s) r)) i = true := by
+        cases h0 : S_mask (fs r0 (fun i' s => (π i' s) r0)) i
+        · exact ⟨r1, by
+            cases h1 : S_mask (fs r1 (fun i' s => (π i' s) r1)) i
+            · exact absurd (h0.trans h1.symm) hneq
+            · rfl⟩
+        · exact ⟨r0, h0⟩
+      have hex_f : ∃ r, S_mask (fs r (fun i' s => (π i' s) r)) i = false := by
+        cases h0 : S_mask (fs r0 (fun i' s => (π i' s) r0)) i
+        · exact ⟨r0, h0⟩
+        · exact ⟨r1, by
+            cases h1 : S_mask (fs r1 (fun i' s => (π i' s) r1)) i
+            · rfl
+            · exact absurd (h0.trans h1.symm) hneq⟩
+      obtain ⟨rt', hrt'⟩ := hex_t; obtain ⟨rf', hrf'⟩ := hex_f
+      have hge1 : 1 / (q : ℝ) ≤ (1 / (q : ℝ)) * ∑ r : Fin q,
+          if S_mask (fs r (fun i' s => (π i' s) r)) i then (1 : ℝ) else 0 := by
+        have h1 : (1 : ℝ) ≤ ∑ r : Fin q,
+            if S_mask (fs r (fun i' s => (π i' s) r)) i then (1 : ℝ) else 0 :=
+          le_trans (by simp [hrt']) (Finset.single_le_sum
+            (f := fun r : Fin q =>
+              if S_mask (fs r (fun i' s => (π i' s) r)) i then (1 : ℝ) else 0)
+            (fun _ _ => by split_ifs <;> norm_num) (Finset.mem_univ rt'))
+        have h2 := mul_le_mul_of_nonneg_left h1 (by positivity : 0 ≤ 1 / (q : ℝ))
+        linarith
+      have hlt1 : (1 / (q : ℝ)) * ∑ r : Fin q,
+          (if S_mask (fs r (fun i' s => (π i' s) r)) i then (1 : ℝ) else 0) < 1 := by
+        rw [← Finset.add_sum_erase Finset.univ _ (Finset.mem_univ rf')]
+        have hf0 : (if S_mask (fs rf' (fun i' s => (π i' s) rf')) i then (1 : ℝ) else 0) =
+            0 := by
+          simp [hrf']
+        have hrest : ∑ r ∈ Finset.univ.erase rf',
+            (if S_mask (fs r (fun i' s => (π i' s) r)) i then (1 : ℝ) else 0) ≤
+            (q : ℝ) - 1 := by
+          calc
+            _ ≤ ∑ _r ∈ Finset.univ.erase rf', (1 : ℝ) :=
+              Finset.sum_le_sum (fun _ _ => by split_ifs <;> norm_num)
+            _ = ((q - 1 : ℕ) : ℝ) := by
+              simp [Finset.card_erase_of_mem (Finset.mem_univ rf')]
+            _ = (q : ℝ) - 1 := by rw [Nat.cast_sub (by omega : 1 ≤ q)]; push_cast; ring
+        have hqinv : (1 / (q : ℝ)) * ((q : ℝ) - 1) = 1 - 1 / (q : ℝ) := by
+          field [hqR.ne']
+        have hpos_q : (0 : ℝ) < 1 / (q : ℝ) := by positivity
+        have h2 := mul_le_mul_of_nonneg_left hrest hpos_q.le
+        linarith
+      have hgt0 : 0 < (1 / (q : ℝ)) * ∑ r : Fin q,
+          (if S_mask (fs r (fun i' s => (π i' s) r)) i then (1 : ℝ) else 0) :=
+        lt_of_lt_of_le (by positivity) hge1
+      simp [hgt0, hlt1]
+    · simp only [hneq, ↓reduceIte]; split_ifs <;> norm_num
+  rw [hp_eq, hη_eq] at hba
+  exact le_trans hba hη_le_mix
 
 private lemma permTest_extract_mask_var (T : PermTest) {D r0 rt : ℚ}
     (hD0 : 0 < D) (hD1 : D < 1) (hr0 : 0 < r0) (hrt1 : r0 / 2 ≤ rt) (hrt2 : rt ≤ r0)
@@ -2500,9 +2833,9 @@ private lemma permTest_extract_mask_var (T : PermTest) {D r0 rt : ℚ}
     pPerm α.1 * (∏ r : Fin P.q, pSeedRaw (α.2.1 r)) *
       ∏ i : Fin b.1, posProb α.1 α.2.1 i (α.2.2 i)
   have hpAll : IsProbDist pAll := by
-    refine ⟨fun α => mul_nonneg (mul_nonneg (hpPerm.1 _)
-      (Finset.prod_nonneg (fun r _ => hpSeedRaw.1 _)))
-      (Finset.prod_nonneg (fun i _ => (hposProb _ _ i).1 _)), ?_⟩
+    refine ⟨fun α => mul_nonneg (mul_nonneg (hpPerm.1 α.1)
+      (Finset.prod_nonneg (fun r _ => hpSeedRaw.1 (α.2.1 r))))
+      (Finset.prod_nonneg (fun i _ => (hposProb α.1 α.2.1 i).1 (α.2.2 i))), ?_⟩
     dsimp [pAll]; rw [Fintype.sum_prod_type]
     have h1 : ∀ π : PermSpace, (∑ fsp : (Fin P.q → SeedRaw) × (Fin b.1 → PosChoice),
         pPerm π * (∏ r : Fin P.q, pSeedRaw (fsp.1 r)) *
@@ -2637,7 +2970,6 @@ private lemma permTest_extract_mask_var (T : PermTest) {D r0 rt : ℚ}
                   (fun ℓ r' => stepDetCenter P b.1 (S_mask (fs r' (R_id r')))
                     (pFib (fs r' (R_id r'))) (prodStepEquiv P b.1 (i, ℓ.castSucc))) η r = y_id0 i
                 then posProb π fs i (η, fr) else 0) := fun η fr => by
-            dsimp only
             split_ifs with h1 <;> first | rfl | exact absurd ha h1
           rw [Finset.sum_congr rfl (fun η _ => Finset.sum_congr rfl (fun fr _ =>
             hcond_strip η fr))]
@@ -2659,14 +2991,14 @@ private lemma permTest_extract_mask_var (T : PermTest) {D r0 rt : ℚ}
                   (fun ℓ' => applyDisjointErr _ (η.1 ℓ') r) (η.2 r)
                 rw [h] at h1; exact h1.symm
             · dsimp [probeNoiseTuple]
-              have hraw_r : (fun r' s => (π i s) r') r = mainRaw P (y_id0 i).1 := hR_raw_eq
+              have hraw_r : (fun s => (π i s) r) = mainRaw P (y_id0 i).1 := hR_raw_eq
               rw [hraw_r, h.1, h.2, mainIdxEncode_eta]
           simp_rw [henc_iff]
           have hpn_m := (probeNoiseProb_props P (fun r' s => (π i s) r')
             (fun ℓ r' => stepDetCenter P b.1 (S_mask (fs r' (R_id r')))
               (pFib (fs r' (R_id r'))) (prodStepEquiv P b.1 (i, ℓ.castSucc)))).2.2
             r (fun ℓ => mainSig P (y_id0 i).1 ℓ) (mainTag P (y_id0 i).1)
-          rw [hpn_m, hR_eq_f]; rfl
+          rw [hpn_m, hR_eq_f]
         · rw [hsum_pc, Finset.sum_eq_single ηDef]
           · have hpos_val : ∀ fr : Fin P.q → (Fin P.lSig → Fin P.q) × Fin P.T_tag,
                 (if (if ∀ r', S_mask (fs r' (fun i' s => (π i' s) r')) i = true then
@@ -2678,7 +3010,7 @@ private lemma permTest_extract_mask_var (T : PermTest) {D r0 rt : ℚ}
                 if mainIdxEncode P (R_id r i) (fr r).1 (fr r).2 = y_id0 i
                   then ∏ r' : Fin P.q, fibPosMarg (fs r' (R_id r')) i (fr r') else 0 := by
               intro fr; dsimp [posProb]
-              split_ifs with h1 <;> first | exact absurd h1 ha | simp
+              simp only [ha, ↓reduceIte, eq_self_iff_true, one_mul]
             rw [Finset.sum_congr rfl (fun fr _ => hpos_val fr)]
             have henc_iff : ∀ fr : Fin P.q → (Fin P.lSig → Fin P.q) × Fin P.T_tag,
                 (mainIdxEncode P (R_id r i) (fr r).1 (fr r).2 = y_id0 i) ↔
@@ -2697,7 +3029,7 @@ private lemma permTest_extract_mask_var (T : PermTest) {D r0 rt : ℚ}
               (fun r' => hfibPos_prob (fs r' (R_id r')) i) r
               (fun ℓ => mainSig P (y_id0 i).1 ℓ, mainTag P (y_id0 i).1)
           · intro η _ hne; refine Finset.sum_eq_zero (fun fr _ => by
-              dsimp [posProb]; split_ifs <;> simp [ha, hne])
+              dsimp [posProb]; simp only [ha, hne, ↓reduceIte, zero_mul, ite_self])
           · intro hk; exact (hk (Finset.mem_univ _)).elim
       · simp [hrf]
     -- Now sum over `(π, fs, pv)`:
@@ -2745,14 +3077,19 @@ private lemma permTest_extract_mask_var (T : PermTest) {D r0 rt : ℚ}
                   ∏ i : Fin b.1, posProb π fs i (pv i) else 0) else 0 := by
         intro π fs; by_cases hrf : (fun i s => (π i s) r) = R_id0 ∧ fs r = f0
         · simp only [hrf, true_and, ↓reduceIte, pAll, Finset.mul_sum]
-          refine Finset.sum_congr rfl (fun pv _ => by split_ifs <;> rfl)
-        · simp only [hrf, false_and, ↓reduceIte]
-          exact Finset.sum_eq_zero (fun _ _ => rfl)
+          refine Finset.sum_congr rfl (fun pv _ => by
+            by_cases hpv : (fun i => (projAll ⟨π, fs, pv⟩ r).2 i) = y_id0 <;> simp [hpv])
+        · simp only [hrf, ↓reduceIte]
+          exact Finset.sum_eq_zero (fun pv _ => by
+            have hne : ¬ ((fun i s => (π i s) r) = R_id0 ∧ fs r = f0 ∧
+                (fun i => (projAll ⟨π, fs, pv⟩ r).2 i) = y_id0) := fun h => hrf ⟨h.1, h.2.1⟩
+            simp only [hne, ↓reduceIte])
       simp_rw [hrew1, hpi_sum_pv]
       rw [Finset.sum_mul, Finset.sum_mul]
       refine Finset.sum_congr rfl (fun π _ => ?_)
       by_cases hπ : (fun i s => (π i s) r) = R_id0
       · simp only [hπ, true_and, ↓reduceIte, Finset.mul_sum]
+        rw [Finset.sum_mul]
         refine Finset.sum_congr rfl (fun fs _ => ?_)
         split_ifs <;> ring
       · simp only [hπ, false_and, ↓reduceIte, zero_mul, Finset.sum_const_zero]
@@ -2829,9 +3166,7 @@ private lemma permTest_extract_mask_var (T : PermTest) {D r0 rt : ℚ}
           (probeHeightQ T P (fun r => (projAll α r).2 i) : ℝ) - ((P.B : ℝ) + permTestDs P)
           else 0) =
           (probeHeightQ T P (fun r => (projAll α r).2 i) : ℝ) - ((P.B : ℝ) + permTestDs P) := by
-        split_ifs with h
-        · rfl
-        · exact absurd hall_act h
+        simp only [eq_true hall_act, ↓reduceIte]
       rw [h_ite]
       let xs : Fin P.q → Fin P.M0 := fun r => (projAll α r).2 i
       have hxs_eq : xs = probeNoiseTuple P (fun r' s => (α.1 i s) r')
@@ -2839,9 +3174,7 @@ private lemma permTest_extract_mask_var (T : PermTest) {D r0 rt : ℚ}
             (pFib (α.2.1 r' (fun i' s => (α.1 i' s) r'))) (prodStepEquiv P b.1 (i, ℓ.castSucc)))
           (α.2.2 i).1 := by
         ext r; dsimp [xs, projAll]
-        split_ifs with h
-        · rfl
-        · exact absurd hall_act h
+        simp only [eq_true hall_act, ↓reduceIte]
       have hlat : ∀ s : Fin 4, isLatinTuple P.q (fun r => (α.1 i s) r) = true := fun s => by
         unfold isLatinTuple; rw [decide_eq_true_eq]
         intro x; exact ⟨(α.1 i s).symm x, (α.1 i s).apply_symm_apply x⟩
@@ -2909,8 +3242,10 @@ private lemma permTest_extract_mask_var (T : PermTest) {D r0 rt : ℚ}
               condRightDist γ_1role (projAll α aMain) x *
                 (if x i ≠ xs aMain then (1 : ℝ) else 0) := fun x => by
             by_cases h : x i = xs aMain <;> simp [h]
-          rw [Finset.sum_congr rfl (fun x _ => hpt x), Finset.sum_sub_distrib,
-            (hcond_p.1 _).2]
+          rw [Finset.sum_congr rfl (fun x _ => hpt x), Finset.sum_sub_distrib]
+          congr 1
+          exact (Finset.sum_congr (by congr 1; exact Subsingleton.elim _ _)
+            (fun _ _ => rfl)).trans (hcond_p.1 _).2
         have herr_r_le : ∑ x : Word P.M0 b.1, condRightDist γ_1role (projAll α aMain) x *
             (if x i ≠ (projAll α aMain).2 i then (1 : ℝ) else 0) ≤
             ∑ r : Fin P.q, ∑ x : Word P.M0 b.1, condRightDist γ_1role (projAll α r) x *
@@ -2924,9 +3259,8 @@ private lemma permTest_extract_mask_var (T : PermTest) {D r0 rt : ℚ}
         have hxs_a : xs aMain = (projAll α aMain).2 i := rfl
         rw [hcost_pt] at hterm_ge
         push_cast at hterm_ge
-        have hmul_cost := mul_le_mul_of_nonneg_right hp_ge (by positivity :
-          0 ≤ (P.q : ℝ) * (probeHeightQ T P xs : ℝ))
-        rw [hq_cancel, hsum_eq1, ← hxs_a] at hmul_cost
+        have hmul_cost := mul_le_mul_of_nonneg_right hp_ge (mul_nonneg hqR.le hpr_pos.1.le)
+        rw [hq_cancel, hsum_eq1] at hmul_cost
         have herrA_nn : 0 ≤ ∑ x : Word P.M0 b.1, condRightDist γ_1role (projAll α aMain) x *
             (if x i ≠ (projAll α aMain).2 i then (1 : ℝ) else 0) :=
           Finset.sum_nonneg (fun x _ => mul_nonneg ((hcond_p.1 _).1 x) (by split_ifs <;> norm_num))
@@ -2943,6 +3277,7 @@ private lemma permTest_extract_mask_var (T : PermTest) {D r0 rt : ℚ}
             (probeHeightQ T P xs : ℝ) - (probeHeightQ T P xs : ℝ) *
               ∑ x : Word P.M0 b.1, condRightDist γ_1role (projAll α aMain) x *
                 (if x i ≠ (projAll α aMain).2 i then (1 : ℝ) else 0) := by ring
+        rw [← hxs_a] at hmul_err hprod_sub
         linarith [hterm_ge, hmul_cost, hmul_err, hprod_sub]
       have hsub_ge : ((probeHeightQ T P xs : ℝ) - ((P.B : ℝ) + permTestDs P)) -
           2 * (P.B : ℝ) * ∑ r : Fin P.q, ∑ x : Word P.M0 b.1,
@@ -3040,7 +3375,7 @@ private lemma permTest_extract_mask_var (T : PermTest) {D r0 rt : ℚ}
     rw [Fintype.sum_prod_type]
     refine Finset.sum_nonneg (fun fs _ => ?_)
     by_cases ha : ∀ r, S_mask (fs r (fun i' s => (π i' s) r)) i = true
-    · simp only [ha, ↓reduceIte]
+    · simp only [eq_true ha, ↓reduceIte]
       have hlat : ∀ s : Fin 4, isLatinTuple P.q (fun r => (π i s) r) = true := fun s => by
         unfold isLatinTuple; rw [decide_eq_true_eq]
         intro x; exact ⟨(π i s).symm x, (π i s).apply_symm_apply x⟩
@@ -3060,8 +3395,10 @@ private lemma permTest_extract_mask_var (T : PermTest) {D r0 rt : ℚ}
               ((P.B : ℝ) + permTestDs P)) := by
         have hpos_m : ∀ (pc0 : PosChoice),
             (∑ pv : Fin b.1 → PosChoice, if pv i = pc0 then
-              ∏ j : Fin b.1, posProb π fs j (pv j) else 0) = posProb π fs i pc0 :=
-          fun pc0 => prod_pi_eval_marginal (fun _ => PosChoice) (posProb π fs) (hposProb π fs) i pc0
+              ∏ j : Fin b.1, posProb π fs j (pv j) else 0) = posProb π fs i pc0 := fun pc0 =>
+          (Finset.sum_congr (by congr 1; exact Subsingleton.elim _ _) (fun pv _ =>
+            ite_congr rfl (fun _ => rfl) (fun _ => rfl))).trans
+            (prod_pi_eval_marginal (fun _ => PosChoice) (posProb π fs) (hposProb π fs) i pc0)
         have hpt_pv : ∀ pv : Fin b.1 → PosChoice, pAll ⟨π, fs, pv⟩ *
             ((probeHeightQ T P (fun r => (projAll ⟨π, fs, pv⟩ r).2 i) : ℝ) -
               ((P.B : ℝ) + permTestDs P)) =
@@ -3092,8 +3429,12 @@ private lemma permTest_extract_mask_var (T : PermTest) {D r0 rt : ℚ}
                   (pFib (fs r' (fun i' s => (π i' s) r')))
                   (prodStepEquiv P b.1 (i, ℓ.castSucc))) pc0.1) : ℝ) -
                 ((P.B : ℝ) + permTestDs P)) := by
-          have h1 : ∀ pv, (∏ j : Fin b.1, posProb π fs j (pv j)) *
-              ((probeHeightQ T P _ : ℝ) - ((P.B : ℝ) + permTestDs P)) =
+          have h1 : ∀ pv : Fin b.1 → PosChoice, (∏ j : Fin b.1, posProb π fs j (pv j)) *
+              ((probeHeightQ T P (probeNoiseTuple P (fun r' s => (π i s) r')
+                (fun ℓ r' => stepDetCenter P b.1 (S_mask (fs r' (fun i' s => (π i' s) r')))
+                  (pFib (fs r' (fun i' s => (π i' s) r')))
+                  (prodStepEquiv P b.1 (i, ℓ.castSucc))) (pv i).1) : ℝ) -
+                ((P.B : ℝ) + permTestDs P)) =
               ∑ pc0 : PosChoice, (if pv i = pc0 then ∏ j : Fin b.1, posProb π fs j (pv j) else 0) *
                 ((probeHeightQ T P (probeNoiseTuple P (fun r' s => (π i s) r')
                   (fun ℓ r' => stepDetCenter P b.1 (S_mask (fs r' (fun i' s => (π i' s) r')))
@@ -3106,7 +3447,19 @@ private lemma permTest_extract_mask_var (T : PermTest) {D r0 rt : ℚ}
             · intro hk; exact (hk (Finset.mem_univ _)).elim
           rw [Finset.sum_congr rfl (fun pv _ => h1 pv), Finset.sum_comm]
           refine Finset.sum_congr rfl (fun pc0 _ => by rw [← Finset.sum_mul, hpos_m pc0])
-        rw [hsplit_i, Fintype.sum_prod_type]
+        rw [hsplit_i, show (∑ pc0 : PosChoice, posProb π fs i pc0 *
+            ((probeHeightQ T P (probeNoiseTuple P (fun r' s => (π i s) r')
+              (fun ℓ r' => stepDetCenter P b.1 (S_mask (fs r' (fun i' s => (π i' s) r')))
+                (pFib (fs r' (fun i' s => (π i' s) r')))
+                (prodStepEquiv P b.1 (i, ℓ.castSucc))) pc0.1) : ℝ) -
+              ((P.B : ℝ) + permTestDs P))) =
+            ∑ η : ProbeNoiseSpace P, ∑ fr : Fin P.q → (Fin P.lSig → Fin P.q) × Fin P.T_tag,
+              posProb π fs i (η, fr) *
+                ((probeHeightQ T P (probeNoiseTuple P (fun r' s => (π i s) r')
+                  (fun ℓ r' => stepDetCenter P b.1 (S_mask (fs r' (fun i' s => (π i' s) r')))
+                    (pFib (fs r' (fun i' s => (π i' s) r')))
+                    (prodStepEquiv P b.1 (i, ℓ.castSucc))) η) : ℝ) -
+                  ((P.B : ℝ) + permTestDs P)) from Fintype.sum_prod_type _]
         refine Finset.sum_congr rfl (fun η _ => ?_)
         dsimp [posProb]; simp only [ha, ↓reduceIte]
         have hpt_fr : ∀ fr : Fin P.q → (Fin P.lSig → Fin P.q) × Fin P.T_tag,
@@ -3144,17 +3497,20 @@ private lemma permTest_extract_mask_var (T : PermTest) {D r0 rt : ℚ}
           (1 / (P.q : ℝ)) * ∑ r : Fin P.q, pAll α * ∑ i : Fin b.1,
             (if S_mask ((projAll α r).1 (eRF (projAll α r).2).1) i then (1 : ℝ) else 0) := by
         intro α
-        have hrew : ∀ r i, S_mask ((projAll α r).1 (eRF (projAll α r).2).1) i =
-            S_mask (α.2.1 r (fun i' s => (α.1 i' s) r)) i := fun r i => by
-          have hR : (eRF (projAll α r).2).1 = fun i' s => (α.1 i' s) r := by
+        obtain ⟨π, fs, pv⟩ := α
+        have hrew : ∀ r i, S_mask ((projAll ⟨π, fs, pv⟩ r).1 (eRF (projAll ⟨π, fs, pv⟩ r).2).1) i =
+            S_mask (fs r (fun i' s => (π i' s) r)) i := fun r i => by
+          have hR : (eRF (projAll ⟨π, fs, pv⟩ r).2).1 = fun i' s => (π i' s) r := by
             funext i' s
-            have h3 := rawFiberEquiv_symm_mainRaw P b.1 (eRF (projAll α r).2).1
-              (eRF (projAll α r).2).2 i'
+            have h3 := rawFiberEquiv_symm_mainRaw P b.1 (eRF (projAll ⟨π, fs, pv⟩ r).2).1
+              (eRF (projAll ⟨π, fs, pv⟩ r).2).2 i'
             rw [Prod.mk.eta, eRF.symm_apply_apply] at h3
             rw [← congrFun h3 s]
-            dsimp [projAll]; split_ifs
-            · exact mainRaw_mainIdxEncode P _ _ _ s
-            · exact mainRaw_mainIdxEncode P _ _ _ s
+            dsimp [projAll]
+            by_cases hcond : ∀ r', S_mask (fs r' (fun i' s => (π i' s) r')) i' = true
+            · simp only [hcond, ↓reduceIte]; dsimp [probeNoiseTuple]
+              exact mainRaw_mainIdxEncode P _ _ _ s
+            · simp only [hcond, ↓reduceIte]; exact mainRaw_mainIdxEncode P _ _ _ s
           rw [hR]; rfl
         have h1 : (∑ i : Fin b.1, (1 / (P.q : ℝ)) * ∑ r : Fin P.q,
             (if S_mask (α.2.1 r (fun i' s => (α.1 i' s) r)) i then (1 : ℝ) else 0)) =
@@ -3191,7 +3547,7 @@ private lemma permTest_extract_mask_var (T : PermTest) {D r0 rt : ℚ}
             (if S_mask (xy.2.1 (eRF xy.2.2).1) i then (1 : ℝ) else 0) := by
         conv_rhs => rw [Fintype.sum_prod_type, Finset.sum_comm]
         refine Finset.sum_congr rfl (fun y _ => ?_)
-        rw [← Finset.sum_mul]; rfl
+        dsimp only; rw [← Finset.sum_mul]; rfl
       rw [hswap, Fintype.sum_prod_type, Finset.sum_comm, Fintype.sum_prod_type, Finset.sum_comm]
       have hu_eq_mr : uRaw = margRight γRaw := by
         ext R_id; rw [huRaw_eq R_id]; exact (hraw_cpl.2.2.1 R_id).symm
@@ -3341,9 +3697,8 @@ private lemma permTest_extract_mask_var (T : PermTest) {D r0 rt : ℚ}
             (Finset.mem_univ x)) hsum.le) (hγ1_prob.1 (x, y))
         rw [hy, zero_mul, h0, zero_mul]
       · simp only [condRightDist, hy, ↓reduceIte]; rw [← mul_assoc, mul_div_cancel₀ _ hy]
-    rw [heq]; simp_rw [hrole, Finset.sum_const, Finset.card_fin, nsmul_eq_mul]
-    have h1 := mul_le_mul_of_nonneg_left hγ1_edits (by positivity : 0 ≤ 2 * (P.B : ℝ) * (P.q : ℝ))
-    linarith
+    rw [heq]; simp_rw [hrole, Finset.sum_const, Finset.card_fin, nsmul_eq_mul, ← mul_assoc]
+    exact mul_le_mul_of_nonneg_left hγ1_edits (by positivity : 0 ≤ 2 * (P.B : ℝ) * (P.q : ℝ))
   have hmix_bound : (∑ α : κ_all, pAll α * ∑ i : Fin b.1,
       if 0 < ((1 / (P.q : ℝ)) * ∑ r : Fin P.q,
         (if S_mask (α.2.1 r (fun i' s => (α.1 i' s) r)) i then (1 : ℝ) else 0)) ∧
@@ -3362,11 +3717,18 @@ private lemma permTest_extract_mask_var (T : PermTest) {D r0 rt : ℚ}
           (if S_mask ((projAll α r).1 (eRF (projAll α r).2).1) i then (1 : ℝ) else 0) =
         (1 / (P.q : ℝ)) * ∑ r : Fin P.q,
           (if S_mask (α.2.1 r (fun i' s => (α.1 i' s) r)) i then (1 : ℝ) else 0) := by
-      intro α i; congr 1; refine Finset.sum_congr rfl (fun r _ => ?_)
-      have hR : (eRF (projAll α r).2).1 = fun i' s => (α.1 i' s) r := by
-        funext i' s; dsimp [projAll]; split_ifs
-        · exact mainRaw_mainIdxEncode P _ _ _ s
-        · exact mainRaw_mainIdxEncode P _ _ _ s
+      intro α i; obtain ⟨π, fs, pv⟩ := α; congr 1; refine Finset.sum_congr rfl (fun r _ => ?_)
+      have hR : (eRF (projAll ⟨π, fs, pv⟩ r).2).1 = fun i' s => (π i' s) r := by
+        funext i' s
+        have h3 := rawFiberEquiv_symm_mainRaw P b.1 (eRF (projAll ⟨π, fs, pv⟩ r).2).1
+          (eRF (projAll ⟨π, fs, pv⟩ r).2).2 i'
+        rw [Prod.mk.eta, eRF.symm_apply_apply] at h3
+        rw [← congrFun h3 s]
+        dsimp [projAll]
+        by_cases hcond : ∀ r', S_mask (fs r' (fun i' s => (π i' s) r')) i' = true
+        · simp only [hcond, ↓reduceIte]; dsimp [probeNoiseTuple]
+          exact mainRaw_mainIdxEncode P _ _ _ s
+        · simp only [hcond, ↓reduceIte]; exact mainRaw_mainIdxEncode P _ _ _ s
       rw [hR]; rfl
     have hRHS_split : (∑ α : κ_all, pAll α * ∑ i : Fin b.1,
         (((1 / (P.q : ℝ)) * ∑ r : Fin P.q,
@@ -3432,19 +3794,8 @@ private lemma permTest_extract_mask_var (T : PermTest) {D r0 rt : ℚ}
   -- §6.4: ANOVA off-diagonal correlation -> S_det extraction
   have hp_mask_var : ∑ i : Fin b.1, p_mask i * (1 - p_mask i) ≤
       (b.1 : ℝ) * (permTestE0 P : ℝ) * u := by
-    let r0 : Fin P.q := ⟨0, hq⟩
-    let r1 : Fin P.q := ⟨1, by omega⟩
-    have hne01 : r0 ≠ r1 := fun h => absurd (congrArg Fin.val h) (by norm_num)
-    have hq_pow_eq : ((P.q : ℝ) ^ (-((b.1 * 4 : ℕ) : ℤ))) = 1 / ((P.q ^ (b.1 * 4) : ℕ) : ℝ) := by
-      rw [zpow_neg, zpow_natCast, one_div, Nat.cast_pow]
-    have hperm_pair : ∀ x x' : Fin (b.1 * 4) → Fin P.q,
-        (∑ π : PermSpace, pPerm π *
-          (if (fun i s => (π i s) r0) = (rawSlotFlatEquiv P.q b.1).symm x ∧
-              (fun i s => (π i s) r1) = (rawSlotFlatEquiv P.q b.1).symm x' then (1 : ℝ) else 0)) =
-        (P.q : ℝ) ^ (-((b.1 * 4 : ℕ) : ℤ)) *
-          ∏ k : Fin (b.1 * 4), if x' k ≠ x k then 1 / ((P.q - 1 : ℕ) : ℝ) else 0 :=
-      fun x x' => by
-        dsimp [pPerm]; exact qRole_perm_pair P.q (by omega) b r0 r1 hne01 x x'
+    have hu_mr : uRaw = margRight γRaw := by
+      ext R_id; rw [huRaw_eq R_id, hraw_cpl.2.2.1 R_id]
     have hi_le : ∀ i : Fin b.1, p_mask i * (1 - p_mask i) ≤ ∑ α : κ_all, pAll α *
         (if 0 < ((1 / (P.q : ℝ)) * ∑ r : Fin P.q,
             (if S_mask (α.2.1 r (fun i' s => (α.1 i' s) r)) i then (1 : ℝ) else 0)) ∧
@@ -3452,317 +3803,42 @@ private lemma permTest_extract_mask_var (T : PermTest) {D r0 rt : ℚ}
             (if S_mask (α.2.1 r (fun i' s => (α.1 i' s) r)) i then (1 : ℝ) else 0)) < 1
         then (1 : ℝ) else 0) := by
       intro i
-      let f_i : (Fin (b.1 * 4) → Fin P.q) → SeedRaw → ℝ := fun x s =>
-        if S_mask (s ((rawSlotFlatEquiv P.q b.1).symm x)) i then (1 : ℝ) else 0
-      have hf01 : ∀ x s, f_i x s = 0 ∨ f_i x s = 1 := fun x s => by
-        dsimp [f_i]; split_ifs <;> simp
-      have hba := boolean_anova_offdiag_corr hq32 hpSeedRaw f_i hf01
-      have hp_eq : (∑ x : Fin (b.1 * 4) → Fin P.q, ∑ s : SeedRaw,
-          (P.q : ℝ) ^ (-((b.1 * 4 : ℕ) : ℤ)) * pSeedRaw s * f_i x s) = p_mask i := by
-        rw [← Equiv.sum_comp (rawSlotFlatEquiv P.q b.1), Finset.sum_comm]
-        have h1 : ∀ R_id, (∑ s : SeedRaw, (P.q : ℝ) ^ (-((b.1 * 4 : ℕ) : ℤ)) * pSeedRaw s *
-            f_i (rawSlotFlatEquiv P.q b.1 R_id) s) =
-            uRaw R_id * ∑ R_tr, condRightDist γRaw R_id R_tr *
-              (if S_mask R_tr i then (1 : ℝ) else 0) := fun R_id => by
-          rw [hq_pow_eq]; dsimp [f_i]; rw [huRaw_eq]
-          simp only [(rawSlotFlatEquiv P.q b.1).symm_apply_apply]
-          have hpt_s : ∀ s : SeedRaw, uRaw R_id * pSeedRaw s *
-              (if S_mask (s R_id) i then (1 : ℝ) else 0) =
-              ∑ R_tr, (if s R_id = R_tr then pSeedRaw s else 0) *
-                (uRaw R_id * (if S_mask R_tr i then (1 : ℝ) else 0)) := fun s => by
-            rw [Finset.sum_eq_single (s R_id)]
-            · simp only [↓reduceIte]; ring
-            · intro R_tr _ hne; simp [hne.symm]
-            · intro hk; exact (hk (Finset.mem_univ _)).elim
-          have hpt2 : (∑ s : SeedRaw, (1 / ((P.q ^ (b.1 * 4) : ℕ) : ℝ)) * pSeedRaw s *
-              (if S_mask (s R_id) i then (1 : ℝ) else 0)) =
-              ∑ s : SeedRaw, uRaw R_id * pSeedRaw s *
-                (if S_mask (s R_id) i then (1 : ℝ) else 0) := by
-            refine Finset.sum_congr rfl (fun s _ => by rw [huRaw_eq]; ring)
-          rw [hpt2, Finset.sum_congr rfl (fun s _ => hpt_s s), Finset.sum_comm]
-          simp_rw [← Finset.sum_mul, prod_pi_eval_marginal _ _ (fun R' => hcondRaw.1 R') R_id]
-          rw [Finset.mul_sum]
-          refine Finset.sum_congr rfl (fun R_tr _ => by ring)
-        rw [Finset.sum_comm]
-        simp_rw [h1]
-        have hu_mr : uRaw = margRight γRaw := by
-          ext R_id; rw [huRaw_eq R_id, (hraw_cpl.2.2.1 R_id)]
-        rw [Finset.sum_comm]
-        refine Finset.sum_congr rfl (fun R_tr _ => ?_)
-        rw [← Finset.sum_mul]
-        have hsum_R : (∑ R_id, uRaw R_id * condRightDist γRaw R_id R_tr) = pRaw R_tr := by
-          rw [hu_mr, hcondRaw.2 R_tr, hraw_cpl.2.1]
-        have hrew : (∑ R_id, uRaw R_id * (condRightDist γRaw R_id R_tr *
-            (if S_mask R_tr i then (1 : ℝ) else 0))) =
-            (∑ R_id, uRaw R_id * condRightDist γRaw R_id R_tr) *
-              (if S_mask R_tr i then (1 : ℝ) else 0) := by
-          rw [Finset.sum_mul]
-          refine Finset.sum_congr rfl (fun R_id _ => by ring)
-        rw [hrew, hsum_R, ← hp_mask_eq i]
-      have hη_eq : (∑ x : Fin (b.1 * 4) → Fin P.q, ∑ x' : Fin (b.1 * 4) → Fin P.q,
-          ∑ s : SeedRaw, ∑ s' : SeedRaw, (P.q : ℝ) ^ (-((b.1 * 4 : ℕ) : ℤ)) *
-            (∏ k : Fin (b.1 * 4), if x' k ≠ x k then 1 / ((P.q - 1 : ℕ) : ℝ) else 0) *
-            pSeedRaw s * pSeedRaw s' * (if f_i x s ≠ f_i x' s' then (1 : ℝ) else 0)) =
+      have hbd := qRole_anova_coord_bound P.q hq32 b S_mask pRaw uRaw pSeedRaw γRaw pPerm
+        (fun π => hpPerm.1 π)
+        (fun π => by dsimp [pPerm]; rw [Fintype.card_congr (Equiv.refl _)])
+        hraw_cpl.2.1 hcondRaw hpSeedRaw huRaw_eq hu_mr
+        (fun R_id R_tr => (Finset.sum_congr (by congr 1; exact Subsingleton.elim _ _)
+          (fun _ _ => ite_congr rfl (fun _ => rfl) (fun _ => rfl))).trans
+          (prod_pi_eval_marginal (fun _ => Fin b.1 → Fin 4 → Fin P.q)
+            (fun R' => condRightDist γRaw R') (fun R' => hcondRaw.1 R') R_id R_tr))
+        i (p_mask i) (hp_mask_eq i)
+      have hsum_pv : (∑ α : κ_all, pAll α *
+          (if 0 < ((1 / (P.q : ℝ)) * ∑ r : Fin P.q,
+              (if S_mask (α.2.1 r (fun i' s => (α.1 i' s) r)) i then (1 : ℝ) else 0)) ∧
+            ((1 / (P.q : ℝ)) * ∑ r : Fin P.q,
+              (if S_mask (α.2.1 r (fun i' s => (α.1 i' s) r)) i then (1 : ℝ) else 0)) < 1
+          then (1 : ℝ) else 0)) =
           ∑ π : PermSpace, pPerm π * ∑ fs : Fin P.q → SeedRaw, (∏ r, pSeedRaw (fs r)) *
-            (if S_mask (fs r0 (fun i' s => (π i' s) r0)) i ≠
-                S_mask (fs r1 (fun i' s => (π i' s) r1)) i then (1 : ℝ) else 0) := by
-        have hsplit_fs : ∀ π : PermSpace,
-            (∑ fs : Fin P.q → SeedRaw, (∏ r, pSeedRaw (fs r)) *
-              (if S_mask (fs r0 (fun i' s => (π i' s) r0)) i ≠
-                  S_mask (fs r1 (fun i' s => (π i' s) r1)) i then (1 : ℝ) else 0)) =
-            ∑ s : SeedRaw, ∑ s' : SeedRaw, pSeedRaw s * pSeedRaw s' *
-              (if S_mask (s (fun i' s0 => (π i' s0) r0)) i ≠
-                  S_mask (s' (fun i' s0 => (π i' s0) r1)) i then (1 : ℝ) else 0) := by
-          intro π
-          have hpt : ∀ fs : Fin P.q → SeedRaw,
-              (∏ r, pSeedRaw (fs r)) *
-                (if S_mask (fs r0 (fun i' s => (π i' s) r0)) i ≠
-                    S_mask (fs r1 (fun i' s => (π i' s) r1)) i then (1 : ℝ) else 0) =
-              ∑ s : SeedRaw, ∑ s' : SeedRaw,
-                (if fs r0 = s ∧ fs r1 = s' then ∏ r, pSeedRaw (fs r) else 0) *
-                  (if S_mask (s (fun i' s0 => (π i' s0) r0)) i ≠
-                      S_mask (s' (fun i' s0 => (π i' s0) r1)) i then (1 : ℝ) else 0) := by
-            intro fs
-            rw [Finset.sum_eq_single (fs r0)]
-            · rw [Finset.sum_eq_single (fs r1)]
-              · simp
-              · intro s' _ hne; simp [hne.symm]
-              · intro hk; exact (hk (Finset.mem_univ _)).elim
-            · intro s _ hne
-              refine Finset.sum_eq_zero (fun s' _ => by simp [hne.symm])
-            · intro hk; exact (hk (Finset.mem_univ _)).elim
-          rw [Finset.sum_congr rfl (fun fs _ => hpt fs), Finset.sum_comm]
-          refine Finset.sum_congr rfl (fun s _ => ?_)
-          rw [Finset.sum_comm]
-          refine Finset.sum_congr rfl (fun s' _ => ?_)
-          rw [← Finset.sum_mul]
-          congr 1
-          have hprod_split : ∀ fs : Fin P.q → SeedRaw,
-              (if fs r0 = s ∧ fs r1 = s' then ∏ r, pSeedRaw (fs r) else 0) =
-              ∏ r : Fin P.q, if r = r0 then (if fs r = s then pSeedRaw s else 0)
-                else if r = r1 then (if fs r = s' then pSeedRaw s' else 0)
-                else pSeedRaw (fs r) := fun fs => by
-            by_cases h01 : fs r0 = s ∧ fs r1 = s'
-            · simp only [h01, ↓reduceIte]
-              refine Finset.prod_congr rfl (fun r _ => ?_)
-              split_ifs with h0 h1
-              · subst h0; rw [h01.1]
-              · subst h1; rw [h01.2]
-              · rfl
-            · simp only [h01, ↓reduceIte]
-              by_cases h0 : fs r0 = s
-              · have h1 : fs r1 ≠ s' := fun h => h01 ⟨h0, h⟩
-                symm; refine Finset.prod_eq_zero (Finset.mem_univ r1) ?_
-                simp [hne01.symm, h1]
-              · symm; refine Finset.prod_eq_zero (Finset.mem_univ r0) ?_
-                simp [h0]
-          rw [Finset.sum_congr rfl (fun fs _ => hprod_split fs), ← Fintype.prod_sum]
-          have hfac : ∀ r : Fin P.q, (∑ sr : SeedRaw, if r = r0 then
-              (if sr = s then pSeedRaw s else 0) else if r = r1 then
-              (if sr = s' then pSeedRaw s' else 0) else pSeedRaw sr) =
-              if r = r0 then pSeedRaw s else if r = r1 then pSeedRaw s' else 1 := fun r => by
-            split_ifs <;> simp [hpSeedRaw.2]
-          simp_rw [hfac]
-          have hmul_prod : (∏ r : Fin P.q, if r = r0 then pSeedRaw s
-              else if r = r1 then pSeedRaw s' else 1) = pSeedRaw s * pSeedRaw s' := by
-            rw [← Finset.mul_prod_erase Finset.univ _ (Finset.mem_univ r0)]
-            simp only [↓reduceIte]
-            have hmem1 : r1 ∈ Finset.univ.erase r0 := Finset.mem_erase.mpr ⟨hne01.symm,
-                Finset.mem_univ _⟩
-            rw [← Finset.mul_prod_erase (Finset.univ.erase r0) _ hmem1]
-            simp only [hne01.symm, ↓reduceIte]
-            have hrest : ∏ r ∈ (Finset.univ.erase r0).erase r1,
-                (if r = r0 then pSeedRaw s else if r = r1 then pSeedRaw s' else (1 : ℝ)) = 1 := by
-              refine Finset.prod_eq_one (fun r hr => ?_)
-              have hr1 := Finset.mem_erase.mp hr
-              have hr0 := Finset.mem_erase.mp hr1.2
-              simp [hr0.1, hr1.1]
-            rw [hrest, mul_one]
-          exact hmul_prod
-        simp_rw [hsplit_fs]
-        have hswap_all : (∑ π : PermSpace, pPerm π * ∑ s : SeedRaw, ∑ s' : SeedRaw,
-            pSeedRaw s * pSeedRaw s' *
-              (if S_mask (s (fun i' s0 => (π i' s0) r0)) i ≠
-                  S_mask (s' (fun i' s0 => (π i' s0) r1)) i then (1 : ℝ) else 0)) =
-            ∑ s : SeedRaw, ∑ s' : SeedRaw, ∑ π : PermSpace, pPerm π *
-              (pSeedRaw s * pSeedRaw s' *
-                (if S_mask (s (fun i' s0 => (π i' s0) r0)) i ≠
-                    S_mask (s' (fun i' s0 => (π i' s0) r1)) i then (1 : ℝ) else 0)) := by
-          simp_rw [Finset.mul_sum]
-          rw [Finset.sum_comm]; refine Finset.sum_congr rfl (fun s _ => Finset.sum_comm)
-        have hswap_s : (∑ s : SeedRaw, ∑ s' : SeedRaw, ∑ π : PermSpace, pPerm π *
-            (pSeedRaw s * pSeedRaw s' *
-              (if S_mask (s (fun i' s0 => (π i' s0) r0)) i ≠
-                  S_mask (s' (fun i' s0 => (π i' s0) r1)) i then (1 : ℝ) else 0))) =
-            ∑ s : SeedRaw, ∑ s' : SeedRaw, ∑ x : Fin (b.1 * 4) → Fin P.q,
-              ∑ x' : Fin (b.1 * 4) → Fin P.q,
-              (∑ π : PermSpace, pPerm π *
-                (if (fun i' s0 => (π i' s0) r0) = (rawSlotFlatEquiv P.q b.1).symm x ∧
-                    (fun i' s0 => (π i' s0) r1) = (rawSlotFlatEquiv P.q b.1).symm x'
-                 then (1 : ℝ) else 0)) *
-                (pSeedRaw s * pSeedRaw s' * (if f_i x s ≠ f_i x' s' then (1 : ℝ) else 0)) := by
-          refine Finset.sum_congr rfl (fun s _ => Finset.sum_congr rfl (fun s' _ => ?_))
-          have hpt_π : ∀ π : PermSpace, pPerm π * (pSeedRaw s * pSeedRaw s' *
-              (if S_mask (s (fun i' s0 => (π i' s0) r0)) i ≠
-                  S_mask (s' (fun i' s0 => (π i' s0) r1)) i then (1 : ℝ) else 0)) =
-              ∑ x : Fin (b.1 * 4) → Fin P.q, ∑ x' : Fin (b.1 * 4) → Fin P.q,
-                (pPerm π * (if (fun i' s0 => (π i' s0) r0) = (rawSlotFlatEquiv P.q b.1).symm x ∧
-                    (fun i' s0 => (π i' s0) r1) = (rawSlotFlatEquiv P.q b.1).symm x'
-                  then (1 : ℝ) else 0)) *
-                  (pSeedRaw s * pSeedRaw s' * (if f_i x s ≠ f_i x' s' then (1 : ℝ) else 0)) := by
-            intro π
-            let x0 := rawSlotFlatEquiv P.q b.1 (fun i' s0 => (π i' s0) r0)
-            let x1 := rawSlotFlatEquiv P.q b.1 (fun i' s0 => (π i' s0) r1)
-            rw [Finset.sum_eq_single x0]
-            · rw [Finset.sum_eq_single x1]
-              · simp [x0, x1, f_i]
-              · intro x' _ hne; have hne' : (fun i' s0 => (π i' s0) r1) ≠
-                  (rawSlotFlatEquiv P.q b.1).symm x' := fun h => hne (by
-                  have := congrArg (rawSlotFlatEquiv P.q b.1) h
-                  simpa [x1] using this.symm)
-                simp [hne']
-              · intro hk; exact (hk (Finset.mem_univ _)).elim
-            · intro x _ hne
-              refine Finset.sum_eq_zero (fun x' _ => ?_)
-              have hne' : (fun i' s0 => (π i' s0) r0) ≠ (rawSlotFlatEquiv P.q b.1).symm x :=
-                fun h => hne (by
-                  have := congrArg (rawSlotFlatEquiv P.q b.1) h
-                  simpa [x0] using this.symm)
-              simp [hne']
-            · intro hk; exact (hk (Finset.mem_univ _)).elim
-          rw [Finset.sum_congr rfl (fun π _ => hpt_π π), Finset.sum_comm]
-          refine Finset.sum_congr rfl (fun x _ => ?_)
-          rw [Finset.sum_comm]
-          refine Finset.sum_congr rfl (fun x' _ => (Finset.sum_mul _ _ _).symm)
-        have hswap_out : (∑ s : SeedRaw, ∑ s' : SeedRaw, ∑ x : Fin (b.1 * 4) → Fin P.q,
-            ∑ x' : Fin (b.1 * 4) → Fin P.q,
-              (∑ π : PermSpace, pPerm π *
-                (if (fun i' s0 => (π i' s0) r0) = (rawSlotFlatEquiv P.q b.1).symm x ∧
-                    (fun i' s0 => (π i' s0) r1) = (rawSlotFlatEquiv P.q b.1).symm x'
-                 then (1 : ℝ) else 0)) *
-                (pSeedRaw s * pSeedRaw s' * (if f_i x s ≠ f_i x' s' then (1 : ℝ) else 0))) =
-            ∑ x : Fin (b.1 * 4) → Fin P.q, ∑ x' : Fin (b.1 * 4) → Fin P.q,
-              ∑ s : SeedRaw, ∑ s' : SeedRaw,
-              (P.q : ℝ) ^ (-((b.1 * 4 : ℕ) : ℤ)) *
-                (∏ k : Fin (b.1 * 4), if x' k ≠ x k then 1 / ((P.q - 1 : ℕ) : ℝ) else 0) *
-                pSeedRaw s * pSeedRaw s' * (if f_i x s ≠ f_i x' s' then (1 : ℝ) else 0) := by
-          simp_rw [hperm_pair]
-          have h1 : (∑ s : SeedRaw, ∑ s' : SeedRaw, ∑ x : Fin (b.1 * 4) → Fin P.q,
-              ∑ x' : Fin (b.1 * 4) → Fin P.q,
-                (P.q : ℝ) ^ (-((b.1 * 4 : ℕ) : ℤ)) *
-                  (∏ k : Fin (b.1 * 4), if x' k ≠ x k then 1 / ((P.q - 1 : ℕ) : ℝ) else 0) *
-                  (pSeedRaw s * pSeedRaw s' * (if f_i x s ≠ f_i x' s' then (1 : ℝ) else 0))) =
-              ∑ s : SeedRaw, ∑ x : Fin (b.1 * 4) → Fin P.q, ∑ s' : SeedRaw,
-                ∑ x' : Fin (b.1 * 4) → Fin P.q,
-                (P.q : ℝ) ^ (-((b.1 * 4 : ℕ) : ℤ)) *
-                  (∏ k : Fin (b.1 * 4), if x' k ≠ x k then 1 / ((P.q - 1 : ℕ) : ℝ) else 0) *
-                  (pSeedRaw s * pSeedRaw s' * (if f_i x s ≠ f_i x' s' then (1 : ℝ) else 0)) :=
-            Finset.sum_congr rfl (fun _ _ => Finset.sum_comm)
-          rw [h1, Finset.sum_comm]
-          refine Finset.sum_congr rfl (fun x _ => ?_)
-          have h2 : (∑ s : SeedRaw, ∑ s' : SeedRaw, ∑ x' : Fin (b.1 * 4) → Fin P.q,
-              (P.q : ℝ) ^ (-((b.1 * 4 : ℕ) : ℤ)) *
-                (∏ k : Fin (b.1 * 4), if x' k ≠ x k then 1 / ((P.q - 1 : ℕ) : ℝ) else 0) *
-                (pSeedRaw s * pSeedRaw s' * (if f_i x s ≠ f_i x' s' then (1 : ℝ) else 0))) =
-              ∑ s : SeedRaw, ∑ x' : Fin (b.1 * 4) → Fin P.q, ∑ s' : SeedRaw,
-                (P.q : ℝ) ^ (-((b.1 * 4 : ℕ) : ℤ)) *
-                  (∏ k : Fin (b.1 * 4), if x' k ≠ x k then 1 / ((P.q - 1 : ℕ) : ℝ) else 0) *
-                  (pSeedRaw s * pSeedRaw s' * (if f_i x s ≠ f_i x' s' then (1 : ℝ) else 0)) :=
-            Finset.sum_congr rfl (fun _ _ => Finset.sum_comm)
-          rw [h2, Finset.sum_comm]
-          refine Finset.sum_congr rfl (fun x' _ => Finset.sum_congr rfl (fun s _ =>
-            Finset.sum_congr rfl (fun s' _ => by ring)))
-        rw [hswap_all, hswap_s, hswap_out]
-      have hη_le_mix : (∑ π : PermSpace, pPerm π * ∑ fs : Fin P.q → SeedRaw, (∏ r,
-          pSeedRaw (fs r)) *
-          (if S_mask (fs r0 (fun i' s => (π i' s) r0)) i ≠
-              S_mask (fs r1 (fun i' s => (π i' s) r1)) i then (1 : ℝ) else 0)) ≤
-          ∑ α : κ_all, pAll α *
             (if 0 < ((1 / (P.q : ℝ)) * ∑ r : Fin P.q,
-                (if S_mask (α.2.1 r (fun i' s => (α.1 i' s) r)) i then (1 : ℝ) else 0)) ∧
+                (if S_mask (fs r (fun i' s => (π i' s) r)) i then (1 : ℝ) else 0)) ∧
               ((1 / (P.q : ℝ)) * ∑ r : Fin P.q,
-                (if S_mask (α.2.1 r (fun i' s => (α.1 i' s) r)) i then (1 : ℝ) else 0)) < 1
+                (if S_mask (fs r (fun i' s => (π i' s) r)) i then (1 : ℝ) else 0)) < 1
             then (1 : ℝ) else 0) := by
-        have hsum_pv : (∑ α : κ_all, pAll α *
-            (if 0 < ((1 / (P.q : ℝ)) * ∑ r : Fin P.q,
-                (if S_mask (α.2.1 r (fun i' s => (α.1 i' s) r)) i then (1 : ℝ) else 0)) ∧
-              ((1 / (P.q : ℝ)) * ∑ r : Fin P.q,
-                (if S_mask (α.2.1 r (fun i' s => (α.1 i' s) r)) i then (1 : ℝ) else 0)) < 1
-            then (1 : ℝ) else 0)) =
-            ∑ π : PermSpace, pPerm π * ∑ fs : Fin P.q → SeedRaw, (∏ r, pSeedRaw (fs r)) *
-              (if 0 < ((1 / (P.q : ℝ)) * ∑ r : Fin P.q,
-                  (if S_mask (fs r (fun i' s => (π i' s) r)) i then (1 : ℝ) else 0)) ∧
-                ((1 / (P.q : ℝ)) * ∑ r : Fin P.q,
-                  (if S_mask (fs r (fun i' s => (π i' s) r)) i then (1 : ℝ) else 0)) < 1
-              then (1 : ℝ) else 0) := by
-          rw [Fintype.sum_prod_type]
-          refine Finset.sum_congr rfl (fun π _ => ?_)
-          rw [Fintype.sum_prod_type, Finset.mul_sum]
-          refine Finset.sum_congr rfl (fun fs _ => ?_)
-          have hpi_sum : ∑ pv : Fin b.1 → PosChoice, pAll ⟨π, fs, pv⟩ =
-              pPerm π * ∏ r, pSeedRaw (fs r) := by
-            dsimp [pAll]; simp_rw [← Finset.mul_sum]
-            rw [(prod_pi_isProbDist _ (posProb π fs) (hposProb π fs)).2, mul_one]
-          rw [← Finset.sum_mul, hpi_sum, mul_assoc]
-        rw [hsum_pv]
-        refine Finset.sum_le_sum (fun π _ => mul_le_mul_of_nonneg_left
-          (Finset.sum_le_sum (fun fs _ => mul_le_mul_of_nonneg_left ?_
-            (Finset.prod_nonneg (fun r _ => hpSeedRaw.1 _)))) (hpPerm.1 π))
-        by_cases hneq : S_mask (fs r0 (fun i' s => (π i' s) r0)) i ≠
-            S_mask (fs r1 (fun i' s => (π i' s) r1)) i
-        · simp only [hneq, ↓reduceIte]
-          have hex_t : ∃ r, S_mask (fs r (fun i' s => (π i' s) r)) i = true := by
-            cases h0 : S_mask (fs r0 (fun i' s => (π i' s) r0)) i
-            · exact ⟨r1, by
-                cases h1 : S_mask (fs r1 (fun i' s => (π i' s) r1)) i
-                · exact absurd (h0.trans h1.symm) hneq
-                · rfl⟩
-            · exact ⟨r0, h0⟩
-          have hex_f : ∃ r, S_mask (fs r (fun i' s => (π i' s) r)) i = false := by
-            cases h0 : S_mask (fs r0 (fun i' s => (π i' s) r0)) i
-            · exact ⟨r0, h0⟩
-            · exact ⟨r1, by
-                cases h1 : S_mask (fs r1 (fun i' s => (π i' s) r1)) i
-                · rfl
-                · exact absurd (h0.trans h1.symm) hneq⟩
-          obtain ⟨rt', hrt'⟩ := hex_t; obtain ⟨rf', hrf'⟩ := hex_f
-          have hge1 : 1 / (P.q : ℝ) ≤ (1 / (P.q : ℝ)) * ∑ r : Fin P.q,
-              if S_mask (fs r (fun i' s => (π i' s) r)) i then (1 : ℝ) else 0 := by
-            have h1 : (1 : ℝ) ≤ ∑ r : Fin P.q,
-                if S_mask (fs r (fun i' s => (π i' s) r)) i then (1 : ℝ) else 0 :=
-              le_trans (by simp [hrt']) (Finset.single_le_sum
-                (f := fun r : Fin P.q =>
-                  if S_mask (fs r (fun i' s => (π i' s) r)) i then (1 : ℝ) else 0)
-                (fun _ _ => by split_ifs <;> norm_num) (Finset.mem_univ rt'))
-            have h2 := mul_le_mul_of_nonneg_left h1 (by positivity : 0 ≤ 1 / (P.q : ℝ))
-            linarith
-          have hlt1 : (1 / (P.q : ℝ)) * ∑ r : Fin P.q,
-              (if S_mask (fs r (fun i' s => (π i' s) r)) i then (1 : ℝ) else 0) < 1 := by
-            rw [← Finset.add_sum_erase Finset.univ _ (Finset.mem_univ rf')]
-            have hf0 : (if S_mask (fs rf' (fun i' s => (π i' s) rf')) i then (1 : ℝ) else 0) =
-                0 := by
-              simp [hrf']
-            have hrest : ∑ r ∈ Finset.univ.erase rf',
-                (if S_mask (fs r (fun i' s => (π i' s) r)) i then (1 : ℝ) else 0) ≤
-                (P.q : ℝ) - 1 := by
-              calc
-                _ ≤ ∑ _r ∈ Finset.univ.erase rf', (1 : ℝ) :=
-                  Finset.sum_le_sum (fun _ _ => by split_ifs <;> norm_num)
-                _ = ((P.q - 1 : ℕ) : ℝ) := by
-                  simp [Finset.card_erase_of_mem (Finset.mem_univ rf')]
-                _ = (P.q : ℝ) - 1 := by rw [Nat.cast_sub (by omega : 1 ≤ P.q)]; push_cast; ring
-            have hqinv : (1 / (P.q : ℝ)) * ((P.q : ℝ) - 1) = 1 - 1 / (P.q : ℝ) := by
-              field [hqR.ne']
-            have hpos_q : (0 : ℝ) < 1 / (P.q : ℝ) := by positivity
-            have h2 := mul_le_mul_of_nonneg_left hrest hpos_q.le
-            linarith
-          have hgt0 : 0 < (1 / (P.q : ℝ)) * ∑ r : Fin P.q,
-              (if S_mask (fs r (fun i' s => (π i' s) r)) i then (1 : ℝ) else 0) :=
-            lt_of_lt_of_le (by positivity) hge1
-          simp [hgt0, hlt1]
-        · simp only [hneq, ↓reduceIte]; split_ifs <;> norm_num
-      rw [hp_eq, hη_eq] at hba
-      exact le_trans hba hη_le_mix
+        rw [Fintype.sum_prod_type]
+        refine Finset.sum_congr rfl (fun π _ => ?_)
+        rw [Fintype.sum_prod_type, Finset.mul_sum]
+        refine Finset.sum_congr rfl (fun fs _ => ?_)
+        have hpi_sum : ∑ pv : Fin b.1 → PosChoice, pAll ⟨π, fs, pv⟩ =
+            pPerm π * ∏ r, pSeedRaw (fs r) := by
+          dsimp [pAll]; simp_rw [← Finset.mul_sum]
+          rw [(prod_pi_isProbDist _ (posProb π fs) (hposProb π fs)).2, mul_one]
+        rw [← Finset.sum_mul, hpi_sum, mul_assoc]
+      rw [hsum_pv]
+      exact le_of_le_of_eq hbd (Finset.sum_congr (by congr 1; exact Subsingleton.elim _ _)
+        (fun π _ => congrArg (pPerm π * ·) (Finset.sum_congr
+          (by congr 1; exact Subsingleton.elim _ _) (fun fs _ =>
+            congrArg ((∏ r : Fin P.q, pSeedRaw (fs r)) * ·)
+              (ite_congr rfl (fun _ => rfl) (fun _ => rfl))))))
     have hsum_i := Finset.sum_le_sum (fun i _ => hi_le i)
     have hswap : (∑ i : Fin b.1, ∑ α : κ_all, pAll α *
         (if 0 < ((1 / (P.q : ℝ)) * ∑ r : Fin P.q,
@@ -3909,7 +3985,7 @@ private lemma qRole_1role_edits_bound (P : CompilerParams) (b : ℕ+)
           refine Finset.sum_le_sum (fun xy _ => mul_le_mul_of_nonneg_left ?_ (hγ1_prob.1 xy))
           rw [← hrew_k, ← Finset.sum_add_distrib]
           exact Finset.sum_le_sum (fun i _ => hpt_word xy.1 xy.2.2 i)
-      _ = _ := by simp_rw [mul_add, Finset.sum_add_distrib]
+      _ = _ := by simp_rw [mul_add, Finset.sum_add_distrib]; rfl
   have hraw_part : (∑ xy : Word P.M0 b.1 × Ω1, γ_1role xy *
       ∑ i : Fin b.1, (if (eRF xy.1).1 i ≠ (eRF xy.2.2).1 i then (1 : ℝ) else 0)) ≤
       2 * (b.1 : ℝ) * u := by
@@ -3952,12 +4028,14 @@ private lemma qRole_1role_edits_bound (P : CompilerParams) (b : ℕ+)
             have hpt_f : ∀ y_fib_id, γ_1role (eRF.symm (R_tr, y_fib_tr),
                 (f, eRF.symm (R_id, y_fib_id))) =
                 uRaw R_id * pSeedRaw f * γFib R_tr (y_fib_tr, y_fib_id) := fun y_fib_id => by
-              rw [hγ1_eq]; simp only [eRF.apply_symm_apply, hf, eq_self_iff_true, ↓reduceIte]
+              rw [hγ1_eq]; dsimp only [eRF]
+              simp only [Equiv.apply_symm_apply, hf, eq_self_iff_true, ↓reduceIte]
             simp_rw [hpt_f, ← Finset.sum_mul, hm_f]; ring
           · have hne : R_tr ≠ f R_id := Ne.symm hf
             simp only [hf, ↓reduceIte, zero_mul]
             exact Finset.sum_eq_zero (fun y_fib_id _ => by
-              rw [hγ1_eq]; simp only [eRF.apply_symm_apply, hne, ↓reduceIte, zero_mul])
+              rw [hγ1_eq]; dsimp only [eRF]
+              simp only [Equiv.apply_symm_apply, hne, ↓reduceIte, zero_mul])
         rw [Finset.sum_congr rfl (fun f _ => hf_step f), ← Finset.sum_mul, hseed_marg R_id R_tr]
         ring
       have hsum_Ω1 : ∀ g : Ω1 → ℝ, (∑ y : Ω1, g y) =
@@ -3997,7 +4075,7 @@ private lemma qRole_1role_edits_bound (P : CompilerParams) (b : ℕ+)
               (fun R' _ => hraw_cpl.1.1 (R', R_id))
               (Finset.mem_univ R_tr)) hsum.le) (hraw_cpl.1.1 _)
           have huR : uRaw R_id = 0 := by
-            have := hraw_cpl.2.2.1; rw [← this] at hu0; exact hu0
+            rw [hraw_cpl.2.2.1] at hu0; exact hu0
           rw [huR, h0]; ring
         · have hu_eq : uRaw R_id = margRight γRaw R_id := by rw [hraw_cpl.2.2.1]
           rw [hu_eq]
@@ -4063,11 +4141,13 @@ private lemma qRole_1role_edits_bound (P : CompilerParams) (b : ℕ+)
                 ∑ k, (if y_fib_tr k ≠ y_fib_id k then (1 : ℝ) else 0)) := by
             intro f; by_cases hf : f R_id = R_tr
             · simp only [hf, ↓reduceIte]
-              rw [hγ1_eq]; simp only [eRF.apply_symm_apply, hf, eq_self_iff_true, ↓reduceIte]
+              rw [hγ1_eq]; dsimp only [eRF]
+              simp only [Equiv.apply_symm_apply, hf, eq_self_iff_true, ↓reduceIte]
               ring
             · have hne : R_tr ≠ f R_id := Ne.symm hf
               simp only [hf, ↓reduceIte]
-              rw [hγ1_eq]; simp only [eRF.apply_symm_apply, hne, ↓reduceIte, zero_mul]
+              rw [hγ1_eq]; dsimp only [eRF]
+              simp only [Equiv.apply_symm_apply, hne, ↓reduceIte, zero_mul]
           rw [Finset.sum_congr rfl (fun f _ => hf_pt f), ← Finset.sum_mul, hseed_marg R_id R_tr]
           ring
         rw [Finset.sum_congr rfl (fun R_id _ => hR_step R_id), ← Finset.sum_mul]; ring
@@ -4427,19 +4507,21 @@ lemma permTest_extract_forced_model (T : PermTest) {D r0 rt : ℚ}
       ∑ i : Fin b.1, (if xy.1 i ≠ xy.2.2 i then (1 : ℝ) else 0) ≤
       (b.1 : ℝ) * ((P.lSig : ℝ) + 8) * u := by
     have hγ1_prob' : IsProbDist γ_1role := ⟨hγ1_prob.1,
-      (Finset.sum_congr (Subsingleton.elim _ _) (fun _ _ => rfl)).symm.trans hγ1_prob.2⟩
+      (Finset.sum_congr (by congr 1; exact Subsingleton.elim _ _)
+        (fun _ _ => rfl)).symm.trans hγ1_prob.2⟩
     have hbd := qRole_1role_edits_bound P b pRaw pFib pIdealFib hpFib_prob γRaw uRaw γFib
       pSeedRaw γ_1role hu0 hraw_def_le
-      ⟨hraw_cpl.1, hraw_cpl.2.1, hraw_cpl.2.2.1, hraw_cpl.2.2.2⟩
+      ⟨hraw_cpl.1, hraw_cpl.2.1, funext hraw_cpl.2.2.1, hraw_cpl.2.2.2⟩
       (fun R => (hfib_cpl.1 R).2.1) (fun R => (hfib_cpl.1 R).2.2.1)
       (fun R => (hfib_cpl.1 R).2.2.2) hfib_cpl.2.1
-      (fun R_id R_tr => (Finset.sum_congr (Subsingleton.elim _ _) (fun _ _ => rfl)).trans
+      (fun R_id R_tr => (Finset.sum_congr (by congr 1; exact Subsingleton.elim _ _)
+        (fun _ _ => ite_congr rfl (fun _ => rfl) (fun _ => rfl))).trans
         (prod_pi_eval_marginal (fun _ => Fin b.1 → Fin 4 → Fin P.q)
           (fun R' => condRightDist γRaw R') (fun R' => hcondRaw.1 R') R_id R_tr))
       hγ1_prob' (fun _ _ _ => ite_congr rfl (fun _ => rfl) (fun _ => rfl))
-    exact le_of_eq_of_le (Finset.sum_congr (Subsingleton.elim _ _) (fun xy _ =>
+    exact le_of_eq_of_le (Finset.sum_congr (by congr 1; exact Subsingleton.elim _ _) (fun xy _ =>
       congrArg (γ_1role xy * ·)
-        (Finset.sum_congr (Subsingleton.elim _ _) (fun _ _ => rfl)))) hbd
+        (Finset.sum_congr (by congr 1; exact Subsingleton.elim _ _) (fun _ _ => rfl)))) hbd
   have hγ1_mask : ∑ xy : Word P.M0 b.1 × Ω1, γ_1role xy *
       ∑ i : Fin b.1, |permTestTheta P (pbuf xy.1 i) -
         (if S_mask (xy.2.1 (eRF xy.2.2).1) i then (1 : ℝ) else 0)| ≤
@@ -4491,17 +4573,19 @@ lemma permTest_extract_forced_model (T : PermTest) {D r0 rt : ℚ}
             pRaw R_tr := by
           have h1 : ∀ R_id, (∑ f : SeedRaw, if f R_id = R_tr then pSeedRaw f else 0) =
               condRightDist γRaw R_id R_tr := fun R_id =>
-            prod_pi_eval_marginal (fun _ => Fin b.1 → Fin 4 → Fin P.q)
-              (fun R' => condRightDist γRaw R') (fun R' => hcondRaw.1 R') R_id R_tr
+            (Finset.sum_congr (by congr 1; exact Subsingleton.elim _ _)
+              (fun _ _ => ite_congr rfl (fun _ => rfl) (fun _ => rfl))).trans
+              (prod_pi_eval_marginal (fun _ => Fin b.1 → Fin 4 → Fin P.q)
+                (fun R' => condRightDist γRaw R') (fun R' => hcondRaw.1 R') R_id R_tr)
           simp_rw [h1, mul_comm _ (uRaw _), hu_eq_mr]
           rw [hcondRaw.2 R_tr, hraw_cpl.2.1]
-        simp_rw [← Finset.sum_mul, ← hp_sum, Finset.sum_mul]
-        refine Finset.sum_congr rfl (fun R_id _ => by
-          rw [Finset.sum_mul]; refine Finset.sum_congr rfl (fun _ _ => by ring))
-      rw [Finset.sum_congr rfl (fun y_fib_tr _ => (hsum_Ω1 _).trans (hrow y_fib_tr)),
-        ← Finset.mul_sum]
-      congr 1; rw [Finset.sum_comm]
-      refine Finset.sum_congr rfl (fun i _ => Finset.sum_congr rfl (fun y _ => by ring))
+        rw [Finset.sum_congr rfl (fun R_id _ => by
+          rw [← Finset.sum_mul, ← Finset.sum_mul, ← Finset.sum_mul])]
+        rw [← Finset.sum_mul, ← Finset.sum_mul, hp_sum]
+      rw [Finset.sum_congr rfl (fun y_fib_tr _ => (hsum_Ω1 _).trans (hrow y_fib_tr))]
+      simp_rw [mul_assoc]
+      rw [← Finset.mul_sum]
+      congr 1; simp_rw [Finset.mul_sum]; exact Finset.sum_comm
     rw [heq_m]
     have hbu : 4 * ((b.1 : ℝ) * s) ≤ 4 * ((b.1 : ℝ) * u) :=
       mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hsu1 hb_pos.le) (by norm_num)
@@ -4536,8 +4620,9 @@ lemma permTest_extract_forced_model (T : PermTest) {D r0 rt : ℚ}
     refine ⟨fun st => mul_nonneg (hp1.1 st.1) (by positivity), ?_⟩
     dsimp [fibPosMarg]; rw [Fintype.sum_prod_type]
     have htag : (∑ _t : Fin P.T_tag, (1 / (P.T_tag : ℝ))) = 1 := by
-      simp [(Nat.cast_pos.mpr P.T_tag_pos).ne']
-    rw [Finset.sum_congr rfl (fun sig _ => (Finset.mul_sum _ _ _).symm)]
+      rw [Finset.sum_const, Finset.card_fin, nsmul_eq_mul,
+        mul_one_div_cancel (Nat.cast_pos.mpr P.T_tag_pos).ne']
+    rw [Finset.sum_congr rfl (fun sig _ => (Finset.sum_mul _ _ _).symm)]
     simp_rw [htag, mul_one]
     exact hp1.2
   -- Equivalence between `pIdealFib R_tr y_fib` and `∏ i, fibPosMarg R_tr i ...`
@@ -4569,11 +4654,10 @@ lemma permTest_extract_forced_model (T : PermTest) {D r0 rt : ℚ}
       rw [hi']
       by_cases hm : S_mask R_tr i
       · simp only [hm, ↓reduceIte, hns, ↓reduceDIte]
-      · have hmf : S_mask R_tr i = false := Bool.eq_false_iff.mpr hm
-        have hcard : Fintype.card (stepAlpha P b.1 (prodStepEquiv P b.1 (i, Fin.last P.lSig))) =
+      · have hcard : Fintype.card (stepAlpha P b.1 (prodStepEquiv P b.1 (i, Fin.last P.lSig))) =
             P.T_tag :=
           (Fintype.card_congr (stepAlphaEquivTag P b.1 hns)).trans (Fintype.card_fin P.T_tag)
-        simp [hmf, hcard]
+        simp only [hm, ↓reduceIte, hns, ↓reduceDIte, hcard]
     have hsig_eq : ∀ ℓ : Fin P.lSig, idealFibStepMarg P b.1 (S_mask R_tr) (pFib R_tr)
         (prodStepEquiv P b.1 (i, ℓ.castSucc))
         ((eRF y_id).2 (prodStepEquiv P b.1 (i, ℓ.castSucc))) =
@@ -4607,11 +4691,10 @@ lemma permTest_extract_forced_model (T : PermTest) {D r0 rt : ℚ}
             hs_lt⟩ : Fin P.lSig) = ℓ := by
           ext; exact hk_mod
         rw [hℓ_eq]
-      · have hmf : S_mask R_tr i = false := Bool.eq_false_iff.mpr hm
-        have hcard : Fintype.card (stepAlpha P b.1 (prodStepEquiv P b.1 (i, ℓ.castSucc))) = P.q :=
+      · have hcard : Fintype.card (stepAlpha P b.1 (prodStepEquiv P b.1 (i, ℓ.castSucc))) = P.q :=
           (Fintype.card_congr (stepAlphaEquivSig P b.1 hs_lt)).trans (Fintype.card_fin P.q)
-        simp [hmf, hcard]
-    rw [Finset.prod_congr rfl (fun ℓ _ => hsig_eq ℓ), htag_eq]; dsimp [fibPosMarg]
+        simp only [hm, ↓reduceIte, hs_lt, ↓reduceDIte, hcard]
+    rw [Finset.prod_congr rfl (fun ℓ _ => hsig_eq ℓ), htag_eq]
   let PosChoice := ProbeNoiseSpace P × (Fin P.q → (Fin P.lSig → Fin P.q) × Fin P.T_tag)
   let : Fintype PosChoice := fintypeQRolePosChoice P
   let ηDef : ProbeNoiseSpace P := ⟨fun _ => none,
@@ -4634,9 +4717,11 @@ lemma permTest_extract_forced_model (T : PermTest) {D r0 rt : ℚ}
       shannonEntropy_equiv_invariant eRF.symm px
     rw [← h1, entropy_chain_rule hpx_rf]
     congr 1; refine Finset.sum_congr rfl (fun R _ => ?_)
+    have hpR : margLeft (fun Ry => px (eRF.symm Ry)) R = pRaw R := rfl
+    rw [hpR]
     by_cases hR : pRaw R = 0
-    · simp [hR]
-    · simp [pFib, hR]
+    · simp only [hR, zero_mul]
+    · dsimp only [pFib]; simp only [hR, ↓reduceIte]
   have hp_mask_var : ∑ i : Fin b.1, p_mask i * (1 - p_mask i) ≤
       (b.1 : ℝ) * (permTestE0 P : ℝ) * u :=
     permTest_extract_mask_var T hD0 hD1 hr0 hrt1 hrt2 b hμ hl hcost s u hu0 hsu1 hs_eq
@@ -4648,13 +4733,17 @@ lemma permTest_extract_forced_model (T : PermTest) {D r0 rt : ℚ}
   have hA_err : ∑ i ∈ A_set, (1 - p_mask i) ≤ 2 * ((b.1 : ℝ) * (permTestE0 P : ℝ) * u) := by
     have hpt : ∀ i ∈ A_set, 1 - p_mask i ≤ 2 * (p_mask i * (1 - p_mask i)) := fun i hi => by
       have hp_ge : 1 / 2 ≤ p_mask i := (Finset.mem_filter.mp hi).2
-      have h1 : 0 ≤ 1 - p_mask i := by linarith [(hp_mask_bnd i).2]
-      have h2 : 1 ≤ 2 * p_mask i := by linarith
-      exact le_trans (by rw [one_mul]) (mul_le_mul_of_nonneg_right h2 h1)
+      have h1 : 0 ≤ 1 - p_mask i := by linarith only [(hp_mask_bnd i).2]
+      have h2 : 1 ≤ 2 * p_mask i := by linarith only [hp_ge]
+      calc
+        1 - p_mask i = 1 * (1 - p_mask i) := (one_mul _).symm
+        _ ≤ (2 * p_mask i) * (1 - p_mask i) := mul_le_mul_of_nonneg_right h2 h1
+        _ = 2 * (p_mask i * (1 - p_mask i)) := by ring
     have hsub : ∑ i ∈ A_set, p_mask i * (1 - p_mask i) ≤
         ∑ i : Fin b.1, p_mask i * (1 - p_mask i) :=
       Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _)
-        (fun i _ _ => mul_nonneg (hp_mask_bnd i).1 (by linarith [(hp_mask_bnd i).2]))
+        (fun i _ _ => mul_nonneg (hp_mask_bnd i).1
+          (by linarith only [(hp_mask_bnd i).2]))
     calc
       ∑ i ∈ A_set, (1 - p_mask i) ≤ ∑ i ∈ A_set, 2 * (p_mask i * (1 - p_mask i)) :=
         Finset.sum_le_sum hpt
@@ -4670,12 +4759,16 @@ lemma permTest_extract_forced_model (T : PermTest) {D r0 rt : ℚ}
       have hi' : ¬ 1 / 2 ≤ p_mask i := fun h =>
         (Finset.mem_sdiff.mp hi).2 (Finset.mem_filter.mpr ⟨Finset.mem_univ _, h⟩)
       have hp_lt : p_mask i < 1 / 2 := lt_of_not_ge hi'
-      have h1 : 1 ≤ 2 * (1 - p_mask i) := by linarith
-      exact le_trans (by rw [mul_one]) (mul_le_mul_of_nonneg_left h1 (hp_mask_bnd i).1)
+      have h1 : 1 ≤ 2 * (1 - p_mask i) := by linarith only [hp_lt]
+      calc
+        p_mask i = p_mask i * 1 := (mul_one _).symm
+        _ ≤ p_mask i * (2 * (1 - p_mask i)) := mul_le_mul_of_nonneg_left h1 (hp_mask_bnd i).1
+        _ = 2 * (p_mask i * (1 - p_mask i)) := by ring
     have hsub : ∑ i ∈ Finset.univ \ A_set, p_mask i * (1 - p_mask i) ≤
         ∑ i : Fin b.1, p_mask i * (1 - p_mask i) :=
       Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _)
-        (fun i _ _ => mul_nonneg (hp_mask_bnd i).1 (by linarith [(hp_mask_bnd i).2]))
+        (fun i _ _ => mul_nonneg (hp_mask_bnd i).1
+          (by linarith only [(hp_mask_bnd i).2]))
     calc
       ∑ i ∈ Finset.univ \ A_set, p_mask i ≤
           ∑ i ∈ Finset.univ \ A_set, 2 * (p_mask i * (1 - p_mask i)) :=
@@ -4766,7 +4859,18 @@ lemma permTest_extract_forced_model (T : PermTest) {D r0 rt : ℚ}
       · exact mul_nonneg (hp1.1 pc.1) (by split_ifs <;> norm_num)
       · exact mul_nonneg (by split_ifs <;> norm_num)
           (Finset.prod_nonneg (fun r _ => (hfibPos_prob _ i).1 _))
-    · dsimp [posProbJ]; rw [Fintype.sum_prod_type]
+    · dsimp [posProbJ]
+      rw [show (∑ pc : PosChoice,
+          if (i ∈ A_set ∧ ∀ r, S_mask ((sq r).1 (splice (Rq r) (sq r).2)) i = true) ∧ J Rq ≠ 0
+          then probeNoiseProb P pc.1 * (if pc.2 = freeDef then 1 else 0)
+          else (if pc.1 = ηDef then 1 else 0) *
+            ∏ r : Fin P.q, fibPosMarg ((sq r).1 (splice (Rq r) (sq r).2)) i (pc.2 r)) =
+          ∑ η : ProbeNoiseSpace P, ∑ f : Fin P.q → (Fin P.lSig → Fin P.q) × Fin P.T_tag,
+            if (i ∈ A_set ∧ ∀ r, S_mask ((sq r).1 (splice (Rq r) (sq r).2)) i = true) ∧ J Rq ≠ 0
+            then probeNoiseProb P η * (if f = freeDef then 1 else 0)
+            else (if η = ηDef then 1 else 0) *
+              ∏ r : Fin P.q, fibPosMarg ((sq r).1 (splice (Rq r) (sq r).2)) i (f r) from
+        Fintype.sum_prod_type _]
       split_ifs
       · simp_rw [← Finset.mul_sum, Finset.sum_ite_eq', Finset.mem_univ]
         simp only [↓reduceIte, mul_one]
@@ -4887,9 +4991,11 @@ lemma permTest_extract_forced_model (T : PermTest) {D r0 rt : ℚ}
                   (fun r' => M.C (Rq r') (sq r') (eA.symm ⟨i, hcond.1.1⟩) ℓ) (η.1 ℓ) r) =
                   mainSig P (y_id0 i).1 ∧ η.2 r = mainTag P (y_id0 i).1
                 then probeNoiseProb P η else 0 := by
-            rw [Fintype.sum_prod_type]
-            refine Finset.sum_congr rfl (fun η _ => ?_)
-            dsimp [single_y, posProbJ, probeNoiseTuple]
+            rw [show (∑ pc : PosChoice, if single_y i pc = y_id0 i then
+                posProbJ Rq sq i pc else 0) =
+                ∑ η : ProbeNoiseSpace P, ∑ f : Fin P.q → (Fin P.lSig → Fin P.q) × Fin P.T_tag,
+                  if single_y i (η, f) = y_id0 i then posProbJ Rq sq i (η, f) else 0 from
+              Fintype.sum_prod_type _]
             simp only [hcond, ↓reduceIte, ↓reduceDIte]
             have hpt_f : ∀ f : Fin P.q → (Fin P.lSig → Fin P.q) × Fin P.T_tag,
                 (if mainIdxEncode P (Rq r (eA.symm ⟨i, hcond.1.1⟩))
@@ -4928,8 +5034,11 @@ lemma permTest_extract_forced_model (T : PermTest) {D r0 rt : ℚ}
               ∑ st : (Fin P.lSig → Fin P.q) × Fin P.T_tag,
                 if st = (mainSig P (y_id0 i).1, mainTag P (y_id0 i).1) then
                   fibPosMarg ((sq r).1 (splice (Rq r) (sq r).2)) i st else 0 := by
-            rw [Fintype.sum_prod_type]
-            have hη : ∀ η : ProbeNoiseSpace P,
+            rw [show (∑ pc : PosChoice, if single_y i pc = y_id0 i then
+                posProbJ Rq sq i pc else 0) =
+                ∑ η : ProbeNoiseSpace P, ∑ f : Fin P.q → (Fin P.lSig → Fin P.q) × Fin P.T_tag,
+                  if single_y i (η, f) = y_id0 i then posProbJ Rq sq i (η, f) else 0 from
+              Fintype.sum_prod_type _]
                 (∑ f : Fin P.q → (Fin P.lSig → Fin P.q) × Fin P.T_tag,
                   if single_y i (η, f) = y_id0 i then posProbJ Rq sq i (η, f) else 0) =
                 (if η = ηDef then (1 : ℝ) else 0) *
@@ -4953,11 +5062,13 @@ lemma permTest_extract_forced_model (T : PermTest) {D r0 rt : ℚ}
               rw [hm_iff]; split_ifs <;> ring
             simp_rw [hη, ← Finset.sum_mul, Finset.sum_ite_eq', Finset.mem_univ]
             simp only [↓reduceIte, one_mul]
-            have hm_f := prod_pi_eval_marginal
-              (fun _ => (Fin P.lSig → Fin P.q) × Fin P.T_tag)
-              (fun r' => fibPosMarg ((sq r').1 (splice (Rq r') (sq r').2)) i)
-              (fun r' => hfibPos_prob _ i) r
-              (mainSig P (y_id0 i).1, mainTag P (y_id0 i).1)
+            have hm_f := (Finset.sum_congr (by congr 1; exact Subsingleton.elim _ _)
+              (fun _ _ => ite_congr rfl (fun _ => rfl) (fun _ => rfl))).trans
+              (prod_pi_eval_marginal
+                (fun _ => (Fin P.lSig → Fin P.q) × Fin P.T_tag)
+                (fun r' => fibPosMarg ((sq r').1 (splice (Rq r') (sq r').2)) i)
+                (fun r' => hfibPos_prob _ i) r
+                (mainSig P (y_id0 i).1, mainTag P (y_id0 i).1))
             rw [Finset.sum_eq_single (mainSig P (y_id0 i).1, mainTag P (y_id0 i).1)]
             · simp [hm_f]
             · intro st _ hne; simp [hne.symm]
@@ -4999,7 +5110,7 @@ lemma permTest_extract_forced_model (T : PermTest) {D r0 rt : ℚ}
       simp_rw [Fintype.sum_prod_type, hiff]
       refine Finset.sum_congr rfl (fun Rq _ => Finset.sum_congr rfl (fun sq _ => ?_))
       by_cases hrf : splice (Rq r) (sq r).2 = R_id0 ∧ (sq r).1 = f0
-      · simp only [hrf, true_and, ↓reduceIte]
+      · simp only [hrf, ↓reduceIte]
         have hrew_pv : (∑ pv : Fin b.1 → PosChoice,
             if (fun i => (projJ ⟨Rq, sq, pv⟩ r).2 i) = y_id0 then pJ ⟨Rq, sq, pv⟩ else 0) =
             J Rq * (∏ r', M.pSeed (sq r')) *
@@ -5008,8 +5119,11 @@ lemma permTest_extract_forced_model (T : PermTest) {D r0 rt : ℚ}
           dsimp [pJ]; simp_rw [Finset.mul_sum]
           refine Finset.sum_congr rfl (fun pv _ => by split_ifs <;> ring)
         rw [hrew_pv, hpi_sum_pv Rq sq hrf.1 hrf.2]
-      · simp only [hrf, false_and, ↓reduceIte]
-        exact Finset.sum_eq_zero (fun _ _ => rfl)
+      · simp only [hrf, ↓reduceIte]
+        exact Finset.sum_eq_zero (fun pv _ => by
+          have hne : ¬ (splice (Rq r) (sq r).2 = R_id0 ∧ (sq r).1 = f0 ∧
+              (fun i => (projJ ⟨Rq, sq, pv⟩ r).2 i) = y_id0) := fun h => hrf ⟨h.1, h.2.1⟩
+          simp only [hne, ↓reduceIte])
     rw [hsplit_all]
     have hfactor : ∀ (Rq : Fin P.q → Fin n_len → Fin 4 → Fin P.q) (sq : Fin P.q → M.Seed),
         (if splice (Rq r) (sq r).2 = R_id0 ∧ (sq r).1 = f0 then
@@ -5058,17 +5172,19 @@ lemma permTest_extract_forced_model (T : PermTest) {D r0 rt : ℚ}
           else M.pSeed s)) = 1 :=
         Finset.prod_eq_one (fun r' hr' => hfac_r' r' (Finset.mem_erase.mp hr').1)
       simp only [↓reduceIte, hrest1, mul_one]
-      rw [Fintype.sum_prod_type]
+      rw [show (∑ s : M.Seed, M.pSeed s *
+          (if splice (Rq r) s.2 = R_id0 ∧ s.1 = f0 then (1 : ℝ) else 0)) =
+          ∑ f : SeedRaw, ∑ R_pad : Fin b.1 → Fin 4 → Fin P.q,
+            M.pSeed (f, R_pad) *
+              (if splice (Rq r) R_pad = R_id0 ∧ f = f0 then (1 : ℝ) else 0) from
+        Fintype.sum_prod_type _]
       have hseed_eq : ∀ f R_pad, M.pSeed (f, R_pad) *
           (if splice (Rq r) R_pad = R_id0 ∧ f = f0 then (1 : ℝ) else 0) =
           (if f = f0 then pSeedRaw f else 0) *
             (if splice (Rq r) R_pad = R_id0 then uRaw R_pad else 0) := fun f R_pad => by
         dsimp [M]
-        by_cases h1 : splice (Rq r) R_pad = R_id0 <;> by_cases h2 : f = f0
-        · simp only [h1, h2, and_self, ↓reduceIte]; ring
-        · simp only [h1, h2, and_false, ↓reduceIte, mul_zero, zero_mul]
-        · simp only [h1, h2, false_and, ↓reduceIte, mul_zero]
-        · simp only [h1, h2, false_and, ↓reduceIte, mul_zero, zero_mul]
+        by_cases h1 : splice (Rq r) R_pad = R_id0 <;> by_cases h2 : f = f0 <;> simp [h1, h2] <;>
+          ring
       simp_rw [hseed_eq, ← Finset.mul_sum, ← Finset.sum_mul]
       rw [Finset.sum_ite_eq' Finset.univ f0 pSeedRaw]
       simp only [Finset.mem_univ, ↓reduceIte]
@@ -5092,19 +5208,20 @@ lemma permTest_extract_forced_model (T : PermTest) {D r0 rt : ℚ}
             (if splice (Rq r) R_pad = R_id0 then uRaw R_pad else 0) =
             ∏ i : Fin b.1, if i ∈ A_set then 1 / ((P.q ^ 4 : ℕ) : ℝ)
               else (if R_pad i = R_id0 i then 1 / ((P.q ^ 4 : ℕ) : ℝ) else 0) := fun R_pad => by
-          rw [hspl_iff]
-          have hu_p : uRaw R_pad = ∏ _i : Fin b.1, (1 / ((P.q ^ 4 : ℕ) : ℝ)) := by
-            dsimp [uRaw]; rw [Finset.prod_const, Finset.card_fin, one_div_pow, Nat.cast_pow,
-              ← pow_mul, mul_comm 4 b.1]
           by_cases hp : ∀ i : Fin b.1, i ∉ A_set → R_pad i = R_id0 i
-          · simp only [hp, ↓reduceIte, hu_p]
+          · have hp' : splice (Rq r) R_pad = R_id0 := (hspl_iff R_pad).mpr hp
+            simp only [hp', ↓reduceIte, hu_p]
             refine Finset.prod_congr rfl (fun i _ => by split_ifs with hi <;> [rfl; simp [hp i hi]])
-          · simp only [hp, ↓reduceIte]
+          · have hp' : splice (Rq r) R_pad ≠ R_id0 := fun h => hp ((hspl_iff R_pad).mp h)
+            simp only [hp', ↓reduceIte]
             have hex : ∃ i0, i0 ∉ A_set ∧ R_pad i0 ≠ R_id0 i0 := by
               by_contra hall; apply hp; intro i hi; by_contra hne; exact hall ⟨i, hi, hne⟩
             obtain ⟨i0, hi0, hne⟩ := hex
             exact (Finset.prod_eq_zero (Finset.mem_univ i0) (by simp [hi0, hne])).symm
-        rw [Finset.sum_congr rfl (fun R_pad _ => hu_prod R_pad), ← Fintype.prod_sum]
+        have hps_spl := (Fintype.prod_sum (fun (i : Fin b.1) (x : Fin 4 → Fin P.q) =>
+          if i ∈ A_set then 1 / ((P.q ^ 4 : ℕ) : ℝ)
+          else (if x = R_id0 i then 1 / ((P.q ^ 4 : ℕ) : ℝ) else 0))).symm
+        rw [Finset.sum_congr rfl (fun R_pad _ => hu_prod R_pad), hps_spl]
         have hfac_i : ∀ i : Fin b.1, (∑ x : Fin 4 → Fin P.q,
             if i ∈ A_set then 1 / ((P.q ^ 4 : ℕ) : ℝ)
             else (if x = R_id0 i then 1 / ((P.q ^ 4 : ℕ) : ℝ) else 0)) =
@@ -5244,9 +5361,7 @@ lemma permTest_extract_forced_model (T : PermTest) {D r0 rt : ℚ}
             (if J α.1 ≠ 0 then
               (probeHeightQ T P (fun r => (projJ α r).2 i) : ℝ) - ((P.B : ℝ) + permTestDs P)
             else 0) := by
-          split_ifs with h
-          · rfl
-          · exact absurd hall_act h
+          simp only [eq_true hall_act, ↓reduceIte]
         rw [h_ite]
         by_cases hJnz : J α.1 ≠ 0
         · simp only [hJnz, ↓reduceIte]
@@ -5332,7 +5447,10 @@ lemma permTest_extract_forced_model (T : PermTest) {D r0 rt : ℚ}
                   condRightDist γ_1role (projJ α aMain) x *
                     (if x i ≠ xs aMain then (1 : ℝ) else 0) := fun x => by
                 by_cases h : x i = xs aMain <;> simp [h]
-              rw [Finset.sum_congr rfl (fun x _ => hpt x), Finset.sum_sub_distrib, (hcond_p.1 _).2]
+              rw [Finset.sum_congr rfl (fun x _ => hpt x), Finset.sum_sub_distrib]
+              congr 1
+              exact (Finset.sum_congr (by congr 1; exact Subsingleton.elim _ _)
+                (fun _ _ => rfl)).trans (hcond_p.1 _).2
             have herr_r_le : ∑ x : Word P.M0 b.1, condRightDist γ_1role (projJ α aMain) x *
                 (if x i ≠ (projJ α aMain).2 i then (1 : ℝ) else 0) ≤
                 ∑ r : Fin P.q, ∑ x : Word P.M0 b.1, condRightDist γ_1role (projJ α r) x *
@@ -5345,9 +5463,8 @@ lemma permTest_extract_forced_model (T : PermTest) {D r0 rt : ℚ}
                   ((hcond_p.1 _).1 x) (by split_ifs <;> norm_num))) (Finset.mem_univ aMain)
             have hxs_a : xs aMain = (projJ α aMain).2 i := rfl
             rw [hcost_pt] at hterm_ge; push_cast at hterm_ge
-            have hmul_cost := mul_le_mul_of_nonneg_right hp_ge (by positivity :
-              0 ≤ (P.q : ℝ) * (probeHeightQ T P xs : ℝ))
-            rw [hq_cancel, hsum_eq1, ← hxs_a] at hmul_cost
+            have hmul_cost := mul_le_mul_of_nonneg_right hp_ge (mul_nonneg hqR.le hpr0.le)
+            rw [hq_cancel, hsum_eq1] at hmul_cost
             have herrA_nn : 0 ≤ ∑ x : Word P.M0 b.1, condRightDist γ_1role (projJ α aMain) x *
                 (if x i ≠ (projJ α aMain).2 i then (1 : ℝ) else 0) :=
               Finset.sum_nonneg (fun x _ => mul_nonneg ((hcond_p.1 _).1 x)
@@ -5365,6 +5482,7 @@ lemma permTest_extract_forced_model (T : PermTest) {D r0 rt : ℚ}
                 (probeHeightQ T P xs : ℝ) - (probeHeightQ T P xs : ℝ) *
                   ∑ x : Word P.M0 b.1, condRightDist γ_1role (projJ α aMain) x *
                     (if x i ≠ (projJ α aMain).2 i then (1 : ℝ) else 0) := by ring
+            rw [← hxs_a] at hmul_err hprod_sub
             linarith [hterm_ge, hmul_cost, hmul_err, hprod_sub, haMain_le]
           have hCm_eq : permTestCmain P - permTestRa P = (P.B : ℝ) + permTestDs P := by
             unfold permTestRa permTestCmain; ring
@@ -5557,7 +5675,7 @@ lemma permTest_extract_forced_model (T : PermTest) {D r0 rt : ℚ}
           ∑ xy : Word P.M0 b.1 × Ω1, γ_1role xy * ∑ i : Fin b.1,
             (if S_mask (xy.2.1 (eRF xy.2.2).1) i then (1 : ℝ) else 0) := by
         conv_rhs => rw [Fintype.sum_prod_type, Finset.sum_comm]
-        refine Finset.sum_congr rfl (fun y _ => by rw [← Finset.sum_mul]; rfl)
+        refine Finset.sum_congr rfl (fun y _ => by dsimp only; rw [← Finset.sum_mul]; rfl)
       rw [hswap, Fintype.sum_prod_type, Finset.sum_comm, Fintype.sum_prod_type, Finset.sum_comm]
       have hu_eq_mr : uRaw = margRight γRaw := by ext R_id; exact (hraw_cpl.2.2.1 R_id).symm
       rw [← Equiv.sum_comp eRF.symm, Fintype.sum_prod_type]
@@ -5608,8 +5726,12 @@ lemma permTest_extract_forced_model (T : PermTest) {D r0 rt : ℚ}
           rw [Finset.sum_congr rfl (fun f _ => hpt f), Finset.sum_comm]
           refine Finset.sum_congr rfl (fun R_tr _ => by simp_rw [← Finset.sum_mul])
         rw [hgrp]; refine Finset.sum_congr rfl (fun R_tr _ => ?_)
-        rw [prod_pi_eval_marginal _ _ (fun R' => hcondRaw.1 R') R_id R_tr, mul_comm _ (uRaw _),
-          hu_eq_mr]
+        have hm_R : (∑ f : SeedRaw, if f R_id = R_tr then pSeedRaw f else 0) =
+            condRightDist γRaw R_id R_tr :=
+          (Finset.sum_congr (by congr 1; exact Subsingleton.elim _ _)
+            (fun _ _ => ite_congr rfl (fun _ => rfl) (fun _ => rfl))).trans
+            (prod_pi_eval_marginal _ _ (fun R' => hcondRaw.1 R') R_id R_tr)
+        rw [hm_R, mul_comm _ (uRaw _), hu_eq_mr]
         by_cases hu0 : margRight γRaw R_id = 0
         · have h0 : γRaw (R_tr, R_id) = 0 := by
             have hs : ∑ R', γRaw (R', R_id) = margRight γRaw R_id := rfl
@@ -5929,12 +6051,14 @@ lemma permTest_extract_forced_model (T : PermTest) {D r0 rt : ℚ}
                     have h2 : ∀ y_fib_tr, γ_1role (eRF.symm (f R_id, y_fib_tr),
                         (f, eRF.symm (R_id, y_fib_id))) =
                         uRaw R_id * pSeedRaw f * γFib (f R_id) (y_fib_tr, y_fib_id) :=
-                      fun y_fib_tr => by dsimp [γ_1role]; simp
+                      fun y_fib_tr => by
+                        simp only [γ_1role, eRF.apply_symm_apply, eq_self_iff_true, ↓reduceIte]
                     simp_rw [h2, ← Finset.mul_sum]; congr 1
                     exact congrFun (hfib_cpl.1 (f R_id)).2.2.2 y_fib_id
                   simp_rw [hpt, ← Finset.mul_sum, (hfib_cpl.1 (f R_id)).2.1.2, mul_one]
                 · intro R_tr _ hne; refine Finset.sum_eq_zero (fun _ _ =>
-                    Finset.sum_eq_zero (fun _ _ => by dsimp [γ_1role]; simp [hne]))
+                    Finset.sum_eq_zero (fun _ _ => by
+                      simp only [γ_1role, eRF.apply_symm_apply, hne, ↓reduceIte, mul_zero]))
                 · intro hk; exact (hk (Finset.mem_univ _)).elim
               simp_rw [← Finset.sum_mul]; rw [hR_s]; ring
             rw [Finset.sum_congr rfl (fun f _ => hf_step f)]
@@ -6173,7 +6297,7 @@ lemma permTest_extract_forced_model (T : PermTest) {D r0 rt : ℚ}
           ∑ xy : Word P.M0 b.1 × Ω1, γ_1role xy *
             (if S_mask (xy.2.1 (eRF xy.2.2).1) i then (1 : ℝ) else 0) := by
         conv_rhs => rw [Fintype.sum_prod_type, Finset.sum_comm]
-        refine Finset.sum_congr rfl (fun y _ => by rw [← Finset.sum_mul]; rfl)
+        refine Finset.sum_congr rfl (fun y _ => by dsimp only; rw [← Finset.sum_mul]; rfl)
       rw [hswap, Fintype.sum_prod_type, Finset.sum_comm, Fintype.sum_prod_type, Finset.sum_comm]
       have hu_eq_mr : uRaw = margRight γRaw := by ext R_id; exact (hraw_cpl.2.2.1 R_id).symm
       rw [← Equiv.sum_comp eRF.symm, Fintype.sum_prod_type]
@@ -6223,8 +6347,12 @@ lemma permTest_extract_forced_model (T : PermTest) {D r0 rt : ℚ}
           rw [Finset.sum_congr rfl (fun f _ => hpt f), Finset.sum_comm]
           refine Finset.sum_congr rfl (fun R_tr _ => by simp_rw [← Finset.sum_mul])
         rw [hgrp]; refine Finset.sum_congr rfl (fun R_tr _ => ?_)
-        rw [prod_pi_eval_marginal _ _ (fun R' => hcondRaw.1 R') R_id R_tr, mul_comm _ (uRaw _),
-          hu_eq_mr]
+        have hm_R : (∑ f : SeedRaw, if f R_id = R_tr then pSeedRaw f else 0) =
+            condRightDist γRaw R_id R_tr :=
+          (Finset.sum_congr (by congr 1; exact Subsingleton.elim _ _)
+            (fun _ _ => ite_congr rfl (fun _ => rfl) (fun _ => rfl))).trans
+            (prod_pi_eval_marginal _ _ (fun R' => hcondRaw.1 R') R_id R_tr)
+        rw [hm_R, mul_comm _ (uRaw _), hu_eq_mr]
         by_cases hu0 : margRight γRaw R_id = 0
         · have h0 : γRaw (R_tr, R_id) = 0 := by
             have hs : ∑ R', γRaw (R', R_id) = margRight γRaw R_id := rfl
@@ -6279,8 +6407,10 @@ lemma permTest_extract_forced_model (T : PermTest) {D r0 rt : ℚ}
               ((probeHeightQ T P (probeNoiseTuple P (fun r => Rq r (eA.symm ⟨i, hi⟩))
                 (fun ℓ r => M.C (Rq r) (sq r) (eA.symm ⟨i, hi⟩) ℓ) pc0.1) : ℝ) -
                 ((P.B : ℝ) + permTestDs P)) := by
-          have hm := prod_pi_eval_marginal (fun _ => PosChoice) (posProbJ Rq sq)
-            (hposProbJ Rq sq) i
+          have hm := (Finset.sum_congr (by congr 1; exact Subsingleton.elim _ _)
+            (fun _ _ => ite_congr rfl (fun _ => rfl) (fun _ => rfl))).trans
+            (prod_pi_eval_marginal (fun _ => PosChoice) (posProbJ Rq sq)
+              (hposProbJ Rq sq) i)
           have hpt : ∀ pv, (∏ k : Fin b.1, posProbJ Rq sq k (pv k)) *
               ((probeHeightQ T P (fun r => (projJ ⟨Rq, sq, pv⟩ r).2 i) : ℝ) -
                 ((P.B : ℝ) + permTestDs P)) =
@@ -6300,10 +6430,18 @@ lemma permTest_extract_forced_model (T : PermTest) {D r0 rt : ℚ}
             · intro hk; exact (hk (Finset.mem_univ _)).elim
           rw [Finset.sum_congr rfl (fun pv _ => hpt pv), Finset.sum_comm]
           refine Finset.sum_congr rfl (fun pc0 _ => by rw [← Finset.sum_mul, hm pc0])
-        simp_rw [hall]; simp only [↓reduceIte]
-        rw [hsplit_pv, Fintype.sum_prod_type]
+        simp only [eq_true hall, ↓reduceIte]
+        rw [hsplit_pv, show (∑ pc0 : PosChoice, posProbJ Rq sq i pc0 *
+            ((probeHeightQ T P (probeNoiseTuple P (fun r => Rq r (eA.symm ⟨i, hi⟩))
+              (fun ℓ r => M.C (Rq r) (sq r) (eA.symm ⟨i, hi⟩) ℓ) pc0.1) : ℝ) -
+              ((P.B : ℝ) + permTestDs P))) =
+            ∑ η : ProbeNoiseSpace P, ∑ f : Fin P.q → (Fin P.lSig → Fin P.q) × Fin P.T_tag,
+              posProbJ Rq sq i (η, f) *
+                ((probeHeightQ T P (probeNoiseTuple P (fun r => Rq r (eA.symm ⟨i, hi⟩))
+                  (fun ℓ r => M.C (Rq r) (sq r) (eA.symm ⟨i, hi⟩) ℓ) η) : ℝ) -
+                  ((P.B : ℝ) + permTestDs P)) from Fintype.sum_prod_type _]
         refine le_of_eq (Finset.sum_congr rfl (fun η _ => ?_))
-        dsimp [posProbJ]; simp only [hi, hall, hJnz, and_self, ↓reduceIte]
+        dsimp [posProbJ]; simp only [hi, eq_true hall, hJnz, and_self, ↓reduceIte]
         have hpt_f : ∀ f : Fin P.q → (Fin P.lSig → Fin P.q) × Fin P.T_tag,
             probeNoiseProb P η * (if f = freeDef then (1 : ℝ) else 0) *
               ((probeHeightQ T P (probeNoiseTuple P (fun r => Rq r (eA.symm ⟨i, hi⟩))
