@@ -3740,7 +3740,7 @@ lemma oneRole_fib_coupling_and_H_bound (P : CompilerParams) (b : ℕ+)
             have hnot : ¬ (3 / 4 ≤ p0 (e.symm cStar) ∧ 3 / 4 ≤ q0 (e.symm cStar)) :=
               fun h => hc2 h.2
             simp only [hnot, ↓reduceIte, zero_add]
-            split_ifs <;> first | linarith [htv_le1] | contradiction
+            split_ifs; linarith [htv_le1]
         · simp only [hc1, false_and, ↓reduceIte, zero_add]
           split_ifs with hno <;> linarith [htv_le1]
       · simp only [hm', ↓reduceDIte, hs]
