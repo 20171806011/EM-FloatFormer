@@ -1326,7 +1326,7 @@ private lemma qRole_forced_hmarg_J_sum_sq (P : CompilerParams) (b : ℕ+)
       Finset.prod_congr rfl (fun r' hr' => hite_ne r' (Finset.mem_erase.mp hr').1 _ _)
     refine Eq.trans ?_ (Finset.mul_prod_erase Finset.univ (fun r' => if r' = r then
       pMSeed (sq r') * (if qRoleSplice P b n_len A_set eA (Rq r) (sq r').2 = R_id0 ∧
-        (sq r').1 = f0 then (1 : ℝ) else 0) else pMSeed (sq r')) (Finset.mem_univ r)).symm
+        (sq r').1 = f0 then (1 : ℝ) else 0) else pMSeed (sq r')) (Finset.mem_univ r))
     refine Eq.trans ?_ (congrArg₂ (· * ·) (hite_rfl _ _).symm hrest.symm)
     ring
   rw [Finset.sum_congr rfl (fun sq _ => hprod_sq sq), ← Fintype.prod_sum
@@ -3331,8 +3331,11 @@ lemma permTest_extract_forced_model (T : PermTest) {D r0 rt : ℚ}
           J Rq * ∏ r : Fin P.q, M.pSeed (sq r) := fun sq => by
         dsimp [pJ, qRolePJ, M, qRoleForcedModel]; rw [← Finset.mul_sum]
         rw [(prod_pi_isProbDist _ (posProbJ Rq sq) (hposProbJ Rq sq)).2, mul_one]
-      rw [Finset.sum_congr rfl (fun sq _ => h2 sq), ← Finset.mul_sum,
-        (prod_pi_isProbDist _ (fun _ => M.pSeed) (fun _ => M.hpSeed)).2, mul_one]
+      refine (Finset.sum_congr rfl (fun sq _ =>
+        (qRole_fintype_sum_inst_congr _ _ _).trans (h2 sq))).trans ?_
+      rw [← Finset.mul_sum]
+      exact (congrArg (J Rq * ·) ((qRole_fintype_sum_inst_congr _ Pi.instFintype _).trans
+        (prod_pi_isProbDist _ (fun _ => M.pSeed) (fun _ => M.hpSeed)).2)).trans (mul_one _)
     rw [Finset.sum_congr rfl (fun Rq _ => h1 Rq), hJ.1.2]
   let projJ := qRoleProjJ P b pFib S_mask A_set n_len eA J
   have hmarg_J := qRole_forced_hmarg_J P b hq hqR pFib pIdealFib S_mask pSeedRaw hpSeedRaw
