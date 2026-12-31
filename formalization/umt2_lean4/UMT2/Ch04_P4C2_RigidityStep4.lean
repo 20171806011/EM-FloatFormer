@@ -453,7 +453,7 @@ private lemma permTest_step4_psi_eq (T : PermTest) (P : CompilerParams)
       let ℓ : Fin P.lSig := ⟨3 * (u - 1) + k.1, by unfold CompilerParams.lSig; omega⟩
       have hℓ_eq := (hnear ℓ).2
       have hs_eq : sigRawSlot P ℓ = ⟨k.1, by omega⟩ := by
-        unfold sigRawSlot; simp only [hlt_m, ↓reduceDIte]
+        unfold sigRawSlot; dsimp only [ℓ]; simp only [hlt_m, ↓reduceDIte]
         ext; dsimp only [ℓ]
         rw [Nat.add_comm (3 * (u - 1)) k.1, Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt hk3]
       rw [hℓ_eq, hs_eq]
@@ -466,17 +466,17 @@ private lemma permTest_step4_psi_eq (T : PermTest) (P : CompilerParams)
       have hπ0 : ∀ c : Fin 3, π_op0 0 c i = i := fun c => by simp [π_op0, ptP0]
       rw [hπ0 0, hπ0 1, hπ0 2]; fin_cases k <;> simp [z, zBoolQ, ptZBQ]
   have hpsi_eq_Q : probePsiQ T P xs =
-      (if i ∈ D_fail_set then (1 : ℚ) else 0) +
-      (∑ r : Fin P.mWords, if colorMatchBit (j_i i) r.1 then
-        (zBoolQ (z0 (π_op0 (wordNameIdx T r.1) 0 i)) - zBoolQ (z0 i)) ^ 2 else 0) +
-      ((∑ idx : Fin (opRelList T).length, ((2 ^ idx.1 : ℕ) : ℚ) *
+      (((if i ∈ D_fail_set then (1 : ℚ) else 0) +
+        (∑ r : Fin P.mWords, if colorMatchBit (j_i i) r.1 then
+          (zBoolQ (z0 (π_op0 (wordNameIdx T r.1) 0 i)) - zBoolQ (z0 i)) ^ 2 else 0)) +
+       (∑ idx : Fin (opRelList T).length, ((2 ^ idx.1 : ℕ) : ℚ) *
           (zBoolQ (z0 (π_op0 (opRelList T)[idx].1 0 i)) *
               zBoolQ (z1 (π_op0 (opRelList T)[idx].2.1 1 i)) -
-            zBoolQ (z0 (π_op0 (opRelList T)[idx].2.2 0 i)) * zBoolQ (z1 i))) +
-       (∑ u : Fin P.nOps, ((2 ^ ((opRelList T).length + u.1) : ℕ) : ℚ) *
+            zBoolQ (z0 (π_op0 (opRelList T)[idx].2.2 0 i)) * zBoolQ (z1 i)))) +
+      (∑ u : Fin P.nOps, ((2 ^ ((opRelList T).length + u.1) : ℕ) : ℚ) *
           (zBoolQ (z0 (π_op0 u.1 0 i)) * zBoolQ (z2 (π_op0 u.1 2 i)) -
             zBoolQ (z0 i) * zBoolQ (z2 i))) +
-       (∑ rc : Fin P.mWords × Fin 3,
+      (∑ rc : Fin P.mWords × Fin 3,
           let p := colorPairAt (j_i i) rc.1.1
           let bEq : ℚ := if p.2 = rc.2 then 1 else 0
           let cEq : ℚ := if p.1 = rc.2 then 1 else 0
@@ -484,7 +484,7 @@ private lemma permTest_step4_psi_eq (T : PermTest) (P : CompilerParams)
             (bEq * zBoolQ (z0 (π_op0 (wordNameIdx T rc.1.1) 0 i)) *
                 (zBoolQ (z1 (π_op0 (wordNameIdx T rc.1.1) 1 i)) -
                   zBoolQ (z2 (π_op0 (wordNameIdx T rc.1.1) 2 i))) -
-              cEq * zBoolQ (z0 i) * (zBoolQ (z1 i) - zBoolQ (z2 i))))) := by
+              cEq * zBoolQ (z0 i) * (zBoolQ (z1 i) - zBoolQ (z2 i)))) := by
     unfold probePsiQ psiPolyQ; dsimp only
     simp only [hnearAll, Bool.not_true, Bool.false_eq_true, ↓reduceIte, hnp3, hfind_j]
     have h0_eq : ∀ k : Fin 3, F_empQ P.q (fun r => mainRaw P (xs r).1 ⟨k.1, by omega⟩) =
@@ -495,8 +495,8 @@ private lemma permTest_step4_psi_eq (T : PermTest) (P : CompilerParams)
       by_cases ha : T.accept (colorMatchVec P.mWords (j_i i)) = true <;>
         simp [D_fail_set, ptDFail, ha]
     rw [hacc]
-    refine congrArg₂ (· + ·) (congrArg₂ (· + ·) rfl ?_)
-      (congrArg₂ (· + ·) (congrArg₂ (· + ·) ?_ ?_) ?_)
+    refine congrArg₂ (· + ·) (congrArg₂ (· + ·) (congrArg₂ (· + ·)
+      (congrArg₂ (· + ·) rfl ?_) ?_) ?_) ?_
     · refine Finset.sum_congr rfl (fun r _ => ?_)
       by_cases hb : colorMatchBit (j_i i) r.1
       · simp [hb]; rw [hread_eq _ (wordNameIdx_lt T r.1) 0, h0_eq 0]
@@ -512,13 +512,11 @@ private lemma permTest_step4_psi_eq (T : PermTest) (P : CompilerParams)
   rw [show probeNoiseTuple P (fun r => Rq r i)
       (fun ℓ r => σ4 i ℓ (Rq r (π_op3 ℓ i) (sigRawSlot P ℓ))) η = xs from rfl, hpsi_eq_Q]
   have hz_cast : ∀ b : Bool, ((zBoolQ b : ℚ) : ℝ) = zBool b := fun b => by
-    cases b <;> simp [zBoolQ, ptZBQ, zBool]
+    cases b <;> simp [zBoolQ, ptZBQ, zBool, ptZB]
   push_cast; simp_rw [hz_cast]
-  have h0_pi : ∀ k : Fin 3, π_op0 0 k i = i := fun k => by simp [π_op0, ptP0]
-  simp only [h0_pi]
   have hite_c : ∀ b : Prop, ∀ [Decidable b], ((if b then (1 : ℚ) else 0 : ℚ) : ℝ) =
       if b then (1 : ℝ) else 0 := fun _ => by split_ifs <;> norm_num
-  simp_rw [hite_c]; dsimp [ptCTerm]; rfl
+  simp_rw [hite_c]; dsimp [ptCTerm]; simp only [add_assoc]
 
 private lemma permTest_step4_DZ_C_le (T : PermTest) (P : CompilerParams)
     (hm : P.mWords = T.words.length) (hn : P.nOps = totalOps T)
@@ -1137,7 +1135,7 @@ private lemma permTest_step4_MFP_and_rel (T : PermTest) (P : CompilerParams) {n_
       have hge : ∀ z1, (if z1 pA ≠ z1 pB then (1 : ℝ) else 0) ≤ |rowSum z1 k| := fun z1 => by
         by_cases hneq : z1 pA ≠ z1 pB
         · have hite : (if z1 pA ≠ z1 pB then (1 : ℝ) else 0) = 1 := by
-            split_ifs <;> first | rfl | contradiction
+            split_ifs; rfl
           rw [hite]; refine hrow_nz z1 k ⟨idx.1, by omega, ?_⟩
           dsimp [c_row, ptCRow]; rw [show ptP0 P π_op3 = π_op0 from rfl]
           simp only [idx.2, ↓reduceDIte]
