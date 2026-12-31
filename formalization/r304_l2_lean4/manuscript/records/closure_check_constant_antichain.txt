@@ -1,0 +1,1 @@
+PASS C31-C32: 548 odd words with every paid mask; two full-size antichains, 100 growth tests

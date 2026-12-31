@@ -1,0 +1,11 @@
+N4 finite planted, survivor unique 7 4 4 3 3 42875 books, 164 orbits under columns; weighted mass 380880
+given X_0=1; always-copy 1/4
+k incl. first coordinate,  adaptive,   preselected after seeing book
+1 187/1058 187/1058
+2 97/1058 97/1058
+3 9/529 15/529
+4 0 0
+5 0 0
+6 0 0
+7 0 0
+E1 powers by joint enumeration 288 total score 15263164500201559/5315199411109770 polynomial part 20081029317577247603/11513539647450086400 sum absolute remainders 18750814577463520289/16630668379650124800

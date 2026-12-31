@@ -1,0 +1,8 @@
+A8FV full partial-match truth-table pairs 36856 and 8 posterior rules PASS
+A8FV split within a fixed layer, full covariance 32 PASS
+A8FV six-group volume determinants and orientation 336 PASS
+A8FV independent dyadic root isolation and phase error PASS
+A8FV KD2 global Bernstein coefficient floors in 1e-10 [682885, 1252040052] PASS
+A8FV independent hard-rank phase mean in 1e-10 (41753256448, 41753256449) PASS
+A8FV uniform mesh slopes and full two-sided shifted rank sums 48 PASS
+A8FV KD3 pressure and lower constant in 1e-10 (42819626945, 42819626946) (-21557317021, -21557317020) PASS

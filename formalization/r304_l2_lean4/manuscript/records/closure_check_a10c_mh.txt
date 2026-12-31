@@ -1,0 +1,3 @@
+A10C/MH exact PASS: collision margin > 5848419/625000000 edge cases 2304
+redraw states, full-marker correlation, rounding gap 216 -13/17496 7885/50112
+weak MH4 without J+ continuity: no fixed point, updates 1/4 0

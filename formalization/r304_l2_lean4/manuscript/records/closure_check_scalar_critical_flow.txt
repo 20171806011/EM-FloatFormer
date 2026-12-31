@@ -1,0 +1,6 @@
+C7 C10 symbolic conditional / proxy edge identities 16
+C1 C3 C11 C13-C22 symbolic exponent and binomial budgets PASS
+C14 C16 pinned product, reverse minority and erase identities 512
+C5 C12-C13 C15 C18 C21 paths, hash, incidence 48 24
+C20 layer variances; C22 reverse-label entropy credit PASS
+PASS sparse transfer C1-C9 finite exact audits

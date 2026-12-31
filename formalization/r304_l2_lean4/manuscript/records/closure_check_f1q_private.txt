@@ -1,0 +1,1 @@
+IR: conditional moments 1215 private rows 112 covariances 2240 lists 432

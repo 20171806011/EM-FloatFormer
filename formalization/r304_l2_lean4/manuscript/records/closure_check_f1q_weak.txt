@@ -1,0 +1,1 @@
+IW: reverse cells 24 pin comparisons 12288 nonzero correction verified

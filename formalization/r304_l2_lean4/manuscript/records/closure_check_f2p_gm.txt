@@ -1,0 +1,1 @@
+GM exact checks PASS: 648 edge shifts, 160 cancellations, 2068 thinnings, 648 partial density bounds, 195 replays

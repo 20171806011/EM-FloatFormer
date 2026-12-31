@@ -1,0 +1,1 @@
+PASS C107-C110: 36 reverse mixtures; 1512 pairs; 10922 visits

@@ -1,0 +1,1 @@
+PASS check_a12c_hybrid.py: 555 adversarial checks passed (HY1_HY4=428, HY5_HY6_delta=38, HY7_KT_RB6_4bit=62, HY3_HY8_HY10=27)

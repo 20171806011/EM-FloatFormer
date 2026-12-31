@@ -1,0 +1,5 @@
+KB3-4: uniform residuals, three pools, 48712 fiber/bit tests PASS
+KB3b: 830 mask differences and hypergeometric factorial moments PASS
+KB3b-4: product survival covariance and Bayes positive parts PASS
+KB2,5,6: exact thinning, symmetric ties and replication probability PASS
+KB2-3: entropy gaps, projection gap and fallback capacity PASS

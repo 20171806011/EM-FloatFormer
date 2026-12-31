@@ -1,0 +1,1 @@
+PASS C59-C64: 576 mask witnesses; 736 posterior list moments; 781 directed coloring comparisons; 23466 replica atoms; 80 fair parity checks; 1296 joint matching unions

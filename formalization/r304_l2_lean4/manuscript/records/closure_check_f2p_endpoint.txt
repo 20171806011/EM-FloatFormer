@@ -1,0 +1,1 @@
+PASS ET: 192 rational heat tilts, 1536 density ratios, 4305 scalar endpoint checks; inverse table, matching and reversible bound

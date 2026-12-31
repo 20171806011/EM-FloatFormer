@@ -1,0 +1,6 @@
+AF broad, step, informative and disagreement margins, posterior PASS
+AF exact type and conditional projection counts 1286 transfers 27720
+AF4 swap derivative, fourth-moment expansion PASS
+AF3/AF6 exact toy reweighting 512 atoms, branches [96, 168, 248] posterior groups 86 retained atoms 344
+AF7 moment perturbations, copying surcharge and rare log budget PASS
+PASS finite AF1 checks; asymptotic steps are proved in scalar_audit_af.md

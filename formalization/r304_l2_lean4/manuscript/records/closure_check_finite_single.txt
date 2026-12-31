@@ -1,0 +1,5 @@
+FH1 mixed radii / single-bank Hamming benchmark separated >0.00045 PASS
+FH2 638 projections, hypergeometric variances and shell tails PASS
+FH3 1372 two-flip triple atoms and reverse tilted pair moments PASS
+FH4 finite one- and two-flip cancellation atoms PASS
+FH5 SINGLE-bank phase separation PASS; no two-bank optimal-limit assertion

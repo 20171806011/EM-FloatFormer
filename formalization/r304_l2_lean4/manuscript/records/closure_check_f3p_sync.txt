@@ -1,0 +1,6 @@
+KV3/4 all-group variance and activation gap PASS
+KV1/2/5 centered price identities 4096 42028 PASS
+KV1 projected entropy chain inequalities 255 PASS
+KV6 Gaussian shear, frozen convolution and completion 768 PASS
+KV4 random-period cancellation 408 PASS
+KV finite certificate PASS

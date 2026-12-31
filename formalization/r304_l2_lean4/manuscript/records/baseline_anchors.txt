@@ -1,0 +1,4 @@
+BQ9 exact rational edges 576 unit discrepancy 36 intermediate 476
+BQ12-13 frozen proxy mean/variance and exponent identities 4608
+BQ16 aggregate comparisons 64 strict if choosing separately 8 constant 4
+BQ6 exponent checks 149

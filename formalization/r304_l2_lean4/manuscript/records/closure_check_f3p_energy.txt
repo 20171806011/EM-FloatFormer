@@ -1,0 +1,1 @@
+PASS KE: rational path/energy/stop checks; graphs 33867

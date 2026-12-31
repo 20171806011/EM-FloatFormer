@@ -1,0 +1,4 @@
+A9F KQ1-3: states 5122 arrival laws 790 strict polynomial gaps 682 742
+A9F KQ4-6: minimal interaction failure witnesses [(('cycle', 4), 42), (('cycle', 6), 12), (('one-way', 1), 18)] total 72
+A9F KQ6: labelled paths 12288 loops 648 selected 216 closed words changing display order 558
+PASS A9F KQ single-bank finite cross-check only

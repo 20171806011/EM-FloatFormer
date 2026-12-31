@@ -1,0 +1,7 @@
+P2 entropy derivative OK 8 masks
+A3 160 physical adaptive paths, 120 orders each
+T2 length 4 expected fixed zeros 5/8
+T2 length 8 expected fixed zeros 93/64
+T2 length 16 expected fixed zeros 26333/8192
+T2 length 64 expected fixed zeros 8307059966383480541/576460752303423488
+T2 length 128 expected fixed zeros 158165610439505190298619509827693829853/5316911983139663491615228241121378304

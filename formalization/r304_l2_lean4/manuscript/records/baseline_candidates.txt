@@ -1,0 +1,3 @@
+P33 and P39 exact; path/mask comparisons 16384
+P36--38 masked covers and own-site invariance 131072
+PASS

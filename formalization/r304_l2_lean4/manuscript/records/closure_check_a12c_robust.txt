@@ -1,0 +1,1 @@
+PASS check_a12c_robust.py: 166 adversarial checks passed (RB1_scalar=77, RB1_adaptive=2, RB2_reversal_pde=24, RB3_RB4_heat_edge=63)

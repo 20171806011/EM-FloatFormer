@@ -1,0 +1,6 @@
+A10f KA1-3 exact labelled balance, Gram and arrivals [('Gram', 9), ('moments', 648), ('ordered', 486), ('paths', 10848), ('reordered', 7505), ('strict', 396), ('union', 648)] PASS
+A10f KA4 exact conditioning and path dichotomy [('conditional', 160), ('type2_only', 2112), ('union', 28160)] PASS
+A10f KA4 nonvacuous integer tail polynomials 24 PASS
+A10f KA5 dual/primal orientations 13 nonbinary tables 6 thresholds 3 restricted 0 ties 3 greedy runs 420 deletions 583 PASS
+A10f KA5 dual/primal orientations 40 nonbinary tables 4 thresholds 5 restricted 1 ties 26 greedy runs 700 deletions 1031 PASS
+A10f KA heavy-tail cutoffs 160 conditional tail checks 885 PASS

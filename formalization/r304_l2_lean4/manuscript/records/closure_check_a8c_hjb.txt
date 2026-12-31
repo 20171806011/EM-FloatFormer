@@ -1,0 +1,1 @@
+A8C PASS: deletion 7680, directed 480, prefixes 320, list atoms 768, tails 20, posteriors 1152/576, k=2^16384

@@ -1,0 +1,3 @@
+BP1 stable cylinder tests 2048 BP3 edge equalities 6912
+BP4 decoded histories 16384 activations 2304 nonzero switches 768
+BP7 weighted routing cases 252

@@ -1,0 +1,1 @@
+PASS C6-C10: 2 quadratic margins, 1 corridor, 45 observation nodes, 18 interleaved messages; exact prime-log vectors

@@ -1,0 +1,7 @@
+AW4, AW5 exact clock states 41320
+two identical rows, t 1 variances divided by k^2 99 9
+two identical rows, t 2 variances divided by k^2 99 9/2
+two identical rows, t 3 variances divided by k^2 99 3/2
+two identical rows, t 4 variances divided by k^2 99 0
+AW7 conditional covariance checks 784
+PASS

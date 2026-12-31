@@ -1,0 +1,2 @@
+AV4--12 words 64 joint mask atoms 4096 max absolute column difference 1/11 max rare mass 131/121
+PASS

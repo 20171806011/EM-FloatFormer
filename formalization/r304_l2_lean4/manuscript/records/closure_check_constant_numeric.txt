@@ -1,0 +1,1 @@
+PASS C75-C81: 1727 interval grid nodes, 2 infinite endpoints, 459 rational contraction identities; Kc coefficient > 0.00002892; read ratio > 0.00005784

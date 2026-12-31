@@ -1,0 +1,3 @@
+BO10 unseen cylinder probabilities 256 pilot chain identities 256
+BO6 true edge 4096 frozen proxy edges 32768 different log loads 2400
+BO6 strict Jensen differences 2464 of 4096

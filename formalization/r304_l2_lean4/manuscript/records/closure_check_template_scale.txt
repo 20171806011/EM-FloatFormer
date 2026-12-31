@@ -1,0 +1,1 @@
+GT PASS: 7 variable-length entropy laws; n=2,3 product costs, sampling, template moments, signed loads and KL switches

@@ -1,0 +1,6 @@
+KP1/2 interval constants PASS
+KP3/6 two-pivot covariance disintegration 2440 PASS
+KP4 pointwise smoothed influences 360 PASS
+KP7 conditional positive normalization 64 PASS
+KP2 centered jitter remainder 16900 PASS
+KP finite certificate PASS

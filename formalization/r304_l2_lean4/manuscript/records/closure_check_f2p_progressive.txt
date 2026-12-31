@@ -1,0 +1,1 @@
+PX exact checks PASS: 2592 adaptive reports, 864 histories, 5184 edge shifts, 2736 Chebyshev checks, 588 union replays, 1536 colourings, branches [38, 106, 432]

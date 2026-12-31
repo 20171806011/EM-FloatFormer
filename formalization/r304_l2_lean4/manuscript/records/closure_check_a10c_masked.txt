@@ -1,0 +1,2 @@
+A10C/NM exact PASS: projections 4800 masks 2048 marked reverse slopes 48 own vs fresh 1/2 1
+NM5 separate-independence stress: posterior error 1 at 32 positive cells

@@ -1,0 +1,6 @@
+N12/N15 direct checks 42042 pairs, 20 flag classes, rare {2: Fraction(15, 1001), 3: Fraction(5, 1001)}
+N12/N15 m 8 max z 0.758086581 N E[z^2] 0.0215546264 classes 2 log witness lower (rounded display) -15.945799
+N12/N15 m 16 max z 0.573573122 N E[z^2] 0.0141130754 classes 3 log witness lower (rounded display) -30.499872
+N12/N15 m 32 max z 0.465846645 N E[z^2] 0.00340817309 classes 5 log witness lower (rounded display) -81.791413
+N12/N15 m 64 max z 0.347074911 N E[z^2] 0.000362859702 classes 7 log witness lower (rounded display) -194.774358
+N12/N15 m 96 max z 0.331846058 N E[z^2] 4.77706994e-05 classes 9 log witness lower (rounded display) -366.674859

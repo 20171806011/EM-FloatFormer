@@ -1,0 +1,1 @@
+A10C/HX exact PASS: KL tables, randomized events 336 256 S5 cells, refinement cells 128 512 bit length of -log2(t) 786451

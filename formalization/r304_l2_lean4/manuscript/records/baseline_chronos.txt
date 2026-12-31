@@ -1,0 +1,7 @@
+AK1 adaptive reconstructions 4096 masses 64
+AK4 exact two-explanation collisions 4608
+AK2/AL7 reverse identities 12
+AL2 4 comparisons 8 cores [((0, 1),), ((1, 2),), ((0, 1), (2,)), ((0,), (2,)), ((3, 4, 5),), ((2,), (3,)), ((1,), (3,)), ((4, 5),)]
+AL4 retained intersections 26 AL6 weights 8
+AL10 local patterns 21 conditional variance sum 15718659892093524264324296242215518208/1163451677891357673757965073333
+PASS

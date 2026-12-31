@@ -1,0 +1,4 @@
+FR1 posterior tariff ratio <1.595, Gaussian normalizer <.742 PASS
+FR2 sparse-label toggles, ordered-pair weights, 5120 tariff prefixes PASS
+FR3 lattice sum <1.491, 1378 smooth price intervals PASS
+FR4 liminf normalized optimal remainder >= -3.68 PASS

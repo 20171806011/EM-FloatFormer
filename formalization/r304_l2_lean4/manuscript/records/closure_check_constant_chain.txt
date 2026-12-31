@@ -1,0 +1,1 @@
+PASS revised C16-C17: 192 copy atoms; 6 strict interval potential tests; prefix chain and common-bit pitfall

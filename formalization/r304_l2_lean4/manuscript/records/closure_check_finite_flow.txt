@@ -1,0 +1,3 @@
+FJ1 136 concave cells: weighted slack >0.02, supply >2.05, routing fraction <1 PASS
+FJ2 strip variation, residual and two jumps; normalized liminf >= -2.234 PASS
+FJ3 split dense rank pressure PASS

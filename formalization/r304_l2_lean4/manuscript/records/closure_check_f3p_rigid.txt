@@ -1,0 +1,5 @@
+KR2--6 independent flips, curvature, KL chain and pinning PASS
+KR7--9 two-bit likelihood and posterior moment atoms 1320 PASS
+KR7--10 integrated Hessian scaling and boundary terms PASS
+KR11--13 biased moment and signed rounding atoms 15 PASS
+KR13--15 conditional list and shared matrix estimates PASS

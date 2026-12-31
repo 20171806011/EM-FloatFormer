@@ -1,0 +1,3 @@
+FQ1-FQ2 joint collision rebate and hinge Jensen faces PASS
+FQ3 simultaneous slot-zero routing, weighted supply and kernel PASS
+FQ4 fractional tier LP and phase average, liminf >= -2.156 PASS

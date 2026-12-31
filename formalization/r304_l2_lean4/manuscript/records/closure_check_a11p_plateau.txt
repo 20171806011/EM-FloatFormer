@@ -1,0 +1,1 @@
+A11 IP: Walsh restrictions 4096 folded visit increases 1004 forced tests 512 pre-read escapes 64 tail cells 40

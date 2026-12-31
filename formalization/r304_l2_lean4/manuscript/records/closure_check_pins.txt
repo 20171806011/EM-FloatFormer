@@ -1,0 +1,1 @@
+RS1-5 PASS: formal KL derivative & label, independent masks, posterior projection, W5 shared-centre cancellation, scale margins

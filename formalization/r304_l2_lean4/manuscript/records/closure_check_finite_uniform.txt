@@ -1,0 +1,5 @@
+FW1 posterior marker cost PASS: s strips 366 rectangles 6124
+FW2 raw rare cells and combined marker failure PASS
+FW3 capped first 35 ranks; ER<=54-35p PASS
+FW4 binomial points, three lattice suprema, raw through ln n=16.44 PASS
+FW5 all n lower bound R_n>=-9 PASS

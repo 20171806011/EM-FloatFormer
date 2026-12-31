@@ -1,0 +1,3 @@
+check_a12p_bellman.py: ALL PASS
+  beta=1/3: {'kkt_checks': 11, 'ib2_checks': 1, 'ib3_branches': 4, 'ib4_x_dep_msgs': 1, 'ib4_uw_msgs': 1, 'ib5_edges': 32}
+  beta=2/5: {'kkt_checks': 11, 'ib2_checks': 1, 'ib3_branches': 4, 'ib4_x_dep_msgs': 1, 'ib4_uw_msgs': 1, 'ib5_edges': 32}

@@ -1,0 +1,6 @@
+FL1 exact 44-decimal root, 2726311482516887-step phase discrepancy PASS
+KX5: -ln M - gamma +/- 2e-15 in (-1.49631383068475,-1.49631383068471) PASS
+KCO1-3: generalized bounded-perturbation clock derivative, stability, and implementation error PASS
+KCO4: harmonic support, m=2 non-constant modes, and Holder/CS 4th-moment tail bounds PASS
+KCO5: certified gain > 1.295651947208e-08, U_new < -1.49631384364121 PASS
+KCO: unrestricted double-bank limsup R_n <= -1.4963138436 (< -1.4963138425) PASS

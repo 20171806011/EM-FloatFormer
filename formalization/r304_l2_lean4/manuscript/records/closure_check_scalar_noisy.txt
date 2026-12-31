@@ -1,0 +1,5 @@
+P1 P2 P4 P5 P8 constants and Young budgets PASS
+P4 P5 signed posterior and exact de-pinning affine identity 96
+P3 ordered binary/four-letter hybrid: formal KL equality PASS
+P6 P7 masked derivative identities, exact log coefficients 576
+PASS P1-P9 noisy channel finite checks

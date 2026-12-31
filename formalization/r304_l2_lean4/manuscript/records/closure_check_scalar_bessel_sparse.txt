@@ -1,0 +1,1 @@
+PASS scalar Bessel sparse: GS0-GS6 masks, weighted support, cutoff and time exponents

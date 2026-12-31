@@ -1,0 +1,7 @@
+G55 6 (15, 60) r 2 d_e ['4', '4', '8/3', '8/3', '4', '4'] switch states 8
+G57 expected weight 31199/165888 G59 largest expected forced width 15/2
+G55 7 (15, 57, 99) r 3 d_e ['64/49', '16/7', '4', '16/7', '4', '16/7', '4'] switch states 128
+G57 expected weight 145558725896237767/1463072735765200896 G59 largest expected forced width 847/64
+G55 7 (7, 28, 112, 65) r 2 d_e ['1', '3', '9/7', '3', '9/7', '3', '1'] switch states 256
+G57 expected weight 786958468619/4894274617344 G59 largest expected forced width 175362377/18579456
+PASS triggers

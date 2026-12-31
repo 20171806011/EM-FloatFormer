@@ -1,0 +1,1 @@
+PASS CH: 448 list laws, 1792 one-row removals, 1024 factorial pairs, prior mixing and powers

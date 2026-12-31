@@ -1,0 +1,3 @@
+FY1 coloured shell likelihood and reverse tuple signs PASS
+FY1-FY2 moment optimization and opposite-pair charges PASS
+FY3-FY4 three majority intersections >.00223/.00154/.00096 PASS

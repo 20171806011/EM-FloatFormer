@@ -1,0 +1,2 @@
+FG1 exact binary-row charges, hub threshold, six-site margin PASS
+FG2 six-coordinate triangle overlap, nine row tests PASS

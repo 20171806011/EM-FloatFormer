@@ -1,0 +1,1 @@
+BA PASS: 20480 directed, 640 list-vacancy, 57 product fibres, 128 signed masks, 11979 cover checks

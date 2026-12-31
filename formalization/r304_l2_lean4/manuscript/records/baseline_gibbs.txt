@@ -1,0 +1,5 @@
+AX10 ghost terms 3072 AX3-4 active atoms 1002 projection identities 2048 reverse kernels 16384
+AX6 multiplicative identities 3006 three-step change in expected correct count 125230805783667663651/1024000000000000000000
+first-step conditional total variation 243000633/5120000000
+missing-site signed test difference if posterior is treated as independent 5110301861/118800000000
+PASS

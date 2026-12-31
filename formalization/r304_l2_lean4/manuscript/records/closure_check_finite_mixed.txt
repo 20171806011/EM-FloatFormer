@@ -1,0 +1,3 @@
+FM1 1890 normalized clock identities, two hard spacings PASS
+FM2 Gaussian mass gain >0.000676; limsup remainder <= -1.49260 PASS
+FM3 mixed clocks for unrestricted two-bank upper bound PASS

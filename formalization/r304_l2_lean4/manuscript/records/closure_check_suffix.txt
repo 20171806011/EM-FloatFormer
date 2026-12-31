@@ -1,0 +1,3 @@
+NS1--NS5 directed margins; 3160 rational phase cells PASS
+NS2--NS4 cells/witnesses/reindexings 996 4934 3360 PASS
+NS3 NS5 NS6 decision tables 225 replacement edges 3375 root optimum 2/27 PASS

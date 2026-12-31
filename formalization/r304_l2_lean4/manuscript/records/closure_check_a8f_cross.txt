@@ -1,0 +1,8 @@
+A8F curvature majorant, beta moments, perspective kernel PASS
+A8F direct joint-output Hessian enclosures 420 output atoms PASS
+A8F Walsh rectangle and independent-copy rounding 640 laws PASS
+A8F perturbed contraction with both interleaved KL charges PASS
+A8F asymmetric alternating resampling, reverse KL and localized drift [32, 256, 2048, 16384] PASS
+A8F two full mask draws and posterior-selected rare sets 439 99 PASS
+A8F conditional random restriction; nontrivial subset groups 19 PASS
+A8F actual cell trimming, forward/reverse KL 543 words 264 drops PASS

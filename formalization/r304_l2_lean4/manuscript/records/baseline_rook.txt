@@ -1,0 +1,7 @@
+BI1 2 best [2, 2, 3, 4]
+BI1 3 best [3, 4, 4, 5, 5, 6, 7, 8, 9]
+BI1 4 best [4, 5, 6, 8, 8, 8, 8, 9, 10, 10, 11, 12, 13, 14, 15, 16]
+BI3 likelihood identities 6144
+BI4 mixed differences 81
+BI7 two-state checks 1250
+BI10 parity lengths 8

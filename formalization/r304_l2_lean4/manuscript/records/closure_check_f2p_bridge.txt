@@ -1,0 +1,1 @@
+PASS BR: 64 heat pairs, 1024 arm paths, 768 hidden assignments; posterior, variance and covariance identities

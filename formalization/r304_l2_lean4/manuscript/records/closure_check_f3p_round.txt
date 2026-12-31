@@ -1,0 +1,3 @@
+FV former remainder excluded: Q=5 m=4 dense level 1 PASS
+FV/FQ strict tails: 969600 integer tests including both sides of ties PASS
+FQ weighted disjoint-class rounding at all three levels PASS

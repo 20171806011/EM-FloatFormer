@@ -1,0 +1,7 @@
+B1 sparse constants and concavity switches 195
+B1 unequal-length orders 12 short mixed orders 4
+B1 suffix classes 769 and subunit batch rounding PASS
+B2 conditional independence and selected-target recovery 128 atoms
+B2-B3 conditional label resampling 82 and paired inverse PASS
+N4 reverse price and conditional redraw: forward F preserved, reverse F is not
+PASS finite B1-B3 checks

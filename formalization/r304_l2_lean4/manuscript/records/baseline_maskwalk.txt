@@ -1,0 +1,7 @@
+P13, P16 132733/2400000 1139177/78489000
+P13, P16 2291/9600 2377434827/20093184000
+P13, P16 26897/160000 348786103/5023296000
+93 mixture identities
+adaptive histories 3200 bins with and without positive mass 243 positive 232
+P24 32 hidden words, maximum ratio 0.116680124
+PASS complete-history conditioning, modified paths and product mixtures

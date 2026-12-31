@@ -1,0 +1,4 @@
+FU1 143 exact short length bounds; largest upper at n = 143 < 29 PASS
+FU2 144 onward, candidate lower and layer tails: upper 29 PASS
+FU3 weight buckets, parity rotations, shared priority and Poisson survival PASS
+retained cost levels 58 upper times 1e6 rounded up -1371808 limsup < -1.37

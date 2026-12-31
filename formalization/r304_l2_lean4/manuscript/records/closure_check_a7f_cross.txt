@@ -1,0 +1,6 @@
+A7F KV1 variable-length projection, pooled backgrounds 37 PASS
+A7F KP6 shear and pivot Jacobians 117 unequal 27 PASS
+A7F KV8/9 frozen count and stratified rank pressure 6 cross-bin strips 142 PASS
+A7F KP4/5 two-pool permutations 576 conditional pools 654 PASS
+A7F KP7 signed shifts and full centered pressure 1696 nonzero 144 PASS
+A7F independent finite cross-check PASS

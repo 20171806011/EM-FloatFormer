@@ -1,0 +1,6 @@
+BK2 insertions 448 rate down 6 up 1 other removals 80
+BK8 disjoint trials 716
+BK6 posterior denominators 256
+BK11 multiaffine derivatives 16
+BK14 branch counts 552 11848 3984
+BK15 directed edges 16384 BK23 hidden mixtures 10240

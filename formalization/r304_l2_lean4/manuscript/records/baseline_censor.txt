@@ -1,0 +1,3 @@
+AZ4 128 pairs, AZ7 1100 joint atoms
+AZ3 replays 1712 partition function changed 1128 AZ9 171
+PASS

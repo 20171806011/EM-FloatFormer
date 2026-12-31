@@ -1,0 +1,5 @@
+A9F marks: conditional tests 2232 marginal atoms 3159 rejected pure interactions 18
+A9F flow: labelled states 4676 tuple comparisons 42084 stopped observables 9 first exits and returns PASS
+A9F phase: 162 flux/threshold tests; 84 factorial coefficients, ordinary versus independent counts PASS
+A9F graphs: 1100 including empty, positive nonempty 175 representative transitions 5832
+PASS A9F KE finite single-bank audit only

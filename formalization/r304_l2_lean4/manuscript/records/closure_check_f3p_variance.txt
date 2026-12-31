@@ -1,0 +1,5 @@
+KD4/5 dense rank slopes and mesh tails PASS
+KD6 Gaussian discount and paired charges PASS
+KD hard branch period including conditional Jensen PASS
+KD2/7 sign split and endpoint bounds 882 PASS
+KD3 unrestricted lower bound > -2.1557318 PASS

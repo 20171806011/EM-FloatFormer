@@ -1,0 +1,1 @@
+PASS C35-C36: 1080 first-hit nodes, 2028 nonfrozen edges, 293 strict sensitivity/visit separations, 49 exponent grids

@@ -1,0 +1,6 @@
+A6C: disjoint frozen/cut/moving rates, mixed support C7/W15 PASS
+A6C: rare H pair-vs-observation KL and posterior map 82 PASS
+A6C: correlated sample, forced-law KL x4, one-coordinate CH x3 PASS
+A6C: CE power/log boundary and large pressure 60 pairs PASS
+A6C: EP tilted completion, large residual amplitude, both signs PASS
+A6C: DG shared defective leaf with reverse edges, four cutoffs PASS

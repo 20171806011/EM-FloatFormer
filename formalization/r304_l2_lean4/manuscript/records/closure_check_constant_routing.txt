@@ -1,0 +1,1 @@
+PASS revised C19-C30: 48 unhit edge witnesses, 8192 private replays, 1536 forced insertions, 24 synthetic profile tests, exact Bayes/chi2/projections, 49 exponent grids

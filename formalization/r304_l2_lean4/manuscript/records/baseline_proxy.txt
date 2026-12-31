@@ -1,0 +1,2 @@
+BM4 edges 1024 BM6 coverage 3072 BM11 proxy identities 5184 BM13 reverse mixtures 1728
+largest tilt displacement 2289/6460 BM17 single-site changes 8

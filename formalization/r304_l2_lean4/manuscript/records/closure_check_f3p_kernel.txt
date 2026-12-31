@@ -1,0 +1,6 @@
+KX2-3: 4096 two-direction price pairs and anti-concentration constants PASS
+KX4: l=1, 16 map pairs, exactly 6 compatible signed partial pairings PASS
+KX4: l=2, 65536 map pairs, exactly 56 compatible signed partial pairings PASS
+KX4: Hellinger deficit, weight normalization and Gaussian shift PASS
+FL1 exact 44-decimal root, 2726311482516887-step phase discrepancy PASS
+KX5: -ln M - gamma +/- 2e-15 in (-1.49631383068475,-1.49631383068471) PASS

@@ -1,0 +1,11 @@
+G50 fair switches, arbitrary per-site clusters 144 eta score 169969/1439268
+G34 G51 comparison 512 strict gain 0.05422910259595786
+G48 occupancy and mixed pairs 1296
+P8 exact generator on three rational probabilities 248 total atom weight
+G44 exhaustive graphs, histogram by number of clusters [(1, 6256), (2, 5724), (3, 2916), (4, 729)]
+G37 exact biased product spectral comparisons 8 R 7/16
+G54 balanced cover 18 84 8 order [0, 19, 83, 1, 9, 55, 4, 69]
+fair switch completion 2 1/4
+fair switch completion 4 81/256
+four affine incidence checks
+PASS stars

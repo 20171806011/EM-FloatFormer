@@ -1,0 +1,6 @@
+AN1 adaptive kernels 256 product marginals 16
+AN8 physical word/site/batch/flag atoms 13824 small designated degree 8368 early overlaps 6104
+AM3 exchangeability atoms 12288
+AM9 comparison-law name sets 10836 AM11 clock assignments 1299
+AN5-6 sequential bounds 140 tied event 1/5 product of marginals 1/25
+AN10 binomial stop masses 1274

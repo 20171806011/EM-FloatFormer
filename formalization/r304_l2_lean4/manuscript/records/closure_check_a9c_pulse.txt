@@ -1,0 +1,1 @@
+A9C EO PASS: A 75 period windows 384 continuous cells/bad/m [(96897, 65, 257), (96967, 51, 257)] vertices/Bernstein (93, 66) crossing 24576

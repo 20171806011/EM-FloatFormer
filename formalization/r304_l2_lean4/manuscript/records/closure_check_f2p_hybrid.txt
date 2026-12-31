@@ -1,0 +1,1 @@
+HY exact checks PASS: 1485 integer-power checks, 304 gamma-grid checks, 15 characteristic line checks, 45 Bregman checks, 243 KT-RB6 pairings, K* in [3.588699, 3.5887], K_miss(2) in [0.795905, 0.795906]

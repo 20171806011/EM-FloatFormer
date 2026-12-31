@@ -1,0 +1,1 @@
+PASS C1-C5: directed edges 16384 inverse mixtures 8064 dependent sample atoms 2048 power cases 100
