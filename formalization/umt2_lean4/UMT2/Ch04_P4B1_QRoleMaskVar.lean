@@ -4157,7 +4157,7 @@ private lemma qRole_mask_hp_mask_var (P : CompilerParams) (hq32 : 32 ≤ P.q) (b
     refine (fintype_sum_inst_congr (α := QRolePermSpace P b) _ inferInstance _).trans ?_
     exact Finset.sum_congr rfl (fun π _ => congrArg (pPerm π * ·)
       (fintype_sum_inst_congr (α := Fin P.q → QRoleSeedRaw P b) _ inferInstance _))
-  have hsum_i := Finset.sum_le_sum (fun i _ => hi_le i)
+  have hsum_i := Finset.sum_le_sum (s := (Finset.univ : Finset (Fin b.1))) (fun i _ => hi_le i)
   have hswap : (∑ i : Fin b.1, ∑ α : QRoleKappaAll P b, pAll α *
       (if 0 < ((1 / (P.q : ℝ)) * ∑ r : Fin P.q,
           (if S_mask (α.2.1 r (fun i' s => (α.1 i' s) r)) i then (1 : ℝ) else 0)) ∧
