@@ -3752,7 +3752,7 @@ lemma oneRole_fib_coupling_and_H_bound (P : CompilerParams) (b : ℕ+)
     · have hmf : S_mask R i = false := Bool.eq_false_iff.mpr hm
       have hmf' : S_mask R ⟨k.1 / (P.lSig + 1),
           Nat.div_lt_of_lt_mul (Nat.lt_of_lt_of_eq k.2 (Nat.mul_comm _ _))⟩ = false := hmf
-      simp only [hmf', Bool.false_eq_true, ↓reduceDIte, add_zero]
+      simp only [hmf', Bool.false_eq_true, ↓reduceDIte, ↓reduceIte, add_zero]
       apply le_refl
   -- Now prove the two required bounds: (1) expected Hamming edits on fiber ≤ b*(lSig+6)*u
   have hfib_hamming : (∑ R : Fin b.1 → Fin 4 → Fin P.q, pRaw R *
