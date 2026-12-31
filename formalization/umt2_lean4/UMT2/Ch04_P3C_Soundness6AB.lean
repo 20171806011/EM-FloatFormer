@@ -2660,9 +2660,9 @@ private lemma isProbDist_from_coupling_left {α β : Type*} [Fintype α] [Fintyp
   margLeft_isProbDist hγ
 
 lemma history_coupling_corr_bound :
-    ∀ (N : ℕ) (α : Fin N → Type*) [∀ i, Fintype (α i)] {ρ : ℝ} (hρ : 0 ≤ ρ)
+    ∀ (N : ℕ) (α : Fin N → Type*) [∀ i, Fintype (α i)] {ρ : ℝ} (_hρ : 0 ≤ ρ)
       (γ : (∀ i, α i) × (∀ i, α i) → ℝ)
-      (hγ : IsStepBoundedCorrCoupling N α ρ γ) (F G : (∀ i, α i) → ℝ),
+      (_hγ : IsStepBoundedCorrCoupling N α ρ γ) (F G : (∀ i, α i) → ℝ),
       |probCov γ F G| ≤ ρ * Real.sqrt (probVar (margLeft γ) F * probVar (margRight γ) G)
   | 0, α, _, ρ, hρ, γ, hγ, F, G => by
       have hγ_prob : IsProbDist γ := hγ
