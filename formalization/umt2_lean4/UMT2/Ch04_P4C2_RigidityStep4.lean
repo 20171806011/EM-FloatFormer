@@ -497,6 +497,16 @@ private lemma permTest_step4_psi_eq (T : PermTest) (P : CompilerParams)
     have h0_eq : ∀ k : Fin 3, F_empQ P.q (fun r => mainRaw P (xs r).1 ⟨k.1, by omega⟩) =
         zBoolQ (match k with | 0 => z0 i | 1 => z1 i | 2 => z2 i) := fun k => by
       rw [hz_raw_eq k]; fin_cases k <;> simp [z]
+    have hn_pos : 0 < P.nOps := by rw [hn]; exact totalOps_pos T
+    have hread0 : ∀ k : Fin 3,
+        (if (0 : ℕ) = 0 then F_empQ P.q (fun r => mainRaw P (xs r).1 ⟨k.1, by omega⟩)
+         else if h : 3 * ((0 : ℕ) - 1) + k.1 < 3 * (P.nOps - 1) + 1 then
+           F_empQ P.q (fun r => mainSig P (xs r).1 ⟨3 * ((0 : ℕ) - 1) + k.1, by
+             unfold CompilerParams.lSig; exact h⟩) else 0) =
+        zBoolQ (match k with | 0 => z0 i | 1 => z1 i | 2 => z2 i) := fun k => by
+      rw [hread_eq 0 hn_pos k]
+      have hπ0 : ∀ c : Fin 3, π_op0 0 c i = i := fun c => by simp [π_op0, ptP0]
+      rw [hπ0 0, hπ0 1, hπ0 2]
     have hacc : (1 - if T.accept (colorMatchVec P.mWords (j_i i)) then (1 : ℚ) else 0) =
         if i ∈ D_fail_set then 1 else 0 := by
       by_cases ha : T.accept (colorMatchVec P.mWords (j_i i)) = true <;>
@@ -515,20 +525,21 @@ private lemma permTest_step4_psi_eq (T : PermTest) (P : CompilerParams)
     · refine Finset.sum_congr rfl (fun idx _ => ?_)
       have hlt := opRelList_lt T ((opRelList T)[idx]) (List.getElem_mem idx.2)
       rw [hread_eq _ (hn ▸ hlt.1) 0, hread_eq _ (hn ▸ hlt.2.1) 1,
-        hread_eq _ (hn ▸ hlt.2.2) 0, h0_eq 1]
+        hread_eq _ (hn ▸ hlt.2.2) 0, hread0 1]
     · refine Finset.sum_congr rfl (fun u _ => ?_)
-      rw [hread_eq u.1 u.2 0, hread_eq u.1 u.2 2, h0_eq 0, h0_eq 2]
+      rw [hread_eq u.1 u.2 0, hread_eq u.1 u.2 2, hread0 0, hread0 2]
     · refine Finset.sum_congr rfl (fun rc _ => ?_)
       have hw := hn ▸ wordNameIdx_lt T rc.1.1
-      rw [hread_eq _ hw 0, hread_eq _ hw 1, hread_eq _ hw 2, h0_eq 0, h0_eq 1, h0_eq 2]
+      rw [hread_eq _ hw 0, hread_eq _ hw 1, hread_eq _ hw 2, hread0 0, hread0 1, hread0 2]
   rw [show probeNoiseTuple P (fun r => Rq r i)
       (fun ℓ r => σ4 i ℓ (Rq r (π_op3 ℓ i) (sigRawSlot P ℓ))) η = xs from rfl, hpsi_eq_Q]
   have hz_cast : ∀ b : Bool, ((zBoolQ b : ℚ) : ℝ) = zBool b := fun b => by
     cases b <;> simp [zBoolQ, ptZBQ, zBool, ptZB]
-  dsimp only; push_cast; simp_rw [hz_cast]
-  have hite_c : ∀ b : Prop, ∀ [Decidable b], ((if b then (1 : ℚ) else 0 : ℚ) : ℝ) =
-      if b then (1 : ℝ) else 0 := fun _ => by split_ifs <;> norm_num
-  simp_rw [hite_c]; dsimp only [ptCTerm]; push_cast; simp only [add_assoc]; rfl
+  have hite_r : ∀ (p : Prop) [Decidable p] (a : ℚ),
+      ((if p then a else (0 : ℚ) : ℚ) : ℝ) = if p then (a : ℝ) else 0 := fun _ _ => by
+    split_ifs <;> norm_num
+  dsimp only; push_cast; simp_rw [hite_r]; push_cast; simp_rw [hz_cast]
+  dsimp only [ptCTerm]; push_cast; simp only [add_assoc]; rfl
 
 private lemma permTest_step4_DZ_C_le (T : PermTest) (P : CompilerParams)
     (hm : P.mWords = T.words.length) (hn : P.nOps = totalOps T)
