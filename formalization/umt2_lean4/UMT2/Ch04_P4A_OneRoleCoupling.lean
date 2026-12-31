@@ -4538,11 +4538,11 @@ lemma oneRole_fib_coupling_and_H_bound (P : CompilerParams) (b : ℕ+)
                   excTerm R (prodStepEquiv P b.1 (i, ℓ.castSucc)) := (Finset.mul_sum _ _ _).symm
             _ ≤ (P.Sa : ℝ) * ∑ k, excTerm R k := by
                   refine mul_le_mul_of_nonneg_left ?_ (Nat.cast_nonneg _)
-                  rw [← Equiv.sum_comp (prodStepEquiv P b.1), Fintype.sum_prod_type,
-                      Finset.sum_comm,
-                    Fin.sum_univ_castSucc]
-                  linarith [Finset.sum_nonneg (fun i _ => (hexc_le R
-                    (prodStepEquiv P b.1 (i, Fin.last P.lSig))).1)]
+                  rw [← Equiv.sum_comp (prodStepEquiv P b.1), Fintype.sum_prod_type]
+                  conv_lhs => rw [Finset.sum_comm]
+                  refine Finset.sum_le_sum (fun i _ => ?_)
+                  rw [Fin.sum_univ_castSucc]
+                  exact le_add_of_nonneg_right (hexc_le R _).1
         have hm_bnd : (∑ R, pRaw R * ∑ ℓ : Fin P.lSig, (P.aSig ℓ.1 : ℝ) * ∑ i : Fin b.1,
               modeTerm R (prodStepEquiv P b.1 (i, ℓ.castSucc))) ≤
             (P.Sa : ℝ) * (∑ R, pRaw R * ∑ k, modeTerm R k) := by
@@ -4561,11 +4561,11 @@ lemma oneRole_fib_coupling_and_H_bound (P : CompilerParams) (b : ℕ+)
                   modeTerm R (prodStepEquiv P b.1 (i, ℓ.castSucc)) := (Finset.mul_sum _ _ _).symm
             _ ≤ (P.Sa : ℝ) * ∑ k, modeTerm R k := by
                   refine mul_le_mul_of_nonneg_left ?_ (Nat.cast_nonneg _)
-                  rw [← Equiv.sum_comp (prodStepEquiv P b.1), Fintype.sum_prod_type,
-                      Finset.sum_comm,
-                    Fin.sum_univ_castSucc]
-                  linarith [Finset.sum_nonneg (fun i _ => (hmode_le R
-                    (prodStepEquiv P b.1 (i, Fin.last P.lSig))).1)]
+                  rw [← Equiv.sum_comp (prodStepEquiv P b.1), Fintype.sum_prod_type]
+                  conv_lhs => rw [Finset.sum_comm]
+                  refine Finset.sum_le_sum (fun i _ => ?_)
+                  rw [Fin.sum_univ_castSucc]
+                  exact le_add_of_nonneg_right (hmode_le R _).1
         linarith [hstep1, hstep2, he_bnd, hm_bnd]
       have hord_sig_le : ∀ ℓ : Fin P.lSig,
           (∑ R : Fin b.1 → Fin 4 → Fin P.q, pRaw R * ∑ i : Fin b.1,
