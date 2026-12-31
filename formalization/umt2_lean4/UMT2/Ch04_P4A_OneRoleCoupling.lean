@@ -3619,8 +3619,33 @@ lemma oneRole_fib_coupling_and_H_bound (P : CompilerParams) (b : ℕ+)
       · have hm' : S_mask R ⟨k.1 / (P.lSig + 1),
             Nat.div_lt_of_lt_mul (Nat.lt_of_lt_of_eq k.2 (Nat.mul_comm _ _))⟩ = true := hm
         by_cases hs : k.1 % (P.lSig + 1) < P.lSig
-        · dsimp [modeTerm]; simp only [hm', ↓reduceDIte, hs]
-          rw [Fintype.sum_prod_type]
+        · have hmode_lhs : modeTerm R k = 1 - ∑ y, pFib R y * if (3 / 4 : ℝ) ≤
+              stepCondAt (b.1 * (P.lSig + 1)) (stepAlpha P b.1) (stepAlphaInhab P b.1)
+                (pFib R) k y ((stepAlphaEquivSig P b.1 hs).symm
+                  (stepDetCenter P b.1 (S_mask R) (pFib R) k))
+              then 1 else 0 := by
+            dsimp only [modeTerm]; simp only [hm', hs, ↓reduceDIte]
+          have hrhs_pt : ∀ yy' : (∀ j : Fin (b.1 * (P.lSig + 1)), stepAlpha P b.1 j) ×
+              (∀ j : Fin (b.1 * (P.lSig + 1)), stepAlpha P b.1 j),
+              (γp yy' *
+                let i : Fin b.1 := ⟨k.1 / (P.lSig + 1),
+                  Nat.div_lt_of_lt_mul (Nat.lt_of_lt_of_eq k.2 (Nat.mul_comm _ _))⟩
+                let s := k.1 % (P.lSig + 1)
+                if hm : S_mask R i then
+                  if hs : s < P.lSig then
+                    let e := stepAlphaEquivSig P b.1 hs
+                    let cStar := stepDetCenter P b.1 (S_mask R) (pFib R) k
+                    if (3 / 4 : ℝ) ≤ stepCondAt (b.1 * (P.lSig + 1)) (stepAlpha P b.1)
+                      (stepAlphaInhab P b.1) (pFib R) k yy'.1 (e.symm cStar) then 0 else 1
+                  else 0
+                else 0) =
+              γp yy' * (if (3 / 4 : ℝ) ≤ stepCondAt (b.1 * (P.lSig + 1)) (stepAlpha P b.1)
+                (stepAlphaInhab P b.1) (pFib R) k yy'.1
+                ((stepAlphaEquivSig P b.1 hs).symm (stepDetCenter P b.1 (S_mask R) (pFib R) k))
+                then (0 : ℝ) else 1) := fun yy' => by
+            dsimp only; simp only [hm', hs, ↓reduceDIte]
+          rw [hmode_lhs, Finset.sum_congr rfl (fun yy' _ => hrhs_pt yy'), Fintype.sum_prod_type]
+          dsimp only
           have hsub : ∀ y₁, (∑ y₂, γp (y₁, y₂) *
               if (3 / 4 : ℝ) ≤ stepCondAt (b.1 * (P.lSig + 1)) (stepAlpha P b.1)
                 (stepAlphaInhab P b.1) (pFib R) k y₁
@@ -3712,8 +3737,14 @@ lemma oneRole_fib_coupling_and_H_bound (P : CompilerParams) (b : ℕ+)
       · simp only [hm', ↓reduceDIte, hs]
         by_cases htag : (∀ t, p0 ((stepAlphaEquivTag P b.1 hs).symm t) ≤ 1 / 4) ∧
             (∀ t, q0 ((stepAlphaEquivTag P b.1 hs).symm t) ≤ 1 / 4)
-        · simp only [htag, not_true_eq_false, ↓reduceIte, add_zero]; exact le_rfl
-        · simp only [htag, not_false_eq_true, ↓reduceIte, zero_add]; exact htv_le1
+        · dsimp only
+          rw [eq_true htag]
+          simp only [not_true_eq_false, ↓reduceIte, add_zero]
+          exact le_rfl
+        · dsimp only
+          rw [eq_false htag]
+          simp only [not_false_eq_true, ↓reduceIte, zero_add]
+          exact htv_le1
     · have hmf : S_mask R i = false := Bool.eq_false_iff.mpr hm
       have hmf' : S_mask R ⟨k.1 / (P.lSig + 1),
           Nat.div_lt_of_lt_mul (Nat.lt_of_lt_of_eq k.2 (Nat.mul_comm _ _))⟩ = false := hmf
@@ -4103,7 +4134,7 @@ lemma oneRole_fib_coupling_and_H_bound (P : CompilerParams) (b : ℕ+)
                   · simp only [h, ↓reduceIte, max_eq_left (sub_nonneg.mpr h)]
                   · simp only [h, ↓reduceIte, max_eq_right (sub_nonpos.mpr (le_of_not_ge h))])
               rw [hS_eq] at h1
-              linarith
+              exact le_trans (le_trans hle hsum_le) (by rw [← h1, tvDist_symm])
             rw [htv_eq, ← hg0]; linarith
           have ha_nn : 0 ≤ (P.aSig s : ℝ) := Nat.cast_nonneg _
           have hmul := mul_le_mul_of_nonneg_left hdiff_c ha_nn
@@ -4360,12 +4391,26 @@ lemma oneRole_fib_coupling_and_H_bound (P : CompilerParams) (b : ℕ+)
           permTestRa P * ∑ i : Fin b.1, (if S_mask R i then (1 : ℝ) else 0) := by
         rw [Finset.mul_sum]
         refine Finset.sum_congr rfl (fun i _ => by split_ifs <;> ring)
+      have hcomm : (∑ i : Fin b.1, ∑ ℓ : Fin P.lSig, (P.aSig ℓ.1 : ℝ) *
+          (if S_mask R i then ∑ y, pFib R y *
+            tvDist (stepCondAt (b.1 * (P.lSig + 1)) (stepAlpha P b.1) (stepAlphaInhab P b.1)
+                (pFib R) (prodStepEquiv P b.1 (i, ℓ.castSucc)) y)
+              (idealFibStepMarg P b.1 (S_mask R) (pFib R)
+                (prodStepEquiv P b.1 (i, ℓ.castSucc)))
+          else 0)) =
+          ∑ ℓ : Fin P.lSig, (P.aSig ℓ.1 : ℝ) * ∑ i : Fin b.1,
+            (if S_mask R i then ∑ y, pFib R y *
+              tvDist (stepCondAt (b.1 * (P.lSig + 1)) (stepAlpha P b.1) (stepAlphaInhab P b.1)
+                  (pFib R) (prodStepEquiv P b.1 (i, ℓ.castSucc)) y)
+                (idealFibStepMarg P b.1 (S_mask R) (pFib R)
+                  (prodStepEquiv P b.1 (i, ℓ.castSucc)))
+            else 0) := by
+        rw [Finset.sum_comm]
+        exact Finset.sum_congr rfl (fun ℓ _ => (Finset.mul_sum _ _ _).symm)
       rw [Finset.sum_congr rfl (fun i _ => hrow_eq i), Finset.sum_add_distrib,
           Finset.sum_sub_distrib,
-        Finset.sum_const, Finset.card_fin, nsmul_eq_mul, hsum_ra]
-      refine le_of_eq ?_
-      congr 1
-      rw [Finset.sum_comm]
+        Finset.sum_const, Finset.card_fin, nsmul_eq_mul, hsum_ra, hcomm]
+      exact le_rfl
     have hsum_R := Finset.sum_le_sum (fun R _ => mul_le_mul_of_nonneg_left (hH_R_bound R) (hpRaw.1
         R))
     have hconst_R : ∑ R : Fin b.1 → Fin 4 → Fin P.q,
