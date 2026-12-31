@@ -485,8 +485,15 @@ private lemma permTest_step4_psi_eq (T : PermTest) (P : CompilerParams)
                 (zBoolQ (z1 (π_op0 (wordNameIdx T rc.1.1) 1 i)) -
                   zBoolQ (z2 (π_op0 (wordNameIdx T rc.1.1) 2 i))) -
               cEq * zBoolQ (z0 i) * (zBoolQ (z1 i) - zBoolQ (z2 i)))) := by
-    unfold probePsiQ psiPolyQ; dsimp only
-    simp only [hnearAll, Bool.not_true, Bool.false_eq_true, ↓reduceIte, hnp3, hfind_j]
+    unfold probePsiQ; dsimp only
+    have hite1 : ∀ (a b : ℚ), (if (!((List.finRange P.lSig).all (fun ℓ =>
+        isNearPrototypeQ P.q (fun r => mainSig P (xs r).1 ℓ)))) = true then a else b) = b :=
+      fun _ _ => by rw [hnearAll]; simp
+    have hite2 : ∀ (a b : ℚ), (if isPureTuple P.q hq (fun r => mainRaw P (xs r).1 3) = true
+        then a else b) = b :=
+      fun _ _ => by rw [hnp3]; simp
+    rw [hite1, hite2, hfind_j]; dsimp only
+    unfold psiPolyQ; dsimp only
     have h0_eq : ∀ k : Fin 3, F_empQ P.q (fun r => mainRaw P (xs r).1 ⟨k.1, by omega⟩) =
         zBoolQ (match k with | 0 => z0 i | 1 => z1 i | 2 => z2 i) := fun k => by
       rw [hz_raw_eq k]; fin_cases k <;> simp [z]
@@ -499,24 +506,29 @@ private lemma permTest_step4_psi_eq (T : PermTest) (P : CompilerParams)
       (congrArg₂ (· + ·) rfl ?_) ?_) ?_) ?_
     · refine Finset.sum_congr rfl (fun r _ => ?_)
       by_cases hb : colorMatchBit (j_i i) r.1
-      · simp [hb]; rw [hread_eq _ (wordNameIdx_lt T r.1) 0, h0_eq 0]
-      · simp [hb]
+      · have hite_b : ∀ (a b : ℚ), (if colorMatchBit (j_i i) r.1 = true then a else b) = a :=
+          fun _ _ => by simp [hb]
+        rw [hite_b, hite_b, hread_eq _ (hn ▸ wordNameIdx_lt T r.1) 0, h0_eq 0]
+      · have hite_b : ∀ (a b : ℚ), (if colorMatchBit (j_i i) r.1 = true then a else b) = b :=
+          fun _ _ => by simp [hb]
+        rw [hite_b, hite_b]
     · refine Finset.sum_congr rfl (fun idx _ => ?_)
       have hlt := opRelList_lt T ((opRelList T)[idx]) (List.getElem_mem idx.2)
-      rw [hread_eq _ hlt.1 0, hread_eq _ hlt.2.1 1, hread_eq _ hlt.2.2 0, h0_eq 1]
+      rw [hread_eq _ (hn ▸ hlt.1) 0, hread_eq _ (hn ▸ hlt.2.1) 1,
+        hread_eq _ (hn ▸ hlt.2.2) 0, h0_eq 1]
     · refine Finset.sum_congr rfl (fun u _ => ?_)
       rw [hread_eq u.1 u.2 0, hread_eq u.1 u.2 2, h0_eq 0, h0_eq 2]
     · refine Finset.sum_congr rfl (fun rc _ => ?_)
-      have hw := wordNameIdx_lt T rc.1.1
+      have hw := hn ▸ wordNameIdx_lt T rc.1.1
       rw [hread_eq _ hw 0, hread_eq _ hw 1, hread_eq _ hw 2, h0_eq 0, h0_eq 1, h0_eq 2]
   rw [show probeNoiseTuple P (fun r => Rq r i)
       (fun ℓ r => σ4 i ℓ (Rq r (π_op3 ℓ i) (sigRawSlot P ℓ))) η = xs from rfl, hpsi_eq_Q]
   have hz_cast : ∀ b : Bool, ((zBoolQ b : ℚ) : ℝ) = zBool b := fun b => by
     cases b <;> simp [zBoolQ, ptZBQ, zBool, ptZB]
-  push_cast; simp_rw [hz_cast]
+  dsimp only; push_cast; simp_rw [hz_cast]
   have hite_c : ∀ b : Prop, ∀ [Decidable b], ((if b then (1 : ℚ) else 0 : ℚ) : ℝ) =
       if b then (1 : ℝ) else 0 := fun _ => by split_ifs <;> norm_num
-  simp_rw [hite_c]; dsimp [ptCTerm]; simp only [add_assoc]
+  simp_rw [hite_c]; dsimp only [ptCTerm]; push_cast; simp only [add_assoc]; rfl
 
 private lemma permTest_step4_DZ_C_le (T : PermTest) (P : CompilerParams)
     (hm : P.mWords = T.words.length) (hn : P.nOps = totalOps T)
