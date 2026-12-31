@@ -5039,8 +5039,9 @@ private lemma metricPadding_V1_ub {L H : ℚ} (hL0 : 0 < L) (hLH : L < H)
               (2 : ℝ) ^ (-s1 *
                 metricPad_lrho N T hTA μq (fun _ => Fin.cast table100_X.symm x)) := by
         rw [Finset.mul_sum]; refine Finset.sum_le_sum fun x _ => ?_
+        have hN1_pos : (0 : ℝ) < (N.1 : ℝ) := Nat.cast_pos.mpr N.2
         have hx := mul_le_mul_of_nonneg_left (hexp_le x)
-          (div_nonneg (hPopt.1 (fun _ => Fin.cast table100_X.symm x)) hN_pos.le)
+          (div_nonneg (hPopt.1 (fun _ => Fin.cast table100_X.symm x)) hN1_pos.le)
         exact le_trans hx (le_of_eq (by ring))
       have hpos_m : 0 ≤ (2 : ℝ) ^ (-u1 * (L : ℝ) + u1 * (H : ℝ) / (M : ℝ)) / (N.1 : ℝ) := by
         positivity

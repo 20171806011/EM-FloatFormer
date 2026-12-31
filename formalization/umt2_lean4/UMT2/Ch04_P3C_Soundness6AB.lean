@@ -870,6 +870,8 @@ private lemma permTest_g_lower_split_aux (T : PermTest) (P : CompilerParams) (L 
     min (P.P0 : ℝ) (mainG T P p_main + bufBayesLoss P p_buf) ≤ (P.denom : ℝ) * g L p := by
   intro p_main p_buf
   have hq_pos : 0 < P.q := lt_of_lt_of_le (by norm_num) P.q_ge_32
+  have hM0_pos : 0 < P.M0 := by
+    unfold CompilerParams.M0; exact Nat.mul_pos (pow_pos hq_pos _) P.T_tag_pos
   have hN_pos : 0 < P.N_buf := P.N_buf_bounds.1
   have hden_pos : (0 : ℝ) < (P.denom : ℝ) := by exact_mod_cast P.denom_bounds.1
   let e : Fin P.M0 × Fin P.N_buf ≃ Fin L.X :=
@@ -883,7 +885,7 @@ private lemma permTest_g_lower_split_aux (T : PermTest) (P : CompilerParams) (L 
     dsimp only [p_buf]
     exact Finset.sum_congr rfl (fun m _ => congrArg p (Fin.ext (he_val m y).symm))
   obtain ⟨qStar, _, hqStar⟩ := Finset.exists_mem_eq_sup'
-    (fin_univ_nonempty (by positivity : 0 < P.M0 * P.M0 + P.M0 ^ P.q))
+    (fin_univ_nonempty (add_pos (Nat.mul_pos hM0_pos hM0_pos) (pow_pos hM0_pos _)))
     (fun qIdx => mainBayesLoss T P qIdx p_main)
   have hmainG_eq : mainG T P p_main = mainBayesLoss T P qStar p_main := by
     unfold mainG; exact hqStar
@@ -909,7 +911,7 @@ private lemma permTest_g_lower_split_aux (T : PermTest) (P : CompilerParams) (L 
       have haB_eq : (⟨act.1 % P.N_buf, Nat.mod_lt _ P.N_buf_bounds.1⟩ : Fin P.N_buf) = aBuf := rfl
       have hxb_eq : (⟨x.1 % P.N_buf, Nat.mod_lt _ P.N_buf_bounds.1⟩ : Fin P.N_buf) =
           ⟨x.1 % P.N_buf, Nat.mod_lt _ hN_pos⟩ := rfl
-      rw [hqL_val, haM_val, haB_eq, hxb_eq, Rat.cast_div, Rat.cast_add, Rat.cast_natCast]
+      rw [hqL_val, haM_val, haB_eq, hxb_eq, Rat.cast_div, Rat.cast_add]
     have hsum_split := permTest_g_lower_sum_split T P L hN_pos hden_pos.ne' e he_val
       p p_main p_buf hp_main_eq hp_buf_eq qL qStar act aMain aBuf hc_act
     rw [hsum_split]
@@ -923,8 +925,7 @@ private lemma permTest_g_lower_split_aux (T : PermTest) (P : CompilerParams) (L 
     exact le_trans (min_le_right _ _) (add_le_add hm_le hb_le)
   · have hpen : (P.denom : ℝ) * ∑ x : Fin L.X, p x * (L.c x qL act : ℝ) = (P.P0 : ℝ) := by
       have hc : ∀ x : Fin L.X, (L.c x qL act : ℝ) = (P.P0 : ℝ) / (P.denom : ℝ) := fun x => by
-        rw [hc_fn x qL act, ite_eq_right_of_eq_false _ _ (eq_false hact),
-          Rat.cast_div, Rat.cast_natCast, Rat.cast_natCast]
+        rw [hc_fn x qL act, ite_eq_right_of_eq_false _ _ (eq_false hact), Rat.cast_div]
       rw [Finset.sum_congr rfl (fun x _ => congrArg (p x * ·) (hc x)),
         ← Finset.sum_mul, hp.2, one_mul, mul_div_cancel₀ _ hden_pos.ne']
     rw [hpen]
@@ -2869,12 +2870,15 @@ lemma history_coupling_corr_bound :
         refine Finset.sum_congr rfl (fun x' _ => ?_)
         by_cases h0 : γ_init (x, x') = 0
         · have hγ0 : ∀ a b, γ (e (a, x), e (b, x')) = 0 := fun a b => by
-            have hle1 : ∑ b' : α (Fin.last n), γ (e (a, x), e (b', x')) ≤ γ_init (x, x') :=
-              Finset.single_le_sum (fun a' _ => Finset.sum_nonneg (fun _ _ => hγ_prob.1 _))
+            have hle1 : ∑ b' : α (Fin.last n), γ (e (a, x), e (b', x')) ≤ γ_init (x, x') := by
+              dsimp only [γ_init]
+              exact Finset.single_le_sum
+                (fun a' (_ : a' ∈ Finset.univ) => Finset.sum_nonneg (fun _ _ => hγ_prob.1 _))
                 (Finset.mem_univ a)
             have hle2 : γ (e (a, x), e (b, x')) ≤
                 ∑ b' : α (Fin.last n), γ (e (a, x), e (b', x')) :=
-              Finset.single_le_sum (fun _ _ => hγ_prob.1 _) (Finset.mem_univ b)
+              Finset.single_le_sum (fun _ (_ : _ ∈ Finset.univ) => hγ_prob.1 _)
+                (Finset.mem_univ b)
             linarith [hγ_prob.1 (e (a, x), e (b, x'))]
           simp [h0, hγ0]
         · simp only [h0, ↓reduceIte]
@@ -2892,7 +2896,7 @@ lemma history_coupling_corr_bound :
             refine Finset.sum_congr rfl (fun a _ => ?_)
             rw [Finset.mul_sum]
             refine Finset.sum_congr rfl (fun b _ => ?_)
-            dsimp [κ, F_bar, G_bar]
+            dsimp [κ, F_bar, G_bar, probExp]
             field_simp [h0]
           have hcross1 : ∑ a : α (Fin.last n), ∑ b : α (Fin.last n), γ (e (a, x), e (b, x')) *
               ((F (e (a, x)) - F_bar x) * (G_bar x' - probExp q_init G_bar)) = 0 := by
@@ -2914,12 +2918,11 @@ lemma history_coupling_corr_bound :
                   rw [Finset.sum_mul]
                 _ = γ_init (x, x') * (p_step x a * (F (e (a, x)) - F_bar x)) *
                       (G_bar x' - probExp q_init G_bar) := by rw [hsum_b]; ring
-            rw [Finset.sum_congr rfl (fun a _ => hpt a)]
-            simp_rw [mul_assoc, ← Finset.mul_sum, ← Finset.sum_mul]
+            rw [Finset.sum_congr rfl (fun a _ => hpt a), ← Finset.sum_mul, ← Finset.mul_sum]
             have h0_a : ∑ a : α (Fin.last n), p_step x a * (F (e (a, x)) - F_bar x) = 0 := by
               simp_rw [mul_sub, Finset.sum_sub_distrib, ← Finset.sum_mul, (hp_s x).2, one_mul]
               change F_bar x - F_bar x = 0; ring
-            rw [h0_a, zero_mul, mul_zero]
+            rw [h0_a, mul_zero, zero_mul]
           have hcross2 : ∑ a : α (Fin.last n), ∑ b : α (Fin.last n), γ (e (a, x), e (b, x')) *
               ((F_bar x - probExp p_init F_bar) * (G (e (b, x')) - G_bar x')) = 0 := by
             rw [Finset.sum_comm]
@@ -3758,14 +3761,14 @@ lemma expectedStepSum_entropy_right :
 
 lemma expectedStepSum_pair_eval :
     ∀ (N : ℕ) (α : Fin N → Type*) [∀ i, Fintype (α i)] [∀ i, DecidableEq (α i)]
-      (inhab : ∀ i, α i) (p q : (∀ i, α i) → ℝ) (hp : IsProbDist p) (hq : IsProbDist q)
-      {ρ : ℝ} (hρ : 0 ≤ ρ)
-      (stepOp : ∀ (i : Fin N), (α i → ℝ) → (α i → ℝ) → (α i × α i → ℝ))
-      (hstepOp : ∀ (i : Fin N) (p0 q0 : α i → ℝ), IsProbDist p0 → IsProbDist q0 →
+      (inhab : ∀ i, α i) (p q : (∀ i, α i) → ℝ), IsProbDist p → IsProbDist q →
+      ∀ {ρ : ℝ}, 0 ≤ ρ →
+      ∀ (stepOp : ∀ (i : Fin N), (α i → ℝ) → (α i → ℝ) → (α i × α i → ℝ)),
+      (∀ (i : Fin N) (p0 q0 : α i → ℝ), IsProbDist p0 → IsProbDist q0 →
         let κ := stepOp i p0 q0
         IsProbDist κ ∧ margLeft κ = p0 ∧ margRight κ = q0 ∧
-        (∀ f g : α i → ℝ, |probCov κ f g| ≤ ρ * Real.sqrt (probVar p0 f * probVar q0 g)))
-      (f : ∀ i : Fin N, α i × α i → ℝ),
+        (∀ f g : α i → ℝ, |probCov κ f g| ≤ ρ * Real.sqrt (probVar p0 f * probVar q0 g))) →
+      ∀ (f : ∀ i : Fin N, α i × α i → ℝ),
       let γ := buildStepCoupling N α inhab p q stepOp
       (∑ uv : (∀ i, α i) × (∀ i, α i), γ uv * ∑ i : Fin N, f i (uv.1 i, uv.2 i)) =
         expectedStepSum N α inhab p q stepOp (fun i _ _ κ => ∑ ab, κ ab * f i ab)
@@ -5132,20 +5135,36 @@ def eq62WitnessSMaskProp (P : CompilerParams) (b : ℕ+) {ι : Type*}
           (1 : ℝ) else 0)) ∨
     True
 
+def eq62WitnessWProbProp {ι : Type*} [Fintype ι] (w : ι → ℝ) : Prop :=
+  IsProbDist w
+
+def eq62WitnessPxProbProp (P : CompilerParams) (b : ℕ+) {ι : Type*}
+    (px : ι → Word P.M0 b.1 → ℝ) : Prop :=
+  ∀ z, IsProbDist (px z)
+
+def eq62WitnessPRawProbProp (P : CompilerParams) (b : ℕ+) {ι : Type*}
+    (pRaw : ι → (Fin b.1 → Fin 4 → Fin P.q) → ℝ) : Prop :=
+  ∀ z, IsProbDist (pRaw z)
+
+def eq62WitnessPFibProbProp (P : CompilerParams) (b : ℕ+) {ι : Type*}
+    (pFib : ι → (Fin b.1 → Fin 4 → Fin P.q) →
+      (∀ k : Fin (b.1 * (P.lSig + 1)), stepAlpha P b.1 k) → ℝ) : Prop :=
+  ∀ z R, IsProbDist (pFib z R)
+
 structure Eq62WitnessBase (b : ℕ+) (ι : Type*) [Fintype ι] where
   P : CompilerParams
   w : ι → ℝ
-  hw : IsProbDist w
+  hw : eq62WitnessWProbProp w
   px : ι → Word P.M0 b.1 → ℝ
-  hpx : ∀ z, IsProbDist (px z)
+  hpx : eq62WitnessPxProbProp P b px
 
 structure Eq62WitnessFibers (b : ℕ+) (ι : Type*) [Fintype ι]
     extends Eq62WitnessBase b ι where
   pRaw : ι → (Fin b.1 → Fin 4 → Fin P.q) → ℝ
-  hpRaw : ∀ z, IsProbDist (pRaw z)
+  hpRaw : eq62WitnessPRawProbProp P b pRaw
   pFib : ι → (Fin b.1 → Fin 4 → Fin P.q) →
     (∀ k : Fin (b.1 * (P.lSig + 1)), stepAlpha P b.1 k) → ℝ
-  hpFib : ∀ z R, IsProbDist (pFib z R)
+  hpFib : eq62WitnessPFibProbProp P b pFib
 
 structure Eq62WitnessScalars (b : ℕ+) (ι : Type*) [Fintype ι]
     extends Eq62WitnessFibers b ι where
