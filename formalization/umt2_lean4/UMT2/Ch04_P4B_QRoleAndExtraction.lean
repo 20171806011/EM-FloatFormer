@@ -1324,8 +1324,10 @@ private lemma qRole_forced_hmarg_J_sum_sq (P : CompilerParams) (b : ℕ+)
         else pMSeed (sq r')) =
         ∏ r' ∈ Finset.univ.erase r, pMSeed (sq r') :=
       Finset.prod_congr rfl (fun r' hr' => hite_ne r' (Finset.mem_erase.mp hr').1 _ _)
+    refine Eq.trans ?_ (Finset.mul_prod_erase Finset.univ (fun r' => if r' = r then
+      pMSeed (sq r') * (if qRoleSplice P b n_len A_set eA (Rq r) (sq r').2 = R_id0 ∧
+        (sq r').1 = f0 then (1 : ℝ) else 0) else pMSeed (sq r')) (Finset.mem_univ r)).symm
     refine Eq.trans ?_ (congrArg₂ (· * ·) (hite_rfl _ _).symm hrest.symm)
-    rw [← Finset.mul_prod_erase Finset.univ (fun r' => pMSeed (sq r')) (Finset.mem_univ r)]
     ring
   rw [Finset.sum_congr rfl (fun sq _ => hprod_sq sq), ← Fintype.prod_sum
     (fun (r' : Fin P.q) (s : MSeed) => if r' = r then
@@ -1435,7 +1437,8 @@ private lemma qRole_forced_hmarg_J_sum_sq (P : CompilerParams) (b : ℕ+)
         ((Fintype.card_congr eA.symm).trans (Fintype.card_fin n_len))
       rw [Finset.prod_congr rfl hpt, Finset.prod_const,
         Finset.card_sdiff_of_subset (Finset.subset_univ _),
-        Finset.card_fin, one_div_pow, ← pow_mul, hA_card, Nat.cast_pow]
+        Finset.card_fin, one_div_pow, hA_card]
+      congr 2; exact_mod_cast (pow_mul P.q 4 (b.1 - n_len)).symm
     rw [h2, h1, mul_one]
   · simp only [hlive, ↓reduceIte]
     have hex : ∃ j0, Rq r j0 ≠ R_id0 (eA j0).1 := by
@@ -2982,7 +2985,11 @@ private lemma qRole_forced_heq44_le (T : PermTest) (P : CompilerParams) (b : ℕ
     have h1 := hpt_j Rq hJnz sq (eA j).1 (eA j).2
     rw [he] at h1
     refine le_trans h1 (add_le_add (Finset.sum_le_sum (s := Finset.univ) (fun pv _ =>
-      mul_le_mul_of_nonneg_left (le_of_eq (by split_ifs <;> first | rfl | contradiction))
+      mul_le_mul_of_nonneg_left (le_of_eq (by
+        by_cases h : ∀ r, S_mask ((sq r).1 (qRoleSplice P b n_len A_set eA (Rq r)
+            (sq r).2)) (eA j).1 = true
+        · rw [qRole_ite_true_eq _ _ h, qRole_ite_true_eq _ _ h, qRole_ite_true_eq _ _ hJnz]
+        · rw [qRole_ite_false_eq _ _ h, qRole_ite_false_eq _ _ h]))
         (Finset.prod_nonneg (fun k _ => (hposProbJ Rq sq k).1 _)))) le_rfl)
 
 lemma permTest_extract_forced_model (T : PermTest) {D r0 rt : ℚ}
@@ -3319,7 +3326,7 @@ lemma permTest_extract_forced_model (T : PermTest) {D r0 rt : ℚ}
       (qRole_fintype_sum_inst_congr _ instKJ _).trans (Fintype.sum_prod_type _)]
     have h1 : ∀ Rq, (∑ x : (Fin P.q → M.Seed) × (Fin b.1 → QRolePosChoice P),
         pJ ⟨Rq, x.1, x.2⟩) = J Rq := fun Rq => by
-      rw [Fintype.sum_prod_type]
+      rw [Fintype.sum_prod_type]; dsimp only
       have h2 : ∀ sq, (∑ pv : Fin b.1 → QRolePosChoice P, pJ ⟨Rq, sq, pv⟩) =
           J Rq * ∏ r : Fin P.q, M.pSeed (sq r) := fun sq => by
         dsimp [pJ, qRolePJ, M, qRoleForcedModel]; rw [← Finset.mul_sum]
