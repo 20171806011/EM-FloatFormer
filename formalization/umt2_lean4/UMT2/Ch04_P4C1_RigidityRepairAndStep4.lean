@@ -66,12 +66,7 @@ private lemma psiPolyQ_const_val (mWords nOps : ℕ) (rels : List (ℕ × ℕ ×
     psiPolyQ mWords nOps rels wordIdx accept j zRaw zSig =
       1 - if accept (colorMatchVec mWords j) then (1 : ℚ) else 0 := by
   unfold psiPolyQ; dsimp only
-  have hz_read0 : ∀ k : Fin 3,
-      (if (0 : ℕ) = 0 then zRaw k
-        else if h : 3 * (0 - 1) + k.1 < 3 * (nOps - 1) + 1 then
-          zSig ⟨3 * (0 - 1) + k.1, h⟩
-        else 0) = zRaw k := fun _ => rfl
-  simp only [hz_read0]
+  simp_rw [ite_true]
   have hword : (∑ r : Fin mWords, if colorMatchBit j r.1 then
       ((if wordIdx r.1 = 0 then zRaw 0
         else if h : 3 * (wordIdx r.1 - 1) + (0 : Fin 3).1 < 3 * (nOps - 1) + 1 then
@@ -286,7 +281,7 @@ private lemma permTest_repair_T_lt_w (P : CompilerParams) (m : ℕ) (hm_le : m +
         ∑ ℓ : Fin P.lSig, if ℓ.1 < ℓ0.1 then 2 ^ ℓ.1 else 0 :=
       Finset.sum_le_sum (fun ℓ _ => by
         unfold CompilerParams.wSig
-        split_ifs <;> first | exact le_rfl | exact Nat.zero_le _)
+        by_cases h1 : ℓ.1 < ℓ0.1 <;> by_cases h2 : sigRawSlot P ℓ = r <;> simp [h1, h2])
     have hsplit_fin : (∑ ℓ : Fin P.lSig, if ℓ.1 < ℓ0.1 then 2 ^ ℓ.1 else 0) =
         ∑ k ∈ Finset.range ℓ0.1, 2 ^ k := by
       rw [Fin.sum_univ_eq_sum_range (fun k => if k < ℓ0.1 then 2 ^ k else 0)]
@@ -381,22 +376,24 @@ private lemma permTest_repair_bad_card (P : CompilerParams) {n_len : ℕ} (m : �
             curr i ℓ0 = (j, r0)), CompilerParams.wSig ℓ0.1 := by
           rw [Finset.sum_const, smul_eq_mul, ← Finset.card_insert_of_notMem hdisj]
           exact Nat.mul_le_mul_right w (Finset.card_le_card hsub)
-        refine le_trans hsum1 (Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _)
-          (fun _ _ _ => Nat.zero_le _) |>.trans' ?_)
-        refine Finset.sum_le_sum (fun i _ => ?_)
-        by_cases hi : curr i ℓ0 = (j, r0)
-        · simp only [Finset.mem_filter, Finset.mem_univ, true_and, hi, ↓reduceIte]
-          have hℓ_lt : ℓ0.1 < P.lSig - m := by omega
+        have hsum2 : ∑ i ∈ Finset.univ.filter (fun i => curr i ℓ0 = (j, r0)),
+            CompilerParams.wSig ℓ0.1 ≤
+            ∑ i ∈ Finset.univ.filter (fun i => curr i ℓ0 = (j, r0)), ∑ ℓ : Fin P.lSig,
+              if ℓ.1 < P.lSig - m ∧ curr i ℓ = (j, r0) then CompilerParams.wSig ℓ.1 else 0 := by
+          refine Finset.sum_le_sum (fun i hi => ?_)
+          have hic := (Finset.mem_filter.mp hi).2
+          have hℓ_lt : ℓ0.1 < P.lSig - m := by dsimp [ℓ0]; omega
           have h1 := Finset.single_le_sum
             (f := fun ℓ : Fin P.lSig =>
               if ℓ.1 < P.lSig - m ∧ curr i ℓ = (j, r0) then CompilerParams.wSig ℓ.1 else 0)
             (fun _ _ => Nat.zero_le _) (Finset.mem_univ ℓ0)
           have h2 : (if ℓ0.1 < P.lSig - m ∧ curr i ℓ0 = (j, r0) then CompilerParams.wSig ℓ0.1
-              else 0) = w := by
-            simp only [hℓ_lt, hi, and_self, ↓reduceIte]; rfl
+              else 0) = CompilerParams.wSig ℓ0.1 := by
+            simp only [hℓ_lt, hic, and_self, ↓reduceIte]
           rw [h2] at h1
           exact h1
-        · simp [Finset.mem_filter, hi]
+        exact le_trans hsum1 (le_trans hsum2 (Finset.sum_le_sum_of_subset_of_nonneg
+          (Finset.subset_univ _) (fun _ _ _ => Nat.zero_le _)))
       have hT_le : (∑ ℓ : Fin P.lSig,
           if ℓ.1 < P.lSig - m ∧ sigRawSlot P ℓ = r0 then CompilerParams.wSig ℓ.1 else 0) ≤
           2 * w - 1 := by
@@ -427,13 +424,15 @@ private lemma permTest_repair_bad_card (P : CompilerParams) {n_len : ℕ} (m : �
             simp [hiff]
           rw [hℓ_eq, hrest, add_comm]
         dsimp [w, ℓ0] at hsplit; rw [hsplit]
-        have := permTest_repair_T_lt_w P m hm_le r0; omega
+        have hT := permTest_repair_T_lt_w P m hm_le r0
+        change _ ≤ w - 1 at hT
+        omega
       have hC1 : 1 ≤ C.card := Nat.pos_of_ne_zero hC0
       have hcw : C.card + w ≤ C.card * w + 1 := by
         obtain ⟨c, hc⟩ := Nat.exists_eq_add_of_le' hC1
         obtain ⟨u, hu⟩ := Nat.exists_eq_add_of_le' hw1
         rw [hc, hu]; have : 0 ≤ c * u := Nat.zero_le _; ring_nf; omega
-      have hmul_eq : (C.card + 1) * w = C.card * w + w := Nat.add_mul C.card 1 w
+      have hmul_eq : (C.card + 1) * w = C.card * w + w := by rw [Nat.add_mul, one_mul]
       refine Nat.le_sub_of_add_le (by omega)
     · have hL_ge : C.card * w ≤ ∑ i : Fin n_len, ∑ ℓ : Fin P.lSig,
           if ℓ.1 < P.lSig - m ∧ curr i ℓ = (j, r) then CompilerParams.wSig ℓ.1 else 0 := by
@@ -613,7 +612,12 @@ private lemma permTest_repair_next_P (P : CompilerParams) {n_len : ℕ} (P_plus 
               if ℓ.1 < P.lSig - m ∧ curr i ℓ = (j, r0) then
                 CompilerParams.wSig ℓ.1 else 0 :=
           Finset.sum_le_sum (fun i _ => Finset.sum_le_sum (fun ℓ _ => by
-            split_ifs <;> first | exact le_rfl | exact Nat.zero_le _))
+            by_cases hc : curr i ℓ = (j, r0)
+            · by_cases hl : ℓ.1 < P.lSig - (m + 1)
+              · have hl2 : ℓ.1 < P.lSig - m := by omega
+                simp only [hc, hl, hl2, and_self, ↓reduceIte, le_rfl]
+              · simp only [hc, hl, false_and, ↓reduceIte, Nat.zero_le]
+            · simp only [hc, and_false, ↓reduceIte, le_rfl]))
         omega
     · have hjo : ¬ (r = r0 ∧ j ∈ omitJ) := fun h => hr0 h.1
       simp only [hjo, ↓reduceIte, add_zero]
@@ -634,7 +638,12 @@ private lemma permTest_repair_next_P (P : CompilerParams) {n_len : ℕ} (P_plus 
           ∑ i : Fin n_len, ∑ ℓ : Fin P.lSig,
             if ℓ.1 < P.lSig - m ∧ curr i ℓ = (j, r) then CompilerParams.wSig ℓ.1 else 0 :=
         Finset.sum_le_sum (fun i _ => Finset.sum_le_sum (fun ℓ _ => by
-          split_ifs <;> first | exact le_rfl | exact Nat.zero_le _))
+          by_cases hc : curr i ℓ = (j, r)
+          · by_cases hl : ℓ.1 < P.lSig - (m + 1)
+            · have hl2 : ℓ.1 < P.lSig - m := by omega
+              simp only [hc, hl, hl2, and_self, ↓reduceIte, le_rfl]
+            · simp only [hc, hl, false_and, ↓reduceIte, Nat.zero_le]
+          · simp only [hc, and_false, ↓reduceIte, le_rfl]))
       rw [hT_eq]; omega
   have hsum_pt := Finset.sum_le_sum (fun r _ => Finset.sum_le_sum (fun j _ => hpt_le r j))
   simp_rw [Finset.sum_add_distrib] at hsum_pt
@@ -760,7 +769,7 @@ private lemma permTest_repair_slots_step (P : CompilerParams) {n_len : ℕ} (hn 
           have hc2 := congrArg Prod.fst (hpick_spec j2 hj2)
           rw [← heq] at hc2
           have hmem := (ePair ⟨i1, h1⟩).2
-          dsimp only at hc2; rw [← hc2] at hj2; exact absurd ((Finset.mem_sdiff.mp hmem).2) hj2
+          dsimp only at hc2; rw [← hc2] at hj2; exact (Finset.mem_sdiff.mp hmem).2 hj2
         · simp only [h1, h2, true_and, and_false, ↓reduceDIte] at heq
           have hk1 : i1 ∈ keptI := by
             by_contra hnk; exact h1 (Finset.mem_sdiff.mpr ⟨Finset.mem_univ _, hnk⟩)
@@ -768,7 +777,7 @@ private lemma permTest_repair_slots_step (P : CompilerParams) {n_len : ℕ} (hn 
           have hc1 := congrArg Prod.fst (hpick_spec j1 hj1)
           rw [heq] at hc1
           have hmem := (ePair ⟨i2, h2⟩).2
-          dsimp only at hc1; rw [← hc1] at hj1; exact absurd ((Finset.mem_sdiff.mp hmem).2) hj1
+          dsimp only at hc1; rw [← hc1] at hj1; exact (Finset.mem_sdiff.mp hmem).2 hj1
         · simp only [h1, h2, and_false, ↓reduceDIte] at heq
           have hk1 : i1 ∈ keptI := by
             by_contra hnk; exact h1 (Finset.mem_sdiff.mpr ⟨Finset.mem_univ _, hnk⟩)
@@ -895,7 +904,7 @@ lemma permTest_repair_slots (P : CompilerParams) {n_len : ℕ} (hn : 0 < n_len)
     have h1 := hcurr_inj ℓ (by omega : P.lSig - P.lSig ≤ ℓ.1)
     have hbij : Function.Bijective (fun i : Fin n_len => (curr i ℓ).1) :=
       (Fintype.bijective_iff_injective_and_card _).mpr ⟨h1.2, rfl⟩
-    refine ⟨Equiv.ofBijective _ hbij, fun i => Prod.ext rfl (h1.1 i).symm⟩
+    refine ⟨Equiv.ofBijective _ hbij, fun i => Prod.ext rfl (h1.1 i)⟩
   choose π_op hπ_op using hperm
   refine ⟨π_op, le_trans (Finset.card_le_card (fun iℓ hiℓ => ?_)) hcurr_diff⟩
   simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hiℓ ⊢
@@ -958,11 +967,12 @@ lemma maskSlotDist_props {q : ℕ} (hq : 0 < q) (b : Bool) :
             (Fintype.card (Equiv.Perm (Fin q)) : ℝ) else 0) =
           (∑ π : Equiv.Perm (Fin q), if π r = x then (1 : ℝ) else 0) /
             (Fintype.card (Equiv.Perm (Fin q)) : ℝ) := by
-        have hpt : ∀ tup : Fin q → Fin q, (if tup r = x then ∑ π : Equiv.Perm (Fin q),
-            (if (fun r' => π r') = tup then (1 : ℝ) else 0) /
+        have hpt : ∀ tup : Fin q → Fin q, (if tup r = x then (∑ π : Equiv.Perm (Fin q),
+            if (fun r' => π r') = tup then (1 : ℝ) else 0) /
               (Fintype.card (Equiv.Perm (Fin q)) : ℝ) else 0) =
             ∑ π : Equiv.Perm (Fin q), if (fun r' => π r') = tup ∧ π r = x then
               1 / (Fintype.card (Equiv.Perm (Fin q)) : ℝ) else 0 := fun tup => by
+          rw [finset_sum_div]
           by_cases htx : tup r = x
           · simp only [htx, ↓reduceIte]; refine Finset.sum_congr rfl (fun π _ => ?_)
             by_cases hp : (fun r' => π r') = tup
@@ -973,7 +983,7 @@ lemma maskSlotDist_props {q : ℕ} (hq : 0 < q) (b : Bool) :
             have hno : ¬ ((fun r' => π r') = tup ∧ π r = x) := fun h => htx (by
               rw [← h.2]; exact (congrFun h.1 r).symm)
             simp [hno]
-        simp_rw [hpt]; rw [Finset.sum_comm]
+        rw [Finset.sum_congr rfl (fun tup _ => hpt tup), Finset.sum_comm]
         rw [finset_sum_div]
         refine Finset.sum_congr rfl (fun π _ => ?_)
         rw [Finset.sum_eq_single (fun r' => π r')]
@@ -990,7 +1000,7 @@ lemma maskSlotDist_props {q : ℕ} (hq : 0 < q) (b : Bool) :
             right_inv := fun π => by ext z; simp }
         rw [← Fintype.sum_equiv eS _ _ (fun π => by
           have h : (eS π r = x) ↔ (π r = y) := by
-            rw [Equiv.apply_eq_iff_eq_symm_apply]; simp
+            rw [← Equiv.eq_symm_apply]; simp
           simp [h])]
       have hsum1 : (∑ y : Fin q, ∑ π : Equiv.Perm (Fin q), if π r = y then (1 : ℝ) else 0) =
           (Fintype.card (Equiv.Perm (Fin q)) : ℝ) := by rw [Finset.sum_comm]; simp
@@ -1013,7 +1023,7 @@ lemma maskSlotDist_props {q : ℕ} (hq : 0 < q) (b : Bool) :
                 · exfalso; apply ht
                   have hcr := congrFun hct r
                   rw [← hcr] at hrx
-                  rw [← hct]; ext _; exact hrx
+                  rw [← hct]; funext _; exact hrx
                 · simp [hct])
             rw [h0, zero_div]
           · simp [hrx]
@@ -1206,12 +1216,21 @@ lemma permTest_sig_step_eval (P : CompilerParams) (ℓ : Fin P.lSig)
       have h1 : (P.q : ℝ) * (4 * permTestDeltaL P ℓ) < 1 := by linarith
       rw [le_div_iff₀ (by positivity : 0 < 2 * (P.q : ℝ))]
       linarith
-    have hnonneg : 0 ≤ (1 - (P.q : ℝ) * permTestDeltaL P ℓ) * (V_empQ P.q C_ℓ : ℝ) +
-        (P.q : ℝ) * permTestDeltaL P ℓ * (V_empQ P.q C_ℓ : ℝ) := by
-      rw [show (1 - (P.q : ℝ) * permTestDeltaL P ℓ) * (V_empQ P.q C_ℓ : ℝ) +
-          (P.q : ℝ) * permTestDeltaL P ℓ * (V_empQ P.q C_ℓ : ℝ) = (V_empQ P.q C_ℓ : ℝ) by ring]
-      exact hV0
-    linarith
+    calc -(1 / (P.q : ℝ)) + 1 / (2 * (P.q : ℝ))
+        = -(1 / (2 * (P.q : ℝ))) := by ring
+      _ ≤ -(2 * permTestDeltaL P ℓ) := by linarith [hq_d2]
+      _ ≤ (1 - (P.q : ℝ) * permTestDeltaL P ℓ) * (V_empQ P.q C_ℓ : ℝ) +
+          ((P.q : ℝ) * permTestDeltaL P ℓ * (V_empQ P.q C_ℓ : ℝ) - permTestDeltaL P ℓ) -
+          permTestDeltaL P ℓ := by
+          rw [show (1 - (P.q : ℝ) * permTestDeltaL P ℓ) * (V_empQ P.q C_ℓ : ℝ) +
+              ((P.q : ℝ) * permTestDeltaL P ℓ * (V_empQ P.q C_ℓ : ℝ) - permTestDeltaL P ℓ) -
+              permTestDeltaL P ℓ = (V_empQ P.q C_ℓ : ℝ) - 2 * permTestDeltaL P ℓ by ring]
+          linarith [hV0]
+      _ ≤ (1 - (P.q : ℝ) * permTestDeltaL P ℓ) * (V_empQ P.q C_ℓ : ℝ) +
+          (permTestDeltaL P ℓ / ((P.q - 1 : ℕ) : ℝ)) * ∑ r : Fin P.q,
+            ∑ alt : { a : Fin P.q // a.1 ≠ 0 },
+              (V_empQ P.q (fun r' => if r' = r then C_ℓ r + alt.1 else C_ℓ r') : ℝ) -
+          permTestDeltaL P ℓ := by linarith [hmul_ge]
   constructor
   · intro hR
     have hVR_eq : (V_empQ P.q raw_ℓ : ℝ) = -(1 : ℝ) / (P.q : ℝ) := by
@@ -1243,7 +1262,8 @@ lemma permTest_sig_step_eval (P : CompilerParams) (ℓ : Fin P.lSig)
       have h1 := congrArg (Rat.cast : ℚ → ℝ) h0
       push_cast at h1; exact h1
     dsimp [t_sig]; rw [hsum_split, hVR0, hVC0]
-    simp_rw [hVs, Finset.sum_const, hcard_alt, Finset.card_fin, nsmul_eq_mul]
+    simp_rw [hVs, Finset.sum_const, Finset.card_univ, hcard_alt, nsmul_eq_mul]
+    rw [Finset.sum_const, Finset.card_fin, nsmul_eq_mul]
     rw [zero_add, mul_zero, zero_add, sub_zero,
       ← mul_assoc (permTestDeltaL P ℓ / ((P.q - 1 : ℕ) : ℝ)),
       mul_comm (P.q : ℝ) (((P.q - 1 : ℕ) : ℝ) * (1 / (P.q : ℝ))),
@@ -1306,8 +1326,10 @@ lemma permTest_swap_same (T : PermTest) (P : CompilerParams)
                 then (1 : ℝ) else 0)
             (fun _ _ => by split_ifs <;> norm_num) (Finset.mem_univ r0)
           have h_eq : (if (fun ℓ => C_a (Rq r0) (sq r0) i ℓ) ≠
-              (fun ℓ => C_b (Rq r0) (sq r0) i ℓ) then (1 : ℝ) else 0) = 1 :=
-            ite_cond_eq_true 1 0 (eq_true hr0)
+              (fun ℓ => C_b (Rq r0) (sq r0) i ℓ) then (1 : ℝ) else 0) = 1 := by
+            split_ifs with h_ne
+            · rfl
+            · exact absurd hr0 h_ne
           rw [h_eq] at hle; exact hle
         nlinarith [show (0 : ℝ) ≤ 2 * (P.B : ℝ) from by positivity]
       have hpn_b := (probeNoiseProb_props P (fun r => Rq r i)
@@ -1373,18 +1395,35 @@ lemma permTest_swap_same (T : PermTest) (P : CompilerParams)
               (if (fun ℓ => C_a (Rq r) (sq r) i ℓ) ≠ (fun ℓ => C_b (Rq r) (sq r) i ℓ)
                 then (1 : ℝ) else 0) := by
       simp_rw [Finset.mul_sum]
-      trans ∑ Rq : Fin P.q → Fin n_len → Fin 4 → Fin P.q, ∑ r : Fin P.q, ∑ i : Fin n_len,
-          ∑ sq : Fin P.q → S_t,
+      have h_inner : ∀ (Rq : Fin P.q → Fin n_len → Fin 4 → Fin P.q),
+          (∑ sq : Fin P.q → S_t, ∑ i : Fin n_len, ∑ r : Fin P.q,
+            J Rq * ((∏ r', pS (sq r')) * (2 * (P.B : ℝ) *
+              (if (fun ℓ => C_a (Rq r) (sq r) i ℓ) ≠ (fun ℓ => C_b (Rq r) (sq r) i ℓ)
+                then (1 : ℝ) else 0)))) =
+          ∑ r : Fin P.q, ∑ i : Fin n_len, ∑ sq : Fin P.q → S_t,
             2 * (P.B : ℝ) * (J Rq * ((∏ r', pS (sq r')) *
               (if (fun ℓ => C_a (Rq r) (sq r) i ℓ) ≠ (fun ℓ => C_b (Rq r) (sq r) i ℓ)
-                then (1 : ℝ) else 0)))
-      · refine Finset.sum_congr rfl (fun Rq _ => ?_)
-        rw [Finset.sum_comm]
-        refine Finset.sum_congr rfl (fun i _ => ?_)
-        rw [Finset.sum_comm]
-        refine Finset.sum_congr rfl (fun r _ => Finset.sum_congr rfl (fun _ _ => by ring))
-      · rw [Finset.sum_comm]; refine Finset.sum_congr rfl (fun r _ => ?_)
-        rw [Finset.sum_comm]
+                then (1 : ℝ) else 0))) := fun Rq => by
+        calc
+          _ = ∑ sq : Fin P.q → S_t, ∑ r : Fin P.q, ∑ i : Fin n_len,
+                J Rq * ((∏ r', pS (sq r')) * (2 * (P.B : ℝ) *
+                  (if (fun ℓ => C_a (Rq r) (sq r) i ℓ) ≠ (fun ℓ => C_b (Rq r) (sq r) i ℓ)
+                    then (1 : ℝ) else 0))) :=
+              Finset.sum_congr rfl (fun _ _ => Finset.sum_comm)
+          _ = ∑ r : Fin P.q, ∑ sq : Fin P.q → S_t, ∑ i : Fin n_len,
+                J Rq * ((∏ r', pS (sq r')) * (2 * (P.B : ℝ) *
+                  (if (fun ℓ => C_a (Rq r) (sq r) i ℓ) ≠ (fun ℓ => C_b (Rq r) (sq r) i ℓ)
+                    then (1 : ℝ) else 0))) := Finset.sum_comm
+          _ = ∑ r : Fin P.q, ∑ i : Fin n_len, ∑ sq : Fin P.q → S_t,
+                J Rq * ((∏ r', pS (sq r')) * (2 * (P.B : ℝ) *
+                  (if (fun ℓ => C_a (Rq r) (sq r) i ℓ) ≠ (fun ℓ => C_b (Rq r) (sq r) i ℓ)
+                    then (1 : ℝ) else 0))) :=
+              Finset.sum_congr rfl (fun _ _ => Finset.sum_comm)
+          _ = _ := Finset.sum_congr rfl (fun _ _ => Finset.sum_congr rfl (fun _ _ =>
+              Finset.sum_congr rfl (fun _ _ => by ring)))
+      rw [Finset.sum_congr rfl (fun Rq _ => h_inner Rq), Finset.sum_comm]
+      refine Finset.sum_congr rfl (fun r _ => ?_)
+      rw [Finset.sum_comm]
     have hrole : ∀ r i, (∑ Rq : Fin P.q → Fin n_len → Fin 4 → Fin P.q,
         J Rq * ∑ sq : Fin P.q → S_t, (∏ r', pS (sq r')) *
           (if (fun ℓ => C_a (Rq r) (sq r) i ℓ) ≠ (fun ℓ => C_b (Rq r) (sq r) i ℓ)
@@ -1654,6 +1693,29 @@ lemma permTest_M2_signal0 (T : PermTest) (P : CompilerParams) (hq : 0 < P.q)
       (if z i (sigRawSlot P ℓ) then (1 : ℝ) else 0))).symm
   dsimp only at hbi; rw [hbi, sub_self]
 
+private lemma permTest_aff_nine_lt (m k : ℕ) (hk : 5 ≤ k) (hle : 2 * 9 ^ m ≤ 2 ^ k) :
+    9 ^ m < 2 ^ k / 2 := by
+  have heven : ∃ q2, 2 ^ k = 2 * q2 := by
+    obtain ⟨k', hk'⟩ := Nat.exists_eq_add_of_le' hk
+    refine ⟨2 ^ (k' + 4), ?_⟩
+    rw [hk', show k' + 5 = (k' + 4) + 1 by omega, pow_succ, mul_comm]
+  have hne : 2 * 9 ^ m ≠ 2 ^ k := by
+    intro heq
+    rcases Nat.eq_zero_or_pos m with rfl | hm_pos
+    · have : 2 ^ 5 ≤ 2 ^ k := Nat.pow_le_pow_right (by omega) hk
+      rw [pow_zero, mul_one] at heq; omega
+    · have h3_lhs : 3 ∣ 2 * 9 ^ m :=
+        dvd_mul_of_dvd_right (dvd_pow (by decide : 3 ∣ 9) hm_pos.ne') 2
+      rw [heq] at h3_lhs
+      have hcop : Nat.Coprime 3 (2 ^ k) := Nat.Coprime.pow_right _ (by decide)
+      have h1 : 3 ∣ 1 := by
+        rw [← hcop.gcd_eq_one]; exact Nat.dvd_gcd (dvd_refl 3) h3_lhs
+      omega
+  rcases heven with ⟨q2, hq2⟩
+  rw [hq2] at hle hne
+  rw [hq2, Nat.mul_div_right _ (by omega)]
+  omega
+
 lemma permTest_aff_unique (P : CompilerParams) (hq : 0 < P.q)
     (j1 j2 γ1 γ2 : ℕ) (hj1 : j1 < 9 ^ P.mWords) (hj2 : j2 < 9 ^ P.mWords) (hne : j1 ≠ j2) :
     (Finset.univ.filter (fun t : Fin P.q =>
@@ -1662,29 +1724,8 @@ lemma permTest_aff_unique (P : CompilerParams) (hq : 0 < P.q)
     unfold CompilerParams.q
     obtain ⟨k, hk⟩ : ∃ k, P.kPow = k + 1 := ⟨P.kPow - 1, by have := P.five_le_kPow; omega⟩
     rw [hk, pow_succ]; exact dvd_mul_left 2 _
-  have h9_lt : 9 ^ P.mWords < P.q / 2 := by
-    have h := P.q_ge_two_nine
-    have h5 := P.five_le_kPow
-    have hne : 2 * 9 ^ P.mWords ≠ P.q := by
-      intro heq
-      rcases Nat.eq_zero_or_pos P.mWords with hm0 | hm_pos
-      · unfold CompilerParams.q at heq
-        rw [hm0, pow_zero, mul_one] at heq
-        have : 2 ^ 5 ≤ 2 ^ P.kPow := Nat.pow_le_pow_right (by omega) h5
-        omega
-      · have h3_lhs : 3 ∣ 2 * 9 ^ P.mWords :=
-          dvd_mul_of_dvd_right (dvd_pow (by decide : 3 ∣ 9) hm_pos.ne') 2
-        rw [heq] at h3_lhs
-        unfold CompilerParams.q at h3_lhs
-        have hcop : Nat.Coprime 3 (2 ^ P.kPow) := Nat.Coprime.pow_right _ (by decide)
-        have h1 : 3 ∣ 1 := by
-          rw [← hcop.gcd_eq_one]
-          exact Nat.dvd_gcd (dvd_refl 3) h3_lhs
-        omega
-    rcases heven with ⟨q2, hq2⟩
-    rw [hq2] at h hne
-    rw [hq2, Nat.mul_div_right _ (by omega)]
-    omega
+  have h9_lt : 9 ^ P.mWords < P.q / 2 :=
+    permTest_aff_nine_lt P.mWords P.kPow P.five_le_kPow P.q_ge_two_nine
   exact two_mul_sub_eq_mod_count_le P.q j1 j2 γ1 γ2 hq heven hne
     (lt_trans hj1 h9_lt) (lt_trans hj2 h9_lt)
 private lemma permTest_step3_pure_marker_find_none (P : CompilerParams)
@@ -1752,6 +1793,7 @@ private lemma permTest_step3_pure_marker_find_none (P : CompilerParams)
   rw [hmp] at hmp_p
   simp only [Bool.false_eq_true, ↓reduceIte] at hmp_p
   unfold isPureTuple at hmp_p; rw [decide_eq_true_eq] at hmp_p
+  dsimp only at hmp_p
   have hc_const : ∀ r : Fin P.q, C2 (Rq r) Unit.unit i mIdx =
       C2 (Rq ⟨0, hq⟩) Unit.unit i mIdx := fun r => by
     dsimp [C2]; rw [hmp_p r]
@@ -1762,6 +1804,7 @@ private lemma permTest_step3_pure_marker_find_none (P : CompilerParams)
       c0 := by
     intro t ht
     obtain ⟨r, hr⟩ := h3_bij.2 t
+    dsimp only at hr
     have hrc : r ≠ r_c := fun h => ht (by rw [← hr, h])
     have huniq : ∀ r' : Fin P.q, ((mainRaw P (xs r').1 3).1 = t.1) ↔ r' = r := by
       intro r'; have := congrFun (hraw_eq 3) r'
@@ -1780,8 +1823,9 @@ private lemma permTest_step3_pure_marker_find_none (P : CompilerParams)
         exact hsplit.symm
       · have hlt : r'.1 < r.1 := by
           have := List.mem_take_iff_getElem.mp hr'
-          rcases this with ⟨_, _, hkr⟩
+          rcases this with ⟨k, hkr_lt, hkr⟩
           simp only [List.getElem_finRange, Fin.ext_iff] at hkr
+          have hk_lt : k < r.1 := lt_of_lt_of_le hkr_lt (Nat.min_le_left _ _)
           omega
         have hne' : r' ≠ r := fun h => Nat.lt_irrefl r'.1 (h ▸ hlt)
         simp only [Bool.not_eq_true', decide_eq_false_iff_not, huniq r']; exact hne'
@@ -1834,6 +1878,131 @@ private lemma permTest_step3_pure_marker_find_none (P : CompilerParams)
     exact le_trans (Finset.card_le_card hsub2) Finset.card_image_le
   omega
 
+private lemma permTest_step3_psi_pt (T : PermTest) (P : CompilerParams)
+    (hn : P.nOps = totalOps T) (hq : 0 < P.q) (hq32 : 32 ≤ P.q)
+    (n_len : ℕ) (π_op : Fin P.lSig → Equiv.Perm (Fin n_len))
+    (σ1 : Fin n_len → Fin P.lSig → Equiv.Perm (Fin P.q))
+    (mIdx : Fin P.lSig) (hmIdx_slot : sigRawSlot P mIdx = 3)
+    (zt : Fin n_len → Bool)
+    (Rq : Fin P.q → Fin n_len → Fin 4 → Fin P.q)
+    (hJnz : permTestJMask P (fun i s => if s = 3 then zt i else false) Rq ≠ 0)
+    (i : Fin n_len) (η : ProbeNoiseSpace P) :
+    (if π_op mIdx i ≠ i ∧ zt (π_op mIdx i) ≠ zt i then (P.K : ℝ) else 0) ≤
+      (probePsiQ T P (probeNoiseTuple P (fun r => Rq r i)
+        (fun ℓ r => σ1 i ℓ (Rq r (π_op ℓ i) (sigRawSlot P ℓ))) η) : ℝ) := by
+  classical
+  have hnear_PL := permTest_near_PL P hq
+  have hdet_sig_eval := permTest_det_sig_eval T P hq n_len
+  let z : Fin n_len → Fin 4 → Bool := fun i s => if s = 3 then zt i else false
+  let C_i : Fin P.lSig → Fin P.q → Fin P.q :=
+    fun ℓ r => σ1 i ℓ (Rq r (π_op ℓ i) (sigRawSlot P ℓ))
+  set xs := probeNoiseTuple P (fun r => Rq r i) C_i η
+  have hnear : ∀ ℓ : Fin P.lSig,
+      isNearPrototypeQ P.q (fun r => mainSig P (xs r).1 ℓ) = true ∧
+      F_empQ P.q (fun r => mainSig P (xs r).1 ℓ) =
+        if z (π_op ℓ i) (sigRawSlot P ℓ) then 1 else 0 := fun ℓ => by
+    have hsig_eq : (fun r => mainSig P (xs r).1 ℓ) =
+        applyDisjointErr (C_i ℓ) (η.1 ℓ) := by
+      funext r; exact mainSig_mainIdxEncode P _ _ _ ℓ
+    have hdet := hdet_sig_eval (fun i ℓ => (π_op ℓ i, sigRawSlot P ℓ)) σ1 z Rq hJnz i ℓ
+    rw [hsig_eq]
+    have hpl := hnear_PL _ (η.1 ℓ) hdet.1
+    rw [hdet.2.1] at hpl; exact hpl
+  have hnearAll : (List.finRange P.lSig).all (fun ℓ =>
+      isNearPrototypeQ P.q (fun r => mainSig P (xs r).1 ℓ)) = true := by
+    rw [List.all_eq_true]; intro ℓ _; exact (hnear ℓ).1
+  have hraw_eq : ∀ s : Fin 4, (fun r => mainRaw P (xs r).1 s) = fun r => Rq r i s := by
+    intro s; funext r; exact mainRaw_mainIdxEncode P _ _ _ s
+  have hz_raw012 : ∀ k : Fin 3,
+      F_empQ P.q (fun r => mainRaw P (xs r).1 ⟨k.1, by omega⟩) = 0 := fun k => by
+    rw [hraw_eq]
+    have hk := (maskSlotDist_props hq (z i ⟨k.1, by omega⟩)).2.2 _ (by
+      intro h0; apply hJnz; unfold permTestJMask
+      exact Finset.prod_eq_zero (Finset.mem_univ i)
+        (Finset.prod_eq_zero (Finset.mem_univ ⟨k.1, by omega⟩) h0))
+    have hs_ne : (⟨k.1, by omega⟩ : Fin 4) ≠ 3 := by
+      intro h; have := congrArg Fin.val h; dsimp at this; omega
+    have hzf : z i ⟨k.1, by omega⟩ = false := by simp [z, hs_ne]
+    rw [hzf] at hk; exact ((V_empQ_pure_latin_and_err hq32 _).1 hk).2.2
+  have hz_sig_lt : ∀ ℓ : Fin (3 * (P.nOps - 1) + 1), ℓ.1 < P.lSig - 1 →
+      F_empQ P.q (fun r => mainSig P (xs r).1 ⟨ℓ.1,
+          by unfold CompilerParams.lSig; exact ℓ.2⟩) = 0 := fun ℓ hlt => by
+    rw [(hnear _).2]
+    have hs_lt3 : sigRawSlot P ⟨ℓ.1, by unfold CompilerParams.lSig; exact ℓ.2⟩ ≠ 3 := by
+      unfold sigRawSlot; simp only [hlt, ↓reduceDIte, Fin.ext_iff]; omega
+    simp [z, hs_lt3]
+  have hmIdx_F : F_empQ P.q (fun r => mainSig P (xs r).1 mIdx) =
+      if zt (π_op mIdx i) then 1 else 0 := by
+    rw [(hnear mIdx).2, hmIdx_slot]; dsimp [z]; simp
+  unfold probePsiQ
+  simp only [hnearAll, Bool.not_true, Bool.false_eq_true, ↓reduceIte]
+  by_cases hzt_i : zt i = false
+  · have hpure3 : isPureTuple P.q hq (fun r => mainRaw P (xs r).1 3) = true := by
+      rw [hraw_eq 3]
+      have h3 := (maskSlotDist_props hq (z i 3)).2.2 _ (by
+        intro h0; apply hJnz; unfold permTestJMask
+        exact Finset.prod_eq_zero (Finset.mem_univ i)
+          (Finset.prod_eq_zero (Finset.mem_univ 3) h0))
+      have hzf : z i 3 = false := by simp [z, hzt_i]
+      rw [hzf] at h3; exact h3
+    simp only [hpure3, ↓reduceIte]
+    by_cases hzt_m : zt (π_op mIdx i) = true
+    · rw [hmIdx_F]
+      by_cases hi_mov : π_op mIdx i ≠ i <;> simp [hzt_m, hzt_i, hi_mov]
+    · have hmf : zt (π_op mIdx i) = false := Bool.eq_false_iff.mpr hzt_m
+      have hzero_F : F_empQ P.q (fun r => mainSig P (xs r).1 mIdx) = 0 := by
+        rw [hmIdx_F, hmf]; simp
+      have hne1 : (0 : ℚ) ≠ 1 := by norm_num
+      rw [hzero_F]; simp only [hne1, ↓reduceIte]
+      have hneq_b : ¬ (π_op mIdx i ≠ i ∧ zt (π_op mIdx i) ≠ zt i) := fun h =>
+        h.2 (hmf.trans hzt_i.symm)
+      simp only [hneq_b, ↓reduceIte]
+      have hinf_ge : ∀ j : Fin (9 ^ P.mWords), (0 : ℚ) ≤
+          psiPolyQ P.mWords P.nOps (opRelList T) (wordNameIdx T) T.accept j.1
+            (fun k => F_empQ P.q (fun r => mainRaw P (xs r).1 ⟨k.1, by omega⟩))
+            (fun ℓ => F_empQ P.q (fun r => mainSig P (xs r).1 ⟨ℓ.1, by
+              unfold CompilerParams.lSig; exact ℓ.2⟩)) := fun j => by
+        refine psiPolyQ_const_nonneg P.mWords P.nOps (opRelList T) (wordNameIdx T)
+          T.accept j.1 (fun rel hrel => hn ▸ opRelList_lt T rel hrel)
+          (fun r _ => hn ▸ wordNameIdx_lt T r) 0 _ _
+          (fun k => hz_raw012 k) (fun ℓ => hz_sig_lt ℓ (by
+            have hℓ := ℓ.2; unfold CompilerParams.lSig; omega))
+      exact Rat.cast_nonneg.mpr (Finset.le_inf' _ _ (fun j _ => hinf_ge j))
+  · have hzt_it : zt i = true := bool_eq_true_of_ne_false hzt_i
+    have hnp3 : isPureTuple P.q hq (fun r => mainRaw P (xs r).1 3) = false := by
+      rw [hraw_eq 3]
+      have h3 := (maskSlotDist_props hq (z i 3)).2.2 _ (by
+        intro h0; apply hJnz; unfold permTestJMask
+        exact Finset.prod_eq_zero (Finset.mem_univ i)
+          (Finset.prod_eq_zero (Finset.mem_univ 3) h0))
+      have hzt3 : z i 3 = true := by simp [z, hzt_it]
+      rw [hzt3] at h3; by_contra hnt
+      have hp : isPureTuple P.q hq (fun r => Rq r i 3) = true :=
+        bool_eq_true_of_ne_false hnt
+      have hV := V_empQ_pure_latin_and_err hq32 (fun r => Rq r i 3)
+      linarith [(hV.1 hp).2.2, (hV.2.1 h3).2.2]
+    simp only [hnp3, Bool.false_eq_true, ↓reduceIte]
+    by_cases hzt_m : zt (π_op mIdx i) = false
+    · rw [permTest_step3_pure_marker_find_none P hq hq32 n_len π_op σ1 mIdx
+        hmIdx_slot zt i hzt_it hzt_m Rq hJnz η]
+      dsimp only
+      have hneq_m : zt (π_op mIdx i) ≠ zt i := by rw [hzt_m, hzt_it]; decide
+      by_cases hi_mov : π_op mIdx i ≠ i
+      · simp [hi_mov, hneq_m]
+      · simp [hi_mov]
+    · have hmt : zt (π_op mIdx i) = true := bool_eq_true_of_ne_false hzt_m
+      have hneq_b : ¬ (π_op mIdx i ≠ i ∧ zt (π_op mIdx i) ≠ zt i) := fun h =>
+        h.2 (hmt.trans hzt_it.symm)
+      simp only [hneq_b, ↓reduceIte]
+      cases findAffineDatum P.q P.mWords (probeObservedMarker P xs) with
+      | none => positivity
+      | some j =>
+        exact Rat.cast_nonneg.mpr (psiPolyQ_const_nonneg P.mWords P.nOps (opRelList T)
+          (wordNameIdx T) T.accept j (fun rel hrel => hn ▸ opRelList_lt T rel hrel)
+          (fun r _ => hn ▸ wordNameIdx_lt T r) 0 _ _
+          (fun k => hz_raw012 k) (fun ℓ => hz_sig_lt ℓ (by
+            have hℓ := ℓ.2; unfold CompilerParams.lSig; omega)))
+
 private lemma permTest_step3_Bm_zt_pt (T : PermTest) (P : CompilerParams)
     (hm : P.mWords = T.words.length) (hn : P.nOps = totalOps T)
     (hr : P.numRels = (opRelList T).length) (hq : 0 < P.q) (hq32 : 32 ≤ P.q)
@@ -1851,8 +2020,6 @@ private lemma permTest_step3_Bm_zt_pt (T : PermTest) (P : CompilerParams)
         (if zt (π_op mIdx i) ≠ zt i then (1 : ℝ) else 0) ≤ (n_len : ℝ) * (m2 : ℝ) * e0 := by
   classical
   have heps_pos : 0 < (P.eps : ℝ) := by exact_mod_cast P.eps_pos
-  have hnear_PL := permTest_near_PL P hq
-  have hdet_sig_eval := permTest_det_sig_eval T P hq n_len
   have hM2_signal0 := permTest_M2_signal0 T P hq n_len
   let C2 : (Fin n_len → Fin 4 → Fin P.q) → Unit → Fin n_len → Fin P.lSig → Fin P.q :=
     fun R _ i ℓ => σ1 i ℓ (R (π_op ℓ i) (sigRawSlot P ℓ))
@@ -1894,138 +2061,35 @@ private lemma permTest_step3_Bm_zt_pt (T : PermTest) (P : CompilerParams)
         ← Finset.mul_sum]
     rw [hprob_sum, mul_assoc]; refine mul_le_mul_of_nonneg_left ?_ heps_pos.le
     have hpsi_i : ∀ i : Fin n_len,
-        (if i ∈ B_m_moved ∧ zt (π_op mIdx i) ≠ zt i then (P.K : ℝ) else 0) ≤
+        (if π_op mIdx i ≠ i ∧ zt (π_op mIdx i) ≠ zt i then (P.K : ℝ) else 0) ≤
         ∑ η : ProbeNoiseSpace P, probeNoiseProb P η *
           (probePsiQ T P (probeNoiseTuple P (fun r => Rq r i)
-            (fun ℓ r => C2 (Rq r) Unit.unit i ℓ) η) : ℝ) := by
-      intro i
+            (fun ℓ r => C2 (Rq r) Unit.unit i ℓ) η) : ℝ) := fun i => by
       have hpn := (probeNoiseProb_props P (fun r => Rq r i)
         (fun ℓ r => C2 (Rq r) Unit.unit i ℓ)).1
-      have hpt_η : ∀ η : ProbeNoiseSpace P,
-          (if i ∈ B_m_moved ∧ zt (π_op mIdx i) ≠ zt i then (P.K : ℝ) else 0) ≤
-          (probePsiQ T P (probeNoiseTuple P (fun r => Rq r i)
-            (fun ℓ r => C2 (Rq r) Unit.unit i ℓ) η) : ℝ) := by
-        intro η
-        unfold probePsiQ
-        set xs := probeNoiseTuple P (fun r => Rq r i) (fun ℓ r => C2 (Rq r) Unit.unit i ℓ) η
-        have hnear : ∀ ℓ : Fin P.lSig,
-            isNearPrototypeQ P.q (fun r => mainSig P (xs r).1 ℓ) = true ∧
-            F_empQ P.q (fun r => mainSig P (xs r).1 ℓ) =
-              if z (π_op ℓ i) (sigRawSlot P ℓ) then 1 else 0 := fun ℓ => by
-          have hsig_eq : (fun r => mainSig P (xs r).1 ℓ) =
-              applyDisjointErr (fun r => C2 (Rq r) Unit.unit i ℓ) (η.1 ℓ) := by
-            ext r; exact mainSig_mainIdxEncode P _ _ _ ℓ
-          have hdet := hdet_sig_eval (fun i ℓ => (π_op ℓ i, sigRawSlot P ℓ)) σ1 z Rq hJnz i ℓ
-          rw [hsig_eq]
-          have hpl := hnear_PL _ (η.1 ℓ) hdet.1
-          rw [hdet.2.1] at hpl; exact hpl
-        have hnearAll : (List.finRange P.lSig).all (fun ℓ =>
-            isNearPrototypeQ P.q (fun r => mainSig P (xs r).1 ℓ)) = true := by
-          rw [List.all_eq_true]; intro ℓ _; exact (hnear ℓ).1
-        have hraw_eq : ∀ s : Fin 4, (fun r => mainRaw P (xs r).1 s) = fun r => Rq r i s := by
-          intro s; funext r; exact mainRaw_mainIdxEncode P _ _ _ s
-        have hz_raw012 : ∀ k : Fin 3,
-            F_empQ P.q (fun r => mainRaw P (xs r).1 ⟨k.1, by omega⟩) = 0 := fun k => by
-          rw [hraw_eq]
-          have hk := (maskSlotDist_props hq (z i ⟨k.1, by omega⟩)).2.2 _ (by
-            intro h0; apply hJnz; unfold permTestJMask
-            exact Finset.prod_eq_zero (Finset.mem_univ i)
-              (Finset.prod_eq_zero (Finset.mem_univ ⟨k.1, by omega⟩) h0))
-          have hzf : z i ⟨k.1, by omega⟩ = false := by
-            dsimp [z]; split_ifs with hs; exfalso; exact absurd (congrArg Fin.val hs) (by
-                omega); rfl
-          rw [hzf] at hk; exact ((V_empQ_pure_latin_and_err hq32 _).1 hk).2.2
-        have hz_sig_lt : ∀ ℓ : Fin (3 * (P.nOps - 1) + 1), ℓ.1 < P.lSig - 1 →
-            F_empQ P.q (fun r => mainSig P (xs r).1 ⟨ℓ.1,
-                by unfold CompilerParams.lSig; exact ℓ.2⟩) = 0 :=
-          fun ℓ hlt => by
-            rw [(hnear _).2]
-            have hs_lt3 : sigRawSlot P ⟨ℓ.1,
-                by unfold CompilerParams.lSig; exact ℓ.2⟩ ≠ 3 := by
-              unfold sigRawSlot; simp only [hlt, ↓reduceDIte, Fin.ext_iff]; omega
-            simp [z, hs_lt3]
-        have hmIdx_F : F_empQ P.q (fun r => mainSig P (xs r).1 mIdx) =
-            if zt (π_op mIdx i) then 1 else 0 := by
-          rw [(hnear mIdx).2, hmIdx_slot]; dsimp [z]; simp
-        simp only [hnearAll, Bool.not_true, Bool.false_eq_true, ↓reduceIte]
-        by_cases hzt_i : zt i = false
-        · have hpure3 : isPureTuple P.q hq (fun r => mainRaw P (xs r).1 3) = true := by
-            rw [hraw_eq 3]
-            have h3 := (maskSlotDist_props hq (z i 3)).2.2 _ (by
-              intro h0; apply hJnz; unfold permTestJMask
-              exact Finset.prod_eq_zero (Finset.mem_univ i)
-                (Finset.prod_eq_zero (Finset.mem_univ 3) h0))
-            have hzf : z i 3 = false := by simp [z, hzt_i]
-            rw [hzf] at h3; exact h3
-          simp only [hpure3, ↓reduceIte]
-          by_cases hzt_m : zt (π_op mIdx i) = true
-          · rw [hmIdx_F]
-            by_cases hiB : i ∈ B_m_moved <;> simp [hzt_m, hzt_i, hiB]
-          · have hmf : zt (π_op mIdx i) = false := Bool.eq_false_iff.mpr hzt_m
-            have hzero_F : F_empQ P.q (fun r => mainSig P (xs r).1 mIdx) = 0 := by
-              rw [hmIdx_F, hmf]; simp
-            have hne1 : (0 : ℚ) ≠ 1 := by norm_num
-            rw [hzero_F]; simp only [hne1, ↓reduceIte]
-            have hneq_b : ¬ (i ∈ B_m_moved ∧ zt (π_op mIdx i) ≠ zt i) := fun h =>
-              h.2 (hmf.trans hzt_i.symm)
-            simp only [hneq_b, ↓reduceIte]
-            have hinf_ge : ∀ j : Fin (9 ^ P.mWords), (0 : ℚ) ≤
-                psiPolyQ P.mWords P.nOps (opRelList T) (wordNameIdx T) T.accept j.1
-                  (fun k => F_empQ P.q (fun r => mainRaw P (xs r).1 ⟨k.1, by omega⟩))
-                  (fun ℓ => F_empQ P.q (fun r => mainSig P (xs r).1 ⟨ℓ.1, by
-                    unfold CompilerParams.lSig; exact ℓ.2⟩)) := fun j => by
-              refine psiPolyQ_const_nonneg P.mWords P.nOps (opRelList T) (wordNameIdx T)
-                T.accept j.1 (fun rel hrel => hn ▸ opRelList_lt T rel hrel)
-                (fun r _ => hn ▸ wordNameIdx_lt T r) 0 _ _
-                (fun k => hz_raw012 k) (fun ℓ => hz_sig_lt ℓ (by
-                  have hℓ := ℓ.2; unfold CompilerParams.lSig; omega))
-            exact_mod_cast Finset.le_inf' _ _ (fun j _ => hinf_ge j)
-        · have hzt_it : zt i = true := bool_eq_true_of_ne_false hzt_i
-          have hnp3 : isPureTuple P.q hq (fun r => mainRaw P (xs r).1 3) = false := by
-            rw [hraw_eq 3]
-            have h3 := (maskSlotDist_props hq (z i 3)).2.2 _ (by
-              intro h0; apply hJnz; unfold permTestJMask
-              exact Finset.prod_eq_zero (Finset.mem_univ i)
-                (Finset.prod_eq_zero (Finset.mem_univ 3) h0))
-            have hzt3 : z i 3 = true := by simp [z, hzt_it]
-            rw [hzt3] at h3; by_contra hnt
-            have hp : isPureTuple P.q hq (fun r => Rq r i 3) = true :=
-              bool_eq_true_of_ne_false hnt
-            have hV := V_empQ_pure_latin_and_err hq32 (fun r => Rq r i 3)
-            linarith [(hV.1 hp).2.2, (hV.2.1 h3).2.2]
-          simp only [hnp3, Bool.false_eq_true, ↓reduceIte]
-          by_cases hzt_m : zt (π_op mIdx i) = false
-          · -- Pure marker on Latin slot `3`: `findAffineDatum = none` -> `+K`
-            rw [permTest_step3_pure_marker_find_none P hq hq32 n_len π_op σ1 mIdx
-              hmIdx_slot zt i hzt_it hzt_m Rq hJnz η]; split_ifs <;> simp
-          · have hmt : zt (π_op mIdx i) = true := bool_eq_true_of_ne_false hzt_m
-            have hneq_b : ¬ (i ∈ B_m_moved ∧ zt (π_op mIdx i) ≠ zt i) := fun h =>
-              h.2 (hmt.trans hzt_it.symm)
-            simp only [hneq_b, ↓reduceIte]
-            cases findAffineDatum P.q P.mWords (probeObservedMarker P xs) with
-            | none => positivity
-            | some j =>
-              exact_mod_cast psiPolyQ_const_nonneg P.mWords P.nOps (opRelList T)
-                (wordNameIdx T) T.accept j (fun rel hrel => hn ▸ opRelList_lt T rel hrel)
-                (fun r _ => hn ▸ wordNameIdx_lt T r) 0 _ _
-                (fun k => hz_raw012 k) (fun ℓ => hz_sig_lt ℓ (by
-                  have hℓ := ℓ.2; unfold CompilerParams.lSig; omega))
       calc
         _ = ∑ η : ProbeNoiseSpace P, probeNoiseProb P η *
-              (if i ∈ B_m_moved ∧ zt (π_op mIdx i) ≠ zt i then (P.K : ℝ) else 0) := by
+              (if π_op mIdx i ≠ i ∧ zt (π_op mIdx i) ≠ zt i then (P.K : ℝ) else 0) := by
             rw [← Finset.sum_mul, hpn.2, one_mul]
-        _ ≤ _ := Finset.sum_le_sum (fun η _ => mul_le_mul_of_nonneg_left (hpt_η η) (hpn.1 η))
+        _ ≤ _ := Finset.sum_le_sum (fun η _ => mul_le_mul_of_nonneg_left
+            (permTest_step3_psi_pt T P hn hq hq32 n_len π_op σ1 mIdx hmIdx_slot zt Rq hJnz
+              i η) (hpn.1 η))
     have hsum_i := Finset.sum_le_sum (fun i _ => hpsi_i i)
-    have hfil : ∑ i : Fin n_len, (if i ∈ B_m_moved ∧
+    have hfil : ∑ i : Fin n_len, (if π_op mIdx i ≠ i ∧
         zt (π_op mIdx i) ≠ zt i then (P.K : ℝ) else 0) =
         (P.K : ℝ) * ∑ i ∈ B_m_moved, (if zt (π_op mIdx i) ≠ zt i then (1 : ℝ) else 0) := by
-      rw [← Finset.sum_sdiff (Finset.subset_univ B_m_moved)]
-      have h0 : ∑ i ∈ Finset.univ \ B_m_moved,
-          (if i ∈ B_m_moved ∧ zt (π_op mIdx i) ≠ zt i then (P.K : ℝ) else 0) = 0 :=
-        Finset.sum_eq_zero (fun i hi => by simp [(Finset.mem_sdiff.mp hi).2])
-      rw [h0, zero_add, Finset.mul_sum]
-      exact Finset.sum_congr rfl (fun i hi => by
-        simp only [hi, true_and]; split_ifs <;> ring)
+      rw [Finset.mul_sum]
+      have h1 : ∀ i : Fin n_len, (if π_op mIdx i ≠ i ∧ zt (π_op mIdx i) ≠ zt i then
+          (P.K : ℝ) else 0) =
+          if i ∈ B_m_moved then
+            (P.K : ℝ) * (if zt (π_op mIdx i) ≠ zt i then (1 : ℝ) else 0)
+          else 0 := fun i => by
+        by_cases hi : π_op mIdx i ≠ i
+        · have hiB : i ∈ B_m_moved := Finset.mem_filter.mpr ⟨Finset.mem_univ _, hi⟩
+          by_cases hne : zt (π_op mIdx i) ≠ zt i <;> simp [hi, hiB, hne]
+        · have hiB : i ∉ B_m_moved := fun h => hi (Finset.mem_filter.mp h).2
+          simp [hi, hiB]
+      simp_rw [h1, Finset.sum_ite_mem, Finset.univ_inter]
     rw [hfil] at hsum_i
     have hm := mul_le_mul_of_nonneg_left hsum_i heps_pos.le
     rw [← mul_assoc] at hm; exact hm
@@ -2124,8 +2188,10 @@ lemma permTest_soundness_step3_Bm (T : PermTest) (P : CompilerParams)
             (if eFlip zt (π_op mIdx i) ≠ eFlip zt i then (1 : ℝ) else 0)) =
             ∑ zt : Fin n_len → Bool, pZt zt *
               (if zt (π_op mIdx i) ≠ zt i then (1 : ℝ) else 0) := by
+          have h_invol : ∀ zt, eFlip (eFlip zt) = zt := fun zt => by
+            ext j; by_cases hj : j = i <;> simp [eFlip, hj]
           rw [← Equiv.sum_comp eFlip]
-          refine Finset.sum_congr rfl (fun zt _ => by rw [eFlip.left_inv zt])
+          refine Finset.sum_congr rfl (fun zt _ => by rw [h_invol zt])
         linarith
       rw [hlhs_eq] at hsum_zt; rw [hrhs] at hsum_zt
       have hsum_h : ∑ i ∈ B_m_moved, ∑ zt : Fin n_len → Bool,
