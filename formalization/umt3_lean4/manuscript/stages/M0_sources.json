@@ -1,0 +1,133 @@
+{
+  "snapshot": "333b60a777cb24769235c75572b503e2bae8fa7c",
+  "repository": "20171806011/EM-FloatFormer",
+  "files": [
+    {
+      "path": "research/universal_math_toolkit/README.md",
+      "lines": 84,
+      "sha256_utf8_lf": "d0caf41e6cb53cf89f16928623378314e366a45550143952e0c55e0c3d929df0"
+    },
+    {
+      "path": "research/universal_math_toolkit/lean4/AXIOM_MANIFEST.txt",
+      "lines": 92,
+      "sha256_utf8_lf": "fc0586a8ec61f3c36717d6aa7b68c6cd9697edecc39d14d04d4e00ecb9b752ae"
+    },
+    {
+      "path": "research/universal_math_toolkit/lean4/ArchitectureGate.lean",
+      "lines": 250,
+      "sha256_utf8_lf": "7469ef1560c5b8e79e323088029be991eea4463b6c78558bbbb12bff7904d6ec"
+    },
+    {
+      "path": "research/universal_math_toolkit/lean4/IncidenceCulling.lean",
+      "lines": 339,
+      "sha256_utf8_lf": "1d23b90f1f4a4224fa678eec4f46967a1e27a9a8b726c998f66303d9b0596689"
+    },
+    {
+      "path": "research/universal_math_toolkit/lean4/QuadraticFlux.lean",
+      "lines": 244,
+      "sha256_utf8_lf": "fc8029b19619926b23a817bd7fe9aac2c2c704e0d0f4603d82a7e9a4b0fe951f"
+    },
+    {
+      "path": "research/universal_math_toolkit/lean4/QuotientHarmonicSieve.lean",
+      "lines": 283,
+      "sha256_utf8_lf": "553d239f95aa9d2e0440e929e12a62bd8c542c455a6c3448d9cbc1f96cbccaa1"
+    },
+    {
+      "path": "research/universal_math_toolkit/u_math_toolkit/__init__.py",
+      "lines": 56,
+      "sha256_utf8_lf": "5820fc88c0c0b6b16becd84b9663f82087812b88cbcae20c74a0115f728f1ae7"
+    },
+    {
+      "path": "research/universal_math_toolkit/u_math_toolkit/architecture_gate.py",
+      "lines": 207,
+      "sha256_utf8_lf": "17edc500f138884e3315d4e6edcfdbc84c80d7fc04c442d083b2ece0314078ed"
+    },
+    {
+      "path": "research/universal_math_toolkit/u_math_toolkit/harmonic_sieve.py",
+      "lines": 427,
+      "sha256_utf8_lf": "a6d80b3dc6ce2e8d1a497819c490fa03366d3c6a109c3d084d33f3b911063f44"
+    },
+    {
+      "path": "research/universal_math_toolkit/u_math_toolkit/incidence_converse.py",
+      "lines": 205,
+      "sha256_utf8_lf": "974f3da1f53390e7e1068bc87394494be25675dbf414b1cfa68114ae82ba079d"
+    },
+    {
+      "path": "research/universal_math_toolkit/u_math_toolkit/quadratic_flux.py",
+      "lines": 356,
+      "sha256_utf8_lf": "b8b9d2ea22b78d6c6f7f5833585602138db2c06df82c69d130787fa10046b510"
+    },
+    {
+      "path": "research/u1_shared_evidence/README.md",
+      "lines": 51,
+      "sha256_utf8_lf": "9fe6bc0a686f7a99c2c6ff9d6605546778f2ddb58ad04366043a295dc3d29e01"
+    },
+    {
+      "path": "research/u1_shared_evidence/CFO.md",
+      "lines": 113,
+      "sha256_utf8_lf": "e6db22733e26b68291f5a2dd77ef28647566137e51fbdfaf71f2c873d6acb19b"
+    },
+    {
+      "path": "research/u1_shared_evidence/MODEL_A.md",
+      "lines": 120,
+      "sha256_utf8_lf": "bd7150e8196f7c1d2c6e8d88693b2bdd6f014f307467f31efcfa921def709c86"
+    },
+    {
+      "path": "research/u1_shared_evidence/MODEL_B.md",
+      "lines": 80,
+      "sha256_utf8_lf": "352183f3ab035f980e1f0d1ecd49a74ad6ac0f685767ddd4bf4459046d373735"
+    },
+    {
+      "path": "research/u1_shared_evidence/RATE_DISTORTION.md",
+      "lines": 194,
+      "sha256_utf8_lf": "4d0d3a4c157c4c9c076614525e6c723aec90c09527b8f0159e9d2ee5f22a652c"
+    },
+    {
+      "path": "research/uncut_iq_discovery/THEORY.md",
+      "lines": 311,
+      "sha256_utf8_lf": "c8416b4c01f057cc001eba3871e6ae6d1154bc8ee40cf5d085fb201a9b56f2c0"
+    },
+    {
+      "path": "research/uncut_iq_discovery/README.md",
+      "lines": 79,
+      "sha256_utf8_lf": "a2e9d0e49c92e7babbc425333a7e0234b619b66b1d752f22a964ac6c3f49f290"
+    },
+    {
+      "path": "research/stage24_em_native_gdn/README.md",
+      "lines": 11,
+      "sha256_utf8_lf": "12b7c1799d5fe8e3baf4f2c86a094f74636cd07c0bc1cb751cead966f02780bf"
+    },
+    {
+      "path": "research/stage24_em_native_gdn/operators/hermitian_resonant_gdn.py",
+      "lines": 346,
+      "sha256_utf8_lf": "4f553b29e8b2aa3afc8d7e0d30f19211c59c7a94b909dfea4e87d3a8adba01f6"
+    },
+    {
+      "path": "research/stage24_em_native_gdn/operators/hermitian_l24_bridge.py",
+      "lines": 381,
+      "sha256_utf8_lf": "27d1b930645450821c1b28ba0a0177093529a169127d3a1bc403fa6ba1a6357d"
+    },
+    {
+      "path": "research/stage26_v30_universal_native_em/README.md",
+      "lines": 34,
+      "sha256_utf8_lf": "7aa0890ac84b080ec595322c7d2450074b5349afc75642940bd71e39267382dc"
+    },
+    {
+      "path": "research/dot92_dot93_dot94_v30_v40_math_proofs/DOT94_V40_FIVE_PILLARS_SYNTHESIS.md",
+      "lines": 145,
+      "sha256_utf8_lf": "c7193ee1f87ca517b78547915b07ed5123327eedc23d00bd4035d1878cf6d50d"
+    }
+  ],
+  "binary_baseline": [
+    {
+      "path": "ACCEPTANCE_MATRIX.md",
+      "lines": 64,
+      "sha256_utf8_lf": "b246d11538b33fc015afe8e3c8bd4dc11106f644d0230550ada9eadeaff63530"
+    },
+    {
+      "path": "R304_L2_FINAL_CLOSURE.md:L1-60",
+      "lines": 60,
+      "sha256_utf8_lf": "a77da749775c55fbe396789c6bbdc636af98fbdec8c20578e8298c080632c994"
+    }
+  ]
+}

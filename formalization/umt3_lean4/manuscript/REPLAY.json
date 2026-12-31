@@ -1,0 +1,208 @@
+{
+  "project": "UMT-3",
+  "release": "SCOPED_RESEARCH_RELEASE",
+  "timestamp_utc": "2026-12-29T13:07:24Z",
+  "python": "3.12.7",
+  "libraries": {
+    "numpy": "1.26.4",
+    "scipy": "1.13.1",
+    "numba": "0.60.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0"
+  },
+  "assertions": true,
+  "offline": true,
+  "checks_passed": 28,
+  "checks_total": 28,
+  "chapters": 55,
+  "claims": 70,
+  "review_rounds_completed": 3,
+  "monograph_sha256": "e6692009075b2c02d2035a04bd93b79cb5d929a49aa571da90bbb80001c820b8",
+  "reader_sha256": "bb9d0fef16708d45a2ba393b0eec140cafda6ddf74f99a158e2f853f2a12b320",
+  "verification_receipt_sha256": "f65df8aa0099ca4454e4511af3d41879cd9c659481413ac983ddac2054bb8b68",
+  "portable_zip_sha256": "a7a973088c1c7b5611d22d8f1ee7e6f41112bbb61b8ed52499fb88b46bf0d0a1",
+  "inventory_file_count": 113,
+  "evidence": {
+    "analytic_proofs": "scoped to declared experiments",
+    "formal_proof_assistant": false,
+    "synthetic_cpu": true,
+    "hardware_experiment": false,
+    "pretrained_host_run": false,
+    "model_training": false,
+    "verified_over_the_air": false,
+    "unrestricted_single_mixture_demixing": false
+  },
+  "unconditional_universal_mission_claimed": false,
+  "steps": [
+    {
+      "id": "check_archive.py",
+      "args": [],
+      "exit": 0,
+      "stdout": "PASS archive | heat derivative abs=7.75e-13; inner hits=65/96; rank-list repair verified"
+    },
+    {
+      "id": "check_quantization.py",
+      "args": [],
+      "exit": 0,
+      "stdout": "Gain fixture | source-only slope=0.10498906, overflow label entropy=1.38629449\nJoint-chip centroid | slope=0.12377044; (1+s-d)/dq=0.9994078\nPASS ADC | W one/two-chip slopes=0.12387253/0.12377044, limit=0.12403292; G2s raw=0.14505169 vs 0.14576057; J interior and endpoint"
+    },
+    {
+      "id": "check_clearance.py",
+      "args": [],
+      "exit": 0,
+      "stdout": "PASS clearance | clock rank=5.117540, half reveal=0.220595 vs TC/n=0.232816; slope error=6.905e-02->4.293e-03, max chi/t^2=3.81e+05"
+    },
+    {
+      "id": "check_edge.py",
+      "args": [],
+      "exit": 0,
+      "stdout": "PASS edge | padded paths, sign refinement, polynomial energy; normalized gain ratio=0.992472; max derivative/scale=5.39550; list softplus/scale=1.32203"
+    },
+    {
+      "id": "check_packets.py",
+      "args": [],
+      "exit": 0,
+      "stdout": "PASS packet | radial OU curvature discrepancy=4.04e-11; adaptive chain KL=0.0011909; packet gain=0.0012801 vs full=0.0015042"
+    },
+    {
+      "id": "check_gauge.py",
+      "args": [],
+      "exit": 0,
+      "stdout": "PASS gauge | dyadic lifts through 10^7 ticks; maximum ramp error=0.0030000; serial fixture discrepancy=0.020372; alias and gain tests"
+    },
+    {
+      "id": "check_mixing.py",
+      "args": [],
+      "exit": 0,
+      "stdout": "PASS mixing | adaptive complex cross=-0.0033934-0.0165514i; alias peak P*mass=1.999972745 through P=32768; packet ceilings and four-probe fits"
+    },
+    {
+      "id": "check_rotation.py",
+      "args": [],
+      "exit": 0,
+      "stdout": "PASS raw rotation | within-cell MI=7.1594013e-07, cell leakage/step^4=0.0566834, ordinary payload phase chord=0.067919, flag-conditional span error=0.002297, log10(flag p)=-174343.6"
+    },
+    {
+      "id": "check_nyquist.py",
+      "args": [],
+      "exit": 0,
+      "stdout": "PASS nyquist | unitary err=1.55e-14, cov KL=7.25e-05, halo ||.||_F^2=0.1179; Laguerre err=5.68e-13, coupling diff=2.86e-02, var/bound=4.28e-05; K0 sum err=1.26e-13, sinc interp err=8.39e-17, ADC bin err=8.88e-16, max dev=2.250"
+    },
+    {
+      "id": "check_stream.py",
+      "args": [],
+      "exit": 0,
+      "stdout": "PASS stream | 8 layers; covariance=1.07e-13, blind=1.81e-12, perturb=5.41e-04, ODE=3.00e-04->1.50e-04\nBF16 storage direct=0.00819, compensated=0.00140; split binary32 work=5.47e-08; inactive byte_equal=True max_abs_diff=0.0"
+    },
+    {
+      "id": "check_gaps.py",
+      "args": [],
+      "exit": 0,
+      "stdout": "PASS gap code | 38244 exact-axis ramp queries; attenuation exponent=119; max drive change=1.95e-06; rank-one normalized power loss=0.197320"
+    },
+    {
+      "id": "check_integer.py",
+      "args": [],
+      "exit": 0,
+      "stdout": "PASS integer stream | analytic 10^7 bounds 0.00508928, 0.00526904; short max=0.0019484, naive floor example=0.27667"
+    },
+    {
+      "id": "check_long_stream.py",
+      "args": [],
+      "exit": 0,
+      "stdout": "PASS duration | N=10000000, 8 layers x 2 scales x 2 modes, max row drift=0.0013833, virtual max=0.2940310, final-layer first-coordinate mean power=0.034439"
+    },
+    {
+      "id": "check_hardware.py",
+      "args": [],
+      "exit": 0,
+      "stdout": "PASS hardware | 4096 equiprobable states, both filter orders, colored non-Gaussian noise; similarity error=8.35e-14"
+    },
+    {
+      "id": "check_population.py",
+      "args": [],
+      "exit": 0,
+      "stdout": "PASS exact population | rational complex pencils incl. 10^-60 gap, explicit rival factorizations"
+    },
+    {
+      "id": "check_decision.py",
+      "args": [],
+      "exit": 0,
+      "stdout": "PASS three-way | 4/125 exact models unique, all small CAF designs, incompatible cone and full-tensor witnesses"
+    },
+    {
+      "id": "check_oneport.py",
+      "args": [],
+      "exit": 0,
+      "stdout": "PASS one port | single-IQ split=6.83e-16, frozen inverse on 1027 vertices, double-root amplification=282843.1"
+    },
+    {
+      "id": "check_devices.py",
+      "args": [],
+      "exit": 0,
+      "stdout": "PASS devices | 31-factor word, 2049 band samples, exact paired test and quotient distance=4.24264069"
+    },
+    {
+      "id": "check_peeling.py",
+      "args": [],
+      "exit": 0,
+      "stdout": "PASS closure | 50 independent dense cases, 513-vertex exponent=512.5, positive margin=1/16"
+    },
+    {
+      "id": "check_separator.py",
+      "args": [],
+      "exit": 0,
+      "stdout": "Newton witness | sigma=0.90000, dx=0.0898->4.31e-16\nNewton witness | sigma=0.37514, dx=0.0898->3.56e-16\nPASS separator | graph, rank-2 cyclic CP, Jacobian and FFT; worst relative split error=7.129e-16"
+    },
+    {
+      "id": "check_scan.py",
+      "args": [],
+      "exit": 0,
+      "stdout": "PASS acquisition | off-bin CAF and fourth-only scan; augmented single-channel projector error=2.63e-15, nonzero relative noise=0.03756"
+    },
+    {
+      "id": "check_blind.py",
+      "args": [],
+      "exit": 0,
+      "stdout": "PASS blind reads | CRT geometry, masked paths, conditional high-anchor MSE=0.289147, ADC span error=0.013278"
+    },
+    {
+      "id": "check_orbit.py",
+      "args": [],
+      "exit": 0,
+      "stdout": "PASS orbit loss | pinning and heat bridge; finite additive configurations vs spectral moments=4.163e-17"
+    },
+    {
+      "id": "check_sparse.py",
+      "args": [],
+      "exit": 0,
+      "stdout": "PASS sparse | full-band 2048 vertices, 4096 complex pivots; worst FFT split=1.097e-15"
+    },
+    {
+      "id": "check_certificate.py",
+      "args": [],
+      "exit": 0,
+      "stdout": "Dyadic postcheck | cancellation residual ≥ 1.39e-17, upper=1.96e-17; projector bar=1.93532e-07\nPASS moment certificate | data-only margins; primitive lattice; 7260/15104 connected fixtures identified"
+    },
+    {
+      "id": "check_trajectory.py",
+      "args": [],
+      "exit": 0,
+      "stdout": "PASS trajectory | periodic FIR, two tapers and continuum interpolation; N=1341100; projector max error=0.03982; relative split error=0.05136; fourth relative errors B=4,12: 0.248,1.143"
+    },
+    {
+      "id": "check_contract.py",
+      "args": [],
+      "exit": 0,
+      "stdout": "PASS release contract | 70 scope rows, 55 chapters, 6378 MathML expressions, 3 review ledgers"
+    },
+    {
+      "id": "build_umt3_monograph.py",
+      "args": [
+        "--check"
+      ],
+      "exit": 0,
+      "stdout": "PASS monograph | 55 chapters, 667064 bytes, sha256=e6692009075b2c02d2035a04bd93b79cb5d929a49aa571da90bbb80001c820b8"
+    }
+  ]
+}
