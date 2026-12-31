@@ -514,6 +514,7 @@ private lemma qRole_forced_hγ1_marg (P : CompilerParams) (b : ℕ+)
     (hfib_cpl : ∀ R, IsProbDist (pIdealFib R) ∧ IsProbDist (γFib R) ∧
       margLeft (γFib R) = pFib R ∧ margRight (γFib R) = pIdealFib R)
     (pSeedRaw : QRoleSeedRaw P b → ℝ) (hpSeedRaw : IsProbDist pSeedRaw)
+    (hpSeed_eq : ∀ f, pSeedRaw f = ∏ R', condRightDist γRaw R' (f R'))
     (hcondRaw : (∀ b0, IsProbDist (condRightDist γRaw b0)) ∧
       (∀ a, ∑ b0 : Fin b.1 → Fin 4 → Fin P.q,
         margRight γRaw b0 * condRightDist γRaw b0 a = margLeft γRaw a))
@@ -598,16 +599,17 @@ private lemma qRole_forced_hγ1_marg (P : CompilerParams) (b : ℕ+)
         have hm_pt : ∀ y_fib_id, γ_1role (x_tr, (f, eRF.symm (R_id, y_fib_id))) =
             uRaw R_id * pSeedRaw f * (if (eRF x_tr).1 = f R_id then
               γFib (f R_id) ((eRF x_tr).2, y_fib_id) else 0) := fun y_fib_id => by
-          rw [hγ1_eq]
+          rw [hγ1_eq, eRF.apply_symm_apply]; dsimp only
           by_cases hR : (eRF x_tr).1 = f R_id
           · rw [qRole_ite_true_eq _ _ hR, qRole_ite_true_eq _ _ hR]
           · rw [qRole_ite_false_eq _ _ hR, qRole_ite_false_eq _ _ hR, mul_zero]
         rw [Finset.sum_congr rfl (fun y_fib_id _ => hm_pt y_fib_id), ← Finset.mul_sum]
         by_cases hR : (eRF x_tr).1 = f R_id
-        · rw [qRole_ite_true_eq _ _ hR, qRole_ite_true_eq _ _ hR]
+        · rw [Finset.sum_congr rfl (fun _ _ => qRole_ite_true_eq _ _ hR),
+            qRole_ite_true_eq _ _ hR]
           congr 1; exact congrFun (hfib_cpl (f R_id)).2.2.1 (eRF x_tr).2
-        · rw [qRole_ite_false_eq _ _ hR, qRole_ite_false_eq _ _ hR,
-            Finset.sum_const_zero, mul_zero]
+        · rw [Finset.sum_congr rfl (fun _ _ => qRole_ite_false_eq _ _ hR),
+            qRole_ite_false_eq _ _ hR, Finset.sum_const_zero, mul_zero]
       rw [hm_fib]; ring
     rw [hsum_fy, Finset.sum_congr rfl (fun f _ => Finset.mul_sum _ _ _), Finset.sum_comm]
     have hpt_R : ∀ R_id : Fin b.1 → Fin 4 → Fin P.q,
@@ -624,6 +626,7 @@ private lemma qRole_forced_hγ1_marg (P : CompilerParams) (b : ℕ+)
         · simp [hf, Ne.symm hf]
       rw [Finset.sum_congr rfl (fun f _ => hfactor f), ← Finset.mul_sum]
       congr 1
+      simp_rw [hpSeed_eq]
       exact (qRole_fintype_sum_inst_congr _ Pi.instFintype _).trans
         (prod_pi_eval_marginal (fun _ => Fin b.1 → Fin 4 → Fin P.q)
           (fun R' => condRightDist γRaw R') (fun R' => hcondRaw.1 R') R_id (eRF x_tr).1)
@@ -687,6 +690,7 @@ private lemma qRole_forced_hγ1_mask (P : CompilerParams) (b : ℕ+) (hb_pos : (
     (hfib_cpl : ∀ R, IsProbDist (pIdealFib R) ∧ IsProbDist (γFib R) ∧
       margLeft (γFib R) = pFib R ∧ margRight (γFib R) = pIdealFib R)
     (pSeedRaw : QRoleSeedRaw P b → ℝ)
+    (hpSeed_eq : ∀ f, pSeedRaw f = ∏ R', condRightDist γRaw R' (f R'))
     (hcondRaw : (∀ b0, IsProbDist (condRightDist γRaw b0)) ∧
       (∀ a, ∑ b0 : Fin b.1 → Fin 4 → Fin P.q,
         margRight γRaw b0 * condRightDist γRaw b0 a = margLeft γRaw a))
@@ -741,7 +745,7 @@ private lemma qRole_forced_hγ1_mask (P : CompilerParams) (b : ℕ+) (hb_pos : (
               (f, eRF.symm (R_id, y_fib_id))) =
               uRaw R_id * pSeedRaw f * γFib R_tr (y_fib_tr, y_fib_id) := fun y_fib_id => by
             rw [hγ1_eq, eRF.apply_symm_apply, eRF.apply_symm_apply]; dsimp only
-            rw [qRole_ite_true_eq _ _ hf.symm]
+            rw [qRole_ite_true_eq _ _ hf.symm, hf]
           simp_rw [hγ_pt]
           have hm1 : ∑ y_fib_id, uRaw R_id * pSeedRaw f * γFib R_tr (y_fib_tr, y_fib_id) =
               uRaw R_id * pSeedRaw f * pFib R_tr y_fib_tr := by
@@ -749,16 +753,17 @@ private lemma qRole_forced_hγ1_mask (P : CompilerParams) (b : ℕ+) (hb_pos : (
           rw [← Finset.sum_mul, hm1]; ring
         · have hne : R_tr ≠ f R_id := Ne.symm hf
           simp only [hf, ↓reduceIte, zero_mul]
-          exact Finset.sum_eq_zero (fun _ _ => by
+          rw [Finset.sum_eq_zero (fun _ _ => by
             rw [hγ1_eq, eRF.apply_symm_apply, eRF.apply_symm_apply]; dsimp only
-            rw [qRole_ite_false_eq _ _ hne])
+            rw [qRole_ite_false_eq _ _ hne]), zero_mul]
       rw [Finset.sum_congr rfl (fun f _ => hpt f), Finset.sum_comm]
       have hu_eq_mr : uRaw = margRight γRaw := by ext R_id; exact (hraw_cpl.2.2 R_id).symm
       have hp_sum : ∑ R_id, (∑ f : QRoleSeedRaw P b,
           if f R_id = R_tr then pSeedRaw f else 0) * uRaw R_id = pRaw R_tr := by
         have h1 : ∀ R_id, (∑ f : QRoleSeedRaw P b, if f R_id = R_tr then pSeedRaw f else 0) =
-            condRightDist γRaw R_id R_tr := fun R_id =>
-          (qRole_fintype_sum_inst_congr _ Pi.instFintype _).trans
+            condRightDist γRaw R_id R_tr := fun R_id => by
+          simp_rw [hpSeed_eq]
+          exact (qRole_fintype_sum_inst_congr _ Pi.instFintype _).trans
             (prod_pi_eval_marginal (fun _ => Fin b.1 → Fin 4 → Fin P.q)
               (fun R' => condRightDist γRaw R') (fun R' => hcondRaw.1 R') R_id R_tr)
         simp_rw [h1, mul_comm _ (uRaw _), hu_eq_mr]
@@ -1077,14 +1082,15 @@ private lemma qRole_forced_pos_coord_eq_pos (P : CompilerParams) (b : ℕ+) (hq 
       (if probeNoiseTuple P (fun r' => Rq r' (eA.symm ⟨i, hcond.1.1⟩)) C_col pc.1 r = y_id0 i
       then qRolePosProbJ P b hq S_mask fibPosMarg A_set n_len eA J Rq sq i pc else 0) :=
     fun pc => by rw [qRole_dite_true_eq _ _ hcond]
+  let instPC : Fintype (ProbeNoiseSpace P ×
+      (Fin P.q → (Fin P.lSig → Fin P.q) × Fin P.T_tag)) := inferInstance
   have hprod_pc : (∑ pc : QRolePosChoice P,
       if probeNoiseTuple P (fun r' => Rq r' (eA.symm ⟨i, hcond.1.1⟩)) C_col pc.1 r = y_id0 i
       then qRolePosProbJ P b hq S_mask fibPosMarg A_set n_len eA J Rq sq i pc else 0) =
       ∑ η : ProbeNoiseSpace P, ∑ f : Fin P.q → (Fin P.lSig → Fin P.q) × Fin P.T_tag,
         if probeNoiseTuple P (fun r' => Rq r' (eA.symm ⟨i, hcond.1.1⟩)) C_col η r = y_id0 i
         then qRolePosProbJ P b hq S_mask fibPosMarg A_set n_len eA J Rq sq i (η, f) else 0 :=
-    (qRole_fintype_sum_inst_congr _ (instFintypeProd inferInstance inferInstance) _).trans
-      (Fintype.sum_prod_type _)
+    (qRole_fintype_sum_inst_congr _ instPC _).trans (Fintype.sum_prod_type _)
   have hsplit_pc : (∑ pc : QRolePosChoice P,
       (if (if hcond' : (i ∈ A_set ∧ ∀ r', S_mask ((sq r').1
             (qRoleSplice P b n_len A_set eA (Rq r') (sq r').2)) i = true) ∧ J Rq ≠ 0 then
@@ -1175,14 +1181,15 @@ private lemma qRole_forced_pos_coord_eq_neg (P : CompilerParams) (b : ℕ+) (hq 
       (if mainIdxEncode P (R_id0 i) (pc.2 r).1 (pc.2 r).2 = y_id0 i
       then qRolePosProbJ P b hq S_mask fibPosMarg A_set n_len eA J Rq sq i pc else 0) :=
     fun pc => by rw [qRole_dite_false_eq _ _ hcond]
+  let instPC : Fintype (ProbeNoiseSpace P ×
+      (Fin P.q → (Fin P.lSig → Fin P.q) × Fin P.T_tag)) := inferInstance
   have hprod_pc : (∑ pc : QRolePosChoice P,
       if mainIdxEncode P (R_id0 i) (pc.2 r).1 (pc.2 r).2 = y_id0 i
       then qRolePosProbJ P b hq S_mask fibPosMarg A_set n_len eA J Rq sq i pc else 0) =
       ∑ η : ProbeNoiseSpace P, ∑ f : Fin P.q → (Fin P.lSig → Fin P.q) × Fin P.T_tag,
         if mainIdxEncode P (R_id0 i) (f r).1 (f r).2 = y_id0 i
         then qRolePosProbJ P b hq S_mask fibPosMarg A_set n_len eA J Rq sq i (η, f) else 0 :=
-    (qRole_fintype_sum_inst_congr _ (instFintypeProd inferInstance inferInstance) _).trans
-      (Fintype.sum_prod_type _)
+    (qRole_fintype_sum_inst_congr _ instPC _).trans (Fintype.sum_prod_type _)
   have hη : ∀ η : ProbeNoiseSpace P,
       (∑ f : Fin P.q → (Fin P.lSig → Fin P.q) × Fin P.T_tag,
         if mainIdxEncode P (R_id0 i) (f r).1 (f r).2 = y_id0 i
@@ -1295,6 +1302,10 @@ private lemma qRole_forced_hmarg_J_sum_sq (P : CompilerParams) (b : ℕ+)
     exact hpSeedRaw.2⟩
   rw [← Finset.mul_sum]
   congr 1
+  have hite_rfl : ∀ (x y : ℝ), (if r = r then x else y) = x := fun _ _ => by
+    split_ifs; rfl; contradiction
+  have hite_ne : ∀ (r' : Fin P.q), r' ≠ r → ∀ (x y : ℝ), (if r' = r then x else y) = y :=
+    fun _ hr' _ _ => by split_ifs with h; exact (hr' h).elim; rfl
   have hprod_sq : ∀ sq : Fin P.q → MSeed,
       (∏ r', pMSeed (sq r')) *
         (if qRoleSplice P b n_len A_set eA (Rq r) (sq r).2 = R_id0 ∧ (sq r).1 = f0
@@ -1302,16 +1313,14 @@ private lemma qRole_forced_hmarg_J_sum_sq (P : CompilerParams) (b : ℕ+)
       ∏ r' : Fin P.q, if r' = r then
         pMSeed (sq r') * (if qRoleSplice P b n_len A_set eA (Rq r) (sq r').2 = R_id0 ∧
             (sq r').1 = f0 then (1 : ℝ) else 0) else pMSeed (sq r') := fun sq => by
-    rw [← Finset.mul_prod_erase Finset.univ _ (Finset.mem_univ r)]
-    rw [qRole_ite_true_eq _ _ rfl]
+    rw [← Finset.mul_prod_erase Finset.univ _ (Finset.mem_univ r), hite_rfl]
     have hrest : ∏ r' ∈ Finset.univ.erase r,
         (if r' = r then
           pMSeed (sq r') * (if qRoleSplice P b n_len A_set eA (Rq r) (sq r').2 = R_id0 ∧
               (sq r').1 = f0 then (1 : ℝ) else 0)
         else pMSeed (sq r')) =
         ∏ r' ∈ Finset.univ.erase r, pMSeed (sq r') :=
-      Finset.prod_congr rfl (fun r' hr' => by
-        rw [qRole_ite_false_eq _ _ (Finset.mem_erase.mp hr').1])
+      Finset.prod_congr rfl (fun r' hr' => hite_ne r' (Finset.mem_erase.mp hr').1 _ _)
     rw [hrest, ← Finset.mul_prod_erase Finset.univ (fun r' => pMSeed (sq r')) (Finset.mem_univ r)]
     ring
   rw [Finset.sum_congr rfl (fun sq _ => hprod_sq sq), ← Fintype.prod_sum
@@ -1323,7 +1332,7 @@ private lemma qRole_forced_hmarg_J_sum_sq (P : CompilerParams) (b : ℕ+)
         pMSeed s * (if qRoleSplice P b n_len A_set eA (Rq r) s.2 = R_id0 ∧ s.1 = f0
           then (1 : ℝ) else 0)
       else pMSeed s)) = 1 := fun r' hr' => by
-    rw [qRole_ite_false_eq _ _ hr']; exact hpMSeed.2
+    rw [Finset.sum_congr rfl (fun s _ => hite_ne r' hr' _ _)]; exact hpMSeed.2
   rw [← Finset.mul_prod_erase Finset.univ _ (Finset.mem_univ r)]
   have hrest1 : ∏ r' ∈ Finset.univ.erase r, (∑ s : MSeed,
       (if r' = r then
@@ -1331,7 +1340,7 @@ private lemma qRole_forced_hmarg_J_sum_sq (P : CompilerParams) (b : ℕ+)
           then (1 : ℝ) else 0)
       else pMSeed s)) = 1 :=
     Finset.prod_eq_one (fun r' hr' => hfac_r' r' (Finset.mem_erase.mp hr').1)
-  rw [qRole_ite_true_eq _ _ rfl, hrest1, mul_one]
+  rw [hite_rfl, hrest1, mul_one]
   rw [show (∑ s : MSeed, pMSeed s *
       (if qRoleSplice P b n_len A_set eA (Rq r) s.2 = R_id0 ∧ s.1 = f0 then (1 : ℝ) else 0)) =
       ∑ f : QRoleSeedRaw P b, ∑ R_pad : Fin b.1 → Fin 4 → Fin P.q,
@@ -1628,7 +1637,7 @@ private lemma qRole_forced_hmarg_J (P : CompilerParams) (b : ℕ+)
     rw [Finset.sum_mul]
     refine Finset.sum_congr rfl (fun Rq _ => by
       by_cases h : Rq r = (fun j => R_id0 (eA j).1)
-      · rw [qRole_ite_true_eq _ _ (fun j => congrFun h j), qRole_ite_true_eq _ _ h]; ring
+      · rw [qRole_ite_true_eq _ _ (fun j => congrFun h j), qRole_ite_true_eq _ _ h]
       · rw [qRole_ite_false_eq _ _ (fun h2 => h (funext h2)),
           qRole_ite_false_eq _ _ h, mul_zero, zero_mul])
   rw [hsplit_Rq, hJ.2.1 r (fun j => R_id0 (eA j).1)]
@@ -1659,7 +1668,7 @@ private lemma qRole_forced_hprobe_J_ge (T : PermTest) (P : CompilerParams)
     (A_set : Finset (Fin b.1)) (n_len : ℕ) (eA : Fin n_len ≃ A_set)
     (J : (Fin P.q → Fin n_len → Fin 4 → Fin P.q) → ℝ)
     (hJ : IsValidProbeRawJoint P n_len J) :
-    ∀ α : QRoleKappaJ P b n_len, ∀ i : Fin b.1,
+    ∀ α : QRoleKappaJ P b n_len, J α.1 ≠ 0 → ∀ i : Fin b.1,
       let R_tr : Fin P.q → Fin b.1 → Fin 4 → Fin P.q :=
         fun r => (α.2.1 r).1 (qRoleSplice P b n_len A_set eA (α.1 r) (α.2.1 r).2)
       let Sbar_i := (1 / (P.q : ℝ)) * ∑ r : Fin P.q, (if S_mask (R_tr r) i then (1 : ℝ) else 0)
@@ -1678,7 +1687,7 @@ private lemma qRole_forced_hprobe_J_ge (T : PermTest) (P : CompilerParams)
             (if x i = m then (1 : ℝ) else 0)) - permTestCmain P + permTestRa P) +
         permTestH0 P * min Sbar_i (1 - Sbar_i) := by
   classical
-  intro α i R_tr Sbar_i proj
+  intro α hJnz i R_tr Sbar_i proj
   let M := qRoleForcedModel T P b hq pFib S_mask pSeedRaw hpSeedRaw uRaw huRaw_prob A_set n_len eA
   have hcond_p := condRightDist_props hγ1_prob
   let p_α_i : Fin P.M0 → ℝ := fun m => (1 / (P.q : ℝ)) * ∑ r : Fin P.q,
@@ -1723,29 +1732,26 @@ private lemma qRole_forced_hprobe_J_ge (T : PermTest) (P : CompilerParams)
             (probeHeightQ T P (fun r => (proj r).2 i) : ℝ) - ((P.B : ℝ) + permTestDs P)
           else 0) := by
         simp only [eq_true hall_act, ↓reduceIte]
-      rw [h_ite]
-      by_cases hJnz : J α.1 ≠ 0
-      · rw [qRole_ite_true_eq _ _ hJnz]
-        let j : Fin n_len := eA.symm ⟨i, hi⟩
-        let xs : Fin P.q → Fin P.M0 := fun r => (proj r).2 i
-        have hxs_eq : xs = probeNoiseTuple P (fun r' => α.1 r' j)
-            (fun ℓ r' => M.C (α.1 r') (α.2.1 r') j ℓ) (α.2.2 i).1 := by
-          funext r; dsimp [xs, proj, qRoleProjJ]
-          split_ifs with hcond
-          · rfl
-          · exact absurd ⟨⟨hi, hall_act⟩, hJnz⟩ hcond
-        have hpr := probeHeightQ_disjoint_err_lower T P hm hn hr (fun r' => α.1 r' j)
-          (fun ℓ r' => M.C (α.1 r') (α.2.1 r') j ℓ)
-          (fun s => hJ.2.2 α.1 hJnz j s)
-        have hval := hpr.1 (α.2.2 i).1
-        rw [← hxs_eq] at hval
-        have hmain_ge := qRole_probe_main_ge T P hm hn hr hq hqR b i xs hval
-          (fun r => condRightDist γ_1role (proj r)) (fun r => hcond_p.1 _)
-          (fun r => (proj r).2) (fun _ => rfl)
-        have hCm_eq : permTestCmain P - permTestRa P = (P.B : ℝ) + permTestDs P := by
-          unfold permTestRa permTestCmain; ring
-        linarith only [hmain_ge, hCm_eq]
-      · rw [qRole_ite_false_eq _ _ hJnz]; linarith only [hg_sub_le, herr_nn]
+      rw [h_ite, qRole_ite_true_eq _ _ hJnz]
+      let j : Fin n_len := eA.symm ⟨i, hi⟩
+      let xs : Fin P.q → Fin P.M0 := fun r => (proj r).2 i
+      have hxs_eq : xs = probeNoiseTuple P (fun r' => α.1 r' j)
+          (fun ℓ r' => M.C (α.1 r') (α.2.1 r') j ℓ) (α.2.2 i).1 := by
+        funext r; dsimp [xs, proj, qRoleProjJ]
+        split_ifs with hcond
+        · rfl
+        · exact absurd ⟨⟨hi, hall_act⟩, hJnz⟩ hcond
+      have hpr := probeHeightQ_disjoint_err_lower T P hm hn hr (fun r' => α.1 r' j)
+        (fun ℓ r' => M.C (α.1 r') (α.2.1 r') j ℓ)
+        (fun s => hJ.2.2 α.1 hJnz j s)
+      have hval := hpr.1 (α.2.2 i).1
+      rw [← hxs_eq] at hval
+      have hmain_ge := qRole_probe_main_ge T P hm hn hr hq hqR b i xs hval
+        (fun r => condRightDist γ_1role (proj r)) (fun r => hcond_p.1 _)
+        (fun r => (proj r).2) (fun _ => rfl)
+      have hCm_eq : permTestCmain P - permTestRa P = (P.B : ℝ) + permTestDs P := by
+        unfold permTestRa permTestCmain; ring
+      linarith only [hmain_ge, hCm_eq]
     · simp only [hall_act, ↓reduceIte]
       by_cases hnone : ∀ r, S_mask (R_tr r) i = false
       · have hS0 : Sbar_i = 0 := by
@@ -1900,6 +1906,7 @@ private lemma qRole_forced_mask_J_r (P : CompilerParams) (b : ℕ+) (hq : 0 < P.
               ∑ i : Fin b.1, (if S_mask R i then (1 : ℝ) else 0) +
           (b.1 : ℝ) * (P.Sa : ℝ) * ((P.lSig : ℝ) + 5) * u)
     (pSeedRaw : QRoleSeedRaw P b → ℝ)
+    (hpSeed_eq : ∀ f, pSeedRaw f = ∏ R', condRightDist γRaw R' (f R'))
     (hcondRaw : (∀ b0, IsProbDist (condRightDist γRaw b0)) ∧
       (∀ a, ∑ b0 : Fin b.1 → Fin 4 → Fin P.q,
         margRight γRaw b0 * condRightDist γRaw b0 a = margLeft γRaw a))
@@ -1995,7 +2002,8 @@ private lemma qRole_forced_mask_J_r (P : CompilerParams) (b : ℕ+) (hq : 0 < P.
                 rw [qRole_ite_true_eq _ _ rfl]
             rw [Finset.sum_congr rfl (fun y_fib_tr _ => h2 y_fib_tr), ← Finset.mul_sum]
             congr 1; exact congrFun (hfib_cpl.1 (f R_id)).2.2.2 y_fib_id
-          simp_rw [hpt, ← Finset.mul_sum, (hfib_cpl.1 (f R_id)).2.1.2, mul_one]
+            rw [Finset.sum_congr rfl (fun y_fib_id _ => hpt y_fib_id), ← Finset.mul_sum,
+              (hfib_cpl.1 (f R_id)).2.1.2, mul_one]
         · intro R_tr _ hne; refine Finset.sum_eq_zero (fun _ _ =>
             Finset.sum_eq_zero (fun _ _ => by
               rw [hγ1_eq, eRF.apply_symm_apply, eRF.apply_symm_apply]; dsimp only
@@ -2019,8 +2027,9 @@ private lemma qRole_forced_mask_J_r (P : CompilerParams) (b : ℕ+) (hq : 0 < P.
       refine Finset.sum_congr rfl (fun R_tr _ => by simp_rw [← Finset.sum_mul])
     rw [hgrp]; refine Finset.sum_congr rfl (fun R_tr _ => ?_)
     have hm_R : (∑ f : QRoleSeedRaw P b, if f R_id = R_tr then pSeedRaw f else 0) =
-        condRightDist γRaw R_id R_tr :=
-      (qRole_fintype_sum_inst_congr _ Pi.instFintype _).trans
+        condRightDist γRaw R_id R_tr := by
+      simp_rw [hpSeed_eq]
+      exact (qRole_fintype_sum_inst_congr _ Pi.instFintype _).trans
         (prod_pi_eval_marginal (fun _ => Fin b.1 → Fin 4 → Fin P.q)
           (fun R' => condRightDist γRaw R') (fun R' => hcondRaw.1 R') R_id R_tr)
     rw [hm_R, mul_comm _ (uRaw _), hu_eq_mr]
@@ -2043,7 +2052,7 @@ private lemma qRole_forced_hSbar_J_sum (P : CompilerParams) (b : ℕ+)
     (hq : 0 < P.q) (hqR : (0 : ℝ) < (P.q : ℝ))
     [Fintype (QRoleSeedRaw P b)]
     (pRaw : (Fin b.1 → Fin 4 → Fin P.q) → ℝ)
-    (_pFib : (Fin b.1 → Fin 4 → Fin P.q) →
+    (pFib : (Fin b.1 → Fin 4 → Fin P.q) →
       (∀ k : Fin (b.1 * (P.lSig + 1)), stepAlpha P b.1 k) → ℝ)
     (S_mask : (Fin b.1 → Fin 4 → Fin P.q) → Fin b.1 → Bool)
     (pSeedRaw : QRoleSeedRaw P b → ℝ) (uRaw : (Fin b.1 → Fin 4 → Fin P.q) → ℝ)
@@ -2332,7 +2341,7 @@ private lemma qRole_forced_hprobe_J_upper (T : PermTest) (P : CompilerParams) (b
     {s u : ℝ} (hu0 : 0 < u) (hsu1 : s ≤ u)
     (px : Word P.M0 b.1 → ℝ) (pbuf : Word P.M0 b.1 → Fin b.1 → Fin P.N_buf → ℝ)
     (pRaw : (Fin b.1 → Fin 4 → Fin P.q) → ℝ)
-    (_pFib : (Fin b.1 → Fin 4 → Fin P.q) →
+    (pFib : (Fin b.1 → Fin 4 → Fin P.q) →
       (∀ k : Fin (b.1 * (P.lSig + 1)), stepAlpha P b.1 k) → ℝ)
     (S_mask : (Fin b.1 → Fin 4 → Fin P.q) → Fin b.1 → Bool)
     (hraw_nn : 0 ≤ (b.1 : ℝ) * 4 * (P.kPow : ℝ) - shannonEntropy pRaw)
@@ -2381,7 +2390,7 @@ private lemma qRole_forced_hprobe_J_upper (T : PermTest) (P : CompilerParams) (b
         ∑ xy : Word P.M0 b.1 × (QRoleSeedRaw P b × Word P.M0 b.1),
           γ_1role xy * ∑ i : Fin b.1, |permTestTheta P (pbuf xy.1 i) -
             (if S_mask (xy.2.1 (rawFiberEquiv P b.1 xy.2.2).1) i then (1 : ℝ) else 0)|)
-    (hprobe_J_ge : ∀ α : QRoleKappaJ P b n_len, ∀ i : Fin b.1,
+    (hprobe_J_ge : ∀ α : QRoleKappaJ P b n_len, J α.1 ≠ 0 → ∀ i : Fin b.1,
       let R_tr : Fin P.q → Fin b.1 → Fin 4 → Fin P.q :=
         fun r => (α.2.1 r).1 (qRoleSplice P b n_len A_set eA (α.1 r) (α.2.1 r).2)
       let Sbar_i := (1 / (P.q : ℝ)) * ∑ r : Fin P.q, (if S_mask (R_tr r) i then (1 : ℝ) else 0)
@@ -2436,10 +2445,38 @@ private lemma qRole_forced_hprobe_J_upper (T : PermTest) (P : CompilerParams) (b
   let Ω1 := QRoleSeedRaw P b × Word P.M0 b.1
   let pJ := qRolePJ P b hq S_mask pSeedRaw uRaw fibPosMarg A_set n_len eA J
   let projJ := qRoleProjJ P b pFib S_mask A_set n_len eA J
-  have hJ_sum_le := Finset.sum_le_sum (s := (Finset.univ : Finset (QRoleKappaJ P b n_len)))
-    (fun α _ => mul_le_mul_of_nonneg_left
-      (Finset.sum_le_sum (s := (Finset.univ : Finset (Fin b.1))) (fun i _ => hprobe_J_ge α i))
-      (hpJ.1 α))
+  have hJ_sum_le : (∑ α : QRoleKappaJ P b n_len, pJ α * ∑ i : Fin b.1,
+      (if i ∈ A_set then
+        (if ∀ r, S_mask ((α.2.1 r).1 (qRoleSplice P b n_len A_set eA (α.1 r) (α.2.1 r).2)) i =
+            true then
+          (if J α.1 ≠ 0 then
+            (probeHeightQ T P (fun r => (projJ α r).2 i) : ℝ) - ((P.B : ℝ) + permTestDs P)
+          else 0)
+        else 0) -
+        2 * (P.B : ℝ) * ∑ r : Fin P.q, ∑ x : Word P.M0 b.1,
+          condRightDist γ_1role (projJ α r) x * (if x i ≠ (projJ α r).2 i then (1 : ℝ) else 0)
+      else -(2 * (P.B : ℝ)) * (if (1 / (P.q : ℝ)) * ∑ r : Fin P.q,
+        (if S_mask ((α.2.1 r).1 (qRoleSplice P b n_len A_set eA (α.1 r) (α.2.1 r).2)) i
+          then (1 : ℝ) else 0) = 1 then (1 : ℝ) else 0))) ≤
+      ∑ α : QRoleKappaJ P b n_len, pJ α * ∑ i : Fin b.1,
+        (((1 / (P.q : ℝ)) * ∑ r : Fin P.q,
+            (if S_mask ((α.2.1 r).1 (qRoleSplice P b n_len A_set eA (α.1 r) (α.2.1 r).2)) i
+              then (1 : ℝ) else 0)) *
+          (mainG T P (fun m => (1 / (P.q : ℝ)) * ∑ r : Fin P.q,
+            ∑ x : Word P.M0 b.1, condRightDist γ_1role (projJ α r) x *
+              (if x i = m then (1 : ℝ) else 0)) - permTestCmain P + permTestRa P) +
+         permTestH0 P * min ((1 / (P.q : ℝ)) * ∑ r : Fin P.q,
+            (if S_mask ((α.2.1 r).1 (qRoleSplice P b n_len A_set eA (α.1 r) (α.2.1 r).2)) i
+              then (1 : ℝ) else 0))
+          (1 - (1 / (P.q : ℝ)) * ∑ r : Fin P.q,
+            (if S_mask ((α.2.1 r).1 (qRoleSplice P b n_len A_set eA (α.1 r) (α.2.1 r).2)) i
+              then (1 : ℝ) else 0))) := by
+    refine Finset.sum_le_sum (fun α _ => ?_)
+    by_cases hJnz : J α.1 = 0
+    · have hp0 : pJ α = 0 := by dsimp [pJ, qRolePJ]; rw [hJnz, zero_mul, zero_mul]
+      rw [hp0, zero_mul, zero_mul]
+    · exact mul_le_mul_of_nonneg_left
+        (Finset.sum_le_sum (fun i _ => hprobe_J_ge α hJnz i)) (hpJ.1 α)
   have hE0_le : 1 + (P.Sa : ℝ) * ((P.lSig : ℝ) + 5) +
       4 * (2 * (P.B : ℝ) + permTestH0 P) + 2 * (P.B : ℝ) * (P.q : ℝ) * ((P.lSig : ℝ) + 8) ≤
       (permTestE0 P : ℝ) := permTestE0_lower P
@@ -2537,7 +2574,6 @@ private lemma qRole_forced_hprobe_J_upper (T : PermTest) (P : CompilerParams) (b
       · simp only [hi, ↓reduceIte]; ring
       · simp only [hi, ↓reduceIte]; ring
     simp_rw [hpt, Finset.sum_sub_distrib, mul_sub, Finset.sum_sub_distrib]
-  have hH0_nn : 0 ≤ permTestH0 P := by unfold permTestH0; positivity
   have h2BH0 : (2 * (P.B : ℝ) + permTestH0 P) *
       (∑ xy : Word P.M0 b.1 × Ω1, γ_1role xy * ∑ i : Fin b.1,
         |permTestTheta P (pbuf xy.1 i) - (if S_mask (xy.2.1 (eRF xy.2.2).1) i then 1 else 0)|) ≤
@@ -2549,8 +2585,15 @@ private lemma qRole_forced_hprobe_J_upper (T : PermTest) (P : CompilerParams) (b
       (b.1 : ℝ) * (permTestE0 P : ℝ) * u :=
     mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hE0_le hb_pos.le) hu0.le
   have hsu_mul : (b.1 : ℝ) * s ≤ (b.1 : ℝ) * u := mul_le_mul_of_nonneg_left hsu1 hb_pos.le
+  have hE0_expand : (b.1 : ℝ) * u + (b.1 : ℝ) * (P.Sa : ℝ) * ((P.lSig : ℝ) + 5) * u +
+      (2 * (P.B : ℝ) + permTestH0 P) * (4 * ((b.1 : ℝ) * u)) +
+      2 * (P.B : ℝ) * (P.q : ℝ) * ((b.1 : ℝ) * ((P.lSig : ℝ) + 8) * u) =
+      (b.1 : ℝ) * (1 + (P.Sa : ℝ) * ((P.lSig : ℝ) + 5) +
+        4 * (2 * (P.B : ℝ) + permTestH0 P) +
+        2 * (P.B : ℝ) * (P.q : ℝ) * ((P.lSig : ℝ) + 8)) * u := by ring
+  dsimp only [eRF, Ω1, pJ, projJ] at hJ_sum_le hRHS_split hLHS_decomp h2BH0
   linarith only [hJ_sum_le, hLHS_decomp, hRHS_split, hq61_J, hH_px, hraw_nn, hfib_h, h2BH0,
-    herr_J_sum, hAc_bound, hE0_mul, hsu_mul]
+    herr_J_sum, hAc_bound, hE0_mul, hsu_mul, hE0_expand]
 
 private lemma qRole_forced_hfail_A (P : CompilerParams) (b : ℕ+)
     (hq : 0 < P.q) (hqR : (0 : ℝ) < (P.q : ℝ))
@@ -2626,10 +2669,9 @@ private lemma qRole_forced_hfail_A (P : CompilerParams) (b : ℕ+)
         exact Finset.sum_congr rfl (fun _ _ => Finset.mul_sum _ _ _)
       rw [Finset.sum_congr rfl (fun sq _ => h1 sq), ← Finset.mul_sum, mul_left_comm (J Rq)]
       congr 1
-      rw [Finset.sum_congr rfl (fun sq _ => Finset.mul_sum _ _ _), Finset.sum_comm]
+      rw [Finset.sum_comm (s := Finset.univ) (t := A_set), Finset.mul_sum]
       refine Finset.sum_congr rfl (fun i _ => ?_)
-      rw [Finset.sum_congr rfl (fun sq _ => Finset.mul_sum _ _ _), Finset.sum_comm]
-      refine Finset.sum_congr rfl (fun r _ => (Finset.mul_sum _ _ _).symm)
+      rw [Finset.sum_comm, Finset.mul_sum]
     rw [Finset.sum_congr rfl (fun Rq _ => hinner Rq), ← Finset.mul_sum]
     congr 1; rw [Finset.sum_comm]; exact Finset.sum_congr rfl (fun _ _ => Finset.sum_comm)
   have hrole_i : ∀ (i : Fin b.1) (r : Fin P.q),
@@ -2637,8 +2679,9 @@ private lemma qRole_forced_hfail_A (P : CompilerParams) (b : ℕ+)
         ∑ sq : Fin P.q → MSeed, (∏ r', pMSeed (sq r')) *
           (if S_mask ((sq r).1 (qRoleSplice P b n_len A_set eA (Rq r) (sq r).2)) i = false
             then (1 : ℝ) else 0)) = 1 - p_mask i := fun i r => by
-    have h1 : ∀ Rq sq, (if S_mask ((sq r).1
-        (qRoleSplice P b n_len A_set eA (Rq r) (sq r).2)) i = false then (1 : ℝ) else 0) =
+    have h1 : ∀ (Rq : Fin P.q → Fin n_len → Fin 4 → Fin P.q) (sq : Fin P.q → MSeed),
+        (if S_mask ((sq r).1 (qRoleSplice P b n_len A_set eA (Rq r) (sq r).2)) i = false
+          then (1 : ℝ) else 0) =
         1 - (if S_mask ((sq r).1 (qRoleSplice P b n_len A_set eA (Rq r) (sq r).2)) i
           then (1 : ℝ) else 0) := fun Rq sq => by
       cases h : S_mask ((sq r).1 (qRoleSplice P b n_len A_set eA (Rq r) (sq r).2)) i <;> simp
@@ -2663,6 +2706,8 @@ private lemma qRole_forced_hfail_A (P : CompilerParams) (b : ℕ+)
           (if S_mask ((α.2.1 r).1 (qRoleSplice P b n_len A_set eA (α.1 r) (α.2.1 r).2)) i
             then (1 : ℝ) else 0) := by
       symm
+      let instKJ : Fintype ((Fin P.q → Fin n_len → Fin 4 → Fin P.q) ×
+          ((Fin P.q → MSeed) × (Fin b.1 → QRolePosChoice P))) := inferInstance
       rw [show (∑ α : QRoleKappaJ P b n_len, pJ α *
           (if S_mask ((α.2.1 r).1 (qRoleSplice P b n_len A_set eA (α.1 r) (α.2.1 r).2)) i
             then (1 : ℝ) else 0)) =
@@ -2670,11 +2715,9 @@ private lemma qRole_forced_hfail_A (P : CompilerParams) (b : ℕ+)
             ∑ sqpv : (Fin P.q → MSeed) × (Fin b.1 → QRolePosChoice P),
               pJ ⟨Rq, sqpv⟩ * (if S_mask ((sqpv.1 r).1
                 (qRoleSplice P b n_len A_set eA (Rq r) (sqpv.1 r).2)) i then (1 : ℝ) else 0)
-          from (Finset.sum_congr
-            (congrArg (@Finset.univ (QRoleKappaJ P b n_len)) (Subsingleton.elim _ _))
-            (fun _ _ => rfl)).trans (Fintype.sum_prod_type _)]
+          from (qRole_fintype_sum_inst_congr _ instKJ _).trans (Fintype.sum_prod_type _)]
       refine Finset.sum_congr rfl (fun Rq _ => ?_)
-      rw [Fintype.sum_prod_type, Finset.mul_sum]
+      rw [Fintype.sum_prod_type, Finset.mul_sum]; dsimp only
       refine Finset.sum_congr rfl (fun sq _ => ?_)
       have hpi : ∑ pv : Fin b.1 → QRolePosChoice P, pJ ⟨Rq, sq, pv⟩ =
           J Rq * ∏ r', pMSeed (sq r') := by
@@ -2687,7 +2730,7 @@ private lemma qRole_forced_hfail_A (P : CompilerParams) (b : ℕ+)
   rw [Finset.sum_congr rfl (fun i _ => by
     rw [Finset.sum_congr rfl (fun r _ => hrole_i i r), Finset.sum_const, Finset.card_fin,
       nsmul_eq_mul])]
-  rw [← Finset.sum_mul]
+  rw [← Finset.mul_sum, mul_comm (P.q : ℝ)]
   have hmul : 2 * (P.B : ℝ) * ((∑ i ∈ A_set, (1 - p_mask i)) * (P.q : ℝ)) ≤
       2 * (P.B : ℝ) * (2 * ((b.1 : ℝ) * (permTestE0 P : ℝ) * u) * (P.q : ℝ)) :=
     mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right hA_err hqR.le) (by positivity)
@@ -2843,6 +2886,8 @@ private lemma qRole_forced_heq44_le (T : PermTest) (P : CompilerParams) (b : ℕ
                 (probeHeightQ T P (fun r => (projJ ⟨Rq, sq, pv⟩ r).2 i) : ℝ) -
                   ((P.B : ℝ) + permTestDs P)
               else 0) else 0 := by
+    let instKJ : Fintype ((Fin P.q → Fin n_len → Fin 4 → Fin P.q) ×
+        ((Fin P.q → M.Seed) × (Fin b.1 → QRolePosChoice P))) := inferInstance
     rw [show (∑ α : QRoleKappaJ P b n_len, pJ α * ∑ i : Fin b.1, if i ∈ A_set then
         (if ∀ r, S_mask ((α.2.1 r).1 (qRoleSplice P b n_len A_set eA (α.1 r) (α.2.1 r).2)) i =
             true then
@@ -2858,8 +2903,7 @@ private lemma qRole_forced_heq44_le (T : PermTest) (P : CompilerParams) (b : ℕ
                   (probeHeightQ T P (fun r => (projJ ⟨Rq, sqpv⟩ r).2 i) : ℝ) -
                     ((P.B : ℝ) + permTestDs P)
                 else 0) else 0) else 0 from
-          (qRole_fintype_sum_inst_congr _ (instFintypeProd inferInstance
-            (instFintypeProd inferInstance inferInstance)) _).trans (Fintype.sum_prod_type _)]
+          (qRole_fintype_sum_inst_congr _ instKJ _).trans (Fintype.sum_prod_type _)]
     refine Finset.sum_congr rfl (fun Rq _ => ?_)
     rw [Fintype.sum_prod_type, Finset.mul_sum]; dsimp only
     refine Finset.sum_congr rfl (fun sq _ => ?_)
@@ -3114,7 +3158,7 @@ lemma permTest_extract_forced_model (T : PermTest) {D r0 rt : ℚ}
     else 0
   have hγ1_m := qRole_forced_hγ1_marg P b px hpx_prob pRaw (fun _ => rfl) pFib pIdealFib
     (fun _ => rfl) γRaw uRaw huRaw_prob ⟨hraw_cpl.1, hraw_cpl.2.1, hraw_cpl.2.2.1⟩ γFib
-    hfib_cpl.1 pSeedRaw hpSeedRaw hcondRaw γ_1role (fun _ _ _ => rfl)
+    hfib_cpl.1 pSeedRaw hpSeedRaw (fun _ => rfl) hcondRaw γ_1role (fun _ _ _ => rfl)
   have hγ1_prob : IsProbDist γ_1role := hγ1_m.1
   have hγ1_left : margLeft γ_1role = px := hγ1_m.2.1
   have hγ1_right : ∀ f y_id, margRight γ_1role (f, y_id) =
@@ -3135,7 +3179,7 @@ lemma permTest_extract_forced_model (T : PermTest) {D r0 rt : ℚ}
     exact le_of_eq_of_le (qRole_fintype_sum_inst_congr _ _ _) hbd
   have hγ1_mask := qRole_forced_hγ1_mask P b hb_pos hsu1 pbuf pRaw pFib pIdealFib S_mask
     htheta_diff_le γRaw uRaw ⟨hraw_cpl.1, hraw_cpl.2.1, hraw_cpl.2.2.1⟩ γFib hfib_cpl.1 pSeedRaw
-    hcondRaw γ_1role (fun _ _ _ => rfl)
+    (fun _ => rfl) hcondRaw γ_1role (fun _ _ _ => rfl)
   let fibPosMarg : (Fin b.1 → Fin 4 → Fin P.q) → Fin b.1 →
       ((Fin P.lSig → Fin P.q) × Fin P.T_tag) → ℝ := fun R_tr i st =>
     (∏ ℓ : Fin P.lSig, if S_mask R_tr i then
@@ -3191,13 +3235,16 @@ lemma permTest_extract_forced_model (T : PermTest) {D r0 rt : ℚ}
   have hposProbJ : ∀ Rq sq i, IsProbDist (posProbJ Rq sq i) := fun Rq sq i => by
     let R_tr : Fin P.q → Fin b.1 → Fin 4 → Fin P.q :=
       fun r => (sq r).1 (qRoleSplice P b n_len A_set eA (Rq r) (sq r).2)
-    have hp1 : IsProbDist (probeNoiseProb P) := (probeNoiseProb_props P _ _).1
+    have hp1 : IsProbDist (probeNoiseProb P) :=
+      (probeNoiseProb_props P (fun _ _ => ⟨0, hq⟩) (fun _ _ => ⟨0, hq⟩)).1
     refine ⟨fun pc => ?_, ?_⟩
     · dsimp [posProbJ, qRolePosProbJ]; split_ifs
       · exact mul_nonneg (hp1.1 pc.1) (by split_ifs <;> norm_num)
       · exact mul_nonneg (by split_ifs <;> norm_num)
           (Finset.prod_nonneg (fun r _ => (hfibPos_prob _ i).1 _))
     · dsimp [posProbJ, qRolePosProbJ]
+      let instPC : Fintype (ProbeNoiseSpace P ×
+          (Fin P.q → (Fin P.lSig → Fin P.q) × Fin P.T_tag)) := inferInstance
       have hprod_pc : (∑ pc : QRolePosChoice P,
           if (i ∈ A_set ∧ ∀ r, S_mask (R_tr r) i = true) ∧ J Rq ≠ 0
           then probeNoiseProb P pc.1 * (if pc.2 = qRoleFreeDef P hq then 1 else 0)
@@ -3208,8 +3255,7 @@ lemma permTest_extract_forced_model (T : PermTest) {D r0 rt : ℚ}
             then probeNoiseProb P η * (if f = qRoleFreeDef P hq then 1 else 0)
             else (if η = qRoleEtaDef P then 1 else 0) *
               ∏ r : Fin P.q, fibPosMarg (R_tr r) i (f r) :=
-        (qRole_fintype_sum_inst_congr _ (instFintypeProd inferInstance inferInstance) _).trans
-          (Fintype.sum_prod_type _)
+        (qRole_fintype_sum_inst_congr _ instPC _).trans (Fintype.sum_prod_type _)
       rw [hprod_pc]
       by_cases hc : (i ∈ A_set ∧ ∀ r, S_mask (R_tr r) i = true) ∧ J Rq ≠ 0
       · have hrew : ∀ η : ProbeNoiseSpace P,
@@ -3244,11 +3290,12 @@ lemma permTest_extract_forced_model (T : PermTest) {D r0 rt : ℚ}
     refine ⟨fun ⟨Rq, sq, pv⟩ => mul_nonneg (mul_nonneg (hJ.1.1 Rq)
         (Finset.prod_nonneg (fun r _ => mul_nonneg (hpSeedRaw.1 _) (huRaw_prob.1 _))))
         (Finset.prod_nonneg (fun i _ => (hposProbJ Rq sq i).1 _)), ?_⟩
+    let instKJ : Fintype ((Fin P.q → Fin n_len → Fin 4 → Fin P.q) ×
+        ((Fin P.q → M.Seed) × (Fin b.1 → QRolePosChoice P))) := inferInstance
     rw [show (∑ α : κ_J, pJ α) =
         ∑ Rq : Fin P.q → Fin n_len → Fin 4 → Fin P.q,
           ∑ x : (Fin P.q → M.Seed) × (Fin b.1 → QRolePosChoice P), pJ ⟨Rq, x.1, x.2⟩ from
-      (qRole_fintype_sum_inst_congr _ (instFintypeProd inferInstance
-        (instFintypeProd inferInstance inferInstance)) _).trans (Fintype.sum_prod_type _)]
+      (qRole_fintype_sum_inst_congr _ instKJ _).trans (Fintype.sum_prod_type _)]
     have h1 : ∀ Rq, (∑ x : (Fin P.q → M.Seed) × (Fin b.1 → QRolePosChoice P),
         pJ ⟨Rq, x.1, x.2⟩) = J Rq := fun Rq => by
       rw [Fintype.sum_prod_type]
@@ -3270,7 +3317,7 @@ lemma permTest_extract_forced_model (T : PermTest) {D r0 rt : ℚ}
   have hprobe_J_ge := qRole_forced_hprobe_J_ge T P hm hn hr hq hqR b hD1_bnd.2.2.2.2.2.2.1 pFib
     S_mask pSeedRaw hpSeedRaw uRaw huRaw_prob γ_1role hγ1_prob A_set n_len eA J hJ
   have hmask_J_r := qRole_forced_mask_J_r P b hq pRaw pFib pIdealFib S_mask γRaw hraw_cpl
-    γFib hfib_cpl pSeedRaw hcondRaw uRaw (fun _ => rfl) γ_1role (fun _ _ _ => rfl)
+    γFib hfib_cpl pSeedRaw (fun _ => rfl) hcondRaw uRaw (fun _ => rfl) γ_1role (fun _ _ _ => rfl)
     fibPosMarg p_mask (fun _ => rfl) A_set n_len eA J hmarg_J
   have hSbar_J_sum := qRole_forced_hSbar_J_sum P b hq hqR pRaw pFib S_mask pSeedRaw uRaw
     fibPosMarg p_mask (fun _ => rfl) A_set n_len eA J hmask_J_r
