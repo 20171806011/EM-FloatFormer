@@ -723,8 +723,11 @@ private lemma V_empQ_step_lip_aux {q : ℕ} (hq : 32 ≤ q) (vals : Fin q → Fi
   intro vals'
   have hq0 : 0 < q := by omega
   have hqR : (0 : ℚ) < (q : ℚ) := Nat.cast_pos.mpr hq0
-  have hcnt_rel := V_empQ_step_cnt_rel vals r v
-  dsimp only at hcnt_rel
+  have hcnt_rel : ∀ x : Fin q,
+      Int.natAbs ((empiricalCounts q vals' x : ℤ) - (empiricalCounts q vals x : ℤ)) ≤ 1 ∧
+      (empiricalCounts q vals' x : ℤ) - (empiricalCounts q vals x : ℤ) =
+        (if v = x then 1 else 0) - (if vals r = x then 1 else 0) :=
+    V_empQ_step_cnt_rel vals r v
   have hmax_diff : ((Finset.univ.sup (empiricalCounts q vals') : ℕ) : ℤ) -
       ((Finset.univ.sup (empiricalCounts q vals) : ℕ) : ℤ) ≤ 1 ∧
       ((Finset.univ.sup (empiricalCounts q vals) : ℕ) : ℤ) -
@@ -754,11 +757,13 @@ private lemma V_empQ_step_lip_aux {q : ℕ} (hq : 32 ≤ q) (vals : Fin q → Fi
         have h2 : Int.natAbs (((b + 1 : ℕ) : ℤ) - 1) = b := by omega
         have h3 : |(0 : ℤ) - ((b + 1 : ℕ) : ℤ)| = (b : ℤ) + 1 := by
           rw [abs_of_nonpos (by omega)]; omega
+        simp only [Nat.cast_zero]
         rw [h1, h2, h3, abs_le]; constructor <;> omega
       · have h1 : Int.natAbs (((a + 1 : ℕ) : ℤ) - 1) = a := by omega
         have h2 : Int.natAbs ((0 : ℤ) - 1) = 1 := rfl
         have h3 : |((a + 1 : ℕ) : ℤ) - 0| = (a : ℤ) + 1 := by
           rw [abs_of_nonneg (by omega)]; omega
+        simp only [Nat.cast_zero]
         rw [h1, h2, h3, abs_le]; constructor <;> omega
       · have h1 : Int.natAbs (((a + 1 : ℕ) : ℤ) - 1) = a := by omega
         have h2 : Int.natAbs (((b + 1 : ℕ) : ℤ) - 1) = b := by omega
@@ -781,11 +786,11 @@ private lemma V_empQ_step_lip_aux {q : ℕ} (hq : 32 ≤ q) (vals : Fin q → Fi
           have h2 := (hcnt_rel x).2
           refine le_trans h1 ?_
           rw [h2]
-          by_cases hv : v = x <;> by_cases hr : vals r = x
-          · simp [hv, hr, hv.symm, hr.symm]
-          · simp [hv, hr, hv.symm, Ne.symm hr]
-          · simp [hv, hr, Ne.symm hv, hr.symm]
-          · simp [hv, hr, Ne.symm hv, Ne.symm hr]
+          by_cases hv : x = v <;> by_cases hr : x = vals r
+          · subst hv; rw [← hr]; simp only [↓reduceIte]; norm_num
+          · subst hv; simp only [hr, Ne.symm hr, ↓reduceIte]; norm_num
+          · subst hr; simp only [hv, Ne.symm hv, ↓reduceIte]; norm_num
+          · simp only [hv, hr, Ne.symm hv, Ne.symm hr, ↓reduceIte]; norm_num
         calc
           ∑ x : Fin q, _ ≤ ∑ x : Fin q,
               ((if x = v then (1 : ℤ) else 0) + (if x = vals r then (1 : ℤ) else 0)) :=
@@ -856,8 +861,11 @@ private lemma V_empQ_step_cases_aux {q : ℕ} (hq : 32 ≤ q) (vals : Fin q → 
   intro hq0 vals'
   have hqR : (0 : ℚ) < (q : ℚ) := Nat.cast_pos.mpr hq0
   have hq32R : (32 : ℚ) ≤ (q : ℚ) := by exact_mod_cast hq
-  have hcnt_rel := V_empQ_step_cnt_rel vals r v
-  dsimp only at hcnt_rel
+  have hcnt_rel : ∀ x : Fin q,
+      Int.natAbs ((empiricalCounts q vals' x : ℤ) - (empiricalCounts q vals x : ℤ)) ≤ 1 ∧
+      (empiricalCounts q vals' x : ℤ) - (empiricalCounts q vals x : ℤ) =
+        (if v = x then 1 else 0) - (if vals r = x then 1 else 0) :=
+    V_empQ_step_cnt_rel vals r v
   constructor
   · intro hp hne
     have hconst : ∀ r' : Fin q, vals r' = vals ⟨0, hq0⟩ := by
@@ -1326,7 +1334,9 @@ lemma probeHeightQ_disjoint_err_lower (T : PermTest) (P : CompilerParams)
           simp only [Finset.sum_const, Finset.card_univ, hcard_alt, Fintype.card_fin,
             nsmul_eq_mul]
           field [hqm1R.ne']
-        have h1 := Finset.sum_le_sum (fun p _ => hpt p)
+        have h1 := Finset.sum_le_sum
+          (s := (Finset.univ : Finset (Fin P.q × { a : Fin P.q // a.1 ≠ 0 })))
+          (fun p _ => hpt p)
         rw [← Finset.sum_mul, hsum_some] at h1
         linarith
       have hnone_nn : 0 ≤ (1 - (P.q : ℝ) * permTestDeltaL P ℓ) * (V_empQ P.q (C_sig ℓ) : ℝ) :=
@@ -1724,10 +1734,11 @@ private lemma qRole_lift_eq61_ensemble (T : PermTest) {D r0 rt : ℚ}
   have hmean : ∀ (_ : PUnit) (x : Word P.M0 b.1),
       ∑ α : κ_q, pQ α * nu PUnit.unit α x = px x := by
     intro _ x; dsimp [nu]
-    simp_rw [mul_left_comm (pQ _)]
-    rw [← Finset.mul_sum]
-    simp_rw [Finset.mul_sum]
-    rw [Finset.sum_comm]
+    have hpt0 : ∀ α : κ_q, pQ α * ((1 / (P.q : ℝ)) * ∑ r : Fin P.q,
+        condRightDist γ_1role (projRole α r) x) =
+        (1 / (P.q : ℝ)) * ∑ r : Fin P.q, pQ α * condRightDist γ_1role (projRole α r) x :=
+      fun α => by rw [mul_left_comm, Finset.mul_sum]
+    rw [Finset.sum_congr rfl (fun α _ => hpt0 α), ← Finset.mul_sum, Finset.sum_comm]
     have hrole : ∀ r : Fin P.q, (∑ α : κ_q, pQ α * condRightDist γ_1role (projRole α r) x) =
         px x := by
       intro r
@@ -1748,8 +1759,7 @@ private lemma qRole_lift_eq61_ensemble (T : PermTest) {D r0 rt : ℚ}
         congrArg (· * condRightDist γ_1role y x) (hmarg_role r y))]
       rw [hcond_p.2 x, hγ_left]
     rw [Finset.sum_congr rfl (fun r _ => hrole r), Finset.sum_const, Finset.card_fin,
-      nsmul_eq_mul]
-    exact one_div_mul_cancel hqR.ne'
+      nsmul_eq_mul, ← mul_assoc, one_div_mul_cancel hqR.ne', one_mul]
   have heq61 := permTest_eq_6_1_ensemble T hD0 hD1 hr0 hrt1 hrt2 b (ι := PUnit)
     (fun _ => (1 : ℝ)) ⟨fun _ => zero_le_one, by simp⟩ (fun _ => μ) (fun _ => hμ)
     (fun _ => l) (fun _ => hl) (fun _ => κ_q) (fun _ => pQ) (fun _ => hpQ) nu hnu_prob
@@ -2038,6 +2048,95 @@ private abbrev QRolePosChoice (P : CompilerParams) : Type :=
 private abbrev QRoleKappaAll (P : CompilerParams) (b : ℕ+) : Type :=
   QRolePermSpace P b × (Fin P.q → QRoleSeedRaw P b) × (Fin b.1 → QRolePosChoice P)
 
+private lemma qRole_perm_unif (q : ℕ) (hq : 0 < q) (r x : Fin q) :
+    (∑ π : Equiv.Perm (Fin q), if π r = x then
+      1 / ((Fintype.card (Equiv.Perm (Fin q)) : ℕ) : ℝ) else 0) = 1 / (q : ℝ) := by
+  classical
+  have hqR : (0 : ℝ) < (q : ℝ) := Nat.cast_pos.mpr hq
+  have hconst : ∀ y : Fin q, (∑ π : Equiv.Perm (Fin q), if π r = y then (1 : ℝ) else 0) =
+      ∑ π : Equiv.Perm (Fin q), if π r = x then (1 : ℝ) else 0 := fun y => by
+    let eSwap : Equiv.Perm (Fin q) ≃ Equiv.Perm (Fin q) :=
+      { toFun := fun π => π.trans (Equiv.swap y x)
+        invFun := fun π => π.trans (Equiv.swap y x)
+        left_inv := fun π => by ext z; simp
+        right_inv := fun π => by ext z; simp }
+    rw [Fintype.sum_equiv eSwap (fun π => if π r = y then (1 : ℝ) else 0)
+      (fun π => if π r = x then (1 : ℝ) else 0) (fun π => by
+        have h : (eSwap π r = x) ↔ (π r = y) := by
+          dsimp [eSwap]; rw [Equiv.swap_apply_eq_iff, Equiv.swap_apply_right]
+        simp only [h])]
+  have hsum1 : (∑ y : Fin q, ∑ π : Equiv.Perm (Fin q),
+      if π r = y then (1 : ℝ) else 0) = (Fintype.card (Equiv.Perm (Fin q)) : ℝ) := by
+    rw [Finset.sum_comm]; simp
+  rw [Finset.sum_congr rfl (fun y _ => hconst y), Finset.sum_const, Finset.card_fin,
+    nsmul_eq_mul] at hsum1
+  have hc_pos : (0 : ℝ) < (Fintype.card (Equiv.Perm (Fin q)) : ℝ) :=
+    Nat.cast_pos.mpr (@Fintype.card_pos _ _ ⟨Equiv.refl _⟩)
+  have hrew : (∑ π : Equiv.Perm (Fin q), if π r = x then
+      1 / ((Fintype.card (Equiv.Perm (Fin q)) : ℕ) : ℝ) else 0) =
+      (∑ π : Equiv.Perm (Fin q), if π r = x then (1 : ℝ) else 0) /
+        (Fintype.card (Equiv.Perm (Fin q)) : ℝ) := by
+    rw [finset_sum_div]; refine Finset.sum_congr rfl (fun π _ => by split_ifs <;> simp)
+  rw [hrew, div_eq_div_iff hc_pos.ne' hqR.ne', one_mul, mul_comm]; exact hsum1
+
+private lemma qRole_pi_perm_marginal (q : ℕ) (hq : 0 < q) (b : ℕ+) (r : Fin q)
+    (R_id0 : Fin b.1 → Fin 4 → Fin q) :
+    (∑ π : Fin b.1 → Fin 4 → Equiv.Perm (Fin q),
+      if (fun i s => (π i s) r) = R_id0 then
+        1 / ((Fintype.card (Fin b.1 → Fin 4 → Equiv.Perm (Fin q)) : ℕ) : ℝ) else 0) =
+      1 / ((q ^ (b.1 * 4) : ℕ) : ℝ) := by
+  classical
+  let pPerm1 : Fin b.1 × Fin 4 → Equiv.Perm (Fin q) → ℝ := fun _ _ =>
+    1 / ((Fintype.card (Equiv.Perm (Fin q)) : ℕ) : ℝ)
+  let ePerm : (Fin b.1 × Fin 4 → Equiv.Perm (Fin q)) ≃
+      (Fin b.1 → Fin 4 → Equiv.Perm (Fin q)) := Equiv.curry _ _ _
+  rw [← Fintype.sum_equiv ePerm _ _ (fun _ => rfl)]
+  have hcard_eq : (∏ _k : Fin b.1 × Fin 4, ((Fintype.card (Equiv.Perm (Fin q)) : ℕ) : ℝ)) =
+      ((Fintype.card (Fin b.1 → Fin 4 → Equiv.Perm (Fin q)) : ℕ) : ℝ) := by
+    have h1 : Fintype.card (Fin b.1 → Fin 4 → Equiv.Perm (Fin q)) =
+        (Fintype.card (Equiv.Perm (Fin q))) ^ (b.1 * 4) := by
+      simp [← pow_mul, mul_comm]
+    rw [h1, Finset.prod_const, Finset.card_univ, Fintype.card_prod, Fintype.card_fin,
+      Fintype.card_fin, ← Nat.cast_pow]
+  have hprod_p : ∀ g : Fin b.1 × Fin 4 → Equiv.Perm (Fin q),
+      (1 / ((Fintype.card (Fin b.1 → Fin 4 → Equiv.Perm (Fin q)) : ℕ) : ℝ)) =
+      ∏ k : Fin b.1 × Fin 4, pPerm1 k (g k) := fun g => by
+    dsimp [pPerm1]; rw [Finset.prod_div_distrib, Finset.prod_const_one, hcard_eq]
+  have hiff_g : ∀ g : Fin b.1 × Fin 4 → Equiv.Perm (Fin q),
+      ((fun i s => (ePerm g i s) r) = R_id0) ↔
+      (∀ k : Fin b.1 × Fin 4, g k r = R_id0 k.1 k.2) := fun g => by
+    constructor <;> intro h
+    · intro ⟨i, s⟩; exact congrFun (congrFun h i) s
+    · funext i s; exact h (i, s)
+  have hsum_g : (∑ g : Fin b.1 × Fin 4 → Equiv.Perm (Fin q),
+      if (fun i s => (ePerm g i s) r) = R_id0 then
+        1 / ((Fintype.card (Fin b.1 → Fin 4 → Equiv.Perm (Fin q)) : ℕ) : ℝ) else 0) =
+      ∏ k : Fin b.1 × Fin 4, ∑ σ : Equiv.Perm (Fin q),
+        if σ r = R_id0 k.1 k.2 then pPerm1 k σ else 0 := by
+    have h1 : ∀ g, (if (fun i s => (ePerm g i s) r) = R_id0 then
+          1 / ((Fintype.card (Fin b.1 → Fin 4 → Equiv.Perm (Fin q)) : ℕ) : ℝ) else 0) =
+        ∏ k : Fin b.1 × Fin 4,
+          if g k r = R_id0 k.1 k.2 then pPerm1 k (g k) else 0 := fun g => by
+      by_cases hg : ∀ k, g k r = R_id0 k.1 k.2
+      · have hL : (fun i s => (ePerm g i s) r) = R_id0 := (hiff_g g).mpr hg
+        simp only [hL, ↓reduceIte, hprod_p g]
+        exact (Finset.prod_congr rfl (fun k _ => by simp [hg k])).symm
+      · have hL : (fun i s => (ePerm g i s) r) ≠ R_id0 := fun h => hg ((hiff_g g).mp h)
+        simp only [hL, ↓reduceIte]
+        have hex : ∃ k0, g k0 r ≠ R_id0 k0.1 k0.2 := by
+          by_contra hall; apply hg; intro k; by_contra hne; exact hall ⟨k, hne⟩
+        obtain ⟨k0, hk0⟩ := hex
+        exact (Finset.prod_eq_zero (Finset.mem_univ k0) (by simp [hk0])).symm
+    rw [Finset.sum_congr rfl (fun g _ => h1 g)]
+    exact (Fintype.prod_sum (fun k (σ : Equiv.Perm (Fin q)) =>
+      if σ r = R_id0 k.1 k.2 then pPerm1 k σ else 0)).symm
+  rw [hsum_g]
+  have hfac_q : ∀ k : Fin b.1 × Fin 4, (∑ σ : Equiv.Perm (Fin q),
+      if σ r = R_id0 k.1 k.2 then pPerm1 k σ else 0) = 1 / (q : ℝ) := fun k =>
+    qRole_perm_unif q hq r (R_id0 k.1 k.2)
+  rw [Finset.prod_congr rfl (fun k _ => hfac_q k), Finset.prod_const, Finset.card_univ,
+    Fintype.card_prod, Fintype.card_fin, Fintype.card_fin, one_div_pow, ← Nat.cast_pow]
+
 private lemma permTestH0_div_q_lower (P : CompilerParams) :
     2 * (P.B : ℝ) + 1 ≤ permTestH0 P / (P.q : ℝ) := by
   have hq : 0 < P.q := lt_of_lt_of_le (by norm_num) P.q_ge_32
@@ -2218,7 +2317,8 @@ private lemma permTest_extract_mask_var (T : PermTest) {D r0 rt : ℚ}
   let freeDef : Fin P.q → (Fin P.lSig → Fin P.q) × Fin P.T_tag :=
     fun _ => (fun _ => ⟨0, hq⟩, ⟨0, P.T_tag_pos⟩)
   let κ_all := PermSpace × (Fin P.q → SeedRaw) × (Fin b.1 → PosChoice)
-  letI : Fintype κ_all := inferInstanceAs (Fintype (QRoleKappaAll P b))
+  let : Fintype κ_all :=
+    instFintypeProd PermSpace ((Fin P.q → SeedRaw) × (Fin b.1 → PosChoice))
   let posProb : PermSpace → (Fin P.q → SeedRaw) → Fin b.1 → PosChoice → ℝ :=
     fun π fs i pc =>
       let R_id : Fin P.q → Fin b.1 → Fin 4 → Fin P.q := fun r i' s => (π i' s) r
@@ -2290,34 +2390,6 @@ private lemma permTest_extract_mask_var (T : PermTest) {D r0 rt : ℚ}
       else
         mainIdxEncode P (R_id i) ((pv i).2 r).1 ((pv i).2 r).2
     (fs r, y_id)
-  have hperm_unif : ∀ (r : Fin P.q) (x : Fin P.q),
-      (∑ π : Equiv.Perm (Fin P.q), if π r = x then
-        1 / ((Fintype.card (Equiv.Perm (Fin P.q)) : ℕ) : ℝ) else 0) = 1 / (P.q : ℝ) := by
-    intro r x
-    have hconst : ∀ y : Fin P.q, (∑ π : Equiv.Perm (Fin P.q), if π r = y then (1 : ℝ) else 0) =
-        ∑ π : Equiv.Perm (Fin P.q), if π r = x then (1 : ℝ) else 0 := fun y => by
-      let eSwap : Equiv.Perm (Fin P.q) ≃ Equiv.Perm (Fin P.q) :=
-        { toFun := fun π => π.trans (Equiv.swap y x)
-          invFun := fun π => π.trans (Equiv.swap y x)
-          left_inv := fun π => by ext z; simp
-          right_inv := fun π => by ext z; simp }
-      rw [← Fintype.sum_equiv eSwap _ _ (fun π => by
-        have h : (eSwap π r = x) ↔ (π r = y) := by
-          dsimp [eSwap]; rw [Equiv.swap_apply_eq_iff, Equiv.swap_apply_right]
-        simp [h])]
-    have hsum1 : (∑ y : Fin P.q, ∑ π : Equiv.Perm (Fin P.q),
-        if π r = y then (1 : ℝ) else 0) = (Fintype.card (Equiv.Perm (Fin P.q)) : ℝ) := by
-      rw [Finset.sum_comm]; simp
-    rw [Finset.sum_congr rfl (fun y _ => hconst y), Finset.sum_const, Finset.card_fin,
-      nsmul_eq_mul] at hsum1
-    have hc_pos : (0 : ℝ) < (Fintype.card (Equiv.Perm (Fin P.q)) : ℝ) :=
-      Nat.cast_pos.mpr (@Fintype.card_pos _ _ ⟨Equiv.refl _⟩)
-    have hrew : (∑ π : Equiv.Perm (Fin P.q), if π r = x then
-        1 / ((Fintype.card (Equiv.Perm (Fin P.q)) : ℕ) : ℝ) else 0) =
-        (∑ π : Equiv.Perm (Fin P.q), if π r = x then (1 : ℝ) else 0) /
-          (Fintype.card (Equiv.Perm (Fin P.q)) : ℝ) := by
-      rw [finset_sum_div]; refine Finset.sum_congr rfl (fun π _ => by split_ifs <;> simp)
-    rw [hrew, div_eq_div_iff hc_pos.ne' hqR.ne', one_mul]; exact hsum1
   have hmarg_all : ∀ r y, (∑ α : κ_all, if projAll α r = y then pAll α else 0) =
       margRight γ_1role y := by
     intro r ⟨f0, y_id0⟩
@@ -2333,8 +2405,8 @@ private lemma permTest_extract_mask_var (T : PermTest) {D r0 rt : ℚ}
           pPerm π * (∏ r', pSeedRaw (fs r')) * pIdealFib (f0 R_id0) (eRF y_id0).2 else 0) := by
       intro π fs
       by_cases hrf : (fun i s => (π i s) r) = R_id0 ∧ fs r = f0
-      · simp only [hrf]
-        congr 1
+      · simp only [hrf, ↓reduceIte]
+        refine congrArg ((pPerm π * ∏ r', pSeedRaw (fs r')) * ·) ?_
         rw [hpIdeal_pos_eq (f0 R_id0) y_id0]
         have hpos_match : ∀ pv : Fin b.1 → PosChoice,
             (if (fun i => (projAll ⟨π, fs, pv⟩ r).2 i) = y_id0 then
@@ -2367,7 +2439,7 @@ private lemma permTest_extract_mask_var (T : PermTest) {D r0 rt : ℚ}
                        (pFib (fs r' (R_id r'))) (prodStepEquiv P b.1 (i, ℓ.castSucc))) pc.1 r
                  else mainIdxEncode P (R_id r i) (pc.2 r).1 (pc.2 r).2
                if y_i = y_id0 i then posProb π fs i pc else 0) :=
-          hfac_prod.symm
+          hfac_prod
         rw [Finset.sum_congr rfl (fun pv _ => hpos_match pv), heq_fsum]
         refine Finset.prod_congr rfl (fun i _ => ?_)
         let R_id : Fin P.q → Fin b.1 → Fin 4 → Fin P.q := fun r' i' s => (π i' s) r'
@@ -2485,6 +2557,7 @@ private lemma permTest_extract_mask_var (T : PermTest) {D r0 rt : ℚ}
         · refine Prod.ext ?_ ?_
           · exact h.2.1
           · exact h.2.2
+      dsimp only [κ_all]
       rw [Fintype.sum_prod_type]
       simp_rw [Fintype.sum_prod_type, hiff]
       have hrew1 : ∀ π fs, (∑ pv : Fin b.1 → PosChoice,
@@ -2511,57 +2584,9 @@ private lemma permTest_extract_mask_var (T : PermTest) {D r0 rt : ℚ}
     rw [hsplit_all]
     have hpi_perm : (∑ π : PermSpace, if (fun i s => (π i s) r) = R_id0 then pPerm π else 0) =
         uRaw R_id0 := by
-      let pPerm1 : Fin b.1 × Fin 4 → Equiv.Perm (Fin P.q) → ℝ := fun _ _ =>
-        1 / ((Fintype.card (Equiv.Perm (Fin P.q)) : ℕ) : ℝ)
-      have hp1 : ∀ k, IsProbDist (pPerm1 k) := fun _ => ⟨fun _ => by positivity, by
-        simp [pPerm1,
-          (Nat.cast_pos.mpr (@Fintype.card_pos (Equiv.Perm (Fin P.q)) _ ⟨Equiv.refl _⟩)).ne']⟩
-      let ePerm : (Fin b.1 × Fin 4 → Equiv.Perm (Fin P.q)) ≃ PermSpace :=
-        Equiv.curry _ _ _
-      rw [← Fintype.sum_equiv ePerm _ _ (fun _ => rfl)]
-      have hcard_eq : (∏ _k : Fin b.1 × Fin 4,
-          ((Fintype.card (Equiv.Perm (Fin P.q)) : ℕ) : ℝ)) =
-          ((Fintype.card PermSpace : ℕ) : ℝ) := by
-        have h1 : Fintype.card PermSpace = (Fintype.card (Equiv.Perm (Fin P.q))) ^ (b.1 * 4) := by
-          simp [PermSpace, ← pow_mul, mul_comm]
-        rw [h1, Finset.prod_const, Finset.card_univ, Fintype.card_prod, Fintype.card_fin,
-          Fintype.card_fin, ← Nat.cast_pow]
-      have hprod_p : ∀ g : Fin b.1 × Fin 4 → Equiv.Perm (Fin P.q),
-          pPerm (ePerm g) = ∏ k : Fin b.1 × Fin 4, pPerm1 k (g k) := fun g => by
-        dsimp [pPerm, pPerm1]; rw [Finset.prod_div_distrib, Finset.prod_const_one, hcard_eq]
-      have hiff_g : ∀ g : Fin b.1 × Fin 4 → Equiv.Perm (Fin P.q),
-          ((fun i s => (ePerm g i s) r) = R_id0) ↔
-          (∀ k : Fin b.1 × Fin 4, g k r = R_id0 k.1 k.2) := fun g => by
-        constructor <;> intro h
-        · intro ⟨i, s⟩; exact congrFun (congrFun h i) s
-        · funext i s; exact h (i, s)
-      have hsum_g : (∑ g : Fin b.1 × Fin 4 → Equiv.Perm (Fin P.q),
-          if (fun i s => (ePerm g i s) r) = R_id0 then pPerm (ePerm g) else 0) =
-          ∏ k : Fin b.1 × Fin 4, ∑ σ : Equiv.Perm (Fin P.q),
-            if σ r = R_id0 k.1 k.2 then pPerm1 k σ else 0 := by
-        have h1 : ∀ g, (if (fun i s => (ePerm g i s) r) = R_id0 then pPerm (ePerm g) else 0) =
-            ∏ k : Fin b.1 × Fin 4, if g k r =
-                R_id0 k.1 k.2 then pPerm1 k (g k) else 0 := fun g => by
-          by_cases hg : ∀ k, g k r = R_id0 k.1 k.2
-          · have hL : (fun i s => (ePerm g i s) r) = R_id0 := (hiff_g g).mpr hg
-            simp only [hL, ↓reduceIte, hprod_p g]
-            exact (Finset.prod_congr rfl (fun k _ => by simp [hg k])).symm
-          · have hL : (fun i s => (ePerm g i s) r) ≠ R_id0 := fun h => hg ((hiff_g g).mp h)
-            simp only [hL, ↓reduceIte]
-            have hex : ∃ k0, g k0 r ≠ R_id0 k0.1 k0.2 := by
-              by_contra hall; apply hg; intro k; by_contra hne; exact hall ⟨k, hne⟩
-            obtain ⟨k0, hk0⟩ := hex
-            exact (Finset.prod_eq_zero (Finset.mem_univ k0) (by simp [hk0])).symm
-        rw [Finset.sum_congr rfl (fun g _ => h1 g)]
-        exact (Fintype.prod_sum (fun k (σ : Equiv.Perm (Fin P.q)) =>
-          if σ r = R_id0 k.1 k.2 then pPerm1 k σ else 0)).symm
-      rw [hsum_g]
-      have hfac_q : ∀ k : Fin b.1 × Fin 4, (∑ σ : Equiv.Perm (Fin P.q),
-          if σ r = R_id0 k.1 k.2 then pPerm1 k σ else 0) = 1 / (P.q : ℝ) := fun k =>
-        hperm_unif r (R_id0 k.1 k.2)
-      rw [Finset.prod_congr rfl (fun k _ => hfac_q k), Finset.prod_const, Finset.card_univ,
-        Fintype.card_prod, Fintype.card_fin, Fintype.card_fin, one_div_pow, ← Nat.cast_pow]
-      rfl
+      rw [huRaw_eq R_id0]
+      dsimp [pPerm]
+      exact qRole_pi_perm_marginal P.q hq b r R_id0
     have hseed_m : (∑ fs : Fin P.q → SeedRaw, if fs r = f0 then ∏ r', pSeedRaw (fs r') else 0) =
         pSeedRaw f0 :=
       prod_pi_eval_marginal (fun _ => SeedRaw) (fun _ => pSeedRaw) (fun _ => hpSeedRaw) r f0
@@ -3822,7 +3847,8 @@ lemma permTest_extract_forced_model (T : PermTest) {D r0 rt : ℚ}
   have hγ1_prob : IsProbDist γ_1role := by
     refine ⟨fun ⟨x_tr, f, y_id⟩ => ?_, ?_⟩
     · dsimp [γ_1role]; split_ifs
-      · exact mul_nonneg (mul_nonneg (huRaw_prob.1 _) (hpSeedRaw.1 _)) ((hfib_cpl.1 _).2.1.1 _)
+      · exact mul_nonneg (mul_nonneg (huRaw_prob.1 _) (hpSeedRaw.1 _))
+          ((hfib_cpl.1 (f (eRF y_id).1)).2.1.1 ((eRF x_tr).2, (eRF y_id).2))
       · exact le_rfl
     · rw [Fintype.sum_prod_type]
       have hswap : (∑ x : Word P.M0 b.1, ∑ fy : Ω1, γ_1role (x, fy)) =
@@ -3898,7 +3924,7 @@ lemma permTest_extract_forced_model (T : PermTest) {D r0 rt : ℚ}
           (uRaw R_id * pFib (eRF x_tr).1 (eRF x_tr).2) *
             (if f R_id = (eRF x_tr).1 then pSeedRaw f else 0) := fun f => by
         by_cases hf : f R_id = (eRF x_tr).1
-        · simp only [hf, eq_self_iff_true, ↓reduceIte]; ring
+        · simp only [hf, ↓reduceIte]; ring
         · simp [hf, Ne.symm hf]
       rw [Finset.sum_congr rfl (fun f _ => hfactor f), ← Finset.mul_sum]
       congr 1
@@ -3918,11 +3944,13 @@ lemma permTest_extract_forced_model (T : PermTest) {D r0 rt : ℚ}
         have hsum : ∑ y', px (eRF.symm ((eRF x_tr).1, y')) = pRaw (eRF x_tr).1 := rfl
         rw [hR0] at hsum
         have hle : px (eRF.symm ((eRF x_tr).1, (eRF x_tr).2)) ≤ 0 :=
-          le_trans (Finset.single_le_sum (fun y' _ => hpx_prob.1 _) (Finset.mem_univ _)) hsum.le
+          le_trans (Finset.single_le_sum
+            (f := fun y' => px (eRF.symm ((eRF x_tr).1, y')))
+            (fun y' _ => hpx_prob.1 _) (Finset.mem_univ (eRF x_tr).2)) hsum.le
         simpa using le_antisymm hle (hpx_prob.1 _)
-      rw [hR0, zero_mul, h0]
+      rw [hR0, mul_zero, h0]
     · dsimp [pFib]; simp only [hR0, ↓reduceIte, condProb]
-      have heq_p : (fun Ry => px (eRF.symm Ry)) ((eRF x_tr).1, (eRF x_tr).2) = px x_tr := by simp
+      have heq_p : px (eRF.symm ((eRF x_tr).1, (eRF x_tr).2)) = px x_tr := by simp
       have hm_eq : margLeft (fun Ry => px (eRF.symm Ry)) (eRF x_tr).1 = pRaw (eRF x_tr).1 := rfl
       rw [heq_p, hm_eq, mul_div_cancel₀ _ hR0]
   have hγ1_right : ∀ f y_id, margRight γ_1role (f, y_id) =
@@ -4030,8 +4058,8 @@ lemma permTest_extract_forced_model (T : PermTest) {D r0 rt : ℚ}
           ∑ i : Fin b.1, (if (eRF xy.1).1 i ≠ (eRF xy.2.2).1 i then (1 : ℝ) else 0)) =
           ∑ RR' : (Fin b.1 → Fin 4 → Fin P.q) × (Fin b.1 → Fin 4 → Fin P.q),
             γRaw RR' * ∑ i : Fin b.1, (if RR'.1 i ≠ RR'.2 i then (1 : ℝ) else 0) := by
-        rw [Fintype.sum_prod_type, Fintype.sum_prod_type, ← Equiv.sum_comp eRF.symm,
-          Fintype.sum_prod_type]
+        rw [Fintype.sum_prod_type, ← Equiv.sum_comp eRF.symm, Fintype.sum_prod_type]
+        conv_rhs => rw [Fintype.sum_prod_type]
         have hinner_R : ∀ R_tr y_fib_tr, (∑ f : SeedRaw, ∑ y_id : Word P.M0 b.1,
             γ_1role (eRF.symm (R_tr, y_fib_tr), (f, y_id)) *
               ∑ i : Fin b.1, (if (eRF (eRF.symm (R_tr, y_fib_tr))).1 i ≠ (eRF y_id).1 i
@@ -4070,8 +4098,12 @@ lemma permTest_extract_forced_model (T : PermTest) {D r0 rt : ℚ}
             prod_pi_eval_marginal (fun _ => Fin b.1 → Fin 4 → Fin P.q)
               (fun R' => condRightDist γRaw R') (fun R' => hcondRaw.1 R') R_id R_tr]
           ring
+        have hsum_Ω1 : ∀ g : Ω1 → ℝ, (∑ y : Ω1, g y) =
+            ∑ f : SeedRaw, ∑ y_id : Word P.M0 b.1, g (f, y_id) := fun g =>
+          Fintype.sum_prod_type g
         rw [Finset.sum_congr rfl (fun R_tr _ =>
-          Finset.sum_congr rfl (fun y_fib_tr _ => hinner_R R_tr y_fib_tr))]
+          Finset.sum_congr rfl (fun y_fib_tr _ => by
+            rw [hsum_Ω1]; exact hinner_R R_tr y_fib_tr))]
         rw [Finset.sum_comm]
         have hsum_yfib : ∀ R_tr R_id, (∑ y_fib_tr,
             uRaw R_id * condRightDist γRaw R_id R_tr * pFib R_tr y_fib_tr *
@@ -4128,8 +4160,10 @@ lemma permTest_extract_forced_model (T : PermTest) {D r0 rt : ℚ}
           ∑ R : Fin b.1 → Fin 4 → Fin P.q, pRaw R *
             ∑ yy', γFib R yy' * ∑ k : Fin (b.1 * (P.lSig + 1)),
               (if yy'.1 k ≠ yy'.2 k then (1 : ℝ) else 0) := by
-        rw [Fintype.sum_prod_type, Fintype.sum_prod_type, ← Equiv.sum_comp eRF.symm,
-          Fintype.sum_prod_type]
+        rw [Fintype.sum_prod_type, ← Equiv.sum_comp eRF.symm, Fintype.sum_prod_type]
+        have hsum_Ω1 : ∀ g : Ω1 → ℝ, (∑ y : Ω1, g y) =
+            ∑ f : SeedRaw, ∑ y_id : Word P.M0 b.1, g (f, y_id) := fun g =>
+          Fintype.sum_prod_type g
         have hstep : ∀ R_tr y_fib_tr, (∑ f : SeedRaw, ∑ y_id : Word P.M0 b.1,
             γ_1role (eRF.symm (R_tr, y_fib_tr), (f, y_id)) * ∑ k,
               (if (eRF (eRF.symm (R_tr, y_fib_tr))).2 k ≠ (eRF y_id).2 k then (1 : ℝ) else 0)) =
@@ -4174,7 +4208,8 @@ lemma permTest_extract_forced_model (T : PermTest) {D r0 rt : ℚ}
           rw [hstep R_tr y_fib_tr]
           exact Finset.sum_congr rfl (fun y_fib_id _ => by rw [hp_eq R_tr])
         rw [Finset.sum_congr rfl (fun R_tr _ =>
-          Finset.sum_congr rfl (fun y_fib_tr _ => hstep' R_tr y_fib_tr))]
+          Finset.sum_congr rfl (fun y_fib_tr _ => by
+            rw [hsum_Ω1]; exact hstep' R_tr y_fib_tr))]
         refine Finset.sum_congr rfl (fun R_tr _ => ?_)
         rw [Fintype.sum_prod_type, Finset.mul_sum]
         refine Finset.sum_congr rfl (fun y_fib_tr _ => Finset.sum_congr rfl (fun y_fib_id _ => by
@@ -4202,8 +4237,10 @@ lemma permTest_extract_forced_model (T : PermTest) {D r0 rt : ℚ}
           ∑ y : ∀ k : Fin (b.1 * (P.lSig + 1)), stepAlpha P b.1 k,
             pFib R y * |permTestTheta P (pbuf (eRF.symm (R, y)) i) -
               (if S_mask R i then (1 : ℝ) else 0)| := by
-      rw [Fintype.sum_prod_type, Fintype.sum_prod_type, ← Equiv.sum_comp eRF.symm,
-        Fintype.sum_prod_type]
+      rw [Fintype.sum_prod_type, ← Equiv.sum_comp eRF.symm, Fintype.sum_prod_type]
+      have hsum_Ω1 : ∀ g : Ω1 → ℝ, (∑ y : Ω1, g y) =
+          ∑ f : SeedRaw, ∑ y_id : Word P.M0 b.1, g (f, y_id) := fun g =>
+        Fintype.sum_prod_type g
       refine Finset.sum_congr rfl (fun R_tr _ => ?_)
       have hrow : ∀ y_fib_tr, (∑ f : SeedRaw, ∑ y_id : Word P.M0 b.1,
           γ_1role (eRF.symm (R_tr, y_fib_tr), (f, y_id)) * ∑ i : Fin b.1,
@@ -4245,11 +4282,13 @@ lemma permTest_extract_forced_model (T : PermTest) {D r0 rt : ℚ}
         simp_rw [← Finset.sum_mul, ← hp_sum, Finset.sum_mul]
         refine Finset.sum_congr rfl (fun R_id _ => by
           rw [Finset.sum_mul]; refine Finset.sum_congr rfl (fun _ _ => by ring))
-      simp_rw [hrow, ← Finset.mul_sum]; congr 1; rw [Finset.sum_comm]
+      rw [Finset.sum_congr rfl (fun y_fib_tr _ => by rw [hsum_Ω1]; exact hrow y_fib_tr),
+        ← Finset.mul_sum]
+      congr 1; rw [Finset.sum_comm]
       refine Finset.sum_congr rfl (fun i _ => Finset.sum_congr rfl (fun y _ => by ring))
     rw [heq_m]
-    have hbu : 4 * ((b.1 : ℝ) * s) ≤ 4 * ((b.1 : ℝ) * u) := by
-      nlinarith [mul_nonneg hb_pos.le hu0.le]
+    have hbu : 4 * ((b.1 : ℝ) * s) ≤ 4 * ((b.1 : ℝ) * u) :=
+      mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hsu1 hb_pos.le) (by norm_num)
     exact le_trans htheta_diff_le hbu
   -- §6.4: All-Latin q-role ensemble and deterministic active subset S
   let PermSpace := Fin b.1 → Fin 4 → Equiv.Perm (Fin P.q)
