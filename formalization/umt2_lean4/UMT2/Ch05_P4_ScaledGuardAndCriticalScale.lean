@@ -731,10 +731,7 @@ private lemma exists_guardCol_le_upperVector (T : LossTable) (p : Fin T.X → �
           l_cand
         else (fun _ => 1)
       else (fun _ => 1)) = l_cand
-    split_ifs with hdet hfeas
-    · rfl
-    · exact absurd hv_Q_feas hfeas
-    · exact absurd hM_Q_det hdet
+    split_ifs; rfl
   refine ⟨l_cand, hl_mem, ?_⟩
   have hobj_eq : ∑ x : Fin T.X, p x * (l_cand x : ℝ) = obj vStar := by
     dsimp [l_cand, obj]; refine Finset.sum_congr rfl (fun x _ => ?_); rw [← hv_Q_eq]
@@ -2332,8 +2329,7 @@ private lemma lossTable_uv_le_of_g_le (T1 T2 : LossTable) (e12 : Fin T1.X ≃ Fi
       exact (Fintype.sum_equiv eW.symm _ _ fun v => by
         dsimp [μ2, eW]
         by_cases h : v i = y
-        · have h' : e12.symm (v i) = e12.symm y := congrArg e12.symm h
-          simp only [h, h', ↓reduceIte]
+        · simp only [h, ↓reduceIte]
         · have h' : e12.symm (v i) ≠ e12.symm y := fun hc => h (e12.symm.injective hc)
           simp only [h, h', ↓reduceIte]).symm
   have hrhs : ∑ u : Word T2.X b.1, μ2 u * l u =
@@ -4446,10 +4442,10 @@ private lemma metricPadCost_proj_le {L H : ℚ} (hL0 : 0 < L) (hLH : L < H)
   dsimp [metricPadCost, padAux]
   have hge : ¬ 100 * N + b.1 < 100 * N := by omega
   by_cases hx : x.1 < 100 * N
-  · simp only [hx, hge, ↓reduceDIte]
-    have ha : ∀ h, (Fin.cast table100_A.symm ⟨100 * N + b.1 - 100 * N, h⟩ : Fin table100.A) =
-        Fin.cast table100_A.symm b := fun _ => Fin.ext (by dsimp; omega)
-    rw [ha _]; push_cast; rfl
+  · simp only [hx, hge, ↓reduceDIte]; push_cast
+    exact le_of_eq (congrArg (fun z : ℚ => (L : ℝ) + ((H - L : ℚ) : ℝ) * (z : ℝ))
+      (congr (congr (congrArg table100.c (Fin.ext rfl)) (Fin.ext rfl))
+        (Fin.ext (by dsimp; omega))))
   · simp only [hx, hge, ↓reduceDIte]
     have hc0 := (table100.h_bounds (Fin.cast table100_X.symm 0) (Fin.cast table100_Q.symm q)
       (Fin.cast table100_A.symm b)).1
@@ -4469,13 +4465,18 @@ private lemma metricPadCost_padAux_eq (L H : ℚ) (N : ℕ) (hN : 0 < N)
   dsimp [metricPadCost, padLive, padAux]
   have hlt1 : x.1 * N + i.1 < 100 * N := by have := x.2; have := i.2; nlinarith
   have ha_ge : ¬ 100 * N + a.1 < 100 * N := by omega
-  simp only [hlt1, ha_ge, ↓reduceDIte]
-  have hx_eq : ∀ h, (Fin.cast table100_X.symm ⟨(x.1 * N + i.1) / N, h⟩ : Fin table100.X) =
-      Fin.cast table100_X.symm x := fun _ => Fin.ext (by
-    dsimp; rw [mul_comm x.1 N, Nat.mul_add_div hN, Nat.div_eq_of_lt i.2, add_zero])
-  have ha_eq : ∀ h, (Fin.cast table100_A.symm ⟨100 * N + a.1 - 100 * N, h⟩ :
-      Fin table100.A) = Fin.cast table100_A.symm a := fun _ => Fin.ext (by dsimp; omega)
-  rw [hx_eq _, ha_eq _]; push_cast; rfl
+  simp only [hlt1, ha_ge, ↓reduceDIte]; push_cast
+  exact congrArg (fun z : ℚ => (L : ℝ) + ((H - L : ℚ) : ℝ) * (z : ℝ))
+    (congr (congr (congrArg table100.c (Fin.ext (by
+      dsimp; rw [mul_comm x.1 N, Nat.mul_add_div hN, Nat.div_eq_of_lt i.2, add_zero])))
+      (Fin.ext rfl)) (Fin.ext (by dsimp; omega)))
+
+private lemma metricPadCost_padLive_lt_eq (L H : ℚ) (N : ℕ) (hN : 0 < N)
+    (x : Fin (100 * N + 3)) (q : Fin 30) (u : Fin (100 * N + 3))
+    (hx : x.1 < 100 * N) (hu : u.1 < 100 * N) (hne : x ≠ u) :
+    (metricPadCost L H N hN x q u : ℝ) = (H : ℝ) := by
+  dsimp [metricPadCost]
+  simp only [hx, hu, ↓reduceDIte, hne, ↓reduceIte]
 
 private lemma exists_optimal_prior_le_V_b (T : LossTable) (b : ℕ+) {s : ℝ} (hs : 0 ≤ s)
     {P : Word T.X b.1 → ℝ} (hP : IsProbDist P)
@@ -4687,7 +4688,7 @@ private lemma metricPad_bad_card (N M : ℕ+) (T : MetricLossTable)
     refine le_trans (Finset.sum_le_sum (g := fun _ => (1 : ℝ)) fun q _ => ?_) (by norm_num)
     rw [Finset.sum_comm, ← Fintype.sum_prod_type',
       ← Finset.sum_image (f := (μq q).probs)
-        (fun _ _ _ _ h => padLive_inj N.2 (Fin.ext (by exact congrArg Fin.val h)))]
+        (fun _ _ _ _ h => padLive_inj N.2 (Fin.ext (congrArg (Fin.val : Fin T.A → ℕ) h)))]
     exact le_trans (Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _)
       fun _ _ _ => (μq q).nonneg _) (le_of_eq (μq q).sum_one)
   rw [mul_one_div, div_le_iff₀ (Nat.cast_pos.mpr M.2)] at hsum_bad
@@ -4808,7 +4809,7 @@ private lemma metricPad_good_lb {L H : ℚ} (hL0 : 0 < L) (hLH : L < H)
       have hu_lt := (Finset.mem_filter.mp hu).2; have hp_nn := (μq qMax30).nonneg u
       by_cases hmod : u.1 % N.1 = i.1
       · simp only [hmod, ↓reduceIte]
-        nlinarith [Rat.cast_nonneg.mpr
+        nlinarith [(Rat.cast_nonneg (K := ℝ)).mpr
           (T.h_bounds (Fin.cast hTX.symm (padLive N.1 N.2 x i)) qMaxT u).1]
       · simp only [hmod, ↓reduceIte, zero_mul, add_zero]
         have hne : Fin.cast hTX (Fin.cast hTX.symm (padLive N.1 N.2 x i)) ≠
@@ -4817,15 +4818,9 @@ private lemma metricPad_good_lb {L H : ℚ} (hL0 : 0 < L) (hLH : L < H)
           rw [← hv]; simp [Nat.mul_add_mod_self_right, Nat.mod_eq_of_lt i.2])
         have hT_eq : (T.c (Fin.cast hTX.symm (padLive N.1 N.2 x i)) qMaxT u : ℝ) =
             (H : ℝ) := by
-          rw [hcT]; dsimp [metricPadCost]
-          have hlt1 : (Fin.cast hTX (Fin.cast hTX.symm (padLive N.1 N.2 x i))).1 <
-              100 * N.1 := by dsimp [padLive]; have := x.2; have := i.2; nlinarith
-          have hlt2 : (Fin.cast hTA u).1 < 100 * N.1 := hu_lt
-          split_ifs with h1 h2 h3
-          · exact absurd h3 hne
-          · rfl
-          · exact absurd hlt2 h2
-          · exact absurd hlt1 h1
+          rw [hcT]
+          exact metricPadCost_padLive_lt_eq L H N.1 N.2 _ _ (Fin.cast hTA u)
+            (by dsimp [padLive]; have := x.2; have := i.2; nlinarith) hu_lt hne
         rw [hT_eq]; exact mul_le_mul_of_nonneg_left hc0_leH hp_nn
     rw [Finset.sum_add_distrib, ← Finset.sum_mul, ← Finset.sum_mul, ← Finset.sum_filter] at hs
     have hbij : ∑ u ∈ (Finset.univ.filter (fun u : Fin T.A => u.1 < 100 * N.1)).filter
@@ -4852,8 +4847,8 @@ private lemma metricPad_good_lb {L H : ℚ} (hL0 : 0 < L) (hLH : L < H)
         (μq qMax30).probs (Fin.cast hTA.symm (padLive N.1 N.2 x' i))) * (H : ℝ) ≤
         (H : ℝ) / (M : ℝ) :=
       le_trans (mul_le_mul_of_nonneg_right hi_mass hH_pos.le) (le_of_eq (by ring))
-    rw [Finset.sum_mul] at hs
-    linarith [hs, hbij, hH_mul]
+    rw [Finset.sum_mul, hbij] at hs
+    linarith [hs, hH_mul]
   have haux_eq : ∑ u ∈ Finset.univ.filter (fun u : Fin T.A => ¬ u.1 < 100 * N.1),
       (μq qMax30).probs u *
         (T.c (Fin.cast hTX.symm (padLive N.1 N.2 x i)) qMaxT u : ℝ) =
@@ -4948,10 +4943,9 @@ private lemma metricPadding_V1_ub {L H : ℚ} (hL0 : 0 < L) (hLH : L < H)
         rw [mul_comm x.1 N.1, Nat.mul_add_div N.2, Nat.div_eq_of_lt i.2, add_zero]))
     simp_rw [hterm]
     rw [Finset.sum_comm]
-    simp_rw [Finset.sum_const, Finset.card_fin, nsmul_eq_mul]
-    rw [Finset.sum_congr rfl fun x _ =>
-      mul_div_cancel₀ (Popt (fun _ => Fin.cast table100_X.symm x)) hN_pos.ne']
-    exact hPopt_sum
+    refine (Finset.sum_congr rfl fun x _ => ?_).trans hPopt_sum
+    rw [Finset.sum_const, Finset.card_fin, nsmul_eq_mul]
+    exact mul_div_cancel₀ _ hN_pos.ne'
   have hPplus_prob : IsProbDist Pplus := ⟨fun w => by
     dsimp [Pplus]; split_ifs <;> [exact div_nonneg (hPopt.1 _) hN_pos.le; exact le_rfl],
     by simpa using hPplus_sum⟩
@@ -5020,6 +5014,7 @@ private lemma metricPadding_V1_ub {L H : ℚ} (hL0 : 0 < L) (hLH : L < H)
         (fun w => Popt w * (2 : ℝ) ^ (-s1 * metricPad_lrho N T hTA μq w))
         (fun _ => rfl)))
         (exists_optimal_prior_le_V_b table100 1 hs1_nn hPopt hPopt_sup _ hlrho_uv)
+    have hV1_nn : 0 ≤ V_b table100 1 s1 := (V_b_pos table100 1 hs1_nn).le
     have hterm_g : ∀ i ∈ Finset.univ.filter (fun i : Fin N.1 => ¬ i ∈ metricPad_Bad N M T hTA μq),
         ∑ x : Fin 100, (Popt (fun _ => Fin.cast table100_X.symm x) / (N.1 : ℝ)) *
           (2 : ℝ) ^ (-u1 * lplus (fun _ => Fin.cast hTX.symm (padLive N.1 N.2 x i))) ≤
@@ -5047,7 +5042,6 @@ private lemma metricPadding_V1_ub {L H : ℚ} (hL0 : 0 < L) (hLH : L < H)
       have hpos_m : 0 ≤ (2 : ℝ) ^ (-u1 * (L : ℝ) + u1 * (H : ℝ) / (M : ℝ)) / (N.1 : ℝ) := by
         positivity
       have h2 := mul_le_mul_of_nonneg_left hP_lrho hpos_m
-      have hV1_nn : 0 ≤ V_b table100 1 s1 := (V_b_pos table100 1 hs1_nn).le
       have h3 : (2 : ℝ) ^ (-u1 * (L : ℝ) + u1 * (H : ℝ) / (M : ℝ)) / (N.1 : ℝ) *
           V_b table100 1 s1 ≤ (base_term * (2 : ℝ) ^ (gap / 3)) / (N.1 : ℝ) := by
         rw [div_mul_eq_mul_div, show base_term * (2 : ℝ) ^ (gap / 3) =
@@ -5055,7 +5049,7 @@ private lemma metricPadding_V1_ub {L H : ℚ} (hL0 : 0 < L) (hLH : L < H)
             dsimp [base_term]; ring, ← Real.rpow_add (by norm_num), mul_div_right_comm]
         refine div_le_div_of_nonneg_right
           (mul_le_mul_of_nonneg_right
-            (Real.rpow_le_rpow_of_exponent_le (by norm_num) ?_) hV1_nn)
+            (Real.rpow_le_rpow_of_exponent_le (by norm_num : (1 : ℝ) ≤ 2) ?_) hV1_nn)
           hN_pos.le
         linarith [hM_eps]
       exact le_trans (le_trans h1 h2) h3
@@ -5064,7 +5058,7 @@ private lemma metricPadding_V1_ub {L H : ℚ} (hL0 : 0 < L) (hLH : L < H)
         (mul_nonneg (Real.rpow_nonneg (by norm_num) _) hV1_nn)
         (Real.rpow_nonneg (by norm_num) _)) hN_pos.le)
       (le_of_eq ?_))
-    rw [Finset.sum_const, Finset.card_fin, nsmul_eq_mul, mul_div_cancel₀ _ hN_pos.ne']
+    rw [Finset.sum_const, Finset.card_fin, nsmul_eq_mul]; exact mul_div_cancel₀ _ hN_pos.ne'
   linarith
 
 private lemma metricPadding_R1_gt {L H : ℚ} (hL0 : 0 < L) (hLH : L < H)
