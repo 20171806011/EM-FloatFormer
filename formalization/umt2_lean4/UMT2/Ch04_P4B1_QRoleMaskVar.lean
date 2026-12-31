@@ -2404,12 +2404,13 @@ private lemma qRole_anova_eta_eq (q : ℕ) (b : ℕ+)
         rw [Finset.sum_ite_eq']
         simp only [Finset.mem_univ, ite_true]
       · by_cases h1 : r = r1
-        · subst h1
-          have hcond_L : ∀ sr : SeedRaw, (if r1 = r0 then (if sr = s then pSeedRaw s else 0)
-              else if r1 = r1 then (if sr = s' then pSeedRaw s' else 0) else pSeedRaw sr) =
-              (if sr = s' then pSeedRaw s' else 0) := fun sr => by simp [hne01.symm]
-          have hcond_R : (if r1 = r0 then pSeedRaw s else if r1 = r1 then pSeedRaw s' else 1) =
-              pSeedRaw s' := by simp [hne01.symm]
+        · have hcond_L : ∀ sr : SeedRaw, (if r = r0 then (if sr = s then pSeedRaw s else 0)
+              else if r = r1 then (if sr = s' then pSeedRaw s' else 0) else pSeedRaw sr) =
+              (if sr = s' then pSeedRaw s' else 0) := fun sr => by
+            rw [ite_false_eq _ _ h0, ite_true_eq _ _ h1]
+          have hcond_R : (if r = r0 then pSeedRaw s else if r = r1 then pSeedRaw s' else 1) =
+              pSeedRaw s' := by
+            rw [ite_false_eq _ _ h0, ite_true_eq _ _ h1]
           rw [Finset.sum_congr rfl (fun sr _ => hcond_L sr), hcond_R, Finset.sum_ite_eq']
           simp only [Finset.mem_univ, ite_true]
         · simp only [h0, h1, ite_false]
@@ -2551,7 +2552,7 @@ private lemma qRole_anova_coord_bound (q : ℕ) (hq32 : 32 ≤ q) (b : ℕ+)
     (hpPerm_eq : ∀ π, pPerm π =
       1 / ((Fintype.card (Fin b.1 → Fin 4 → Equiv.Perm (Fin q)) : ℕ) : ℝ))
     (hraw_left : margLeft γRaw = pRaw)
-    (_hcondRaw : (∀ b0, IsProbDist (condRightDist γRaw b0)) ∧
+    (hcondRaw : (∀ b0, IsProbDist (condRightDist γRaw b0)) ∧
       (∀ a, ∑ b0 : Fin b.1 → Fin 4 → Fin q,
         margRight γRaw b0 * condRightDist γRaw b0 a = margLeft γRaw a))
     (hpSeedRaw : IsProbDist pSeedRaw)
@@ -4010,7 +4011,7 @@ private lemma qRole_mask_hmix_bound (T : PermTest) (P : CompilerParams) (b : ℕ
 
 private lemma qRole_mask_posProb_isProbDist (P : CompilerParams) (b : ℕ+)
     (hq : 0 < P.q) [Fintype (QRolePosChoice P)]
-    (pFib : (Fin b.1 → Fin 4 → Fin P.q) →
+    (_pFib : (Fin b.1 → Fin 4 → Fin P.q) →
       (∀ k : Fin (b.1 * (P.lSig + 1)), stepAlpha P b.1 k) → ℝ)
     (S_mask : (Fin b.1 → Fin 4 → Fin P.q) → Fin b.1 → Bool)
     (fibPosMarg : (Fin b.1 → Fin 4 → Fin P.q) → Fin b.1 →
@@ -4072,7 +4073,7 @@ private lemma qRole_mask_hp_mask_var (P : CompilerParams) (hq32 : 32 ≤ P.q) (b
     (γRaw : (Fin b.1 → Fin 4 → Fin P.q) × (Fin b.1 → Fin 4 → Fin P.q) → ℝ)
     (pSeedRaw : QRoleSeedRaw P b → ℝ) (hpSeedRaw : IsProbDist pSeedRaw)
     (hraw_left : margLeft γRaw = pRaw)
-    (_hcondRaw : (∀ b0, IsProbDist (condRightDist γRaw b0)) ∧
+    (hcondRaw : (∀ b0, IsProbDist (condRightDist γRaw b0)) ∧
       (∀ a, ∑ b0 : Fin b.1 → Fin 4 → Fin P.q,
         margRight γRaw b0 * condRightDist γRaw b0 a = margLeft γRaw a))
     (huRaw_eq : ∀ R, uRaw R = 1 / ((P.q ^ (b.1 * 4) : ℕ) : ℝ))
@@ -4267,7 +4268,7 @@ lemma permTest_extract_mask_var (T : PermTest) {D r0 rt : ℚ}
             (((compilerParamsOf T D r0 rt).lSig : ℝ) + 5) * u)
     (pSeedRaw : ((Fin b.1 → Fin 4 → Fin (compilerParamsOf T D r0 rt).q) →
       Fin b.1 → Fin 4 → Fin (compilerParamsOf T D r0 rt).q) → ℝ)
-    (_hcondRaw : (∀ b0, IsProbDist (condRightDist γRaw b0)) ∧
+    (hcondRaw : (∀ b0, IsProbDist (condRightDist γRaw b0)) ∧
       (∀ a, ∑ b0 : Fin b.1 → Fin 4 → Fin (compilerParamsOf T D r0 rt).q,
         margRight γRaw b0 * condRightDist γRaw b0 a = margLeft γRaw a))
     (hpSeedRaw : IsProbDist pSeedRaw)
