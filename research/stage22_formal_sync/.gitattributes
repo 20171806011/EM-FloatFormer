@@ -1,5 +1,0 @@
-* text=auto eol=lf
-*.json -text !eol
-*.py text eol=lf
-*.md text eol=lf
-SHA256SUMS -text !eol

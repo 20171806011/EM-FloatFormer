@@ -1,0 +1,7 @@
+W1 W2 W5 W9 W11 W13-W18 integer scale budget PASS
+W3-W6 averaged cross entropy (formal rational log arguments) 32
+W7-W10 posterior energy and forced-pin symbol moments PASS
+W14-W15 exact mixed-flow identities incl. nonzero circulation 16
+W17 four-variable truncated load expansion PASS
+W16 W18 inverse flux and weighted posterior calibration PASS
+PASS W1-W18 all-rarity bounded-congestion transfer finite checks

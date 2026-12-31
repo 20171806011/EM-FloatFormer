@@ -1,3 +1,0 @@
-Lean 4.37.0; run: lean Finite.lean
-'fixedBest' does not depend on any axioms
-'adaptiveBest' does not depend on any axioms

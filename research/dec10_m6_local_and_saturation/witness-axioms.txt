@@ -1,3 +1,0 @@
-'Witness.saturation' does not depend on any axioms
-'Witness.disc_coeff_20' depends on axioms: [propext]
-'Witness.missingPair' depends on axioms: [propext, Quot.sound]

@@ -1,0 +1,4 @@
+FP1 rational roots and logarithms, Machin and exp bounds PASS
+FP2 mixed-order numerical margins, classification, bad event PASS
+FP3 finite rank tails: all n lower -30; ln n >= 54 lower -18 PASS
+FP4 limiting rank series + lattice tail: liminf lower -5.42 PASS

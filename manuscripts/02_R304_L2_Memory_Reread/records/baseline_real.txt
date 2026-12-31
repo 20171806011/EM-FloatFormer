@@ -1,0 +1,4 @@
+L4-L5 exact derivative change,retained,discarded 62843323/55427328 408886952279/4302047490048 397/36
+L9 exact modified paths 2304
+L13-L14 three-state deconditioning 7
+T10-11 toy slice increment mean,variance 7/8 6687/4096

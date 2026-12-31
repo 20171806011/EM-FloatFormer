@@ -1,0 +1,6 @@
+roots [17240713777660,17240713777661]/10^14 [6237927333824,6237927333825]/10^14 theta [12571144113496,12571144113497]/10^14 R [59008337521100,59008337521101]/10^14
+small q degree 2 positive controls 3 minimum lower scaled floor 1e12: 8421722
+L threshold degree 2 positive controls 3 minimum lower scaled floor 1e12: 36798623
+third moment numerator degree 3 positive controls 4 minimum lower scaled floor 1e12: 27926505926
+third moment square degree 6 positive controls 21 minimum lower scaled floor 1e12: 10226830
+PASS scalar stability margins; positive Bernstein controls: 31

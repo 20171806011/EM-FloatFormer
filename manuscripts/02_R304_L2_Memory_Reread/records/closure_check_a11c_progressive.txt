@@ -1,0 +1,4 @@
+A11c PX PASS: adaptive nodes, static cells, endpoint lists = (79, 32, 8) launch = 64
+flux, calibrated, nonzero, coloured, biased = (200, 24, 24, 1296, 1152)
+Chebyshev, homogenised, list = (147, 25, 3230)
+PX22 branches, correction needed = ([617, 653, 1855], 354) scales = 9

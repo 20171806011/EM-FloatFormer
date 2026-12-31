@@ -1,1 +1,0 @@
-16 radius-one balls partition 128 states. At n7,d3, every one of 896 directed within-coset updates is distance one or two, histogram 224 and 672. Identity is linear width 3, and information-set lower bound rules out linear width 2.

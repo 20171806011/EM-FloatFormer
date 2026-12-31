@@ -1,3 +1,0 @@
-'Beacon.divisor' depends on axioms: [propext, Quot.sound]
-'Beacon.fermat_parameters' depends on axioms: [propext, Quot.sound]
-'Beacon.parameters' depends on axioms: [propext, Classical.choice, Quot.sound]

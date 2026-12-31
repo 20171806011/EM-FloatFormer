@@ -1,0 +1,1 @@
+FN1-FN2 tangent cover J=2..18 and phase gap > .036 PASS

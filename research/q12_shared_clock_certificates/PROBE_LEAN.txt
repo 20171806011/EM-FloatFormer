@@ -1,3 +1,0 @@
-'SealedAlignment.Probe.cut_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
-'SealedAlignment.Probe.transcript_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
-'SealedAlignment.Probe.leaves_bound' depends on axioms: [propext, Quot.sound]

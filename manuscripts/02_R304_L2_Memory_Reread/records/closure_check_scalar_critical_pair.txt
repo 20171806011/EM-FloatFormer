@@ -1,0 +1,5 @@
+C0 weighted first smoothing, selected columns 24
+C24 binomial bound and four-node conditional propagation 780
+C26-C31 pair signs, thresholds and two-column inverses 64
+C14 randomized event conditioning and C16 exponents 1116
+PASS sparse transfer C0 C10-C16 finite exact audits

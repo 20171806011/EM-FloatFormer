@@ -1,0 +1,5 @@
+BD frozen guards [('changed', 384), ('cross', 120), ('frozen', 14464), ('live', 11136), ('tested', 800)]
+BD2 exponents in thousandths 899 695 1 493 99
+BD2 exponents in thousandths 889 667 1 440 110
+BD2 exponents in thousandths 955 880 2 795 35
+BC3 panel checks 1395

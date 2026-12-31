@@ -1,0 +1,1 @@
+PASS C89-C93: 21952 directed truncation exponents, 3375 KL conjugacy coefficients, 24576 adaptive edge and mark tests

@@ -1,0 +1,7 @@
+P9 total weight,per-column hidden probability 1 81/640
+0 twice TV 28537047/81920000
+1 twice TV 28537047/81920000
+2 twice TV 135603/512000
+3 twice TV 4024593/20480000
+4 twice TV 135603/512000
+P9 mixture second moment 120751/82944

@@ -1,0 +1,8 @@
+S5-6 curvature and resampling identities 135
+S4 sparse binary amplitudes 48 ; S5 exact formal prime-log chain 128 atoms
+S2 sparse-center derivative terms 108
+S4 second derivative = conditional MI, ordered pairs 48
+S9 slope atoms 972 Poisson increment and pinning atoms 3159
+S4 Poisson derivative coefficients 20, fresh-coin mutual information 12
+S10 Gram/spectral projector inequalities 432
+PASS finite projection checks; not a machine proof of limits

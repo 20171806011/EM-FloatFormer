@@ -1,0 +1,5 @@
+BN2 four-node checks 1024 with later incidence 36
+BN4 product identities 1536
+BN14 schedules 16384 nonzero exits 9984
+BN16 atom groups 216
+BN21 strict powers / 1000 {'mask2': -4, 'drift': -99, 'bias': -154, 'calendar': -280, 'taper': -25, 'erased': -30, 'mark': -80, 'reverse': -10}

@@ -1,0 +1,3 @@
+A6F: independent roots, phase, pi-free M and accelerated gamma PASS
+A6F: KC three-dimensional determinant, Gamma and loss; net*1e15 floor = 11929571 PASS
+A6F: paired blocker products with/without common V-side condition, 1488 cases PASS

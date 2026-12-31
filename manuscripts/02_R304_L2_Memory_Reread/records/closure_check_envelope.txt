@@ -1,0 +1,1 @@
+PASS GP1-9 oriented=3072 replay=512 colored=216 polynomial_degrees=32..384

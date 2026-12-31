@@ -1,0 +1,1 @@
+A9C ET PASS: (joint atoms, hidden endpoints) [(640, 160), (704, 176)] scalar 3501 two-sided KL, projection, Gibbs, penalty, tie and tape controls

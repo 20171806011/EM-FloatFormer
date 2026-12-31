@@ -1,0 +1,1 @@
+PASS KT1-9 pairs=864 distinct_tilts=864 couplings=1734 polynomial=1..35

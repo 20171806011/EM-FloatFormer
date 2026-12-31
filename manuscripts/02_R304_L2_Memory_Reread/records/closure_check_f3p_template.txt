@@ -1,0 +1,4 @@
+KH1 local symbol distance and overlap graph 784 PASS
+KH3 finite conditional composition 368 PASS
+KH2--4 two-price elimination 729 PASS
+KH3--6 Gaussian projection including singular endpoints 242 PASS

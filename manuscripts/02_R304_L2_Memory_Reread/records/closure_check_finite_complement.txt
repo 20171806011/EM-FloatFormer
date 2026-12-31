@@ -1,0 +1,4 @@
+FC1 active complement intensity (2.49706957, 2.49706958), phase <1e-6 PASS
+FC2 815 joint parity and single-bank change-of-measure atoms PASS
+FC3 paired price identity, common priority intervals and bin thinning PASS
+FC4 limsup normalized optimal remainder <= -1.49233 PASS

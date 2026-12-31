@@ -1,4 +1,0 @@
-Lean 4.37.0; run: lean Finite.lean
-'notIdentified' does not depend on any axioms
-'oppositeIsAmbiguous' does not depend on any axioms
-'agreementIsIdentified' does not depend on any axioms

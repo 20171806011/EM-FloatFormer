@@ -1,0 +1,2 @@
+FO1-FO3 finite projection, deleted bit and capacity dominance PASS
+FO4-FO6 uniform reserved permutations, slot pairing and convex prefixes PASS

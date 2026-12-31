@@ -1,0 +1,1 @@
+PASS CE: 64 nonstationary chains, 4096 directed edges, 180 curvature pairs, 2646 density splits and powers

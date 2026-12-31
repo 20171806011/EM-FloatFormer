@@ -1,0 +1,4 @@
+GT mixed order pairs: 108
+GT table pairs, distinct selected, independent sizes: 6400 6 (80, 1680, 3888, 752)
+GT adaptive switches, high loads, equality: 32768 1024 28
+GT finite checks + conditional KI/KD rounding PASS

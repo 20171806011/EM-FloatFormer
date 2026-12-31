@@ -1,0 +1,4 @@
+X2-8,12 masks,marginal checks,twin comparisons 16 1296 625
+X9 conditional overlap tests 54
+X14 hash pairs up to simultaneous relabelling 46080 max nonidentity rational bound 439941300561/500000000000
+X11 two-bit intersection obstruction Counter({(0, 0): 3, (0, 1): 2, (1, 0): 2, (1, 1): 2})

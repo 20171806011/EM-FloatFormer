@@ -1,2 +1,0 @@
-'ThresholdBounds.necessity' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ThresholdBounds.keep_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]

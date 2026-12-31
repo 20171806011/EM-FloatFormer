@@ -1,4 +1,0 @@
-'Gate.one_flip_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gate.interval_attainable' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Gate.two_flip_exact' depends on axioms: [propext, Quot.sound]
-'Gate.two_flip_majority' depends on axioms: [propext, Quot.sound]

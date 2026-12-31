@@ -1,0 +1,2 @@
+FA1 exact uniform-column reversal, two-anchor word, even powers PASS
+FA2-FA4 nonnegative complement expansion, independent-anchor tests PASS

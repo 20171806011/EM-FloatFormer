@@ -1,0 +1,1 @@
+R PASS: exponents -15/16 -9/16 1/4 likelihood 1152 band atoms 9216

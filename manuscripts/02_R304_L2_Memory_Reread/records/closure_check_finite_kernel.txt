@@ -1,0 +1,4 @@
+FK2 216 quadratic translation atoms and exact spectral identities PASS
+FK3 shifted price identity and per-group priority intervals PASS
+FK1 intensity (2.50702844610, 2.50702844611); variance and gamma PASS
+FK4 limsup normalized optimal remainder <= -1.4963138306 PASS

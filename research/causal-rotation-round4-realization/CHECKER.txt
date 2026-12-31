@@ -1,3 +1,0 @@
-Annuli: leanchecker returned 0
-Tracks: leanchecker returned 0
-Signed: leanchecker returned 0

@@ -1,0 +1,4 @@
+KI1-2 normalised two-colour requirements and ternary quadratic PASS
+KI3 variable weight mixed tree and thinning PASS
+KI4 simultaneous slot-zero routing, weighted supply and kernel PASS
+KI4 fractional tier LP and phase average, liminf > -2.14824 PASS

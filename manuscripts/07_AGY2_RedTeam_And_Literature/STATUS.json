@@ -1,0 +1,83 @@
+{
+  "mission_id": "AGY-2",
+  "title": "Independent Red-Team Audit of Dec 2026 EM-FloatFormer Theory Corpus & Refereed-Grade Literature Priority Matrix",
+  "status": "COMPLETED",
+  "completed_at": "2026-12-29T13:35:00+08:00",
+  "workspace": "<workspace>/AGY2_RedTeam_And_Literature_Audit",
+  "guardrails_compliance": {
+    "strict_write_isolation": true,
+    "external_scratch_dirs_modified": false,
+    "codex_or_freehand_or_openai_called": false,
+    "low_memory_discipline_pass": true,
+    "peak_python_tracemalloc_mb": 0.5498,
+    "ram_limit_mb": 150.0,
+    "zero_hallucinated_citations": true
+  },
+  "deliverables": {
+    "REDTEAM_AUDIT_REPORT.md": {
+      "status": "DELIVERED",
+      "sha256": "9b671e80916ba8f7899f56a487aa8b8946633bfdd133218d43ffae625387ef5c",
+      "components_audited": [
+        "5 Dec-13 monographs (01-online-memory through 05-safe-revision)",
+        "universal_math_toolkit (4 Lean 4.36.0 modules, 24 root theorems)",
+        "Theory A (EMFA_A, EMFA_J, EMFA_U, EMFA_E, EMFA_M) & A72_D4",
+        "Theory B (original & Checkpoint-1780) & B73-F1",
+        "R304-L2 verified baseline (ACCEPTANCE_MATRIX.md & R304_L2_FINAL_CLOSURE.md)",
+        "Dec 27 G01-G08 (research/dec27-completed-math-results)",
+        "M01 inverse parameter editing (manuscript.md & M01_UPGRADED_THEOREMS.md)"
+      ],
+      "silent_assumption_mismatches_identified": 12,
+      "referee2_kill_shots_analyzed": 10,
+      "g01_g08_classification": {
+        "CORE_LEMMA": ["G05", "G07"],
+        "TARGETED_APPENDIX": ["G01", "G03", "G08"],
+        "STANDALONE_AUXILIARY_NOTE": ["G02", "G04", "G06"]
+      },
+      "quarantined_errata_and_unverified_items": [
+        "EMFA_U/E/M (unrefereed external preprint dependency arXiv:2408.00110 & arXiv:2501.00173; pending UMT-2 closure)",
+        "R304-L2 open frontiers T1.2b, T2.1b/T2.2c, T3.2b (explicitly excluded from unconditional core)",
+        "Theory B-1780 open frontiers TB-OPEN-1..7 & b_2 vs b_small non-uniform prior gap",
+        "M01_UPGRADED_THEOREMS.md line 147 PROVISIONAL_PLACEHOLDER, conic interior-kink gap, vector-PEP outer-relaxation scope",
+        "dec27-emff-studies/theory/T07-R005 (n=3 NC-4(c) S=192 equality gap) & interrupted T07-R006",
+        "dec27-emff-studies/readout/C04 (burst counterexample table arithmetic error caught by R02)",
+        "dec27-emff-studies/astra/A07, A08, A10, A11 (interrupted retention drafts) & unaudited A12, T04-R002",
+        "synthetic_em_cohomology/R02-CLOSE (NO-GO on unconstrained information gain via Protocol Inclusion Theorem)"
+      ]
+    },
+    "LITERATURE_PRIORITY_MATRIX.md": {
+      "status": "DELIVERED",
+      "sha256": "fb0ea7c337185cabca69409f9182100bc2271cd8963be8ee755476fd6c02cbc8",
+      "pillars_covered": 6,
+      "three_column_tables": 6,
+      "notable_disambiguations": [
+        "Disambiguated shorthand 'Mazumdar-Chandran-Woodruff' into three distinct verified lineages: Mazumdar-Chandar-Wornell (2014 JSAC DOI 10.1109/JSAC.2014.140517; 2015 ISIT DOI 10.1109/ISIT.2015.7283004), Chandran-Kanukurthi-Ostrovsky (2014 TCC DOI 10.1007/978-3-642-54242-8_21), and Woodruff (2007 ECCC TR07-006), alongside Makhdoumi-Huang-Medard-Polyanskiy (2015 ICC) and Pananjady-Courtade (2018 IEEE TIT)."
+      ]
+    },
+    "unified_references.bib": {
+      "status": "DELIVERED",
+      "sha256": "7bf60c7d210405a8a6f5d1c38fa2c5ed3b65764df19f6a9b0b78da16ee63ae58",
+      "entry_count": 58,
+      "doi_count": 45,
+      "arxiv_count": 6,
+      "duplicate_keys": 0,
+      "malformed_entries": 0,
+      "cross_reference_coverage": "58/58 (100%)"
+    },
+    "repro/check_bib_and_links.py": {
+      "status": "PASS",
+      "verification_report": "repro/bib_and_links_report.json",
+      "assertions_enabled": true,
+      "exit_code": 0
+    },
+    "PRESUBMISSION_CHECKLIST.md": {
+      "status": "DELIVERED",
+      "sha256": "5e1194148147ea2e6cb164db1418a6157f1e2e39b0c32dc821bbdf00cef28877",
+      "gates_count": 5
+    }
+  },
+  "verification_summary": {
+    "all_checks_passed": true,
+    "command": "python -B repro/check_bib_and_links.py",
+    "result": "PASS: 58 BibTeX entries (0 malformed, 0 duplicate, 45 DOIs, 6 arXiv), 58/58 cited in LITERATURE_PRIORITY_MATRIX.md (0 orphan, 0 dangling), 6 pillars, 12 mismatches, 10 Kill Shots, G01-G08 classified, 10 file links valid, peak RAM 0.550 MB."
+  }
+}

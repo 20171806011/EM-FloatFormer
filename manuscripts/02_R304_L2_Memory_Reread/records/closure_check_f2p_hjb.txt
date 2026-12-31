@@ -1,0 +1,1 @@
+PASS HJ: 325 one-sided slope pairs, 972 signed proxy columns, 130 singleton tables and deletion barriers

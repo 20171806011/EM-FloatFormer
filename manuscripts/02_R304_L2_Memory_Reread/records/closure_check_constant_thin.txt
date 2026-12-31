@@ -1,0 +1,1 @@
+PASS revised C10: 135 tilted two-point identities; 72 pinning projections; 3 reverse chain sums; 12 majority bounds

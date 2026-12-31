@@ -1,0 +1,4 @@
+FL1 exact 44-decimal root, 2726311482516887-step phase discrepancy PASS
+FL2 dense covariance and branch endpoints PASS
+FL3 232 concave cells, two roots, shifted supply margin >.006 PASS
+FL4 strict dual deficit >2.4e-12; liminf R_n>=-2.232277004049 PASS

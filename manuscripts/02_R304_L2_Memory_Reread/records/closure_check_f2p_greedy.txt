@@ -1,0 +1,1 @@
+PASS DG: 768 adaptive orders, 744 histories, 2 exact root message polynomials, 304 layered roots

@@ -1,0 +1,1 @@
+HX checks PASS: 1320 one-bit tables, 64 balanced refinements, 16 events; strict rational HC gap 1/511999

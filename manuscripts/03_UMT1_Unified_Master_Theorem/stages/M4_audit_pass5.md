@@ -1,0 +1,11 @@
+# M4 · Pass 5 — separate referees for the new statements
+
+| Review | Disposition and action | Independent certificate |
+|---|---|---|
+| [Exchange and stability](AUDIT_pass5_exchange.md) | GR1–5 accepted within scope. A second proof integrated out a scalar variable and used an independent two-dimensional subdivision and different logarithm bounds. The rare-event test shows why the change-of-row proof cannot discard its compensation term. The sharp 3/4 is a two-probe, binary, zero-price factor and includes equality. | [check_referee_exchange.py](../repro/check_referee_exchange.py) |
+| [Profile and blindness](AUDIT_pass5_profile.md) | Accepted CL1–4, CL6–7 and BL6. An independent integral on a nearest-representative cell gives tighter budget-two enclosures than CL6a. The basic EQ9 proof alone does not solve that window; its discussion now points to CL3 and CL7. The closer intervals enclose limiting gains only. | [check_referee_profile.py](../repro/check_referee_profile.py) |
+| [Moving aliases and release](AUDIT_pass5_pilot.md) | CL5 and PL2–4 accepted. The relative equivalent is for the **sum** of the two losses. PL1's formula was right, but the argument about releasing exactly the specified fraction was false when the two dates coincide. The proof now takes equal dates separately, and declares **joint** independence of auxiliary tapes from the entire pilot experiment. | [check_referee_pilot.py](../repro/check_referee_pilot.py) |
+| [Contact, rank of the active set and finite strips](AUDIT_pass5_contacts.md) | Accepted GE8–9 and QC4a–5. GE8 specifies the posterior Bayes inequality, not accuracy of an arbitrary wasteful old report. GE9 now explicitly requires the deployed inequality when used with AR1K, and demonstrates failure of uniformity down to the radius endpoint. QC1 identifies the two later extensions using its definitions. | [check_referee_contacts.py](../repro/check_referee_contacts.py) |
+
+The production proofs keep the original wider intervals where those already suffice. The tighter referee enclosures and separate derivations in the linked reports are cross-checks, not changes of the underlying threshold. These internal reviews do not imply external peer review, a formal proof-assistant pass or an empirical claim.
+

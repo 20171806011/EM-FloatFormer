@@ -1,0 +1,2 @@
+AP1 positive x,z atoms 752 changed 464 old 3/5 new 10993/18375 generalization shift -32/18375 max column second moment 4540/3969
+AP4 joint atoms 4608 records 1656 full 9050387218/20127436875 D intersection 18100774436/140892058125 ratio 2/7

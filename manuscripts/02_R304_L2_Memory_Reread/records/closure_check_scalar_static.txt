@@ -1,0 +1,1 @@
+PASS static pressure: exact coupling, reweighting, Gibbs ratios, interval KL, R16 margins, Fisher boundary, clipped dual; 48 couplings

@@ -1,0 +1,1 @@
+PASS scalar Bessel: exact Gibbs, private charges, adaptive supports, moments and fluxes

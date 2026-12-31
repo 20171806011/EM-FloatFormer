@@ -1,0 +1,2 @@
+KA1-3 finite balance and exact counts 30 PASS
+KA4-5 conditional signs and finite greedy accounting 135 PASS

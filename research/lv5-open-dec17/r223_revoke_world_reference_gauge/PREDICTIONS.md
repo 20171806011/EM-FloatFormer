@@ -1,1 +1,0 @@
-The four physical/handedness laws have exactly the same coordinate marginals, and the cheap active family only distinguishes parity. A separately anchored family distinguishes physical drift. A missing or co-reflected anchor must not issue a certificate. Exact variance equality and fixed-seed synthetic paired classifications, no measured confidence.

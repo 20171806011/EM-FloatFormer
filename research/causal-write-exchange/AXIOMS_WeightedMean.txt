@@ -1,2 +1,0 @@
-'Switching.decay_sum' depends on axioms: [propext, Quot.sound]
-'Switching.mean_decay' depends on axioms: [propext, Quot.sound]

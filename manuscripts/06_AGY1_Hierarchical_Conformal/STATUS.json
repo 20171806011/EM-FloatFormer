@@ -1,0 +1,59 @@
+{
+  "mission_id": "AGY-1",
+  "topic": "Topic D: Non-Uniform Few-Shot Hierarchical Mondrian Conformal Prediction & Unsupervised Novel-Protocol Discovery Bounds",
+  "status": "COMPLETED_100PCT_PASS",
+  "workspace": "<workspace>/AGY1_Hierarchical_Conformal_Discovery",
+  "determinism_verified": true,
+  "isolation_guardrails": {
+    "write_only_in_workspace": true,
+    "no_external_agent_calls": true,
+    "no_large_model_loading": true,
+    "no_heavy_lean_builds": true,
+    "low_memory_limit_mb": 150.0,
+    "measured_peak_rss_mb": 97.562,
+    "measured_tracemalloc_peak_mb": 20.672,
+    "memory_within_budget": true
+  },
+  "verification_summary": {
+    "script": "repro/verify_agy1_conformal.py",
+    "overall_status": "PASS",
+    "elapsed_seconds": 26.378,
+    "suite_a_exact_rational_identities": 444,
+    "suite_a_barber_lemma_checks": 432,
+    "suite_b_flat_mondrian_novel_fpr": 1.0,
+    "suite_b_agy1_q0_gate_a_fpr": 0.039,
+    "suite_b_agy1_q0_joint_fpr": 0.0,
+    "suite_b_agy1_head_leaf_coverage": 0.9716666666666667,
+    "suite_b_agy1_tail_parent_coverage": 0.985,
+    "suite_b_barber_shift_phys_coverage": 0.96,
+    "suite_c_phys_50split_mean_coverage": 0.9544000000000001,
+    "suite_c_phys_volume_reduction_vs_bonf": 1.2851889170751543,
+    "suite_c_discovery_exact_recovery_gauss": 1.0,
+    "suite_c_discovery_exact_recovery_subgaussian": 1.0,
+    "suite_c_discovery_exact_recovery_drift": 1.0,
+    "suite_c_discovery_below_minimax_exact_recovery": 0.0,
+    "suite_d_qwen_adapter_status": "PASS"
+  },
+  "deliverables_manifest": {
+    "hierarchical_conformal_gate.py": {
+      "bytes": 88163,
+      "sha256": "d4579f616ae49a80def2c90947aecfea7eaece990af696b6faea30315a887b3e"
+    },
+    "repro/verify_agy1_conformal.py": {
+      "bytes": 68442,
+      "sha256": "3884648d9c9340daa1656dc3d3cae82041abb302a5d1d4c7a6d02788284f741e"
+    },
+    "repro/agy1_verification_results.json": {
+      "bytes": 10032,
+      "sha256": "621a669de1f271ce0811cb71b2fc2e26fb1e6fcf9994cd1d3603e2e1702e512e"
+    },
+    "AGY1_HIERARCHICAL_CONFORMAL_MONOGRAPH.md": {
+      "bytes": 57232,
+      "sha256": "173aa7784f8aaf064452894d5c8ac59be36bb53e2758f3a493cc89c5197108b8"
+    },
+    "AGY1_ACCEPTANCE_MATRIX.md": {
+      "bytes": 11159,
+      "sha256": "9d84fb424c2821680ea54194c43025dc5da619b17af7022b597ced4da6da8b94"
+    }
+  }
+}

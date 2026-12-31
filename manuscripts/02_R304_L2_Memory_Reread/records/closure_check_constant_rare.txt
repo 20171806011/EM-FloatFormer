@@ -1,0 +1,1 @@
+PASS C65-C74: 1024 cubic triples; 250 conditional triangle bounds; 64 conditional Bessel groups; 216 color moments; 288 posterior replicas; 64 collision comparisons

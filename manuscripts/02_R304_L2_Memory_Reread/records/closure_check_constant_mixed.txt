@@ -1,0 +1,1 @@
+PASS C33-C34: 6880 active, 3360 frozen edges, 1584 failed unsymmetrized identities, 72 connected components, 49 exponent grids

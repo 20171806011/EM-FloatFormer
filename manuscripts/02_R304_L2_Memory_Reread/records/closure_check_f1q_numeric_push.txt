@@ -1,0 +1,1 @@
+PASS TN1-TN6 (scale 10^25): 2216 dynamic grid nodes, 2 infinite limits, 459 quadratic identities; C=0.6546, Kc coeff > 0.000029175, read ratio > 0.00005835

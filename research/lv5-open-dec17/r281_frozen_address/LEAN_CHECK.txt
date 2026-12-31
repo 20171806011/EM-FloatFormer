@@ -1,3 +1,0 @@
-Lean 4.37.0; run: lean Finite.lean
-'pairScores' does not depend on any axioms
-'adaptiveScores' does not depend on any axioms

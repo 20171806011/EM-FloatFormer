@@ -1,1 +1,0 @@
-Yokoyama (3): sorted increment counts through M=19

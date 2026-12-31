@@ -1,3 +1,0 @@
-rounded-kernel versus exhaustive sealed walk tables 300
-exact rational clock transfer and (1+epsilon) conservative bounds 1866
-same-rate exact shortest-mass kernel versus bounded walks budget cells 4868

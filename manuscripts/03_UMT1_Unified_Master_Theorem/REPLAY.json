@@ -1,0 +1,665 @@
+{
+  "project": "UMT-1",
+  "format": 1,
+  "assertions": true,
+  "optimized": false,
+  "offline": true,
+  "encoding": "utf-8",
+  "checks": 60,
+  "passed": 61,
+  "failed": 0,
+  "files_sha256": {
+    "README_UMT.md": "4f4c3ee4bfdb6927a0d54a0ece061de675452a54bb0e463b9d805f0ee4454a1a",
+    "UMT_ACCEPTANCE_MATRIX.md": "3482c9cf5c3212eb3b6d9d291f04b1993657441df2dadcb088bae1757d989897",
+    "UMT_READER.html": "8ca231aba97f081debc7397dcaa1582e1f4ddb383fdb88a9afad62ea19c73d42",
+    "UNIFIED_MASTER_THEOREM_MONOGRAPH.md": "5a94d644dca85f7b8a6d65841a2bee5b8fa098d38bab01119ea94303c3dee7ea",
+    "repro/build_reader.py": "670577b2761adace0a152546c4ac7ea1e65aa12b7eea47eb0c114a02e7bc46ce",
+    "repro/build_umt_monograph.py": "b07f8cc266e7f2e60132c663ab4069d6348cc34cd5ae63a9b152220ae0008fea",
+    "repro/check_archive.py": "2910c4e7bcf47f9cd9917832230e5f6cfd8ffc2ca788623c18c2821784fd0e45",
+    "repro/check_audit_arcore.py": "e954a9d65547f371e30819483624956562e1892860d582b73061571fc05d4c7a",
+    "repro/check_audit_aredges.py": "758a43043c258d51449acf9ed6313d88b866a6754b83c758c9205d506b175e92",
+    "repro/check_audit_bk.py": "6eea6ff5e3f3b0b791067a318c8151c751991dd1084fd167a4f7591cbd434986",
+    "repro/check_audit_dr.py": "9725df4f93b6f96c7ae93e3d9fdb74d88ae4da45b0144119eefc7b93c7f972b7",
+    "repro/check_audit_eq.py": "3abc604c8017651e3365a8ffd37fbba64c203f521de1407ab8d09d2a3d7f43bc",
+    "repro/check_audit_fw.py": "64db49f0b7a9e3b94682405e588b394398e01594391478be5f0ebaa2979ea80e",
+    "repro/check_audit_joint.py": "eecc2be0e5faea76927c728b5fac2d94c9f3e05b9176b8f77045b604c9e895f8",
+    "repro/check_bellman.py": "07dd63267331228c90fd7d7eac3b5e6a35710a5809ea2ebe86673d664d1a8e67",
+    "repro/check_blind.py": "e3d262ef8533399b5a273674f807e466d66c2805d5d89b57abb778abe6ddec8d",
+    "repro/check_conversion.py": "def971ce953f6ec3e11a31b792c1abcf0118774653a4b565176db5f5de574135",
+    "repro/check_cushion.py": "176abbe5a5628a7573b97a2585f49dbf217e3726b8439b26c8fcb2c20feb6d6d",
+    "repro/check_edits.py": "ff3a35fa65f1bfdb91433f0780e1c3c14ea15eb59b961a9df9f37329dbf438d8",
+    "repro/check_exact_split.py": "341a15be35a443874b1b06edad49e636fd530b7cd9a9b1282013ee35b128e0ff",
+    "repro/check_faces.py": "541ab02903b0a59febc9375297e19065a35f09a3c2870a866001c9eea797347b",
+    "repro/check_fibers.py": "03cb6183ab1492aae13c5f25ee98a7ba2582deadc96f12561fc4d15c368337dc",
+    "repro/check_general.py": "bf125cce9240f600eabe2f90f39291b1b6699d25c7dfc65886b05404f79db1b3",
+    "repro/check_heterogeneous.py": "a669cbd88684d0135c6f2b670fb6a7daa0b194fdff922c4d53b48636f03a8aa0",
+    "repro/check_integrity.py": "68de0e7be7bbe9b1070a0ef1bd8ce41c8c9551a573847687709d7637998af0d2",
+    "repro/check_interleaved.py": "50e80a03efe60b66eba77533cd882ee56b7fda9cd8ab593b770bf417e547c2d4",
+    "repro/check_linear.py": "e8bff92d3635b08fce714fff82ca08b9999b9c28b52a1a59343970fbb6a2f1b3",
+    "repro/check_master.py": "bde4cde406e0aa904bf3f29f36d7f7ae8d58e7d82291fa4e8802db10e54d27d2",
+    "repro/check_master_law.py": "94aeda9e8c3864e1f1d679d3f6a323ae0dea05c5ebba4a4d5e0d36db96a007f4",
+    "repro/check_numeric.py": "c6bc426128fd4f04ad90a5d9eae7ca43d0a974fc8506f65d9f395b8936e35c5a",
+    "repro/check_physical.py": "1cb4327ac900d0dc7fb823fecda7b2005e8da3500b58ac6848db2f2e2bdda740",
+    "repro/check_quotient.py": "95e8bc3a6be8c03a5459b6add7b6c0382192b853f4131e7cd68cbd406b9c7a4d",
+    "repro/check_reader.py": "2c92bb8a87a597b2b9d15a58de867eb74e3bbcd7c8562416c2f28e34277b9874",
+    "repro/check_referee_allreserve.py": "0f6a92b9438f3909203ec19aa2a782868c4ddc0725c632c0d08272891ddbdb88",
+    "repro/check_referee_combined.py": "55fb80e865ca72df1dc42b35f96f876d69ac9c8855276ccc0f58f9c529c30d8c",
+    "repro/check_referee_contacts.py": "159147c6543304c93e98421cc8318dfba3f9f0af9442a4ab8db7fb23e795d75b",
+    "repro/check_referee_conversion.py": "3de09d4f130d9d5ff903797258ad668130fec61466a2ffb4b28e6cd0fd4295d2",
+    "repro/check_referee_endpoints.py": "650ea483e788c5ffc8d775dcb7ffa5da454735e114ce2f1d3708fc514b081a1f",
+    "repro/check_referee_exchange.py": "f969b1aff88d07ffd7e30c0e77e204917f4a7dc61263eb37e2efcd110c81d0b9",
+    "repro/check_referee_finite.py": "9733840c78bdf385a2ffec413792f134e69919dbb8fc00b1a24c81b5f4b68c72",
+    "repro/check_referee_heterogeneous.py": "27a83974c0664c7a81727421305cf858db8c600de165d0069b48fd052bc7c55e",
+    "repro/check_referee_locked.py": "9f7c5be9275bbcbb9513bce97bd3ce557890c340d6828bb6dcaedf3a335e46e5",
+    "repro/check_referee_minimax.py": "1a8c668b96d6fd151fa878f49e76236986805eda0a4ed58543949408c105a3b0",
+    "repro/check_referee_mixed.py": "873b49319257d4e5b88d62065e889595910ebb28a5bb9efdbe047ab90b29fd66",
+    "repro/check_referee_panel.py": "ff0bf589d6bc0e5c633f8c37fa58d57cf08d7deff5dd7e5a48d69f6a59098a9f",
+    "repro/check_referee_pilot.py": "be296c8c14ce474f44569d672c6d5c59ba9af432cc51fa89639033f53a0f7a66",
+    "repro/check_referee_prices.py": "62b3ebbe0582b0fc29f03692012a29b9a1150ac4c7292a0d7ee256e5a05abcd4",
+    "repro/check_referee_profile.py": "3bfc210171a4ee0c6f3e59fc3230a24f2f294273aa57b1b6f41f49cd2fb18ecf",
+    "repro/check_referee_width.py": "e41b385127deb90101d61c94df9c44f067d655f72bcc775ea6b9ba14542ce704",
+    "repro/check_regret.py": "49e7ebd1228067944f11635190c9c95941880374c5aa6f4a3c3be85c273e91c5",
+    "repro/check_reserve.py": "80f4eca35c49b7c26b5d158ed28e07ab456b6599c2135b473b4ae9c7c27ac17e",
+    "repro/check_review_archive.py": "7d751014245bd6286276e5cebfb9a7ebe8dcddd639353e48d222fbb2f3271aeb",
+    "repro/check_review_blind.py": "287df85baf27dbb596194fcd637d83a2c763251fe62e8e7be5e80b0c3a174120",
+    "repro/check_review_circle.py": "e6c6464e7795daa89658a81920f663d065c3001f00d67a57b91381b4e90931dd",
+    "repro/check_review_cushion.py": "4f7c031a4dd9f633589b6b2e5d050c1b4d406f0cf4b1c32c8c5eb1041ad3bce9",
+    "repro/check_review_decision.py": "31eae18880c0b332ad96c4f824ea078d1f39b2467fa0449bc801da46b05796dc",
+    "repro/check_review_finite.py": "cefcee72a2f98c03d3c828674c629ea2b91313e6cdbd160693f22af5eb04d347",
+    "repro/check_review_greedy.py": "6f6c6917379609f1227e5699ce1d00081a77baef68b18a143737e8793f87d2cb",
+    "repro/check_review_interleaving.py": "1be5d5e47e186f5f5092faa4ec18d2a3a3a2e9702c40440b5363c7a301c7b0dc",
+    "repro/check_review_joint.py": "edcf22ef6d8c7332dc872c89c9cd399c164a6fda954735ab3aa586be8b69cc87",
+    "repro/check_review_limits.py": "b40df69857afd4f3283088a794010d74cc6007d9f7b4c1edb1bc61cfb18a31b5",
+    "repro/check_review_scaling.py": "484e12148856c9c840d7c41b87a845288f33ccaec141605ccd9547a0bd3612b2",
+    "repro/check_scaling.py": "c695a0915fae5331aff536a96354cfbf4214f7ab59fab32650116fdf939e85db",
+    "repro/check_shared.py": "fde279bb1dd68959ad56d9107b96f8a23501e3f1485bc787c2c3c862309bba4f",
+    "repro/check_tangent.py": "7e16950f5f627c6dec30d8805422e0bb740bd7feaf20f2e28f8ba516a229c11d",
+    "repro/check_transfer.py": "ee78ba2eecdbcf3eced8770513282f60a301e5f5eec81af71254e1d8964ff138",
+    "repro/package_umt.py": "7b157c065a8ec9108d85e34f5d4a4113d7cbe8c821282d2b7e08dfcb7c46cb3b",
+    "repro/run_all_umt.py": "40641a5cac007f34a66d0877378bee05e1619554261d5566fd8b1c73f61ae25f",
+    "repro/umt_exact.py": "d0716c3bee0aac686b9e7794f1012da38a7948840d67351df68a3ea3d854c901",
+    "stages/AUDIT_pass1_ARcore.md": "a62d2794b6d3bfd1e14c279c650b3e2fd0d5fadbe77ac323c91f7ea8a4465abe",
+    "stages/AUDIT_pass1_ARedges.md": "8c92790728bce5750aea9122f3973e211c6b072939c885831db8a64153fd1cae",
+    "stages/AUDIT_pass1_BK.md": "ec696f9687bd4c3d17b122d9946c2ef74b4e000bdf5eb2a72a7848c694d80f65",
+    "stages/AUDIT_pass1_DR.md": "75cde594c1a624daa3912cb3256c86c89af7b51c46afb4e1512d9f7787ad942d",
+    "stages/AUDIT_pass1_EQ.md": "1bbd914f8c16fa40e8a0d890b53630cf0e248ace5bf028362bff1fcd5350ba98",
+    "stages/AUDIT_pass1_FW.md": "9852d5ce8f5b7e2250ef9724b9d5af623789c6bbcd1b9e5cd8cfa659d99b4305",
+    "stages/AUDIT_pass1_joint.md": "1926c8fce7e975bbc94309a10238550485eb8b90d6099a683193714c20cba664",
+    "stages/AUDIT_pass2_archive.md": "63dfac1045e4093c6f9c4846d36d3523a96e83abe8b6b601d37ebf19a40e6b6c",
+    "stages/AUDIT_pass2_circle.md": "d0ac311a1429d797f83f9bd367948d8e7b8df4a68d863cc566a34ef7cd2db74b",
+    "stages/AUDIT_pass2_decision.md": "98d5f231aacb3de00f7e0d32c1bb8cbf3537f97f5b709eb3bda4925d4b5e9367",
+    "stages/AUDIT_pass2_joint.md": "a0038390d74c13f2f4e0afea8aef3697f8415d69a5962c524c008604fe71fbf5",
+    "stages/AUDIT_pass3_blind.md": "16af7cf3b80d976149baedfa3ed2794dcdb51fb1de6b0a1f1fb7c7e564c278ad",
+    "stages/AUDIT_pass3_finite.md": "8bb8f16c0691b3be14f4ea810f97db705802754be0c81d76f4447ab7ebc9bfbb",
+    "stages/AUDIT_pass3_scaling.md": "f4b7b415c993232f06dddccb4bd719e8016d1f763aad47aa1801f2ae0eaa6384",
+    "stages/AUDIT_pass4_cushion.md": "74a546f4c6751576eee07935c92a07c59eb40d52ad62b11c656083a68614f946",
+    "stages/AUDIT_pass4_greedy.md": "03fbfa88e60b29b660dcf8eb001221b04883d1e571db5efd2eb1112408901fb2",
+    "stages/AUDIT_pass4_interleaving.md": "31ee5364afd270fb46a5180a8bd917250cb533002c6ae8136bbe91bb41d22799",
+    "stages/AUDIT_pass4_limits.md": "85690cd5ee651228884bdbe66abd072e4b6c752bf8718e7f1aa76c4d85f6bb9b",
+    "stages/AUDIT_pass5_contacts.md": "930948ded843278a79a20bb94920a060657f15bc316ed7e2d55681292a1dd393",
+    "stages/AUDIT_pass5_exchange.md": "0f3d21bd5de6a7821f7390ab4f5d6bdd19eb6c22f7beaf4a7382b5813bb3cd77",
+    "stages/AUDIT_pass5_pilot.md": "7b23a38fa285d18e8c5909aefade04bc6ab20cb3c4b1af33b7a641c9bcb7745c",
+    "stages/AUDIT_pass5_profile.md": "99af7351219c4a2aae3bade7e7f2e1d9d6a16ddc08910ef0b26277cdec2ff381",
+    "stages/AUDIT_pass6_allreserve.md": "6064d173b82964629557c1a3b655a2f0023bef7f3c3a8998382485af68bf681f",
+    "stages/AUDIT_pass6_finite.md": "52853e5a6387d29c0ef4450b9a8cf0886cbc8e0bc00a0cbbdd616b10e7bbaf10",
+    "stages/AUDIT_pass6_heterogeneous.md": "a4bb971188236c2dca9ccccff290534a6f44a6d530a6695c2bf1fb502d35a907",
+    "stages/AUDIT_pass6_locked.md": "2a7778feeb3bef728820c47059c19b7bd83d8c6b084fc4e57ef4d835bf554c3c",
+    "stages/AUDIT_pass7_chain.md": "18e6c346a6b5291071ec7805dbca4eea03aabf76dd5bac0e1e4f127719bddc02",
+    "stages/AUDIT_pass7_combined.md": "fc455cd93a8af2eb100d9d23eb30bf5b890c2a6e4899b1b782b75b3a5f56e5f0",
+    "stages/AUDIT_pass7_mixed.md": "36896b59535aaf2324495f46400ffa64a53997b39efff069c7493c5477570b94",
+    "stages/AUDIT_pass7_width.md": "6263896808a212397addaa72ff94c63cdc9c8b4d2ae0bc2a4de4d6c28596be40",
+    "stages/AUDIT_pass8_integrated.md": "a6b92c1e2507e74e9f77f8c5dd0ce651bde179b7dc35a6f1ccac072825fb4372",
+    "stages/AUDIT_pass8_release.md": "3303ca1a96732d3e429a60f14307dc6590edf5dcf34f179f0e71c000dfd6979d",
+    "stages/AUDIT_pass8_transfer.md": "c16802700299f99408125a163c903ac993143041a1358256491be5861fece588",
+    "stages/AUDIT_pass9_conversion.md": "7813eb0f2244d5876608c7dfee2e7f1cc6e63907fdddf7ca10fdf711dafafd10",
+    "stages/AUDIT_pass9_finite.md": "6dc0b0af324c00c4a867456c04d50d0af0136c222605570c5e62542cd3b6330b",
+    "stages/AUDIT_pass9_gaussian.md": "f710da73a1de5ccf81068361b853756e3da85800f06f742a8c51528c2f04d886",
+    "stages/AUDIT_pass9_minimax.md": "262c7a002b58aad1d532a2477b8a38a38f23e7beb343e618933eafa8cf7582a2",
+    "stages/AUDIT_pass9_panel.md": "7491ff86746b932f0143af080a5fe7eb49df5eab31e4dff85d7fef50bf8b4452",
+    "stages/AUDIT_pass9_prices.md": "e82936fe9ce6dddceab96ae6f4c5ecd1927416a8dd721b9b2def5195e6d33261",
+    "stages/M0_baselines.md": "d68270c0593801e1ab38ccbc90828c3b1d3898a558a837a3b09b7307ef410ccf",
+    "stages/M1_master.md": "b006145cf207a76bf22bf6b30850b57f36b59d1b00d0d190d882188f64cc2932",
+    "stages/M1a_transfer.md": "a420b776881f8d4adbbdbb243d28dfa4b474d1f4d4c0bd0d5253e74cda3be76c",
+    "stages/M1b_bellman.md": "2d221eeb6c516d505a1d3e077ad3c5a5e4c077f5eea4e6d56c9a7a3d38f85801",
+    "stages/M1c_blind.md": "2bdd3295fd412ec5c9c59bae544eca79c4c0cd70e31564697e4a27ef37bd9d2b",
+    "stages/M1d_greedy.md": "e776888583d8bdaefd2abc76824f8b877056225c086d23c168a7122e66c574d3",
+    "stages/M1e_regret.md": "a5fd194e9faf3120eb029ae4a36af956c8cde974376e3865b971d3b7de9218b6",
+    "stages/M1f_calibration.md": "95159392925b684a452ef84ac6a5c5444e36465463a26ad8a288c7c2fccb0d02",
+    "stages/M2_general.md": "2a6ff11090c85ca2f33387328afd7612d4c9e04f5074bab63e0730234a6f05d8",
+    "stages/M2a_edits.md": "d2261f6e6ee5469336d5ecf0c45ab7c9bf3119370279c57cfb4e7c36a4454c9a",
+    "stages/M2b_archive.md": "d5b2b82b8399defc43c73465eabd9ef41a299e9f19f5c49e88bcb98582d32058",
+    "stages/M2c_cushion.md": "b9d404988e503248c24d711f4fd0d318a265a54b00b147b621cd359620c2ebde",
+    "stages/M2d_fibers.md": "874c73e9248bb088be68afe0820a4455af20c7b7599645c134340b6488758a42",
+    "stages/M2e_faces.md": "cb39d9cc92592aff973b950c82a2b3636a39491b1a31d63e06e7c1b81d6a3be2",
+    "stages/M3_quotient.md": "7aff8dc92acb41e5e4cac09615228020b0fb56ebb2f6e9a784814678aa802dba",
+    "stages/M3b_physical_joint.md": "f4d720d44887bff85be4db8c97a0b64fd627997fd6ef0bd34fb7b801b44e7f0f",
+    "stages/M3c_shared.md": "1ca7c2eefbf31723bcab95e1b760efa16eda3699fb60466e15d20bd8696964f9",
+    "stages/M3d_interleaved.md": "9652ed650c2b2390efa7f8b581cedf08db59679e523996a429b32ce1f59d9945",
+    "stages/M3e_tangent.md": "cc93d87564f9d32eaa9a578a3cb3159d4cfbdc83c112cae29e8fe2ec53d6323a",
+    "stages/M3f_profile.md": "7ebd08e61c473309720d702a36c64ec51bae81c4e3d9941bd8ac81446cc0f37a",
+    "stages/M3g_release.md": "afbacd09b3414377df90ec21ed527ce91a518b2f526e0ae7b158061e15b47ed1",
+    "stages/M3h_linear.md": "230d97c21a59666c543cf6cb2e2e7ec102dfc1bd6a11714e9c2e565d63daea5a",
+    "stages/M3i_finite_width.md": "c6988704165492c78f222aa2ae05c017ee81c23064050ab3f0fff962f8210860",
+    "stages/M3j_master_law.md": "f000320480b3a8a1609cdea9ba9a5d649fe411248796dc48ef8d035c15ff7c1d",
+    "stages/M4_audit_pass1.md": "803119f811a9d858f67060f8807f08335f3df8d55941d5774385e719afe86b1f",
+    "stages/M4_audit_pass2.md": "5dc92c0d4b892d8e4d6af4a6bf7b6c2846045ed5866e7ec62587272566622066",
+    "stages/M4_audit_pass3.md": "82c297c4145d90e861ee32458b33d8eea6433218667480b3466a2eeac3e0366e",
+    "stages/M4_audit_pass4.md": "54b91c468416aba141d82a2c3177decfa81c234aae10274c56171349a7ce7661",
+    "stages/M4_audit_pass5.md": "4cc1622fefee09107b0dfb4e96b0651f0afdf7e4a6d711d1d8f5aa45a081ec18",
+    "stages/M4_audit_pass6.md": "fe8a5b64c1f18c1128ec8eab2623fc205ba99528ce5a3b3b9bd4aedc68dc1b84",
+    "stages/M4_audit_pass7.md": "b1a234588bb9b8105241567c06362473248b937f51f19c303131da028b2237db",
+    "stages/M4_audit_pass8.md": "110d57fb6e1380b487ad29899c9165c5d4d34906e6703bfc0f81c30718cad4c0",
+    "stages/M4_audit_pass9.md": "3953434db1eb64fd27e761f878568f30cee8572a61d4707d815ab65628e3df3c",
+    "stages/M5_cn_guide.md": "15686c1df70aa8be9360ff81aa242c4a2583f60b11a99e885515b466bafdcc21",
+    "stages/M5_intervals.md": "ef5f3223cea68c71151e67611925f8ce10d6d3765336d920e53b6443d9a00b22",
+    "stages/M5_opening.md": "b64e88f4c698caa10965b291b596b4a2bd2b3f111285993c9f094620a388c91a",
+    "stages/M5_synthesis.md": "1da3e3f2bc9eeb5e30dcc75b67f4bbd7cfb8a03321b78de3b2996850a1a55fe6",
+    "stages/RESEARCH_heterogeneous.md": "9c797b0f362639fe8ae731176d9896ef005acf5989bafd44a88f96571b7a5eea",
+    "stages/RESEARCH_zero_reserve.md": "fc921d57e8811b0ae52a4ba734c8903cdb064d7b8c84c28c722149e77e50bf8b"
+  },
+  "results": [
+    {
+      "command": "build_umt_monograph.py --check",
+      "result": "PASS",
+      "stdout": [
+        "PASS UNIFIED_MASTER_THEOREM_MONOGRAPH.md | 30 sources | 887276 bytes | sha256=5a94d644dca85f7b8a6d65841a2bee5b8fa098d38bab01119ea94303c3dee7ea"
+      ],
+      "stdout_sha256": "c6caef50490e6922ee774dd0de6d95467c83c74b14855cef856b29360130710b"
+    },
+    {
+      "command": "check_archive.py",
+      "result": "PASS",
+      "stdout": [
+        "AR1C, AR4: flags, cross-entropy, all 5-bit distance shells",
+        "AR5.14-16: 280 moment intervals; strict rectangle disjunction [171, 253]",
+        "AR5: exhaustive 256 Boolean tables; both splits and exact LP equality on 3 dictators",
+        "AR6-9: posterior/successor margins, n=1..127, monotone endpoints for n>=128",
+        "AR6: mixed-order telescoping and conditional costs for both orders",
+        "AR7-8: forward-only re-pairing, capped thinning and both reverse mismatches",
+        "AR8.3: all 64 directed adaptive edges under two label states and their mixture",
+        "AR10: exact tensor inversion, all adaptive depths, C=3 max record 63",
+        "PASS AR1-AR3, AR10S: finite arithmetic and interval obligations only"
+      ],
+      "stdout_sha256": "aa388af7e921adb9ee6c76f57aacd581fc781c226195991c3903823b749b17ea"
+    },
+    {
+      "command": "check_audit_arcore.py",
+      "result": "PASS",
+      "stdout": [
+        "AR5e: 14 positive Bernstein coefficients + 4 corners, squared gap >= 5e-6 |q-a|",
+        "AR6a: 256 states, six long-word and two short-word orders, noisy compressed center",
+        "AR8a: correlated all-or-none subset, exact cap + time KL at 9 cutoffs",
+        "AR8c: 1536 directed edges, 648 projections; repeated-visit miscounts detected on 128 edges",
+        "PASS ARcore referee checks (finite arithmetic, not a proof of the limits)"
+      ],
+      "stdout_sha256": "66c8e6ae3ea63b41fce031b2ce3aa63a05836d17ec8c13f5e71c1468626182ac"
+    },
+    {
+      "command": "check_audit_aredges.py",
+      "result": "PASS",
+      "stdout": [
+        "AR1/4: strict slack, true truncation, 4096-bit strips; AR9: 808 successor pairs, 9866 tails",
+        "AR10: clock maxima [3, 63, 574, 9124, 389550] joint normalized parity cost 2127905/2063392",
+        "PASS audit AR edges | finite witnesses and arithmetic only"
+      ],
+      "stdout_sha256": "92293da8a1bcc26213b83302963f892d5e0aebbbee5c69980ec581a528d0de7e"
+    },
+    {
+      "command": "check_audit_bk.py",
+      "result": "PASS",
+      "stdout": [
+        "PASS audit BK | singular tilt, mixed minimax, rare gate, flags, 784 ternary trees, shared reports, 3137 B73 plans per root, 20 switch ratios"
+      ],
+      "stdout_sha256": "1da0232a23a6c34a69fbc38d2c753b8ef3196e103c2355f8b9b53bea13550b21"
+    },
+    {
+      "command": "check_audit_dr.py",
+      "result": "PASS",
+      "stdout": [
+        "PASS audit M/DR/ED: capped/cut/blocked=(40, 14, 7), menu pairs=6561, refusal grids/refinements=(389, 638), DR6 accept/reject=(49, 48)"
+      ],
+      "stdout_sha256": "4ec96f68a774f0e39a76a426055137bf5d0bdcfc9e1f670cd925ac42d489ee49"
+    },
+    {
+      "command": "check_audit_eq.py",
+      "result": "PASS",
+      "stdout": [
+        "PASS audit EQ | fixed tape; 2040 raw maps; adaptive cutoff; branch oracle; Pell; polynomial v_k"
+      ],
+      "stdout_sha256": "f487642fb3068f9df01341e49515154d79e55be1cc6c3a96a3113bee28e6abbd"
+    },
+    {
+      "command": "check_audit_fw.py",
+      "result": "PASS",
+      "stdout": [
+        "PASS independent FW: 1024 joint rows, 4004 history/horizon tests, 3 mark countermodels, shell control, cap lottery, gated and adaptive FW10"
+      ],
+      "stdout_sha256": "62fb65ba45112176462fed519db5c7e85ff740914b227bd9d1cfb0fff36d9090"
+    },
+    {
+      "command": "check_audit_joint.py",
+      "result": "PASS",
+      "stdout": [
+        "PASS audit_joint | GE cells=42; BK8d ED3b GX1-4b C2; circle Delta at s=32 in [15752045,15752364]/10^9"
+      ],
+      "stdout_sha256": "5ce7e32db5dcbe47225824c800dabe0665244104159c2db3dc223f982d687f30"
+    },
+    {
+      "command": "check_bellman.py",
+      "result": "PASS",
+      "stdout": [
+        "PASS BK1-BK9 | priced Bellman, residual TC, mixed row/greedy cuts, archive replay, blind frontiers, 297 B73 histories x 2 costs"
+      ],
+      "stdout_sha256": "fad691862f087e0762a7e67acb425be67442a78cbc358cf30d8d7781f86fb65c"
+    },
+    {
+      "command": "check_blind.py",
+      "result": "PASS",
+      "stdout": [
+        "PASS BL1-3: 4341 panel words, exact TC surcharge, finite obstruction, contraction"
+      ],
+      "stdout_sha256": "48ec75d7107747ce9643af3f39521d00dbdfd3e4eefb26646140aad37292520b"
+    },
+    {
+      "command": "check_conversion.py",
+      "result": "PASS",
+      "stdout": [
+        "PASS RG6-7 and PC1-4 | 327 prefix cuts, 4 optimal global prices, 25 endpoint laws, 3617 limiting profile checks; B_c in (1.517886336690,1.517886336691)"
+      ],
+      "stdout_sha256": "2ee58a3e63f7ba3f7a09636084eeafb28cabe207c2e5818168475501045e37a8"
+    },
+    {
+      "command": "check_cushion.py",
+      "result": "PASS",
+      "stdout": [
+        "PASS FW1-FW10: panels d=2..6, 256 joint encoders, 32 translations, posterior cells, dual contacts, positive thresholds"
+      ],
+      "stdout_sha256": "1e4b8e9ba57cd039dcd6d0d3699be5b713f1376a7de2f1216ddf5ecbc94623f1"
+    },
+    {
+      "command": "check_edits.py",
+      "result": "PASS",
+      "stdout": [
+        "PASS ED0-ED3: zero cushion, protected inverse, hard contacts and median dual"
+      ],
+      "stdout_sha256": "d7a12cfdd873719a6e3790ebd1c0eb74f5797ee1219f8c774f81d4f04e8d0d4e"
+    },
+    {
+      "command": "check_exact_split.py",
+      "result": "PASS",
+      "stdout": [
+        "PASS GE3-GE4: sparse Gram repair, 256 inputs, 128 labels, common residual and all exact 17/48 marginals"
+      ],
+      "stdout_sha256": "9bfa389f3e0f2906edd34650d26b1e28e8e181cd7a47aff33117b50b78d07ae5"
+    },
+    {
+      "command": "check_faces.py",
+      "result": "PASS",
+      "stdout": [
+        "PASS GE5-7a / ED0a: compact-menu dual, 20 linear/quadratic and quartic contacts, 2688 exact edits"
+      ],
+      "stdout_sha256": "8d278f04f9dbceba899af34ef15d6ce9b6a4dc3a3ef3d930e6af63aabef484ec"
+    },
+    {
+      "command": "check_fibers.py",
+      "result": "PASS",
+      "stdout": [
+        "PASS RA0-RA8 | 16 entropy ledger cases, 625 superlevel refinements, 45525 binomial modes"
+      ],
+      "stdout_sha256": "3c715393eff2c1f8e410fd82db5c21591202e89b9c7be0437f386941d64c5745"
+    },
+    {
+      "command": "check_general.py",
+      "result": "PASS",
+      "stdout": [
+        "PASS GE1-GE2: six positive terms at mass 540, types and posterior prices"
+      ],
+      "stdout_sha256": "cc71a55eebd0397ac4e3cf23987fbe45f900cf8e74f073d7bfbccfe4dbab7617"
+    },
+    {
+      "command": "check_heterogeneous.py",
+      "result": "PASS",
+      "stdout": [
+        "PASS heterogeneous | 1000 ridge gaps, 168 full-cap sites, 59 star prices, 3217 rank-one mixes (3 critical), 22 frame allocations (7 branches)"
+      ],
+      "stdout_sha256": "96517039b4fbb49acb7a7ba8552761ebb252f43d113673a1316d98179f693065"
+    },
+    {
+      "command": "check_integrity.py",
+      "result": "PASS",
+      "stdout": [
+        "PASS release | 361 anchors, 1446 internal links, 12011 math spans, 39 referee reports, 60 check files, 3345 assert statements (static count)"
+      ],
+      "stdout_sha256": "203b27c48dd8110068415712f09058f31de17e9730fb6375bb725f3cc9056fa3"
+    },
+    {
+      "command": "check_interleaved.py",
+      "result": "PASS",
+      "stdout": [
+        "PASS FI1-5 / SC7: 618 support and mass identities, 104 selective posterior tables, FI3 gates"
+      ],
+      "stdout_sha256": "4427d12270a4e60b8abbed4f037c03e5df04067801c78092f79dcf29520ec036"
+    },
+    {
+      "command": "check_linear.py",
+      "result": "PASS",
+      "stdout": [
+        "PASS SL1-SL7 | 642 signed updates, 54 tight frames, 999 slopes, 35 tilt checks, 65535 cells, 105 vote triples, 512 rank-two records; labels 3 -> 4"
+      ],
+      "stdout_sha256": "5938e86aec87181d74df26dea8766510b4591cd58ae25286d139a0d18f52bd48"
+    },
+    {
+      "command": "check_master.py",
+      "result": "PASS",
+      "stdout": [
+        "PASS M2-M5: cyclic split, fractional cover, rounded types, A72 4/16/4; exact mean 15/88"
+      ],
+      "stdout_sha256": "87c1aa172c47f12008366a3ccebd95858fd56046ae3dba8007167bcef02661de"
+    },
+    {
+      "command": "check_master_law.py",
+      "result": "PASS",
+      "stdout": [
+        "PASS UM1-3 | 50692 reports, 360 rescalings, 678 trace cuts, 336 projections, 12 joint designs; mixed e^4 coefficient in [148.70487321165,148.70487321167]"
+      ],
+      "stdout_sha256": "8408fb732af2fdea44650a169f412a8e3bf9464ed1b7f74802dd0f8e16a8c4cd"
+    },
+    {
+      "command": "check_physical.py",
+      "result": "PASS",
+      "stdout": [
+        "PASS GX1-GX4 | joint sensor and pilot posterior; U(1) at P*Gamma=32: Delta=[0.015743986,0.015760441], R=[0.185813051,0.185815158]"
+      ],
+      "stdout_sha256": "51814bcf9f02c73545074797ff1d264392b0c9710441a8656c6d876120f207c7"
+    },
+    {
+      "command": "check_quotient.py",
+      "result": "PASS",
+      "stdout": [
+        "PASS EQ1-EQ9 | exact finite quotient, posterior, pilot, harmonic and alias checks"
+      ],
+      "stdout_sha256": "9213c6f712b7077d3489202ab3d4e4fd07d0ff610a3f31e9a447b8313a9caf74"
+    },
+    {
+      "command": "check_reader.py",
+      "result": "PASS",
+      "stdout": [
+        "PASS reader | 12011 exact TeX annotations, 267 numbered displays, 361 bookmarks, 7 tables, embedded assets"
+      ],
+      "stdout_sha256": "402d32bbbd26cd1d4803a5f9e56f0dd57cf9128f222797404377cb7a44aef080"
+    },
+    {
+      "command": "check_referee_allreserve.py",
+      "result": "PASS",
+      "stdout": [
+        "PASS all-reserve | 1344 bank conditionals (128 strict wins, gain 1/512); 424 coupled leaves and 1008 future extensions; 30990 split inequalities; fixed-screen ratios in (71444.16994,71444.16995) and (4.661e13,4.662e13)"
+      ],
+      "stdout_sha256": "28784cae89fb29a4add781592775ac054aa8ee92019a51249cb77b9cb0cb41d3"
+    },
+    {
+      "command": "check_referee_combined.py",
+      "result": "PASS",
+      "stdout": [
+        "PASS combined referee: signed reports 57204 trace-admissible cases 1425 adaptive atoms 2048 release fractions 5"
+      ],
+      "stdout_sha256": "fe5d78b47fc231f07bdece4c0e16658544c18f5aebe0c9aae697631ef1bea8c0"
+    },
+    {
+      "command": "check_referee_contacts.py",
+      "result": "PASS",
+      "stdout": [
+        "PASS contacts | 1799 support points, 4140 partitions, 17442 strips/139910 pairs, margin 16, 32 clipped laws, 66 schedules/13 high-energy splits"
+      ],
+      "stdout_sha256": "46b1100832b9e49c6d4fd682c3fde86990110c283fb1b193ad454e22daac09b0"
+    },
+    {
+      "command": "check_referee_conversion.py",
+      "result": "PASS",
+      "stdout": [
+        "PASS PC1-4: 60 posterior envelopes, 14400 normalized pairs; critical diameter in (1.517886336690511571,1.517886336690511572)"
+      ],
+      "stdout_sha256": "45b04893b476895f3326ae6f0bfee2efadfdfcecb66f23d446fcc7e258340098"
+    },
+    {
+      "command": "check_referee_endpoints.py",
+      "result": "PASS",
+      "stdout": [
+        "PASS RA9 RA9a IV1 independent | 98432 strip counts, 1536 exact mixtures; three harmonic powers and circle loss by interpolation"
+      ],
+      "stdout_sha256": "35bfcb24eb641c3d098a1d093ebe7d75d88c41429874f8a66d2f7e5a5e3ecdab"
+    },
+    {
+      "command": "check_referee_exchange.py",
+      "result": "PASS",
+      "stdout": [
+        "PASS referee GR1-5 | 1510 integrated compact rectangles, 53 quintic tail intervals, 744 log-tangent intervals, 7 critical perturbations and 140 selector histories, fixed finite barrier G2/O2 < 792322/10^6"
+      ],
+      "stdout_sha256": "eb23225557920d336563b2302a33ffe1e03db04d0a3523dcc62b646382e7ec07"
+    },
+    {
+      "command": "check_referee_finite.py",
+      "result": "PASS",
+      "stdout": [
+        "PASS SL5-SL7/SF1-SF2 | 8192 mixed records, 384 representatives, 13588 splits, 64 candidates, 19 power profiles; exact width 11323325 bits at n=60000000"
+      ],
+      "stdout_sha256": "015d050b15e6906814547cf52cd99393f6186be055a1d74edfa2f6a23ca15f00"
+    },
+    {
+      "command": "check_referee_heterogeneous.py",
+      "result": "PASS",
+      "stdout": [
+        "PASS heterogeneous referee | 1188 support inequalities, nonscalar saddle, 1681 clip checks, 310 exact star gaps, 131 squared Gram profiles (7 cases)"
+      ],
+      "stdout_sha256": "d1a6f7bd4b3e14c684057bd573906de863e1bfd81d1520db5c1a34dfd887aa5e"
+    },
+    {
+      "command": "check_referee_locked.py",
+      "result": "PASS",
+      "stdout": [
+        "PASS SL1-SL4b | 1525 joint updates, 5832 power tests, 1785 Fourier checks, 440 projections, 3064 rank/power checks, coefficient in [5637954913,5637954915]/10^7"
+      ],
+      "stdout_sha256": "abaaf49a46b8ec3817d2d08c4e1458ee25f56e0bac676417def35ea96353b68c"
+    },
+    {
+      "command": "check_referee_minimax.py",
+      "result": "PASS",
+      "stdout": [
+        "PASS RG2a/4/5: 729 tariffs, 1820 polygons, 11 posterior menus, 8 moving-prior checks"
+      ],
+      "stdout_sha256": "b4e656a5aebfa725207ee517bafa45417df663ce973c5f15f36f8f90cdaf7bfa"
+    },
+    {
+      "command": "check_referee_mixed.py",
+      "result": "PASS",
+      "stdout": [
+        "PASS UM3 referee | 252 projection duals, 5 rank-one stress cases, 72 menu brackets, 144 achieved-gain checks"
+      ],
+      "stdout_sha256": "9ac8dcde7c7ec9ecd34c5ba7cb56ddca7288a66ea63a177b6fdab617b10e0305"
+    },
+    {
+      "command": "check_referee_panel.py",
+      "result": "PASS",
+      "stdout": [
+        "PASS RG6-RG7a | 1428 actual prefix laws, 80 finite cap windows, four continuum regimes, 30 weak-signal tests"
+      ],
+      "stdout_sha256": "d41596d03eb587b5a4b9823c9828ac44d5359b6160eade077876dacba16517bc"
+    },
+    {
+      "command": "check_referee_pilot.py",
+      "result": "PASS",
+      "stdout": [
+        "PASS referee CL5/PL1-4 | 720 strip points (22 endpoints, 16 one-cell edges), 3498 competing overlaps (98 narrow), 7 profile floors; 9 deadline and 245 lattice tests; floors p*10^25=786496035251425653293896, ratio*10^13=14669249745756, d1*10^45=464256057069581487316463701950816717524360723"
+      ],
+      "stdout_sha256": "ad1cc94ee9c9be9c03c0c1cdafe53da2716710053a57f6d4d6c107acb7aefe15"
+    },
+    {
+      "command": "check_referee_prices.py",
+      "result": "PASS",
+      "stdout": [
+        "PASS price referee | 308 levels, 1432 active cells, 2720 pure tolerance pairs, 80 full-edge duals, 5 strict coarsenings; RG3b floors at 1e10: 2937664855 < 2980343953; separate attained gap 17/40 < 9/20"
+      ],
+      "stdout_sha256": "3bb55880498ac4de2ec2e45d35354f2c3579ccab55721974d385e3852ce557a7"
+    },
+    {
+      "command": "check_referee_profile.py",
+      "result": "PASS",
+      "stdout": [
+        "PASS BL6 CL1-4 CL6-7 | 1704 blind slices; 9876 Laurent terms; 896 Pell pairs; nearest-strip D1(2) in (.993278,.993282), D2(2) in (.996359,.996364)"
+      ],
+      "stdout_sha256": "4e8c7c4e66f77cc8603656e69a99a1f8c732068e092d0691286a0f3a8df93ecd"
+    },
+    {
+      "command": "check_referee_width.py",
+      "result": "PASS",
+      "stdout": [
+        "PASS SF1-SF2 re-audit | 36814 power-qualified partitions, 3568 candidates, 19 profiles, 96 on critical profile; 11323325 bits at 60000000 signs"
+      ],
+      "stdout_sha256": "3d7206be134ee3395cca03f8a29d210f9789362a6ac3da1c80227d6f48609a41"
+    },
+    {
+      "command": "check_regret.py",
+      "result": "PASS",
+      "stdout": [
+        "PASS RG1-5 | 4050 price grids, 120 posterior diagrams; fair unrestricted minimax regret in [0.16096404744,0.16096404745]"
+      ],
+      "stdout_sha256": "f2450ceb9cf75c2b755884df77da1200f3073178b6e9865c467b55e1b4ae7981"
+    },
+    {
+      "command": "check_reserve.py",
+      "result": "PASS",
+      "stdout": [
+        "PASS reserve | 6171 leakage tables, 256 selected-stream sets, 2176 exponent differences; two selected pilot risks differ by a factor in (71000,72000)"
+      ],
+      "stdout_sha256": "84be80c2dd3b1d3dab8e522fac2dfcad874d100cef9710a60698e3b0042251ce"
+    },
+    {
+      "command": "check_review_archive.py",
+      "result": "PASS",
+      "stdout": [
+        "PASS check_review_archive: rational gates, pinning, thinning, flows, selector; nonuniform repair 504/504, old-weight failures 504"
+      ],
+      "stdout_sha256": "ff590344a7b65adf6c8a8c31108aa673bc2e1d8e6cb0bf77735b1c73672d15a4"
+    },
+    {
+      "command": "check_review_blind.py",
+      "result": "PASS",
+      "stdout": [
+        "PASS BL1-BL3 EQ9 | 728 cylinders; 1022 active systems; 120 chambers; exact-budget tests; M=96 uniform affinity and tilted-row checks"
+      ],
+      "stdout_sha256": "71b4c7441ba8ffa2a5f5cde42b9ab36ecd8313578a9562299913e6a80c61b7f1"
+    },
+    {
+      "command": "check_review_circle.py",
+      "result": "PASS",
+      "stdout": [
+        "PASS ED EQ GX SC | protected saddle, raw conditioning, uniform Gaussian affinity; A>=1 cutoffs [2592, 62676184, 947286689865795270] | stopped Gaussian checks 4096"
+      ],
+      "stdout_sha256": "3389b4cec01e585c560c9dc354a7acb04158b93eaea887acef26979b6c6dc236"
+    },
+    {
+      "command": "check_review_cushion.py",
+      "result": "PASS",
+      "stdout": [
+        "PASS GE5--7a / ED0a / QC1--4 | 1568 sign paths, 24 cone contacts, 48 mixed enclosures, 258 support tests, 24 scheduling bounds, 4032 strip points"
+      ],
+      "stdout_sha256": "85b76048946927daaac8b9657fa25cf018c37267bce2995b013efe4582420ad2"
+    },
+    {
+      "command": "check_review_decision.py",
+      "result": "PASS",
+      "stdout": [
+        "PASS decision review | A72 15/88; sharp support; refusal, edits, KL; 20+24 selector profiles; three regret games; 297 B73 cylinders x 2 prices"
+      ],
+      "stdout_sha256": "f679c211f7a585bc355f1edae532b48e7328b6316ed59e45cd0670c17faff662"
+    },
+    {
+      "command": "check_review_finite.py",
+      "result": "PASS",
+      "stdout": [
+        "PASS check_review_finite: rational gates and parity; 1547 stopped set/history cells; 1225 modes (1500 ties), 16641 unimodal pairs; 3431 projected steps, 56 varying denominators, 3430 old-rule violations; 1295 label tables; RA8 support 768, endpoints (1216, 1216) -> (832, 544)"
+      ],
+      "stdout_sha256": "f5df18f233f6c6ac666f348758a547a7d35637e46bfb43c64d5d9946257794aa"
+    },
+    {
+      "command": "check_review_greedy.py",
+      "result": "PASS",
+      "stdout": [
+        "PASS GR1–GR5 | 160 tail intervals, 9638 compact boxes (depth 16), 660 profile intervals (depth 10), 17500 ordered pairs, 36 row perturbations, 174 selector histories, 6 barrier checks"
+      ],
+      "stdout_sha256": "345c51a48fcc7eeb1825b2c3b4c1d5a96a6a78ff19ba2b5a8538d2cf4a366db8"
+    },
+    {
+      "command": "check_review_interleaving.py",
+      "result": "PASS",
+      "stdout": [
+        "PASS FI1-5 | 842 prices, 32 tape contexts, 8192 world paths, 608 leaves, 36 constrained pilot DPs, C2 deadline ratio and d_1 lattice constant"
+      ],
+      "stdout_sha256": "1e5a0e66ef95c7f2d0c89e53b362aa313fac3b57504d182ee05e1fef5c04ec6a"
+    },
+    {
+      "command": "check_review_joint.py",
+      "result": "PASS",
+      "stdout": [
+        "PASS review joint | ternary 81->15, 47 row deletions; sensor mass 1024; 46510 adaptive tail types; C4 surrogate, FW/GX contacts, shared disk and known-frame radius cross-check"
+      ],
+      "stdout_sha256": "7a17a52a4b5e9cc80061a46ad41f2cbf7cd2a0d2053768b814004e5c0a603e32"
+    },
+    {
+      "command": "check_review_limits.py",
+      "result": "PASS",
+      "stdout": [
+        "PASS BL4-6 CL1-7 | 1381 active systems; 346 cells; 2016 rows; 502 Pell witnesses; 493 strip points; distinct critical profiles; 7 exact overlap floors"
+      ],
+      "stdout_sha256": "86cca8d1050082740fcbcf70a0d816dc3e021a9870fee193e04de7d9c34ab216"
+    },
+    {
+      "command": "check_review_scaling.py",
+      "result": "PASS",
+      "stdout": [
+        "PASS review_scaling: SC5 radius, SC6 uniform constants, BK5b-d cutoffs"
+      ],
+      "stdout_sha256": "10711f7fa0f95f2c9d2066404f74fa6ad007429916449021ae66cc6539fc3c31"
+    },
+    {
+      "command": "check_scaling.py",
+      "result": "PASS",
+      "stdout": [
+        "PASS SC5-SC6 | 2501 clipped posterior bonuses; 48 moving contacts; uniform constants for 0 < beta <= 1/10"
+      ],
+      "stdout_sha256": "5c2bb1fa47e1890a8e87c5278802ae9fac2e5ebd3e6840400ed103f10a15ea73"
+    },
+    {
+      "command": "check_shared.py",
+      "result": "PASS",
+      "stdout": [
+        "PASS SC1-SC4 | 1960 variable allocations, common quantile, two-price support and one-sided disk correction"
+      ],
+      "stdout_sha256": "fb462ab52da916979ecfb6c3f99d0851c4595df277c257df9539c06c2c421ab4"
+    },
+    {
+      "command": "check_tangent.py",
+      "result": "PASS",
+      "stdout": [
+        "fixed contact floors x 10^12: [('z', 716558703073), ('quartic', 1115856038), ('frame', 151766032593999)]",
+        "PASS QC1-4: 48 mixed contact equations; support, active gain and rate scales"
+      ],
+      "stdout_sha256": "18e4f3147f696b89492281bcd811202d6599b970b7caeebc9f8434b46fee2e30"
+    },
+    {
+      "command": "check_transfer.py",
+      "result": "PASS",
+      "stdout": [
+        "PASS DR1-DR6: posterior splits, 218 binary laws, transfer cones, refusal hull"
+      ],
+      "stdout_sha256": "4cb9bdc64f48247a04ce96826876e56846296d789ed2c00fee7b54aefe5c5b96"
+    },
+    {
+      "command": "check_numeric.py",
+      "result": "PASS",
+      "stdout": [
+        "PASS arithmetic | instrumented 57 math checks and exact helper; no floating division or power results"
+      ],
+      "stdout_sha256": "031dc97129ee3f3fb8eb0ff30618d1a463ad4e06db42f2d0e7f46832d807ae34"
+    }
+  ]
+}

@@ -1,5 +1,0 @@
-'PilotChoice.clockCancels' depends on axioms: [propext, Quot.sound]
-'PilotChoice.reconstructPrimitive' depends on axioms: [propext, Quot.sound]
-'PilotChoice.eachPilotCanAlias' does not depend on any axioms
-'PilotChoice.pairsHaveDifferentQuotients' does not depend on any axioms
-'PilotChoice.weightedNonOverlap' depends on axioms: [propext, Quot.sound]

@@ -1,0 +1,2 @@
+A11c GM PASS: shifts, zero, negative, labelled, enlarged, tails = (432, 80, 94, 7620, 200, 48)
+binomial, replay = (20, 24) odd = 99 KL > 6 ln2 example

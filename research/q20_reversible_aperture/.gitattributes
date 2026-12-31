@@ -1,2 +1,0 @@
-# Preserve exact frozen bytes used by the replay checks.
-* -text !eol

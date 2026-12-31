@@ -1,0 +1,6 @@
+AG1 exact 64
+AG6 inverse kernels 7680
+AG7 incoming multiplicity 4
+AH3 pruning rounds [([0], [1]), ([1], [2]), ([2], [3])]
+AH6 charging, incremental identity; overlapping record TC exp(2*TC) 4
+PASS

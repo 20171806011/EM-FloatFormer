@@ -1,0 +1,4 @@
+complex phase interpolation by rational pairs 32
+switching a mask / weighted reverse covariance (3456, 12)
+random rows and conditional information (256, 72)
+PASS reverse comparison atoms

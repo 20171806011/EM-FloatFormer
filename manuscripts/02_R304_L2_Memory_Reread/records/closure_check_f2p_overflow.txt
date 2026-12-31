@@ -1,0 +1,1 @@
+PASS OF: 160 directed cube edges, 5 components, 80 retained and 40 cut on marginal support; exact C7/W15, nonzero deleted reference terms, exponent checks

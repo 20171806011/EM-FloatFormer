@@ -1,0 +1,1 @@
+NM exact checks PASS: 512 states, 24 signed projections, 729 chord checks; hidden loss 1/2

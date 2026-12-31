@@ -1,0 +1,5 @@
+KZ1/5/7 directed intervals PASS
+KZ3/5/7/8 Gaussian completion and tilt identities 3519 PASS
+KZ3 finite biased smoothing and gradient identities 30 PASS
+KZ4 positive-part subset and pressure identity 672 PASS
+KZ finite certificate PASS

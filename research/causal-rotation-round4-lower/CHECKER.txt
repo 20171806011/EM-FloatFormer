@@ -1,3 +1,0 @@
-leanchecker RotatingLower: exit 0
-leanchecker ClockMass: exit 0
-leanchecker ClockDrive: exit 0

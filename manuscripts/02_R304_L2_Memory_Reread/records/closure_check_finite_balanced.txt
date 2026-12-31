@@ -1,0 +1,4 @@
+FB1 10240 one-step reversal/mark/normalization atoms PASS
+FB2 1242 projected log-linear and conditional identity atoms PASS
+FB3 175 all-correct polynomial and rare-step tilt products PASS
+FB bounded-count-tail SINGLE-bank theorem arithmetic PASS

@@ -1,0 +1,9 @@
+Z1 m 512 N 3376759007602368534665061 candidate types 81 min normalized log hit [-434.516273770046395932, -434.516273770046395931]
+Z1 m 768 N 7254708278801894885405640075797603507 candidate types 375 min normalized log hit [-647.111312537090950651, -647.11131253709095065]
+Z1 m 1024 N 14856011658803790670758086845962903426298449290564 candidate types 375 min normalized log hit [-856.975838252552193925, -856.975838252552193924]
+Z2 retained joint types 1188459 fraction 44017/421875 first moments [0, 0, 0] log lower on total hit [-1924.615256491767659854, -1924.615256491767659853]
+Z6 heat-flow identities 160 Dirichlet sum 21655229599799632543/7222749025680359424
+Z8 exact minima of length products at fixed block count 6012
+Z11 n k j 90 36 3 h windows/segment targets length reserve 2 3 9 42 6
+Z11 n k j 120 45 5 h windows/segment targets length reserve 2 3 15 55 10
+Z11 n k j 140 42 7 h windows/segment targets length reserve 3 1 7 42 14

@@ -1,0 +1,8 @@
+S11 dual weights / third and fourth moments / negative kernel 35 binary derivative choices 105 large slope 11
+S12-13 conditional cells 288 S14 linear/cross identities 72
+S5 selected-coordinate switch identities 54
+S7 independent color tables 64 alphabet 2 Fano and KL margins positive
+S7 independent color tables 729 alphabet 3 Fano and KL margins positive
+S7 pre-compression masked joint-law transfer, columns 20
+S8 ternary exact loss identities 64
+PASS finite copy recovery algebra

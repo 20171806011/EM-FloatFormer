@@ -1,0 +1,6 @@
+FS1 category masses, conditional Gaussian variances and normalization PASS
+FS2 uniform strip count for every price interval PASS
+FS3 hard/dispersed rank envelopes and numerical liminf >= -2.43 PASS
+FS4 844 reversible profile and reciprocal-price identities PASS
+FS5 entropy packing and MAP separation atoms PASS
+FS6 improved asymptotic normalized remainder >= -2.43 PASS

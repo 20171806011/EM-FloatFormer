@@ -1,4 +1,0 @@
-'Switching.decay_plus' depends on axioms: [propext, Quot.sound]
-'Switching.before_tangent' depends on axioms: [propext, Quot.sound]
-'Switching.after_tangent' depends on axioms: [propext, Quot.sound]
-'Switching.decay_tangent' depends on axioms: [propext, Quot.sound]

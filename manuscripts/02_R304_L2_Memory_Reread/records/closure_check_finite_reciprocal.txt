@@ -1,0 +1,4 @@
+FX1 modified dense thresholds, price envelope and phase margins PASS
+FX2 2048 interval sums, max of two branches averaged <4.734 PASS
+FX3 conditional positive parts, exact coefficient telescope and rank lists PASS
+FX4 two-bank normalized optimal liminf >= -2.26 PASS

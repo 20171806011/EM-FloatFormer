@@ -1,3 +1,0 @@
-'Beacon.example_size' does not depend on any axioms
-'Beacon.exact_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Beacon.finite_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

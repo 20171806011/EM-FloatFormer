@@ -1,1 +1,0 @@
-leanchecker ClockGeometry: exit 0

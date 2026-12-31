@@ -1,0 +1,1 @@
+PASS C94-C98: stationary_edges=294 replica_sites=120

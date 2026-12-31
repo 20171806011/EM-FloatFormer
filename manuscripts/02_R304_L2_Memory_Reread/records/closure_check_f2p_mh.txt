@@ -1,0 +1,3 @@
+MH adaptive = False different mass = 153615291780094959307/308546024057418455000 center = 0 remaining correlation = 0
+MH adaptive = True different mass = 153615291780094959307/308546024057418455000 center = 0 remaining correlation = -2058027538595639/175642897945399500
+MH exact checks PASS: 128 states, 1536 rounding checks

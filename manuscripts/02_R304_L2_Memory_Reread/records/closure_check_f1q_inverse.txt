@@ -1,0 +1,5 @@
+IQ inverse operator: leaf and convolution tests passed
+IQ forced-bit means and variances: 1280
+IQ mixed finite differences: 2560
+IQ information and tilted reference cells: 4096
+IQ line incidence rows: 1518

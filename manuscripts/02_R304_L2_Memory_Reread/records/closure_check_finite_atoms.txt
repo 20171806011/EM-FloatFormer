@@ -1,0 +1,4 @@
+Y9--12, J3/A9 reverse calibration, F15/F16 signs PASS
+Y4/Y7/Y15/Y17/Y27 nonuniform mixed orders 36 exact powers PASS
+FP3 chain rankings 958 orbit masses 277 ordered comparisons 191 PASS
+FU2 joint and single-side tilt 49 atoms; FU3 common priority 81 PASS

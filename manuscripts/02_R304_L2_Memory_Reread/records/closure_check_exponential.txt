@@ -1,0 +1,1 @@
+PASS GX1-GX3: coefficient chords m<=63; adaptive factorizations 2048 ; j=6..81

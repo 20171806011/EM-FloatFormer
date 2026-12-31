@@ -1,0 +1,1 @@
+A7C PASS: RS/DH/W15/W5 counts (56, 64, 1152, 128) ; BR both signs, 32 hidden matching rules, disjoint minimizers; N margins

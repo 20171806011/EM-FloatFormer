@@ -1,0 +1,4 @@
+BH5 example 384 paths
+BH coverage {'1/2': 32, '1/3': 32} replays 1536
+BH3 adaptive block likelihoods 272
+BH4 elementary inequalities 32

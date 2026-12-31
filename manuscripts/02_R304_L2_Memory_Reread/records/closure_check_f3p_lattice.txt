@@ -1,0 +1,5 @@
+KL1: subtable shifts, relative odds and 742752 parity tests PASS
+KL2: 36830 paired lattice inversions, all suffix phase signs PASS
+KL2: translated Gaussian phase and lattice density normalization PASS
+KL3-4: priority intervals, cumulative geometric intensity, signed tail sums PASS
+KL4: first/second harmonic and finite Gamma products PASS

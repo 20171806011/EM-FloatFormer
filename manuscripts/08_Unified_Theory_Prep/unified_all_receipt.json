@@ -1,0 +1,207 @@
+{
+  "schema_version": "1.0",
+  "overall_status": "PASS",
+  "mode": "full",
+  "python_version": "3.12.7",
+  "debug_assertions_active": true,
+  "provenance": "HISTORICAL_OFFLINE_ARCHIVE",
+  "fresh_bench_status": "FRESH_SHIELDED_OTA_8_4_8_PENDING",
+  "cuda_available": false,
+  "full_4b_base_weights_loaded": false,
+  "total_elapsed_seconds": 408.341,
+  "failures": [],
+  "stages": {
+    "1_deliverables_and_capsules": {
+      "status": "PASS",
+      "checked_files_count": 23,
+      "capsules": {
+        "capsule_1_fourway_tradeoff.md": {
+          "line_count": 39,
+          "word_count": 1228,
+          "regex_word_count": 1228,
+          "within_bounds": true
+        },
+        "capsule_2_continuous_group_G.md": {
+          "line_count": 38,
+          "word_count": 1067,
+          "regex_word_count": 1067,
+          "within_bounds": true
+        },
+        "capsule_3_l2_b_full_duality.md": {
+          "line_count": 36,
+          "word_count": 1006,
+          "regex_word_count": 1006,
+          "within_bounds": true
+        }
+      },
+      "sha256_sample_blueprint": "62adb45aced2832a579df8ef3eb0e1f7fb76a04fb338cc1710609bd02b178c76"
+    },
+    "2_readonly_hygiene_and_lean_mirror": {
+      "status": "PASS",
+      "em_floatformer_git_clean": true,
+      "lean_utf8_no_bom": true,
+      "lean_lf_only": true,
+      "lean_bytes_identical": true,
+      "lean_byte_count": 36913,
+      "lean_sha256": "a7248aba2b8ea1c7923612502f6e97d2a2459732e2d7378fb0f22cae5925f553",
+      "lakefile_sha256": "1310b81a19f51eedbcebb85be615e2dd886538fc484d01694db5292618e7a0fd"
+    },
+    "3_theory_b_1780_package_and_checkers": {
+      "status": "PASS",
+      "checks": {
+        "verify_package": {
+          "returncode": 0,
+          "elapsed_seconds": 0.281,
+          "expected_marker": "PASS 62 SHA-256 digests",
+          "stdout_tail": [
+            "PASS 62 SHA-256 digests"
+          ]
+        },
+        "finite_witnesses": {
+          "returncode": 0,
+          "elapsed_seconds": 30.803,
+          "expected_marker": "PASS 36 exact witness blocks",
+          "stdout_tail": [
+            "PASS 36 exact witness blocks"
+          ]
+        },
+        "order4": {
+          "returncode": 0,
+          "elapsed_seconds": 1.153,
+          "expected_marker": "PASS 125 rational dual certificates",
+          "stdout_tail": [
+            "b in units of 1e-6 32000 120000 intersecting interiors 22",
+            "b in units of 1e-6 120000 300000 intersecting interiors 6",
+            "b in units of 1e-6 300000 667000 intersecting interiors 3"
+          ]
+        },
+        "first0": {
+          "returncode": 0,
+          "elapsed_seconds": 0.829,
+          "expected_marker": "PASS 20 rational first-root proofs",
+          "stdout_tail": [
+            "mode 0 intervals 4 minimum (310999999829, 171, 238, 300000, 600000, 2) max error 171 weights 1020 max nb 3",
+            "mode 1 intervals 16 minimum (310437075827, 255, 1866, 0, 15000, 24) max error 255 weights 16202 max nb 24",
+            "PASS 20 rational first-root proofs cb023badff595ad9c283ffc6305690352005415b9fa8b073ece492bf41c6d5a3"
+          ]
+        },
+        "bridge_check": {
+          "returncode": 0,
+          "elapsed_seconds": 0.117,
+          "expected_marker": "PASS interior coefficient and affine corrections",
+          "stdout_tail": [
+            "16 uniform bound 14/2255",
+            "100 uniform bound 4300/158812401",
+            "PASS interior coefficient and affine corrections"
+          ]
+        },
+        "quad_check": {
+          "returncode": 0,
+          "elapsed_seconds": 0.239,
+          "expected_marker": "PASS budgets 115 and 130, exact inequalities",
+          "stdout_tail": [
+            "PASS 32 four-column checks, 256 triple endpoints",
+            "PASS 256 tail atoms. maxima 44/5 44/5",
+            "PASS budgets 115 and 130, exact inequalities"
+          ]
+        },
+        "forty_check": {
+          "returncode": 0,
+          "elapsed_seconds": 0.133,
+          "expected_marker": "PASS 512 weighted endpoints, k=46",
+          "stdout_tail": [
+            "PASS 512 weighted endpoints, k=46"
+          ]
+        }
+      }
+    },
+    "4_p02_l2_b_duality_finite": {
+      "status": "PASS",
+      "run": {
+        "executed": true,
+        "elapsed_seconds": 17.19,
+        "returncode": 0
+      },
+      "summary": {
+        "r304_4kl_cases_passed": 18,
+        "max_4kl_identity_error": 1.11e-57,
+        "theory_b_grid_cases_passed": 25,
+        "theory_b_tightness_cases_passed": 5,
+        "all_assertions_passed": true
+      },
+      "finite_exact_witness_only": true,
+      "does_not_prove_asymptotics": true
+    },
+    "5_p14_m01_six_upgrades": {
+      "status": "PASS",
+      "run": {
+        "executed": true,
+        "elapsed_seconds": 22.27,
+        "returncode": 0
+      },
+      "N_9_10": 16777216,
+      "v_plus_box": 0.000595931386866597,
+      "v_plus_socp": 0.0004562809611098225,
+      "v_plus_socp_binned_16": 0.0002341689900407173,
+      "socp_vs_box_reduction_pct": 23.43397727229227,
+      "interior_cone_kink_gap": 0.0024140402853214393
+    },
+    "6_p25_real_sdr_cpu_experiments": {
+      "status": "PASS",
+      "runs": {
+        "e1": {
+          "executed": true,
+          "returncode": 0,
+          "elapsed_seconds": 39.522
+        },
+        "e2": {
+          "executed": true,
+          "returncode": 0,
+          "elapsed_seconds": 133.31
+        },
+        "e3": {
+          "executed": true,
+          "returncode": 0,
+          "elapsed_seconds": 73.92
+        }
+      },
+      "provenance": "HISTORICAL_OFFLINE_ARCHIVE",
+      "fresh_bench_status": "FRESH_SHIELDED_OTA_8_4_8_PENDING",
+      "cuda_available": false,
+      "full_4b_base_weights_loaded": false,
+      "doc_metric_consistency_verified": true,
+      "e1_summary": {
+        "converse_violations": 0,
+        "pooled_wor_minus_adapt_mean": 0.020872493734335838,
+        "pooled_p_wilcoxon": 0.00671517599451317
+      },
+      "e2_summary": {
+        "c4_zero_rand_pass": [
+          true,
+          true
+        ],
+        "c2_zero_rand_pass": [
+          true,
+          true
+        ],
+        "c29_rand_pass": true
+      },
+      "e3_summary": {
+        "byte_equal": true,
+        "kl_nl_drift": 0.0,
+        "max_abs_fp64_state_diff": 0.0,
+        "socp_mean_radius_reduction_ratio": 0.1611758996268765,
+        "cone_socp_obeyed": true
+      }
+    },
+    "7_p13_lean4_kernel": {
+      "status": "PASS",
+      "elapsed_seconds": 88.341,
+      "static_audit": "CLEAN",
+      "verdict": "VERIFIED BY LEAN 4 KERNEL",
+      "theorems_verified_count": 13,
+      "allowed_axioms_only": true,
+      "sha256_canonical": "a7248aba2b8ea1c7923612502f6e97d2a2459732e2d7378fb0f22cae5925f553"
+    }
+  }
+}

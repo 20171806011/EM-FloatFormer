@@ -1,0 +1,4 @@
+FL1 exact 44-decimal root, 2726311482516887-step phase discrepancy PASS
+FL2 dense covariance and branch endpoints PASS
+FO7 slotted and dense coefficients PASS
+FO8 252 Bernstein cells, reference pressure <4.56501, liminf >=-2.21975 PASS

@@ -1,1 +1,0 @@
-λ=μ=1, common illustrative price .085: midpoint-homogeneous saving < price, stratified saving > price. Whole (Y,θ), (G,Y), (G,θ) tables agree; trusted triple disagrees. Independent within-G shuffle destroys distinction.

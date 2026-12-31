@@ -1,0 +1,4 @@
+FL1 exact 44-decimal root, 2726311482516887-step phase discrepancy PASS
+KO1: FL1 alternative for h, symbolic r < h^6 PASS
+KO4: reversible chain, Gaussian mixing and quadratic phase bounds PASS
+KO2-5: harmonic sums, relative error absorption and strict oscillation PASS

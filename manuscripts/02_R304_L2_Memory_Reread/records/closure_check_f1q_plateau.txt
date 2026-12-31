@@ -1,0 +1,4 @@
+IP slot recurrences: 20480
+IP folded pre-read and visit comparisons: 51200
+IP polynomial coefficient bounds: 5112
+IP signed physical replays: 1280

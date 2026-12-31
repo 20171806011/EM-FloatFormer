@@ -1,0 +1,5 @@
+A6B PC path/blocked/with-shut: (1521, 207, 219)
+A6B PC future-conditioned prefixes/terminal atoms: (72, 60)
+A6B PF reverse/nontrivial/deleted: (486, 252, 162)
+A6B BA record/postselection/lengths/budget-atoms: (512, 48, 2, 512)
+A6B exact cross-checks PASS

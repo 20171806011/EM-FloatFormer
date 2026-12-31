@@ -1,0 +1,15 @@
+items [3, 3, 3, 5, 5, 9, 9, 17] black 1/4 exact min fail 259/1024 cuts 256
+items [3, 3, 3, 5, 5, 9, 9, 17] black 3/5 exact min fail 2037/3125 cuts 256
+H21 219 stopped states, b0 2 loss 1564313/78125000 <= 19/40
+items [3, 5, 9, 17, 6, 10, 12, 24] black 1/4 exact min fail 17/512 cuts 256
+items [3, 5, 9, 17, 6, 10, 12, 24] black 3/5 exact min fail 1269/3125 cuts 256
+H21 219 stopped states, b0 1 loss 612501/312500000 <= 91/200
+items [7, 11, 13, 14, 19, 22, 26, 28] black 1/4 exact min fail 5/32 cuts 256
+items [7, 11, 13, 14, 19, 22, 26, 28] black 3/5 exact min fail 2277/3125 cuts 256
+H21 219 stopped states, b0 2 loss 6965547/312500000 <= 101/200
+H31 and P25 2 2 n,k 8 4 centered co-degree squares 64 parallel classes 4
+H31 and P25 2 4 n,k 32 16 centered co-degree squares 4096 parallel classes 16
+H31 and P25 3 2 n,k 27 9 centered co-degree squares 1458 parallel classes 9
+H31 and P25 5 2 n,k 125 25 centered co-degree squares 62500 parallel classes 25
+H31 and P25 3 3 n,k 81 27 centered co-degree squares 39366 parallel classes 27
+PASS exact flow completion, reciprocal inequalities, row and column Gram matrices

@@ -1,0 +1,821 @@
+{
+  "project": "UMT-3",
+  "schema": 1,
+  "language": "en",
+  "release": "SCOPED_RESEARCH_RELEASE",
+  "unconditional_universal_mission_claimed": false,
+  "baseline": {
+    "manifest": "stages/M0_sources.json",
+    "em_snapshot": "333b60a777cb24769235c75572b503e2bae8fa7c",
+    "external_texts": 25,
+    "depends_on_unfinished_tails": false
+  },
+  "artifacts": {
+    "monograph": "UMT3_CONTINUOUS_GAUGE_MONOGRAPH.md",
+    "reader": "UMT3_CONTINUOUS_GAUGE_MONOGRAPH.html",
+    "matrix": "UMT3_ACCEPTANCE_MATRIX.md",
+    "audit": [
+      "stages/M4_audit_pass1.md",
+      "stages/M4_audit_pass2.md",
+      "stages/M4_audit_pass3.md"
+    ],
+    "receipt": "repro/verification.json"
+  },
+  "reviews": {
+    "rounds_completed": 3,
+    "type": "independent read-only AI subagent reviews by track; not external peer review"
+  },
+  "verification": {
+    "reference_result": "PASS",
+    "command": "python -X utf8 -B repro/run_all_umt3.py",
+    "book_check": "python -X utf8 -B repro/build_umt3_monograph.py --check",
+    "assertions_required": true,
+    "offline": true,
+    "expected_suites": [
+      "check_archive.py",
+      "check_quantization.py",
+      "check_clearance.py",
+      "check_edge.py",
+      "check_packets.py",
+      "check_gauge.py",
+      "check_mixing.py",
+      "check_rotation.py",
+      "check_nyquist.py",
+      "check_stream.py",
+      "check_gaps.py",
+      "check_integer.py",
+      "check_long_stream.py",
+      "check_hardware.py",
+      "check_population.py",
+      "check_decision.py",
+      "check_oneport.py",
+      "check_devices.py",
+      "check_peeling.py",
+      "check_separator.py",
+      "check_scan.py",
+      "check_blind.py",
+      "check_orbit.py",
+      "check_sparse.py",
+      "check_certificate.py",
+      "check_trajectory.py",
+      "check_contract.py"
+    ],
+    "checks_including_book": 28
+  },
+  "evidence": {
+    "analytic_proofs": "scoped to declared experiments",
+    "formal_proof_assistant": false,
+    "synthetic_cpu": true,
+    "hardware_experiment": false,
+    "pretrained_host_run": false,
+    "model_training": false,
+    "verified_over_the_air": false,
+    "unrestricted_single_mixture_demixing": false
+  },
+  "open": [
+    "Sharp logarithmic corrections across the full shrinking W6 band.",
+    "Uniform sharp costs beyond fixed-design Q4 for general nonflat arrays and unknown-calibration ADC experiments.",
+    "Blind identification under further waveform, calibration or noise priors outside I1, I4, I6, I8 and H6.",
+    "Practical polynomial-time encoder complexity for the W4 and G10-G12 spherical/windowed codebooks.",
+    "Linear-range aperture regimes where delay uncertainty grows as U_n = Theta(n) rather than o(n).",
+    "Deployment and real-capture performance are untested."
+  ],
+  "claims": [
+    {
+      "id": "M0",
+      "verdict": "RECORDED",
+      "chapter": "stages/M0_baseline.md",
+      "checks": [
+        "check_archive.py",
+        "check_contract.py"
+      ],
+      "result": "23 normalized EM inputs plus two binary baseline records.",
+      "scope": "Missing directories came from the same local Git database, not the working tree. No unfinished tails."
+    },
+    {
+      "id": "G1",
+      "verdict": "PROVED",
+      "chapter": "stages/M1_experiments.md",
+      "checks": [
+        "check_gauge.py"
+      ],
+      "result": "Four effective parameters before stabilizers; complete marked chart, finite Weyl and finite-action obstructions.",
+      "scope": "Registered clock, mask and ancillary references. Not an exact raw-vector Weyl representation."
+    },
+    {
+      "id": "J",
+      "verdict": "PROVED",
+      "chapter": "stages/M1_experiments.md",
+      "checks": [
+        "check_archive.py",
+        "check_quantization.py"
+      ],
+      "result": "Symmetric joint archive product bound and one-read attainment, including selectable permutations.",
+      "scope": "Independent measured words, joint encoding and a charged table. Existence, not fast encoding."
+    },
+    {
+      "id": "J0",
+      "verdict": "PROVED",
+      "chapter": "stages/M1_edge.md",
+      "checks": [
+        "check_archive.py"
+      ],
+      "result": "For the correlated Gaussian pair a joint encoder can store the innovation and attain the endpoint with one read.",
+      "scope": "Same measurement law but not the decoder-only information structure."
+    },
+    {
+      "id": "W",
+      "verdict": "PROVED",
+      "chapter": "stages/M1_converse.md",
+      "checks": [
+        "check_archive.py"
+      ],
+      "result": "Adaptive decoder-only converse, including the small-local-tolerance logarithm. No column-load hypothesis.",
+      "scope": "Fixed positive SNR and rate; away from the side-only edge. Worst path, no cross-question cache."
+    },
+    {
+      "id": "W4",
+      "verdict": "PROVED",
+      "chapter": "stages/M1_construction.md",
+      "checks": [
+        "check_archive.py"
+      ],
+      "result": "Spherical bins and tuple repair match the converse for equal-energy chips with one shared index.",
+      "scope": "Nats per complex source sample. Length first. No polynomial-time codebook claim."
+    },
+    {
+      "id": "W5",
+      "verdict": "PROVED",
+      "chapter": "stages/M1_construction.md",
+      "checks": [
+        "check_archive.py"
+      ],
+      "result": "Fixed-depth limit uses the total mass of the strongest available chips.",
+      "scope": "Known common direction in analog W; not an unknown-calibration formula."
+    },
+    {
+      "id": "W6",
+      "verdict": "PARTIAL",
+      "chapter": "stages/M1_edge.md",
+      "checks": [
+        "check_archive.py",
+        "check_edge.py"
+      ],
+      "result": "Critical improvement η = ε^α has exact power exponent 2(1−α)₊ in the one-chip experiment.",
+      "scope": "Logarithmic corrections are not matched throughout the shrinking critical band."
+    },
+    {
+      "id": "W7",
+      "verdict": "PROVED",
+      "chapter": "stages/M1_edge_fixed.md",
+      "checks": [
+        "check_edge.py"
+      ],
+      "result": "At every fixed positive depth the improvement below v is of order ε log(e/ε). One read achieves that order.",
+      "scope": "Analog single-chip W with a target approaching v; not a leading constant."
+    },
+    {
+      "id": "W8",
+      "verdict": "PROVED",
+      "chapter": "stages/M1_edge_list.md",
+      "checks": [
+        "check_edge.py"
+      ],
+      "result": "List construction: depth O(1 + η²/[ε² log(e/η)]) suffices near v.",
+      "scope": "One-chip achievability; possibly exponential lists. Not a matching adaptive converse by itself."
+    },
+    {
+      "id": "W9",
+      "verdict": "PROVED",
+      "chapter": "stages/M1_packets.md",
+      "checks": [
+        "check_packets.py",
+        "check_edge.py"
+      ],
+      "result": "Dimension-sensitive reverse Gaussian smoothing. Sharp small-improvement law including logarithms for ordered packets.",
+      "scope": "Arbitrary conditional packet laws, prior-dependent ordering; not general overlapping per-question trees."
+    },
+    {
+      "id": "Q",
+      "verdict": "PROVED",
+      "chapter": "stages/M1_quantization.md",
+      "checks": [
+        "check_quantization.py"
+      ],
+      "result": "Leading ADC coefficient, sharp strict-margin scale and finite-alphabet variational full endpoint (12).",
+      "scope": "Fixed chip design, original analog target, square cells and controlled saturation. No local leading constant at equality."
+    },
+    {
+      "id": "Q2",
+      "verdict": "PROVED",
+      "chapter": "stages/M1_quantization.md",
+      "checks": [
+        "check_archive.py",
+        "check_quantization.py"
+      ],
+      "result": "Six iterated limits: two reach b, one reaches v, three hit infeasibility relative to the analog benchmark.",
+      "scope": "Not divergent physical MSE. Changing the benchmark changes the problem."
+    },
+    {
+      "id": "Q3",
+      "verdict": "PROVED",
+      "chapter": "stages/M1_quantization.md",
+      "checks": [
+        "check_quantization.py"
+      ],
+      "result": "Leading simultaneous slack for the symmetric archive, distinguishing the a=1 endpoint.",
+      "scope": "Fixed base parameters, not uniform across the endpoint."
+    },
+    {
+      "id": "Q4",
+      "verdict": "PROVED",
+      "chapter": "stages/M1_clearance.md",
+      "checks": [
+        "check_clearance.py",
+        "check_quantization.py"
+      ],
+      "result": "Uniform centered read law using the actual finite-alphabet loss, even at submesh clearances. Re-centered limits: three b, three v.",
+      "scope": "Fixed chip design and known channel. Constants may depend on P. The exact clearance, not a truncated expansion, must be positive."
+    },
+    {
+      "id": "G2",
+      "verdict": "PROVED",
+      "chapter": "stages/M1_gauge.md",
+      "checks": [
+        "check_gauge.py"
+      ],
+      "result": "Noisy calibration by dyadic phase lifts preserves the W order.",
+      "scope": "Stocked independent calibration port. Each inspected replica counts."
+    },
+    {
+      "id": "G2s",
+      "verdict": "PROVED",
+      "chapter": "stages/M1_gauge.md",
+      "checks": [
+        "check_gauge.py",
+        "check_quantization.py"
+      ],
+      "result": "Single interleaved stream of 3nP ticks suffices, including the raw pre-calibration ADC coefficient.",
+      "scope": "Two pilot ticks per data chip, timing guard, gain bounds and registered format. ADC uses fixed P."
+    },
+    {
+      "id": "G3",
+      "verdict": "PROVED",
+      "chapter": "stages/M1_gauge.md",
+      "checks": [
+        "check_gauge.py"
+      ],
+      "result": "Near-alias tax adds inverse squared contrast times log inverse tolerance. Exact unresolved branch has risk one.",
+      "scope": "Specified intersample target and two branches, not every CFO problem."
+    },
+    {
+      "id": "G4",
+      "verdict": "IMPOSSIBLE",
+      "chapter": "stages/M1_gauge.md",
+      "checks": [
+        "check_gauge.py"
+      ],
+      "result": "No unrestricted finite locking budget for vanishing SNR or a burst beyond the aperture.",
+      "scope": "Chord error, branch confidence and archive excess are different risks."
+    },
+    {
+      "id": "G5",
+      "verdict": "PROVED",
+      "chapter": "stages/M1_blind.md",
+      "checks": [
+        "check_blind.py",
+        "check_gauge.py"
+      ],
+      "result": "No pilot port: charged sparse anchors give a depth sandwich, exact one-chip masking threshold, ADC and iterated-limit results.",
+      "scope": "Registered periodic slopes and bounded gain. Analog high-amplitude trick is length-first. Not blind packet acquisition."
+    },
+    {
+      "id": "O",
+      "verdict": "PROVED",
+      "chapter": "stages/M1_orbit.md",
+      "checks": [
+        "check_orbit.py",
+        "check_archive.py"
+      ],
+      "result": "Matching W order survives a global phase or phase-ramp orbit score. Same ADC leading coefficient.",
+      "scope": "One alignment of the output word, not independent per-row phase choices, target rescaling or address shifts."
+    },
+    {
+      "id": "O3",
+      "verdict": "PROVED",
+      "chapter": "stages/M1_pinning.md",
+      "checks": [
+        "check_orbit.py"
+      ],
+      "result": "The whole closed risk region agrees for registered and globally aligned loss, after recoding, at every fixed depth.",
+      "scope": "Known channel, independent rows given encoder labels, o(n) extra index length. Not a free alignment oracle."
+    },
+    {
+      "id": "G6",
+      "verdict": "PROVED",
+      "chapter": "stages/M1_noncompact.md",
+      "checks": [
+        "check_quantization.py"
+      ],
+      "result": "All positive gains with post-gain noise: minimax uses zero reads. Unbounded high gain can defeat a raw finite-range ADC even on refinement.",
+      "scope": "Common nuisance-blind rule; high-gain strict gap shown for one chip and s below one third."
+    },
+    {
+      "id": "G7",
+      "verdict": "PROVED",
+      "chapter": "stages/M1_mixing.md",
+      "checks": [
+        "check_mixing.py",
+        "check_archive.py"
+      ],
+      "result": "Unread column-energy lower bound for any tree. Exact fixed-depth, vanishing-slack risk for known square unitary mixing.",
+      "scope": "Analog, source-only archive. A raw sample is not a matched coordinate."
+    },
+    {
+      "id": "G8",
+      "verdict": "PROVED",
+      "chapter": "stages/M1_alias_packets.md",
+      "checks": [
+        "check_mixing.py",
+        "check_blind.py"
+      ],
+      "result": "Four-nuisance physical waveform: fractional delay adds the sharp aperture cost τ^(−1/α), changing the power at α = 1/2 for equal tolerances.",
+      "scope": "Designed guard and alias law, bounded gains, length first, no ideal band-limit assumption."
+    },
+    {
+      "id": "Q5",
+      "verdict": "PROVED",
+      "chapter": "stages/M1_raw_rotation.md",
+      "checks": [
+        "check_rotation.py",
+        "check_quantization.py"
+      ],
+      "result": "Raw ADC full-risk coefficient is uniform over arbitrary growing square unitaries. Discarding analog side values inside the joint source and side cells costs O(nΔ⁴) information.",
+      "scope": "Known unitary, iid proper Gaussian source and noise. The rounded inverse does not recreate product rows."
+    },
+    {
+      "id": "G9",
+      "verdict": "PROVED",
+      "chapter": "stages/M1_alias_adc.md",
+      "checks": [
+        "check_rotation.py",
+        "check_mixing.py",
+        "check_blind.py"
+      ],
+      "result": "Same fractional-delay transition at the raw-ADC strict margin. Calibration uses typical short pairs and the index; no pilot port or high-amplitude flags needed.",
+      "scope": "Sorted packet geometry of G8, known registration, length first. No claim at exact first-order equality."
+    },
+    {
+      "id": "G10",
+      "verdict": "PROVED",
+      "chapter": "stages/M1_nyquist.md",
+      "checks": [
+        "check_nyquist.py"
+      ],
+      "result": "Unmarked ideal Nyquist pulses at U=1 preserve the full endpoint, leading ADC expansion and m_* order across periodic, zero-exterior and independent-exterior conventions.",
+      "scope": "Known bounded delay |u|<=1, bounded gains, no pilots, length first. Local 3m-halo inverse uses W4 spherical tables."
+    },
+    {
+      "id": "G11",
+      "verdict": "PROVED",
+      "chapter": "stages/M1_delay_range.md",
+      "checks": [
+        "check_nyquist.py"
+      ],
+      "result": "Adaptive converse k_n >= c(m_* + A_n) for unknown sublinear delay range U_n=o(n), separating analog super-log/double-log/triple-log regimes and raw-ADC ceiling denominator B_Delta.",
+      "scope": "Tolerances fixed before length; either analog or ADC. Does not cover linear-range apertures U_n=Theta(n)."
+    },
+    {
+      "id": "G12",
+      "verdict": "PROVED",
+      "chapter": "stages/M1_delay_growth.md",
+      "checks": [
+        "check_nyquist.py"
+      ],
+      "result": "Matching adaptive acquisition k_n <= C(m_* + A_n) via initial M-tick screen, compactly supported K_0 window flags, cross-zero ADC binning and list contraction.",
+      "scope": "Sublinear range U_n=o(n), strict ADC margin and bounded gain, length first. Counts accesses, not polynomial-time encoding."
+    },
+    {
+      "id": "S1",
+      "verdict": "PROVED",
+      "chapter": "stages/M2_streaming.md",
+      "checks": [
+        "check_stream.py",
+        "check_long_stream.py"
+      ],
+      "result": "Eight-layer gated complex delta streams, exact rotating cell hold, linear work and constant live state in N.",
+      "scope": "Fixed banks and precision. No downstream cache, output tape or training storage in live-state count."
+    },
+    {
+      "id": "S2",
+      "verdict": "PROVED",
+      "chapter": "stages/M2_streaming.md",
+      "checks": [
+        "check_stream.py"
+      ],
+      "result": "Uniform contraction, Lipschitz envelope, exact matched action and complex flux identity.",
+      "scope": "Matched history, carrier relabeling and gain reference in this construction."
+    },
+    {
+      "id": "S3",
+      "verdict": "PROVED",
+      "chapter": "stages/M2_streaming.md",
+      "checks": [
+        "check_stream.py"
+      ],
+      "result": "Explicit alias-tail, fractional origin, two-clock and grid error accounting.",
+      "scope": "Spectral or continuity assumptions needed for small error. Aliased tones obstruct unrestricted recovery."
+    },
+    {
+      "id": "S4",
+      "verdict": "PROVED",
+      "chapter": "stages/M2_precision.md",
+      "checks": [
+        "check_stream.py",
+        "check_long_stream.py"
+      ],
+      "result": "Transported BF16 residual bound below 0.01641 with exact work. Large phase products reduced before conversion.",
+      "scope": "Separate binary32 work hypothesis. Not arbitrary all-BF16 kernels."
+    },
+    {
+      "id": "S5",
+      "verdict": "PROVED",
+      "chapter": "stages/M2_precision.md",
+      "checks": [
+        "check_stream.py"
+      ],
+      "result": "Identical deterministic inactive execution preserves bytes and yields zero numeric differences.",
+      "scope": "Control flow with equal state. Active orthogonality is insufficient. No pretrained host run."
+    },
+    {
+      "id": "S6",
+      "verdict": "PROVED",
+      "chapter": "stages/M2_blind.md",
+      "checks": [
+        "check_stream.py"
+      ],
+      "result": "Triplets cancel arbitrary sampled CFO, gain and phase; lag-one sequence is complete off zeros.",
+      "scope": "Exact arithmetic and fixed registration. Stability uses a floor on reference triplet norm."
+    },
+    {
+      "id": "S7",
+      "verdict": "PROVED",
+      "chapter": "stages/M2_gaps.md",
+      "checks": [
+        "check_gaps.py"
+      ],
+      "result": "Causal complete phase, gain and ramp sequence on arbitrary supports, linear total work and attenuated forward stability.",
+      "scope": "Registered tick mask, exact arithmetic and fixed-support errors. Not a finite-bit inverse or final-state guarantee."
+    },
+    {
+      "id": "S8",
+      "verdict": "PROVED",
+      "chapter": "stages/M2_rms.md",
+      "checks": [
+        "check_gaps.py",
+        "check_stream.py"
+      ],
+      "result": "Power spectral RMS clock bound; Gaussian normalized features without a floor. Rank-one squared error can incur a sharp noise logarithm.",
+      "scope": "Supremum of mean-square errors, not mean of path maxima. Positive covariance eigenvalue control."
+    },
+    {
+      "id": "S9",
+      "verdict": "PROVED",
+      "chapter": "stages/M2_integer.md",
+      "checks": [
+        "check_integer.py",
+        "check_stream.py",
+        "check_long_stream.py"
+      ],
+      "result": "Bit-specified IQ to state with exact integer clock and coefficient work. Uniform row error under 0.00509 or 0.00527 to 10 million ticks. Naive example exceeds 0.275.",
+      "scope": "Chosen eight-layer stack; one BF16 plus i32 or four BF16 words per real state. Integer scratch, not pure BF16 work. Long replay uses the distinct S4 path."
+    },
+    {
+      "id": "H1",
+      "verdict": "PROVED",
+      "chapter": "stages/M3_hardware.md",
+      "checks": [
+        "check_hardware.py",
+        "check_scan.py"
+      ],
+      "result": "Cyclic second/fourth laws for augmented image mixing, including continuous lag transforms.",
+      "scope": "Independent noise, clean cycles or subtraction, stationarity at the actual orders and augmented slots used."
+    },
+    {
+      "id": "H2",
+      "verdict": "PROVED",
+      "chapter": "stages/M3_hardware.md",
+      "checks": [
+        "check_hardware.py"
+      ],
+      "result": "CAF loops and fourth-order ratios give device-independent characteristic data.",
+      "scope": "Invertible legs and denominators. Partial signatures, registered frequency labels."
+    },
+    {
+      "id": "H3",
+      "verdict": "PROVED",
+      "chapter": "stages/M3_hardware.md",
+      "checks": [
+        "check_hardware.py",
+        "check_population.py"
+      ],
+      "result": "Explicit perturbation algebra and two-sided boundary; point losses distinguished from essential conditioning.",
+      "scope": "Not every isolated notch destroys every feature. Absolute source/device separation generally fails."
+    },
+    {
+      "id": "I1",
+      "verdict": "IMPOSSIBLE",
+      "chapter": "stages/M3_identifiability.md",
+      "checks": [
+        "check_separator.py",
+        "check_scan.py"
+      ],
+      "result": "One unrestricted complex mixture is not generally separable, even at complete cochannel overlap.",
+      "scope": "Law-level counterexamples. Neither different cycles nor non-Gaussianity alone suffice."
+    },
+    {
+      "id": "I2",
+      "verdict": "PROVED",
+      "chapter": "stages/M3_identifiability.md",
+      "checks": [
+        "check_population.py",
+        "check_separator.py",
+        "check_certificate.py"
+      ],
+      "result": "Compatible two-view moment model: necessary and sufficient graph criterion including singular contacts.",
+      "scope": "Complete selected slices and arbitrary invertible mixing at each vertex. Contribution lines up to one exchange, unobserved powers."
+    },
+    {
+      "id": "I3",
+      "verdict": "PROVED",
+      "chapter": "stages/M3_separator.md",
+      "checks": [
+        "check_separator.py"
+      ],
+      "result": "Local real-differentiable inversion, explicit basin and error bound, empirical moment bridge and FFT separator.",
+      "scope": "Fixed tuple graph here. Known centering and independent repeats for the probability bound. Not exact noisy waveform recovery."
+    },
+    {
+      "id": "I4",
+      "verdict": "PROVED",
+      "chapter": "stages/M3_scan.md",
+      "checks": [
+        "check_scan.py"
+      ],
+      "result": "All-cycle criterion and explicit projectors, including off-grid and fourth-only contrasts.",
+      "scope": "Flat two-view steering, signal covariance reference and fixed lag list. Ordered output needs a local root chart."
+    },
+    {
+      "id": "I5",
+      "verdict": "PROVED",
+      "chapter": "stages/M3_sparse.md",
+      "checks": [
+        "check_sparse.py"
+      ],
+      "result": "Linear-work lifted Newton solve with a growing graph and O(N log(2N)) separation on O(F) supplied blocks.",
+      "scope": "Arithmetic count for fixed iteration count. Not all-tuple blind search or a uniform condition-number bound."
+    },
+    {
+      "id": "I6",
+      "verdict": "PROVED",
+      "chapter": "stages/M3_certificate.md",
+      "checks": [
+        "check_certificate.py"
+      ],
+      "result": "Connectedness plus real nullity ≤2; also valid with all clean positive definite powers. Data-dependent positive and error tests.",
+      "scope": "Compatibility and externally justified input budget. Dense diagnostic separate from I5; see I6e for numerical gates."
+    },
+    {
+      "id": "I6e",
+      "verdict": "PROVED",
+      "chapter": "stages/M3_dyadic.md",
+      "checks": [
+        "check_certificate.py"
+      ],
+      "result": "Exact dyadic positive verification and outward error bounds, including nonideal candidate projectors.",
+      "scope": "Small or moderate lists. Assumes a valid compatible population and budget including materialization. Not an FFT rounding guarantee."
+    },
+    {
+      "id": "H4",
+      "verdict": "PROVED",
+      "chapter": "stages/M3_signature.md",
+      "checks": [
+        "check_certificate.py"
+      ],
+      "result": "Complete signature modulo independent invertible changes of view at identified frequency vertices.",
+      "scope": "Fixed support, one global ordering. Moment-list equivalence, not equality of protocols or devices."
+    },
+    {
+      "id": "I7",
+      "verdict": "PROVED",
+      "chapter": "stages/M3_band.md",
+      "checks": [
+        "check_certificate.py"
+      ],
+      "result": "Angular speed prior: a forced parity graph decides component registration; strict π/4 threshold is sharp. Oblique interpolation bound.",
+      "scope": "Already identified parts, orthogonal coordinates for the iff. Speed alone cannot infer an arbitrary gap."
+    },
+    {
+      "id": "H5",
+      "verdict": "PROVED",
+      "chapter": "stages/M3_trajectory.md",
+      "checks": [
+        "check_trajectory.py",
+        "check_hardware.py"
+      ],
+      "result": "One phase-staggered record: two-scale bias identity, lag-tail bound, covariance and independent-group probability bounds.",
+      "scope": "Known common period; requires moment and dependence controls. Even a real population contrast may be hidden by variance."
+    },
+    {
+      "id": "I8",
+      "verdict": "PROVED",
+      "chapter": "stages/M3_continuum.md",
+      "checks": [
+        "check_trajectory.py",
+        "check_population.py"
+      ],
+      "result": "The same iff holds for finitely many measured cyclostationary spectra in continuous or discrete time. Explicit noncircular crop bound.",
+      "scope": "Unrestricted two-view filters. Countermodels may have large gains or long memories; not a waveform reconstruction claim."
+    },
+    {
+      "id": "I9",
+      "verdict": "PROVED",
+      "chapter": "stages/M3_compatibility.md",
+      "checks": [
+        "check_decision.py",
+        "check_population.py"
+      ],
+      "result": "Exact three-way test without known steering: mismatch, two inequivalent projector witnesses, or uniqueness. Linear arithmetic work after pair assembly.",
+      "scope": "Unpowered selected I1 and I8 lists. Gaussian-rational implementation, unit-cost count, not bit complexity or inference from rounded measurements."
+    },
+    {
+      "id": "I10",
+      "verdict": "PROVED",
+      "chapter": "stages/M3_design.md",
+      "checks": [
+        "check_decision.py",
+        "check_certificate.py"
+      ],
+      "result": "Possible identification iff the design is connected and supplies a fourth block or a CAF cycle. Dense identifiable populations on passing designs. A measured mismatch gate beyond singular values.",
+      "scope": "Free scalar coefficients and unobserved powers. Design pass alone does not prove identification. Positive-radius obstruction requires strict interior feasibility."
+    },
+    {
+      "id": "H6",
+      "verdict": "PROVED",
+      "chapter": "stages/M3_one_port.md",
+      "checks": [
+        "check_oneport.py",
+        "check_hardware.py"
+      ],
+      "result": "Two real emitters on one complex port with common front end: exact representation iff the moment involutions have a common purely imaginary first diagonal.",
+      "scope": "Noncollinear complex directions, arbitrary response after IQ, one representative per non-self mirror pair. Not two unrestricted complex emitters."
+    },
+    {
+      "id": "I11",
+      "verdict": "PROVED",
+      "chapter": "stages/M3_physical_test.md",
+      "checks": [
+        "check_oneport.py",
+        "check_decision.py"
+      ],
+      "result": "Sharp physical three-way test via signed parameter intervals and normalized component fibers. Linear arithmetic work. Even some CAF forests identify.",
+      "scope": "Exact clean unpowered data. Implementation returns parameter range and up to two witnesses, not an enumeration."
+    },
+    {
+      "id": "I12",
+      "verdict": "PROVED",
+      "chapter": "stages/M3_physical_stability.md",
+      "checks": [
+        "check_oneport.py"
+      ],
+      "result": "Bounded-parameter error is at worst square root, attained at a physical double root. Linear stability in regular cases.",
+      "scope": "Constants at a fixed identifiable list. No everywhere differentiable inverse; a candidate bound cannot generally be omitted."
+    },
+    {
+      "id": "I13",
+      "verdict": "PROVED",
+      "chapter": "stages/M3_physical_chart.md",
+      "checks": [
+        "check_oneport.py",
+        "check_sparse.py"
+      ],
+      "result": "Full differential rank iff regular. Sparse local Newton or frozen left inverse with explicit contraction and signed-band separation bounds. Regular data can have escaping solutions.",
+      "scope": "Known local center or basin. Reference implements frozen steps, not rank inference from noisy data. No recovery of omitted frequencies."
+    },
+    {
+      "id": "H7",
+      "verdict": "PROVED",
+      "chapter": "stages/M3_device_group.md",
+      "checks": [
+        "check_devices.py",
+        "check_hardware.py"
+      ],
+      "result": "Common nonzero IQ image and arbitrary postfilters generate all independent invertible two-view changes. Word bound, complete raw panel invariant and directed one-stage test.",
+      "scope": "Unrestricted domain closed under changes, non-mirror nodes or signed compact intervals. A one-stage match is stricter than orbit equivalence."
+    },
+    {
+      "id": "H8",
+      "verdict": "PROVED",
+      "chapter": "stages/M3_device_metric.md",
+      "checks": [
+        "check_devices.py"
+      ],
+      "result": "Complete stable moment distance without prior separation. Explicit power, block and unitary-grid budgets.",
+      "scope": "Positive definite clean auxiliary powers. Exhaustive comparison is exponential in nodes, outside the near-linear separator."
+    },
+    {
+      "id": "I14",
+      "verdict": "PROVED",
+      "chapter": "stages/M3_closure.md",
+      "checks": [
+        "check_peeling.py",
+        "check_decision.py"
+      ],
+      "result": "Exact closure by signed-slot removal. A subset quadratic obstruction is necessary and sufficient for exclusion at some positive radius.",
+      "scope": "Free powers, unrestricted two-view model. Not a prescribed-radius nearest-model solver; retain same-sign comparisons after deletions."
+    },
+    {
+      "id": "I15",
+      "verdict": "PROVED",
+      "chapter": "stages/M3_gain_law.md",
+      "checks": [
+        "check_peeling.py"
+      ],
+      "result": "Minimal worst linear demixing gain of nearby fits is of sharp inverse half-integer order; every such exponent occurs.",
+      "scope": "Approximating a fixed moment list, allowing unbounded unmeasured powers. Not a claim about a prior-based estimator."
+    },
+    {
+      "id": "I16",
+      "verdict": "PROVED",
+      "chapter": "stages/M3_peeling.md",
+      "checks": [
+        "check_peeling.py"
+      ],
+      "result": "Linear arithmetic closure test and log-linear work for the sharp exponent and a path. Exact sparse implementation.",
+      "scope": "After signed slice assembly. No bit cost or fast dense positive-radius inertia claim."
+    },
+    {
+      "id": "FINITE",
+      "verdict": "IMPOSSIBLE",
+      "chapter": "stages/M3_separator.md",
+      "checks": [
+        "check_population.py",
+        "check_certificate.py"
+      ],
+      "result": "Nonsingular additive Gaussian noise precludes universally correct finite-data binary decisions of population ambiguity.",
+      "scope": "Unverified thresholds mean unresolved, not a negative certificate."
+    },
+    {
+      "id": "REPLAY",
+      "verdict": "CHECKED",
+      "chapter": "stages/M5_reproduction.md",
+      "checks": [
+        "check_long_stream.py",
+        "check_sparse.py",
+        "check_certificate.py"
+      ],
+      "result": "Finite fixtures include 10,000,000 ticks, 2,048-bin splitting and 15,104 connected graph configurations.",
+      "scope": "Synthetic CPU tests, not captures, training, external priority or end-to-end EM-FloatFormer performance."
+    },
+    {
+      "id": "AUDIT1",
+      "verdict": "REVIEW",
+      "chapter": "stages/M4_audit_pass1.md",
+      "checks": [
+        "check_contract.py"
+      ],
+      "result": "Read-only AI referee round one, with hypothesis and numerical corrections.",
+      "scope": "Independent work sessions, not independent human review."
+    },
+    {
+      "id": "AUDIT2",
+      "verdict": "REVIEW",
+      "chapter": "stages/M4_audit_pass2.md",
+      "checks": [
+        "check_contract.py"
+      ],
+      "result": "Fresh read-only AI referee round two and disposition of counterexamples.",
+      "scope": "No mathematical guarantee follows from agreement."
+    },
+    {
+      "id": "AUDIT3",
+      "verdict": "REVIEW",
+      "chapter": "stages/M4_audit_pass3.md",
+      "checks": [
+        "check_contract.py"
+      ],
+      "result": "Fresh read-only AI referee round three covering G10-G12, S1-S9, and H1-H8/I1-I16, with rank2.py overflow fix and check_nyquist/check_separator regressions.",
+      "scope": "Independent AI subagent reviews by track; not external human review or formal proof-assistant verification."
+    },
+    {
+      "id": "BOOK",
+      "verdict": "ARTIFACT",
+      "chapter": "stages/M5_reproduction.md",
+      "checks": [
+        "check_contract.py"
+      ],
+      "result": "Portable verifier, byte-exact Markdown assembly, offline MathML and hashed receipt.",
+      "scope": "Drift detection, not tamper-proof authentication."
+    }
+  ]
+}

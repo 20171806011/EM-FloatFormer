@@ -1,2 +1,0 @@
-replaying AllResults with --fresh
-leanchecker --fresh AllResults exit 0

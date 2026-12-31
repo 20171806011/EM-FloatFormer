@@ -1,0 +1,1 @@
+PASS EO: 4080 score cases; 27 exact period counts; 20490 grid points; finite one-block and mixed two-block ratio witnesses

@@ -1,0 +1,1 @@
+PASS C44-C58: 46 prime-log comparisons; 4752 moment coefficients; 1024 mask projection pairs; 768 bridge entries; 17234 singleton-free patterns; 256 relative-variance exponents

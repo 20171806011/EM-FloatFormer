@@ -1,0 +1,5 @@
+KG4/6 entropy projection, contraction and alternating information PASS
+KG2/5/7 same-orientation cancellation and recomposition 384 PASS
+KG7 binary mismatch and survival atoms 455 PASS
+KG8--12 pinned entropy concavity, derivative and two-scale union 27 PASS
+KG13--15 subset restriction and double Markov identities PASS

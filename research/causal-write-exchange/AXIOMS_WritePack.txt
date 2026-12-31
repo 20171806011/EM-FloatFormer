@@ -1,3 +1,0 @@
-'Switching.within' depends on axioms: [propext, Quot.sound]
-'Switching.packed_cell' depends on axioms: [propext, Quot.sound]
-'Switching.burst_pack' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,1 @@
+PASS C40-C43: exact hidden entropy flux, 24 edges, 144 support propagations, 28-digit integer square-root intervals

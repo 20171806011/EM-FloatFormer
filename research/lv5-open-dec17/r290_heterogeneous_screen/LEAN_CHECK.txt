@@ -1,2 +1,0 @@
-Lean 4.37.0; run: lean Finite.lean
-'reversal' does not depend on any axioms

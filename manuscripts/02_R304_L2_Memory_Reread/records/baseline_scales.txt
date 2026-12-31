@@ -1,0 +1,5 @@
+AS3 AS4 AT1 256 atoms 16 patterns; max normalized weight 125/11
+AS8 AT5 weighted comparisons 204800 fwd ties backward [72900, 103032, 28868]
+AS10 AS11 AT7 reversal tests 200
+AT4 reference adaptive selection 256 atoms 6 transcripts
+AT3 weighted switch 864 positive atoms 224 transcript pairs

@@ -1,3 +1,0 @@
-Lean 4.37.0; run: lean Finite.lean
-'exactlyTwo' does not depend on any axioms
-'differingDirectZero' depends on axioms: [propext, Quot.sound]

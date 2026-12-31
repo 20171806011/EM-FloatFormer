@@ -1,3 +1,0 @@
-'Gain.paired_identity' does not depend on any axioms
-'Gain.separate_flip_from_gain' does not depend on any axioms
-'Gain.aggregate_identity' depends on axioms: [propext, Quot.sound]

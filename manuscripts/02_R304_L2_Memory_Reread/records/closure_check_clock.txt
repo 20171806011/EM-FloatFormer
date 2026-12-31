@@ -1,0 +1,1 @@
+Q1-Q5 PASS; clock (stops,atoms,checks) [(9, 368, 1), (9, 144, 1), (9, 128, 1), (9, 80, 0), (9, 16, 1)] posterior cases 48 adaptive comparisons 6144

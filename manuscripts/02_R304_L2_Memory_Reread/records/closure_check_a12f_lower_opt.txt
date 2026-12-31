@@ -1,0 +1,13 @@
+[KLO1] u/L0=0.101021653 > 0.101021, x/L0=0.086496040 > 0.086496
+[KLO1] m_*=0.977849988 < 0.979, P'(m)<=-0.269284, disc_margin=2.922837184e-06 > 2.92e-6
+[KLO2] S=1.274845267 > 1.27025, U=1.264294654 < 1.26763
+[KLO2] |H0'| <= 4.5160 < 20, |D0'| <= 1.0876 < 12, max|Hj'|=583.08, max|Dj'|=6.41 < 3000, |(e^xG)'| <= 8.32 < 320
+[KLO2] exact 4*sum(TV) = 11082.83 < 34000 (actual trap err = 1.2785e-06 < 3.8e-6)
+[KLO2] P_full_ub = 4.247846324 < 4.24785
+[KLO2] P_hard_ub = 4.171627769 (KD4 closed=4.171626769) < 4.17164
+[KLO3] KD4 slopes: 0.645907847 > 0.645907, 1.335385973 < 1.335386267
+[KLO3] Covered f_+=0, f_+=f rigorously; 2D probe min_margin=4.241255321e-07, IV end_margin=4.241255324e-07
+[KLO4] P_mix=4.247816890 < 4.247820, C_opt=-2.147725402 > -2.1477265
+[KLO4] width_new=0.6514126564 < 0.6519189055
+Elapsed: 13.764s
+PASS: All independent KLO1-KLO4 outward-rounded interval & 2D grid checks passed.
