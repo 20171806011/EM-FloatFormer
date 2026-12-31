@@ -287,23 +287,22 @@ private lemma expectedStepSum_right_const_prod :
       have hγ_init := buildStepCoupling_prop n (fun i => α i.castSucc) (fun i => inhab i.castSucc)
         p_init q_prod_init hp_init hq_prod_init_prob hρ (fun i => op i.castSucc)
         (fun i => hop i.castSucc)
-      rw [Fintype.sum_prod_type, Finset.sum_comm]
-      rw [Fintype.sum_prod_type, Finset.sum_comm]
-      refine Finset.sum_congr rfl (fun x' _ => ?_)
+      rw [Fintype.sum_prod_type]
+      conv_rhs => rw [Fintype.sum_prod_type]
+      refine Finset.sum_congr rfl (fun x _ => Finset.sum_congr rfl (fun x' _ => ?_))
+      dsimp only
       by_cases hx' : q_prod_init x' = 0
-      · have hzero : ∀ x, γ_init (x, x') = 0 := fun x => by
-          have hsum : ∑ x0, γ_init (x0, x') = q_prod_init x' := by rw [← hγ_init.2.2.1]; rfl
+      · have hzero : ∀ x0, γ_init (x0, x') = 0 := fun x0 => by
+          have hsum : ∑ x1, γ_init (x1, x') = q_prod_init x' := by rw [← hγ_init.2.2.1]; rfl
           rw [hx'] at hsum
-          exact le_antisymm (le_trans (Finset.single_le_sum (fun x0 _ => hγ_init.1.1 (x0, x'))
-            (Finset.mem_univ x)) hsum.le) (hγ_init.1.1 (x, x'))
-        refine Finset.sum_congr rfl (fun x _ => ?_)
+          exact le_antisymm (le_trans (Finset.single_le_sum (fun x1 _ => hγ_init.1.1 (x1, x'))
+            (Finset.mem_univ x0)) hsum.le) (hγ_init.1.1 (x0, x'))
         have hzero_goal : buildStepCoupling n (fun i => α i.castSucc)
             (fun i => inhab i.castSucc)
             (fun x0 => ∑ a : α (Fin.last n), p ((Fin.snocEquiv α) (a, x0))) q_prod_init
             (fun i => op i.castSucc) (x, x') = 0 := hzero x
         rw [hzero_goal, zero_mul, zero_mul]
-      · refine Finset.sum_congr rfl (fun x _ => ?_)
-        have hq_st : (fun b => if q_prod_init x' = 0 then
+      · have hq_st : (fun b => if q_prod_init x' = 0 then
             (if b = inhab (Fin.last n) then 1 else 0)
             else q_prod ((Fin.snocEquiv α) (b, x')) / q_prod_init x') = q_marg (Fin.last n) := by
           simp only [hx', ↓reduceIte]
@@ -463,7 +462,7 @@ private lemma stepCondAt_castSucc {n : ℕ} (α : Fin (n + 1) → Type*)
 
 private lemma stepCondAt_isProbDist :
     ∀ (N : ℕ) (α : Fin N → Type*) [∀ i, Fintype (α i)] [∀ i, DecidableEq (α i)]
-      (inhab : ∀ i, α i) (p : (∀ i, α i) → ℝ) (hp : IsProbDist p)
+      (inhab : ∀ i, α i) (p : (∀ i, α i) → ℝ) (_hp : IsProbDist p)
       (k : Fin N) (y : ∀ i, α i),
       IsProbDist (stepCondAt N α inhab p k y)
   | 0, _, _, _, _, _, _, k, _ => Fin.elim0 k
@@ -493,10 +492,10 @@ private lemma stepCondAt_isProbDist :
 
 private lemma expectedStepSum_stepCondAt :
     ∀ (N : ℕ) (α : Fin N → Type*) [∀ i, Fintype (α i)] [∀ i, DecidableEq (α i)]
-      (inhab : ∀ i, α i) (p q : (∀ i, α i) → ℝ) (hp : IsProbDist p) (hq : IsProbDist q)
-      {ρ : ℝ} (hρ : 0 ≤ ρ)
+      (inhab : ∀ i, α i) (p q : (∀ i, α i) → ℝ) (_hp : IsProbDist p) (_hq : IsProbDist q)
+      {ρ : ℝ} (_hρ : 0 ≤ ρ)
       (op : ∀ (i : Fin N), (α i → ℝ) → (α i → ℝ) → (α i × α i → ℝ))
-      (hop : ∀ (i : Fin N) (p0 q0 : α i → ℝ), IsProbDist p0 → IsProbDist q0 →
+      (_hop : ∀ (i : Fin N) (p0 q0 : α i → ℝ), IsProbDist p0 → IsProbDist q0 →
         let κ := op i p0 q0
         IsProbDist κ ∧ margLeft κ = p0 ∧ margRight κ = q0 ∧
         (∀ f g : α i → ℝ, |probCov κ f g| ≤ ρ * Real.sqrt (probVar p0 f * probVar q0 g)))
@@ -1772,6 +1771,220 @@ private lemma eq63_active_mass_arith
   rw [div_le_iff₀ hD1_pos]
   linarith [mul_comm D1 actSum]
 
+private lemma eq63_main_deficit_aux (P : CompilerParams) (b : ℕ+)
+    (px : Word P.M0 b.1 → ℝ)
+    (eRF : Word P.M0 b.1 ≃
+      (Fin b.1 → Fin 4 → Fin P.q) × (∀ k : Fin (b.1 * (P.lSig + 1)), stepAlpha P b.1 k))
+    (pRaw : (Fin b.1 → Fin 4 → Fin P.q) → ℝ)
+    (pFib : (Fin b.1 → Fin 4 → Fin P.q) →
+      (∀ k : Fin (b.1 * (P.lSig + 1)), stepAlpha P b.1 k) → ℝ)
+    (S_mask : (Fin b.1 → Fin 4 → Fin P.q) → Fin b.1 → Bool)
+    (hpx_prob : IsProbDist px) (hpRaw_prob : IsProbDist pRaw)
+    (hpFib_prob : ∀ R, IsProbDist (pFib R))
+    (hpRaw_eq : ∀ R, pRaw R = margLeft (fun Ry => px (eRF.symm Ry)) R)
+    (hpFib_eq : ∀ R y, pRaw R ≠ 0 →
+      pFib R y = condProb (fun Ry => px (eRF.symm Ry)) R y) :
+    (b.1 : ℝ) * log2 (P.M0 : ℝ) - shannonEntropy px ≤
+      ((b.1 : ℝ) * 4 * (P.kPow : ℝ) - shannonEntropy pRaw) +
+      (∑ R : Fin b.1 → Fin 4 → Fin P.q, pRaw R *
+        expectedStepSum (b.1 * (P.lSig + 1)) (stepAlpha P b.1) (stepAlphaInhab P b.1)
+          (pFib R) (pFib R) (permTestStepOp P b.1 (S_mask R))
+          (permTestStepSlack P b.1 (S_mask R))) +
+      ((P.lSig : ℝ) * (P.kPow : ℝ) + log2 (P.T_tag : ℝ)) *
+        ∑ R : Fin b.1 → Fin 4 → Fin P.q, pRaw R *
+          ∑ i : Fin b.1, (if S_mask R i then (1 : ℝ) else 0) := by
+  have hpx_rf : IsProbDist (fun Ry : (Fin b.1 → Fin 4 → Fin P.q) ×
+      (∀ k : Fin (b.1 * (P.lSig + 1)), stepAlpha P b.1 k) => px (eRF.symm Ry)) :=
+    ⟨fun _ => hpx_prob.1 _, (Fintype.sum_equiv eRF.symm _ _ (fun _ => rfl)).trans hpx_prob.2⟩
+  have hH_px : shannonEntropy px =
+      shannonEntropy pRaw + ∑ R : Fin b.1 → Fin 4 → Fin P.q, pRaw R * shannonEntropy (pFib R) := by
+    have h1 : shannonEntropy (fun Ry => px (eRF.symm Ry)) = shannonEntropy px :=
+      shannonEntropy_equiv_invariant eRF.symm px
+    have hmarg : margLeft (fun Ry => px (eRF.symm Ry)) = pRaw := funext (fun R => (hpRaw_eq R).symm)
+    rw [← h1, entropy_chain_rule hpx_rf, hmarg]
+    congr 1
+    refine Finset.sum_congr rfl (fun R _ => ?_)
+    by_cases hR : pRaw R = 0
+    · simp only [hR, zero_mul]
+    · have hfn : condProb (fun Ry => px (eRF.symm Ry)) R = pFib R :=
+        funext (fun y => (hpFib_eq R y hR).symm)
+      rw [hfn]
+  have hlogM0 : log2 (P.M0 : ℝ) = 4 * (P.kPow : ℝ) +
+      ((P.lSig : ℝ) * (P.kPow : ℝ) + log2 (P.T_tag : ℝ)) := by
+    have hM0_nat : P.M0 = 2 ^ ((4 + P.lSig) * P.kPow) * P.T_tag := by
+      unfold CompilerParams.M0 CompilerParams.q
+      rw [← pow_mul, mul_comm P.kPow]
+    have h1 : (P.M0 : ℝ) = ((2 ^ ((4 + P.lSig) * P.kPow) : ℕ) : ℝ) * (P.T_tag : ℝ) := by
+      rw [hM0_nat, Nat.cast_mul]
+    rw [h1, log2_mul_pos (by positivity) (Nat.cast_pos.mpr P.T_tag_pos), log2_two_pow]
+    push_cast; ring
+  have hfib_deficit : ∀ R : Fin b.1 → Fin 4 → Fin P.q,
+      (b.1 : ℝ) * ((P.lSig : ℝ) * (P.kPow : ℝ) + log2 (P.T_tag : ℝ)) - shannonEntropy (pFib R) ≤
+      expectedStepSum (b.1 * (P.lSig + 1)) (stepAlpha P b.1) (stepAlphaInhab P b.1)
+        (pFib R) (pFib R) (permTestStepOp P b.1 (S_mask R))
+        (permTestStepSlack P b.1 (S_mask R)) +
+      ((P.lSig : ℝ) * (P.kPow : ℝ) + log2 (P.T_tag : ℝ)) *
+        ∑ i : Fin b.1, (if S_mask R i then (1 : ℝ) else 0) :=
+    fun R => eq63_fib_deficit_aux P b (S_mask R) (pFib R) (hpFib_prob R)
+  rw [hH_px, hlogM0, mul_add]
+  have hfib_sum : ∑ R : Fin b.1 → Fin 4 → Fin P.q,
+      pRaw R * ((b.1 : ℝ) * ((P.lSig : ℝ) * (P.kPow : ℝ) + log2 (P.T_tag : ℝ)) -
+        shannonEntropy (pFib R)) ≤
+      (∑ R : Fin b.1 → Fin 4 → Fin P.q, pRaw R *
+        expectedStepSum (b.1 * (P.lSig + 1)) (stepAlpha P b.1) (stepAlphaInhab P b.1)
+          (pFib R) (pFib R) (permTestStepOp P b.1 (S_mask R))
+          (permTestStepSlack P b.1 (S_mask R))) +
+      ((P.lSig : ℝ) * (P.kPow : ℝ) + log2 (P.T_tag : ℝ)) *
+        ∑ R : Fin b.1 → Fin 4 → Fin P.q, pRaw R *
+          ∑ i : Fin b.1, (if S_mask R i then (1 : ℝ) else 0) := by
+    calc
+      ∑ R : Fin b.1 → Fin 4 → Fin P.q,
+          pRaw R * ((b.1 : ℝ) * ((P.lSig : ℝ) * (P.kPow : ℝ) + log2 (P.T_tag : ℝ)) -
+            shannonEntropy (pFib R))
+          ≤ ∑ R : Fin b.1 → Fin 4 → Fin P.q, pRaw R *
+              (expectedStepSum (b.1 * (P.lSig + 1)) (stepAlpha P b.1) (stepAlphaInhab P b.1)
+                (pFib R) (pFib R) (permTestStepOp P b.1 (S_mask R))
+                (permTestStepSlack P b.1 (S_mask R)) +
+              ((P.lSig : ℝ) * (P.kPow : ℝ) + log2 (P.T_tag : ℝ)) *
+                ∑ i : Fin b.1, (if S_mask R i then (1 : ℝ) else 0)) :=
+            Finset.sum_le_sum (fun R _ => mul_le_mul_of_nonneg_left (hfib_deficit R)
+              (hpRaw_prob.1 R))
+      _ = _ := by
+            simp_rw [mul_add, Finset.sum_add_distrib]
+            congr 1
+            rw [Finset.mul_sum]
+            refine Finset.sum_congr rfl (fun R _ => by ring)
+  have hconst_R : ∑ R : Fin b.1 → Fin 4 → Fin P.q,
+      pRaw R * ((b.1 : ℝ) * ((P.lSig : ℝ) * (P.kPow : ℝ) + log2 (P.T_tag : ℝ))) =
+      (b.1 : ℝ) * ((P.lSig : ℝ) * (P.kPow : ℝ) + log2 (P.T_tag : ℝ)) := by
+    rw [← Finset.sum_mul, hpRaw_prob.2, one_mul]
+  simp_rw [mul_sub, Finset.sum_sub_distrib, hconst_R] at hfib_sum
+  have hmul4 : (b.1 : ℝ) * (4 * (P.kPow : ℝ)) = (b.1 : ℝ) * 4 * (P.kPow : ℝ) := by ring
+  linarith
+
+private lemma eq63_active_mass_core (P : CompilerParams) (b : ℕ+) {X_num : ℕ}
+    (hX_eq : X_num = P.M0 * P.N_buf) (rt s u : ℝ) (hu0 : 0 < u) (hu1 : u ≤ 1) (hsu : s ≤ u ^ 2)
+    (μ : Word X_num b.1 → ℝ) (hμ : IsProbDist μ)
+    (eMB : Word X_num b.1 ≃ Word P.M0 b.1 × Word P.N_buf b.1)
+    (px : Word P.M0 b.1 → ℝ)
+    (pbuf : Word P.M0 b.1 → Fin b.1 → Fin P.N_buf → ℝ)
+    (eRF : Word P.M0 b.1 ≃
+      (Fin b.1 → Fin 4 → Fin P.q) × (∀ k : Fin (b.1 * (P.lSig + 1)), stepAlpha P b.1 k))
+    (pRaw : (Fin b.1 → Fin 4 → Fin P.q) → ℝ)
+    (pFib : (Fin b.1 → Fin 4 → Fin P.q) →
+      (∀ k : Fin (b.1 * (P.lSig + 1)), stepAlpha P b.1 k) → ℝ)
+    (S_mask : (Fin b.1 → Fin 4 → Fin P.q) → Fin b.1 → Bool)
+    (hpx_eq : px = margLeft (fun xy => μ (eMB.symm xy)))
+    (hpbuf_eq : ∀ x i y, pbuf x i y =
+      ∑ v : Word P.N_buf b.1, if v i = y then condProb (fun xy => μ (eMB.symm xy)) x v else 0)
+    (hpRaw_eq : ∀ R, pRaw R = margLeft (fun Ry => px (eRF.symm Ry)) R)
+    (hpFib_eq : ∀ R y, pRaw R ≠ 0 →
+      pFib R y = condProb (fun Ry => px (eRF.symm Ry)) R y)
+    (hpFib_zero : ∀ R y, pRaw R = 0 →
+      pFib R y = if y = stepAlphaInhab P b.1 then 1 else 0)
+    (hs_eq : (b.1 : ℝ) * rt + (b.1 : ℝ) * s = (b.1 : ℝ) * log2 (X_num : ℝ) - shannonEntropy μ)
+    (hgc_nn : 0 ≤ ∑ x : Word P.M0 b.1, px x *
+      ((∑ i : Fin b.1, shannonEntropy (pbuf x i)) -
+        shannonEntropy (condProb (fun xy => μ (eMB.symm xy)) x)))
+    (hgb_nn : 0 ≤ ∑ x : Word P.M0 b.1, px x * ∑ i : Fin b.1, permTestJp P (pbuf x i))
+    (hraw_nn : 0 ≤ (b.1 : ℝ) * 4 * (P.kPow : ℝ) - shannonEntropy pRaw)
+    (hslack_nn : 0 ≤ ∑ R : Fin b.1 → Fin 4 → Fin P.q, pRaw R *
+      expectedStepSum (b.1 * (P.lSig + 1)) (stepAlpha P b.1) (stepAlphaInhab P b.1)
+        (pFib R) (pFib R) (permTestStepOp P b.1 (S_mask R))
+        (permTestStepSlack P b.1 (S_mask R)))
+    (heq62_main : (∑ x : Word P.M0 b.1, px x *
+        ((∑ i : Fin b.1, shannonEntropy (pbuf x i)) -
+          shannonEntropy (condProb (fun xy => μ (eMB.symm xy)) x))) +
+      (∑ x : Word P.M0 b.1, px x * ∑ i : Fin b.1, permTestJp P (pbuf x i)) +
+      ((b.1 : ℝ) * 4 * (P.kPow : ℝ) - shannonEntropy pRaw) +
+      ∑ R : Fin b.1 → Fin 4 → Fin P.q, pRaw R *
+        (expectedStepSum (b.1 * (P.lSig + 1)) (stepAlpha P b.1) (stepAlphaInhab P b.1)
+          (pFib R) (pFib R) (permTestStepOp P b.1 (S_mask R))
+          (permTestStepSlack P b.1 (S_mask R)) +
+        (1 / 4 : ℝ) * ∑ i : Fin b.1, ∑ y : ∀ k : Fin (b.1 * (P.lSig + 1)), stepAlpha P b.1 k,
+          pFib R y * |permTestTheta P (pbuf (eRF.symm (R, y)) i) -
+            (if S_mask R i then (1 : ℝ) else 0)|) ≤ (b.1 : ℝ) * s) :
+    (b.1 : ℝ) * (rt - (5 + 4 * (permTestD1 P : ℝ)) * u) / (permTestD1 P : ℝ) ≤
+      ∑ R : Fin b.1 → Fin 4 → Fin P.q, pRaw R *
+        ∑ i : Fin b.1, (if S_mask R i then (1 : ℝ) else 0) := by
+  have hq_pos : 0 < P.q := lt_of_lt_of_le (by norm_num) P.q_ge_32
+  have hN_pos : 0 < P.N_buf := P.N_buf_bounds.1
+  have hM0_pos : 0 < P.M0 := by
+    unfold CompilerParams.M0; exact Nat.mul_pos (pow_pos hq_pos _) P.T_tag_pos
+  have hb_pos : (0 : ℝ) < (b.1 : ℝ) := Nat.cast_pos.mpr b.2
+  have hsu1 : s ≤ u := le_trans hsu (by nlinarith [hu0, hu1])
+  have hjoint : IsProbDist (fun xy : Word P.M0 b.1 × Word P.N_buf b.1 => μ (eMB.symm xy)) :=
+    ⟨fun _ => hμ.1 _, (Fintype.sum_equiv eMB.symm _ _ (fun _ => rfl)).trans hμ.2⟩
+  have hpx_prob : IsProbDist px := by rw [hpx_eq]; exact margLeft_isProbDist hjoint
+  have hpx_rf : IsProbDist (fun Ry : (Fin b.1 → Fin 4 → Fin P.q) ×
+      (∀ k : Fin (b.1 * (P.lSig + 1)), stepAlpha P b.1 k) => px (eRF.symm Ry)) :=
+    ⟨fun _ => hpx_prob.1 _, (Fintype.sum_equiv eRF.symm _ _ (fun _ => rfl)).trans hpx_prob.2⟩
+  have hpRaw_prob : IsProbDist pRaw := by
+    have hm : pRaw = margLeft (fun Ry => px (eRF.symm Ry)) := funext hpRaw_eq
+    rw [hm]; exact margLeft_isProbDist hpx_rf
+  have hpFib_prob : ∀ R, IsProbDist (pFib R) := fun R => by
+    by_cases hR : pRaw R = 0
+    · have hsub : pFib R = fun y => if y = stepAlphaInhab P b.1 then 1 else 0 :=
+        funext (fun y => hpFib_zero R y hR)
+      rw [hsub]; exact isProbDist_dirac_step _
+    · have hsub : pFib R = condProb (fun Ry => px (eRF.symm Ry)) R :=
+        funext (fun y => hpFib_eq R y hR)
+      rw [hsub]
+      have hR' : margLeft (fun Ry => px (eRF.symm Ry)) R ≠ 0 := by
+        rw [← hpRaw_eq R]; exact hR
+      exact condProb_isProbDist hpx_rf hR'
+  have hD1_bnd := compilerParams_D1_bounds P
+  have hH_μ : shannonEntropy μ =
+      shannonEntropy px + ∑ x : Word P.M0 b.1,
+        px x * shannonEntropy (condProb (fun xy => μ (eMB.symm xy)) x) := by
+    have h1 : shannonEntropy (fun xy : Word P.M0 b.1 × Word P.N_buf b.1 => μ (eMB.symm xy)) =
+        shannonEntropy μ := shannonEntropy_equiv_invariant eMB.symm μ
+    rw [← h1, entropy_chain_rule hjoint, ← hpx_eq]
+  have hmain_def := eq63_main_deficit_aux P b px eRF pRaw pFib S_mask hpx_prob hpRaw_prob
+    hpFib_prob hpRaw_eq hpFib_eq
+  have hlogN_nn : 0 ≤ log2 (P.N_buf : ℝ) := log2_nonneg (by exact_mod_cast hN_pos)
+  have hbuf_def := eq63_buf_bound_aux P b (fun xy => μ (eMB.symm xy)) px pbuf eRF pRaw pFib S_mask
+    hjoint hpx_prob hpx_eq hpRaw_prob hpFib_prob hpbuf_eq hpRaw_eq hpFib_eq
+  let diffSum : ℝ := ∑ R : Fin b.1 → Fin 4 → Fin P.q, pRaw R * ∑ i : Fin b.1,
+      ∑ y : ∀ k : Fin (b.1 * (P.lSig + 1)), stepAlpha P b.1 k,
+        pFib R y * |permTestTheta P (pbuf (eRF.symm (R, y)) i) -
+          (if S_mask R i then (1 : ℝ) else 0)|
+  have hdiff_nn : 0 ≤ diffSum :=
+    Finset.sum_nonneg (fun R _ => mul_nonneg (hpRaw_prob.1 R)
+      (Finset.sum_nonneg (fun i _ => Finset.sum_nonneg (fun y _ =>
+        mul_nonneg ((hpFib_prob R).1 y) (abs_nonneg _)))))
+  have hsplit_main : ∑ R : Fin b.1 → Fin 4 → Fin P.q, pRaw R *
+      (expectedStepSum (b.1 * (P.lSig + 1)) (stepAlpha P b.1) (stepAlphaInhab P b.1)
+        (pFib R) (pFib R) (permTestStepOp P b.1 (S_mask R))
+        (permTestStepSlack P b.1 (S_mask R)) +
+      (1 / 4 : ℝ) * ∑ i : Fin b.1, ∑ y : ∀ k : Fin (b.1 * (P.lSig + 1)), stepAlpha P b.1 k,
+        pFib R y * |permTestTheta P (pbuf (eRF.symm (R, y)) i) -
+          (if S_mask R i then (1 : ℝ) else 0)|) =
+      (∑ R, pRaw R * expectedStepSum (b.1 * (P.lSig + 1)) (stepAlpha P b.1)
+        (stepAlphaInhab P b.1) (pFib R) (pFib R) (permTestStepOp P b.1 (S_mask R))
+        (permTestStepSlack P b.1 (S_mask R))) +
+      (1 / 4 : ℝ) * diffSum := by
+    simp_rw [mul_add, Finset.sum_add_distrib]
+    congr 1
+    rw [Finset.mul_sum]
+    refine Finset.sum_congr rfl (fun R _ => by ring)
+  rw [hsplit_main] at heq62_main
+  have hS_nn : 0 ≤ ∑ R : Fin b.1 → Fin 4 → Fin P.q, pRaw R *
+      ∑ i : Fin b.1, (if S_mask R i then (1 : ℝ) else 0) :=
+    Finset.sum_nonneg (fun R _ => mul_nonneg (hpRaw_prob.1 R)
+      (Finset.sum_nonneg (fun i _ => by split_ifs <;> norm_num)))
+  have hlogMN : log2 (X_num : ℝ) = log2 (P.M0 : ℝ) + log2 (P.N_buf : ℝ) := by
+    rw [hX_eq, Nat.cast_mul]
+    exact log2_mul_pos (Nat.cast_pos.mpr hM0_pos) (Nat.cast_pos.mpr hN_pos)
+  have htot_eq : (b.1 : ℝ) * rt + (b.1 : ℝ) * s =
+      ((b.1 : ℝ) * log2 (P.M0 : ℝ) - shannonEntropy px) +
+      ((b.1 : ℝ) * log2 (P.N_buf : ℝ) -
+        ∑ x : Word P.M0 b.1, px x * shannonEntropy (condProb (fun xy => μ (eMB.symm xy)) x)) := by
+    rw [hs_eq, hlogMN, hH_μ]; ring
+  have hD1_posR : 0 < (permTestD1 P : ℝ) := by exact_mod_cast hD1_bnd.1
+  exact eq63_active_mass_arith hb_pos hD1_posR hlogN_nn hsu1 hdiff_nn hS_nn hgc_nn hgb_nn
+    hraw_nn hslack_nn hD1_bnd.2.2.1 hD1_bnd.2.2.2.1 heq62_main hmain_def hbuf_def htot_eq
+
 lemma eq63_active_mass_bound (T : PermTest) {D r0 rt : ℚ}
     (hD0 : 0 < D) (hD1 : D < 1) (hr0 : 0 < r0) (hrt1 : r0 / 2 ≤ rt) (hrt2 : rt ≤ r0)
     (b : ℕ+) {μ l : Word (permTestToLossTable T D r0 rt).X b.1 → ℝ}
@@ -1800,11 +2013,6 @@ lemma eq63_active_mass_bound (T : PermTest) {D r0 rt : ℚ}
       ∑ R : Fin b.1 → Fin 4 → Fin P.q, pRaw R *
         ∑ i : Fin b.1, (if S_mask R i then (1 : ℝ) else 0) := by
   intro P eMB px pbuf eRF pRaw pFib S_mask D1
-  have hP_exact := compilerParamsOf_exact (T := T) hD0 hD1 hr0 hrt1 hrt2
-  have hq_pos : 0 < P.q := lt_of_lt_of_le (by norm_num) P.q_ge_32
-  have hN_pos : 0 < P.N_buf := P.N_buf_bounds.1
-  have hM0_pos : 0 < P.M0 := by
-    unfold CompilerParams.M0; exact Nat.mul_pos (pow_pos hq_pos _) P.T_tag_pos
   have hb_pos : (0 : ℝ) < (b.1 : ℝ) := Nat.cast_pos.mpr b.2
   let K_bound : ℝ := (2 : ℝ) ^ ((b.1 : ℝ) * (rt : ℝ) + (b.1 : ℝ) * s)
   have hK_pos : 0 < K_bound := Real.rpow_pos_of_pos (by norm_num) _
@@ -1822,181 +2030,21 @@ lemma eq63_active_mass_bound (T : PermTest) {D r0 rt : ℚ}
       (b.1 : ℝ) * (P.denom : ℝ) * ((D : ℝ) - (D : ℝ)) = (b.1 : ℝ) * s := by
     rw [hlogK]; ring
   rw [hs_tot_eq] at heq62
-  have hs_nn : 0 ≤ s := by
-    have h1 : 0 ≤ (b.1 : ℝ) * s := heq62.1
-    exact nonneg_of_mul_nonneg_right h1 hb_pos
-  have hsu1 : s ≤ u := le_trans hsu (by nlinarith)
-  have hjoint : IsProbDist (fun xy : Word P.M0 b.1 × Word P.N_buf b.1 => μ (eMB.symm xy)) :=
-    ⟨fun _ => hμ.1 _, (Fintype.sum_equiv eMB.symm _ _ (fun _ => rfl)).trans hμ.2⟩
-  have hpx_prob : IsProbDist px := margLeft_isProbDist hjoint
-  have hpx_rf : IsProbDist (fun Ry : (Fin b.1 → Fin 4 → Fin P.q) ×
-      (∀ k : Fin (b.1 * (P.lSig + 1)), stepAlpha P b.1 k) => px (eRF.symm Ry)) :=
-    ⟨fun _ => hpx_prob.1 _, (Fintype.sum_equiv eRF.symm _ _ (fun _ => rfl)).trans hpx_prob.2⟩
-  have hpRaw_prob : IsProbDist pRaw := margLeft_isProbDist hpx_rf
-  have hpFib_prob : ∀ R, IsProbDist (pFib R) := fun R => by
-    by_cases hR : pRaw R = 0
-    · simp only [pFib, hR, ↓reduceIte]; exact isProbDist_dirac_step _
-    · simp only [pFib, hR, ↓reduceIte]; exact condProb_isProbDist hpx_rf hR
-  have hD1_bnd := compilerParams_D1_bounds P
+  have hs_nn : 0 ≤ s := nonneg_of_mul_nonneg_right heq62.1 hb_pos
   have hX_eq : (permTestToLossTable T D r0 rt).X = P.M0 * P.N_buf := by
-    rw [permTestToLossTable_X]
-    rfl
-  have hH_μ : shannonEntropy μ =
-      shannonEntropy px + ∑ x : Word P.M0 b.1,
-        px x * shannonEntropy (condProb (fun xy => μ (eMB.symm xy)) x) := by
-    have h1 : shannonEntropy (fun xy : Word P.M0 b.1 × Word P.N_buf b.1 => μ (eMB.symm xy)) =
-        shannonEntropy μ := shannonEntropy_equiv_invariant eMB.symm μ
-    rw [← h1]
-    exact entropy_chain_rule hjoint
-  have hH_px : shannonEntropy px =
-      shannonEntropy pRaw + ∑ R : Fin b.1 → Fin 4 → Fin P.q, pRaw R * shannonEntropy (pFib R) := by
-    have h1 : shannonEntropy (fun Ry => px (eRF.symm Ry)) = shannonEntropy px :=
-      shannonEntropy_equiv_invariant eRF.symm px
-    rw [← h1, entropy_chain_rule hpx_rf]
-    congr 1
-    refine Finset.sum_congr rfl (fun R _ => ?_)
-    by_cases hR : pRaw R = 0
-    · simp [hR]
-    · simp [pFib, hR]
-  have hlogT : log2 (P.T_tag : ℝ) = 16 * ((P.B : ℝ) + 1) := by
-    unfold CompilerParams.T_tag; rw [log2_two_pow]; push_cast; ring
-  have hlogM0 : log2 (P.M0 : ℝ) = 4 * (P.kPow : ℝ) +
-      ((P.lSig : ℝ) * (P.kPow : ℝ) + log2 (P.T_tag : ℝ)) := by
-    have hM0_nat : P.M0 = 2 ^ ((4 + P.lSig) * P.kPow) * P.T_tag := by
-      unfold CompilerParams.M0 CompilerParams.q
-      rw [← pow_mul, mul_comm P.kPow]
-    have h1 : (P.M0 : ℝ) = ((2 ^ ((4 + P.lSig) * P.kPow) : ℕ) : ℝ) * (P.T_tag : ℝ) := by
-      rw [hM0_nat, Nat.cast_mul]
-    rw [h1, log2_mul_pos (by positivity) (Nat.cast_pos.mpr P.T_tag_pos), log2_two_pow]
-    push_cast; ring
-  have hfib_deficit : ∀ R : Fin b.1 → Fin 4 → Fin P.q,
-      (b.1 : ℝ) * ((P.lSig : ℝ) * (P.kPow : ℝ) + log2 (P.T_tag : ℝ)) - shannonEntropy (pFib R) ≤
-      expectedStepSum (b.1 * (P.lSig + 1)) (stepAlpha P b.1) (stepAlphaInhab P b.1)
-        (pFib R) (pFib R) (permTestStepOp P b.1 (S_mask R))
-        (permTestStepSlack P b.1 (S_mask R)) +
-      ((P.lSig : ℝ) * (P.kPow : ℝ) + log2 (P.T_tag : ℝ)) *
-        ∑ i : Fin b.1, (if S_mask R i then (1 : ℝ) else 0) :=
-    fun R => eq63_fib_deficit_aux P b (S_mask R) (pFib R) (hpFib_prob R)
-  have hmain_def : (b.1 : ℝ) * log2 (P.M0 : ℝ) - shannonEntropy px ≤
-      ((b.1 : ℝ) * 4 * (P.kPow : ℝ) - shannonEntropy pRaw) +
-      (∑ R : Fin b.1 → Fin 4 → Fin P.q, pRaw R *
-        expectedStepSum (b.1 * (P.lSig + 1)) (stepAlpha P b.1) (stepAlphaInhab P b.1)
-          (pFib R) (pFib R) (permTestStepOp P b.1 (S_mask R))
-          (permTestStepSlack P b.1 (S_mask R))) +
-      ((P.lSig : ℝ) * (P.kPow : ℝ) + log2 (P.T_tag : ℝ)) *
-        ∑ R : Fin b.1 → Fin 4 → Fin P.q, pRaw R *
-          ∑ i : Fin b.1, (if S_mask R i then (1 : ℝ) else 0) := by
-    rw [hH_px, hlogM0, mul_add]
-    have hfib_sum : ∑ R : Fin b.1 → Fin 4 → Fin P.q,
-        pRaw R * ((b.1 : ℝ) * ((P.lSig : ℝ) * (P.kPow : ℝ) + log2 (P.T_tag : ℝ)) -
-          shannonEntropy (pFib R)) ≤
-        (∑ R : Fin b.1 → Fin 4 → Fin P.q, pRaw R *
-          expectedStepSum (b.1 * (P.lSig + 1)) (stepAlpha P b.1) (stepAlphaInhab P b.1)
-            (pFib R) (pFib R) (permTestStepOp P b.1 (S_mask R))
-            (permTestStepSlack P b.1 (S_mask R))) +
-        ((P.lSig : ℝ) * (P.kPow : ℝ) + log2 (P.T_tag : ℝ)) *
-          ∑ R : Fin b.1 → Fin 4 → Fin P.q, pRaw R *
-            ∑ i : Fin b.1, (if S_mask R i then (1 : ℝ) else 0) := by
-      calc
-        ∑ R : Fin b.1 → Fin 4 → Fin P.q,
-            pRaw R * ((b.1 : ℝ) * ((P.lSig : ℝ) * (P.kPow : ℝ) + log2 (P.T_tag : ℝ)) -
-              shannonEntropy (pFib R))
-            ≤ ∑ R : Fin b.1 → Fin 4 → Fin P.q, pRaw R *
-                (expectedStepSum (b.1 * (P.lSig + 1)) (stepAlpha P b.1) (stepAlphaInhab P b.1)
-                  (pFib R) (pFib R) (permTestStepOp P b.1 (S_mask R))
-                  (permTestStepSlack P b.1 (S_mask R)) +
-                ((P.lSig : ℝ) * (P.kPow : ℝ) + log2 (P.T_tag : ℝ)) *
-                  ∑ i : Fin b.1, (if S_mask R i then (1 : ℝ) else 0)) :=
-              Finset.sum_le_sum (fun R _ => mul_le_mul_of_nonneg_left (hfib_deficit R)
-                (hpRaw_prob.1 R))
-        _ = _ := by
-              simp_rw [mul_add, Finset.sum_add_distrib]
-              congr 1
-              rw [Finset.mul_sum]
-              refine Finset.sum_congr rfl (fun R _ => by ring)
-    have hconst_R : ∑ R : Fin b.1 → Fin 4 → Fin P.q,
-        pRaw R * ((b.1 : ℝ) * ((P.lSig : ℝ) * (P.kPow : ℝ) + log2 (P.T_tag : ℝ))) =
-        (b.1 : ℝ) * ((P.lSig : ℝ) * (P.kPow : ℝ) + log2 (P.T_tag : ℝ)) := by
-      rw [← Finset.sum_mul, hpRaw_prob.2, one_mul]
-    simp_rw [mul_sub, Finset.sum_sub_distrib, hconst_R] at hfib_sum
-    have hmul4 : (b.1 : ℝ) * (4 * (P.kPow : ℝ)) = (b.1 : ℝ) * 4 * (P.kPow : ℝ) := by ring
-    linarith
-  let gammaCorr : ℝ := ∑ x : Word P.M0 b.1, px x *
-    ((∑ i : Fin b.1, shannonEntropy (pbuf x i)) -
-      shannonEntropy (condProb (fun xy => μ (eMB.symm xy)) x))
-  let gammaBuf : ℝ := ∑ x : Word P.M0 b.1, px x * ∑ i : Fin b.1, permTestJp P (pbuf x i)
-  have hlogN_nn : 0 ≤ log2 (P.N_buf : ℝ) := log2_nonneg (by exact_mod_cast hN_pos)
-  have hbuf_def : (b.1 : ℝ) * log2 (P.N_buf : ℝ) -
-      ∑ x : Word P.M0 b.1, px x * shannonEntropy (condProb (fun xy => μ (eMB.symm xy)) x) ≤
-      gammaCorr + 4 * gammaBuf + log2 (P.N_buf : ℝ) *
-        (∑ R : Fin b.1 → Fin 4 → Fin P.q, pRaw R *
-          ∑ i : Fin b.1, (if S_mask R i then (1 : ℝ) else 0)) +
-      log2 (P.N_buf : ℝ) *
-        ∑ R : Fin b.1 → Fin 4 → Fin P.q, pRaw R * ∑ i : Fin b.1,
-          ∑ y : ∀ k : Fin (b.1 * (P.lSig + 1)), stepAlpha P b.1 k,
-            pFib R y * |permTestTheta P (pbuf (eRF.symm (R, y)) i) -
-              (if S_mask R i then (1 : ℝ) else 0)| :=
-    eq63_buf_bound_aux P b (fun xy => μ (eMB.symm xy)) px pbuf eRF pRaw pFib S_mask
-      hjoint hpx_prob rfl hpRaw_prob hpFib_prob (fun _ _ _ => rfl) (fun _ => rfl)
-      (fun R y hR => by dsimp only [pFib]; simp only [hR, ↓reduceIte]; rfl)
+    rw [permTestToLossTable_X]; rfl
   have heq62_main := heq62.2.2.2.2
   simp only [Finset.univ_unique, Finset.sum_singleton, one_mul] at heq62_main
   have hgc_gb := heq62.2.1 Unit.unit
-  have hgc_nn : 0 ≤ gammaCorr := hgc_gb.1
-  have hgb_nn : 0 ≤ gammaBuf := hgc_gb.2
-  have hraw_nn : 0 ≤ (b.1 : ℝ) * 4 * (P.kPow : ℝ) - shannonEntropy pRaw :=
-    heq62.2.2.1 Unit.unit
-  have hslack_nn : 0 ≤ ∑ R : Fin b.1 → Fin 4 → Fin P.q, pRaw R *
-      expectedStepSum (b.1 * (P.lSig + 1)) (stepAlpha P b.1) (stepAlphaInhab P b.1)
-        (pFib R) (pFib R) (permTestStepOp P b.1 (S_mask R))
-        (permTestStepSlack P b.1 (S_mask R)) :=
-    Finset.sum_nonneg (fun R _ => mul_nonneg (hpRaw_prob.1 R) (heq62.2.2.2.1 Unit.unit R))
-  let diffSum : ℝ := ∑ R : Fin b.1 → Fin 4 → Fin P.q, pRaw R * ∑ i : Fin b.1,
-      ∑ y : ∀ k : Fin (b.1 * (P.lSig + 1)), stepAlpha P b.1 k,
-        pFib R y * |permTestTheta P (pbuf (eRF.symm (R, y)) i) -
-          (if S_mask R i then (1 : ℝ) else 0)|
-  have hdiff_nn : 0 ≤ diffSum :=
-    Finset.sum_nonneg (fun R _ => mul_nonneg (hpRaw_prob.1 R)
-      (Finset.sum_nonneg (fun i _ => Finset.sum_nonneg (fun y _ =>
-        mul_nonneg ((hpFib_prob R).1 y) (abs_nonneg _)))))
-  have hsplit_main : ∑ R : Fin b.1 → Fin 4 → Fin P.q, pRaw R *
-      (expectedStepSum (b.1 * (P.lSig + 1)) (stepAlpha P b.1) (stepAlphaInhab P b.1)
-        (pFib R) (pFib R) (permTestStepOp P b.1 (S_mask R))
-        (permTestStepSlack P b.1 (S_mask R)) +
-      (1 / 4 : ℝ) * ∑ i : Fin b.1, ∑ y : ∀ k : Fin (b.1 * (P.lSig + 1)), stepAlpha P b.1 k,
-        pFib R y * |permTestTheta P (pbuf (eRF.symm (R, y)) i) -
-          (if S_mask R i then (1 : ℝ) else 0)|) =
-      (∑ R, pRaw R * expectedStepSum (b.1 * (P.lSig + 1)) (stepAlpha P b.1)
-        (stepAlphaInhab P b.1) (pFib R) (pFib R) (permTestStepOp P b.1 (S_mask R))
-        (permTestStepSlack P b.1 (S_mask R))) +
-      (1 / 4 : ℝ) * diffSum := by
-    simp_rw [mul_add, Finset.sum_add_distrib]
-    congr 1
-    rw [Finset.mul_sum]
-    refine Finset.sum_congr rfl (fun R _ => by ring)
-  have heq62' : gammaCorr + gammaBuf + ((b.1 : ℝ) * 4 * (P.kPow : ℝ) - shannonEntropy pRaw) +
-      ((∑ R : Fin b.1 → Fin 4 → Fin P.q, pRaw R *
-        expectedStepSum (b.1 * (P.lSig + 1)) (stepAlpha P b.1) (stepAlphaInhab P b.1)
-          (pFib R) (pFib R) (permTestStepOp P b.1 (S_mask R))
-          (permTestStepSlack P b.1 (S_mask R))) + (1 / 4 : ℝ) * diffSum) ≤ (b.1 : ℝ) * s := by
-    rw [← hsplit_main]
-    exact heq62_main
-  have hS_nn : 0 ≤ ∑ R : Fin b.1 → Fin 4 → Fin P.q, pRaw R *
-      ∑ i : Fin b.1, (if S_mask R i then (1 : ℝ) else 0) :=
-    Finset.sum_nonneg (fun R _ => mul_nonneg (hpRaw_prob.1 R)
-      (Finset.sum_nonneg (fun i _ => by split_ifs <;> norm_num)))
-  have hlogMN : log2 ((permTestToLossTable T D r0 rt).X : ℝ) =
-      log2 (P.M0 : ℝ) + log2 (P.N_buf : ℝ) := by
-    rw [hX_eq, Nat.cast_mul]
-    exact log2_mul_pos (Nat.cast_pos.mpr hM0_pos) (Nat.cast_pos.mpr hN_pos)
-  have htot_eq : (b.1 : ℝ) * (rt : ℝ) + (b.1 : ℝ) * s =
-      ((b.1 : ℝ) * log2 (P.M0 : ℝ) - shannonEntropy px) +
-      ((b.1 : ℝ) * log2 (P.N_buf : ℝ) -
-        ∑ x : Word P.M0 b.1, px x * shannonEntropy (condProb (fun xy => μ (eMB.symm xy)) x)) := by
-    rw [hs_eq, hlogMN, hH_μ]; ring
-  have hD1_posR : 0 < D1 := by exact_mod_cast hD1_bnd.1
-  exact ⟨hs_nn, eq63_active_mass_arith hb_pos hD1_posR hlogN_nn hsu1 hdiff_nn hS_nn hgc_nn hgb_nn
-    hraw_nn hslack_nn hD1_bnd.2.2.1 hD1_bnd.2.2.2.1 heq62' hmain_def hbuf_def htot_eq⟩
+  refine ⟨hs_nn, eq63_active_mass_core P b hX_eq (rt : ℝ) s u hu0 hu1 hsu μ hμ eMB px pbuf
+    eRF pRaw pFib S_mask rfl (fun _ _ _ => rfl) (fun _ => rfl)
+    (fun R y hR => by dsimp only [pFib]; simp only [hR, ↓reduceIte]; rfl)
+    (fun R y hR => by dsimp only [pFib]; simp only [hR, ↓reduceIte]) hs_eq
+    hgc_gb.1 hgc_gb.2 (heq62.2.2.1 Unit.unit)
+    (Finset.sum_nonneg (fun R _ => mul_nonneg
+      (Finset.sum_nonneg (fun _ _ => Finset.sum_nonneg (fun _ _ => hμ.1 _)))
+      (heq62.2.2.2.1 Unit.unit R)))
+    heq62_main⟩
 
 noncomputable def rawSlotFlatEquiv (q b : ℕ) :
     (Fin b → Fin 4 → Fin q) ≃ (Fin (b * 4) → Fin q) where
@@ -2471,10 +2519,10 @@ private lemma low_corr_binary_var_bound {Ω : Type*} [Fintype Ω]
 
 private lemma expectedStepSum_both_stepCondAt :
     ∀ (N : ℕ) (α : Fin N → Type*) [∀ i, Fintype (α i)] [∀ i, DecidableEq (α i)]
-      (inhab : ∀ i, α i) (p q : (∀ i, α i) → ℝ) (hp : IsProbDist p) (hq : IsProbDist q)
-      {ρ : ℝ} (hρ : 0 ≤ ρ)
+      (inhab : ∀ i, α i) (p q : (∀ i, α i) → ℝ) (_hp : IsProbDist p) (_hq : IsProbDist q)
+      {ρ : ℝ} (_hρ : 0 ≤ ρ)
       (op : ∀ (i : Fin N), (α i → ℝ) → (α i → ℝ) → (α i × α i → ℝ))
-      (hop : ∀ (i : Fin N) (p0 q0 : α i → ℝ), IsProbDist p0 → IsProbDist q0 →
+      (_hop : ∀ (i : Fin N) (p0 q0 : α i → ℝ), IsProbDist p0 → IsProbDist q0 →
         let κ := op i p0 q0
         IsProbDist κ ∧ margLeft κ = p0 ∧ margRight κ = q0 ∧
         (∀ f g : α i → ℝ, |probCov κ f g| ≤ ρ * Real.sqrt (probVar p0 f * probVar q0 g)))
@@ -2927,8 +2975,8 @@ private lemma stepCondAt_mode_collapse (P : CompilerParams) (b : ℕ+) (mask : F
       dsimp [F_ind]
       simp only [↓reduceDIte]
       split_ifs with hno
-      · exact hsl.2 hno
       · exact (permTestStepSlack_lower_props P b.1 mask j p0 q0 hp0 hq0).1
+      · exact hsl.2 (not_exists.mp hno)
     · dsimp [F_ind]; simp [hj]
   have hsum_ineq : (1 / 2 : ℝ) * ∑ c : Fin P.q, q_c c * (1 - q_c c) + 2 * exc ≤
       2 * expectedStepSum (b.1 * (P.lSig + 1)) (stepAlpha P b.1) (stepAlphaInhab P b.1)
@@ -3325,9 +3373,9 @@ lemma oneRole_fib_coupling_and_H_bound (P : CompilerParams) (b : ℕ+)
                   (gibbsSigCenterProb P ⟨k.1 % (P.lSig + 1), hs⟩ cStar) := by
               unfold tvDist idealFibStepMarg
               simp only [hm', ↓reduceIte, hs, ↓reduceDIte]
-              congr 1
-              exact (Fintype.sum_equiv (stepAlphaEquivSig P b.1 hs).symm _ _
-                (fun _ => by rw [Equiv.apply_symm_apply])).symm
+              exact congrArg ((1 / 2 : ℝ) * ·)
+                (Fintype.sum_equiv (stepAlphaEquivSig P b.1 hs).symm _ _
+                  (fun _ => by rw [Equiv.apply_symm_apply])).symm
             have hp0' : IsProbDist (fun x => p0 ((stepAlphaEquivSig P b.1 hs).symm x)) :=
               ⟨fun _ => hp0.1 _, (Fintype.sum_equiv (stepAlphaEquivSig P b.1 hs).symm _ _
                 (fun _ => rfl)).trans hp0.2⟩
@@ -3343,9 +3391,9 @@ lemma oneRole_fib_coupling_and_H_bound (P : CompilerParams) (b : ℕ+)
                   (fun _ => 1 / (P.T_tag : ℝ)) := by
               unfold tvDist idealFibStepMarg
               simp only [hm', ↓reduceIte, hs, ↓reduceDIte]
-              congr 1
-              exact (Fintype.sum_equiv (stepAlphaEquivTag P b.1 hs).symm _ _
-                (fun _ => by rw [Equiv.apply_symm_apply])).symm
+              exact congrArg ((1 / 2 : ℝ) * ·)
+                (Fintype.sum_equiv (stepAlphaEquivTag P b.1 hs).symm _ _
+                  (fun _ => rfl)).symm
             have hp0' : IsProbDist (fun t => p0 ((stepAlphaEquivTag P b.1 hs).symm t)) :=
               ⟨fun _ => hp0.1 _, (Fintype.sum_equiv (stepAlphaEquivTag P b.1 hs).symm _ _
                 (fun _ => rfl)).trans hp0.2⟩
@@ -3361,31 +3409,30 @@ lemma oneRole_fib_coupling_and_H_bound (P : CompilerParams) (b : ℕ+)
         have hmf' : S_mask R ⟨k.1 / (P.lSig + 1),
             Nat.div_lt_of_lt_mul (Nat.lt_of_lt_of_eq k.2 (Nat.mul_comm _ _))⟩ = false := hmf
         simp only [hmf', Bool.false_eq_true, ↓reduceDIte]
-        have hkl_unif_eq : ∀ (β : Type*) [Fintype β] [Nonempty β] (p' : β →
-            ℝ) (hp' : IsProbDist p'),
-            klDiv p' (fun _ => 1 / (Fintype.card β : ℝ)) =
-              log2 (Fintype.card β : ℝ) - shannonEntropy p' := by
-          intro β _ hne p' hp'
+        have hne : Nonempty (stepAlpha P b.1 k) := ⟨stepAlphaInhab P b.1 k⟩
+        have hkl_unif_eq : klDiv p0 (fun _ => 1 / (Fintype.card (stepAlpha P b.1 k) : ℝ)) =
+            log2 (Fintype.card (stepAlpha P b.1 k) : ℝ) - shannonEntropy p0 := by
           have hc_pos : (0 : ℝ) <
-              (Fintype.card β : ℝ) := Nat.cast_pos.mpr (@Fintype.card_pos _ _ hne)
+              (Fintype.card (stepAlpha P b.1 k) : ℝ) :=
+            Nat.cast_pos.mpr (@Fintype.card_pos _ _ hne)
           unfold klDiv shannonEntropy
-          have hpt : ∀ x : β, (if p' x = 0 then (0 : ℝ) else
-              p' x * log2 (p' x / (1 / (Fintype.card β : ℝ)))) =
-              (if p' x = 0 then 0 else p' x * log2 (p' x)) + p' x * log2 (Fintype.card β : ℝ) := by
-            intro x; by_cases hx : p' x = 0
+          have hpt : ∀ x : stepAlpha P b.1 k, (if p0 x = 0 then (0 : ℝ) else
+              p0 x * log2 (p0 x / (1 / (Fintype.card (stepAlpha P b.1 k) : ℝ)))) =
+              (if p0 x = 0 then 0 else p0 x * log2 (p0 x)) +
+                p0 x * log2 (Fintype.card (stepAlpha P b.1 k) : ℝ) := by
+            intro x; by_cases hx : p0 x = 0
             · simp [hx]
             · simp only [hx, ↓reduceIte]
-              have hx_pos : 0 < p' x := lt_of_le_of_ne (hp'.1 x) (Ne.symm hx)
+              have hx_pos : 0 < p0 x := lt_of_le_of_ne (hp0.1 x) (Ne.symm hx)
               rw [div_div_eq_mul_div, div_one, log2_mul_pos hx_pos hc_pos]; ring
           rw [Finset.sum_congr rfl (fun x _ => hpt x), Finset.sum_add_distrib, ← Finset.sum_mul,
-            hp'.2, one_mul]; ring
-        have hne : Nonempty (stepAlpha P b.1 k) := ⟨stepAlphaInhab P b.1 k⟩
+            hp0.2, one_mul]; ring
         have hpk := klDiv_ge_two_sq_tv hp0 (idealFibStepMarg_isProbDist P b.1 (S_mask R) (pFib R) k)
           (fun x _ => idealFibStepMarg_pos P b.1 (S_mask R) (pFib R) k x)
         have hid_unif : idealFibStepMarg P b.1 (S_mask R) (pFib R) k =
             fun _ => 1 / (Fintype.card (stepAlpha P b.1 k) : ℝ) := by
           ext a; unfold idealFibStepMarg; simp only [hmf', Bool.false_eq_true, ↓reduceIte]
-        rw [hid_unif, hkl_unif_eq _ p0 hp0] at hpk
+        rw [hid_unif, hkl_unif_eq] at hpk
         by_cases hs : k.1 % (P.lSig + 1) < P.lSig
         · have hcard : (Fintype.card (stepAlpha P b.1 k) : ℝ) = (P.q : ℝ) := by
             rw [Fintype.card_congr (stepAlphaEquivSig P b.1 hs), Fintype.card_fin]
