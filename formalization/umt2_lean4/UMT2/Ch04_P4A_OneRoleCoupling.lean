@@ -4437,18 +4437,18 @@ lemma oneRole_fib_coupling_and_H_bound (P : CompilerParams) (b : ℕ+)
           unfold CompilerParams.Sa
           exact Finset.single_le_sum (fun _ _ => Nat.zero_le _) (Finset.mem_range.mpr ℓ.2))
       have hSa_eq : ∑ ℓ : Fin P.lSig, (P.aSig ℓ.1 : ℝ) = (P.Sa : ℝ) := by
-        unfold CompilerParams.Sa; rw [Fin.sum_univ_eq_sum_range]; push_cast; rfl
-      have hpt_tv : ∀ R ℓ i, (if S_mask R i then ∑ y, pFib R y *
+        unfold CompilerParams.Sa; rw [← Nat.cast_sum]
+        exact congrArg (Nat.cast : ℕ → ℝ) (Fin.sum_univ_eq_sum_range P.aSig P.lSig)
+      have hpt_tv : ∀ R (ℓ : Fin P.lSig) (i : Fin b.1), (if S_mask R i then ∑ y, pFib R y *
             tvDist (stepCondAt (b.1 * (P.lSig + 1)) (stepAlpha P b.1) (stepAlphaInhab P b.1)
                 (pFib R) (prodStepEquiv P b.1 (i, ℓ.castSucc)) y)
               (idealFibStepMarg P b.1 (S_mask R) (pFib R) (prodStepEquiv P b.1 (i, ℓ.castSucc)))
           else 0) ≤ ordTerm R (prodStepEquiv P b.1 (i, ℓ.castSucc)) +
             excTerm R (prodStepEquiv P b.1 (i, ℓ.castSucc)) +
             modeTerm R (prodStepEquiv P b.1 (i, ℓ.castSucc)) := fun R ℓ i => by
-        by_cases hm : S_mask R i
-        · simp only [hm, ↓reduceIte]; exact htv_pt_bound R _
-        · simp only [hm, ↓reduceIte]
-          exact add_nonneg (add_nonneg (hordSq_le R _).1 (hexc_le R _).1) (hmode_le R _).1
+        split_ifs
+        · exact htv_pt_bound R _
+        · exact add_nonneg (add_nonneg (hordSq_le R _).1 (hexc_le R _).1) (hmode_le R _).1
       have hsplit3 : (∑ R, pRaw R * ∑ ℓ : Fin P.lSig, (P.aSig ℓ.1 : ℝ) * ∑ i : Fin b.1,
           (if S_mask R i then ∑ y, pFib R y *
             tvDist (stepCondAt (b.1 * (P.lSig + 1)) (stepAlpha P b.1) (stepAlphaInhab P b.1)
@@ -4684,8 +4684,30 @@ lemma oneRole_fib_coupling_and_H_bound (P : CompilerParams) (b : ℕ+)
       refine Finset.sum_congr rfl (fun R _ => by ring)
     have hb_dist : (b.1 : ℝ) * (log2 (P.M0 : ℝ) - 4 * (P.kPow : ℝ)) =
         (b.1 : ℝ) * log2 (P.M0 : ℝ) - (b.1 : ℝ) * 4 * (P.kPow : ℝ) := by ring
-    simp_rw [mul_add, mul_sub, Finset.sum_add_distrib, Finset.sum_sub_distrib, hconst_R,
-      hRa_sum, hb_dist] at hsum_R
+    have hsum_R_rew : (∑ R : Fin b.1 → Fin 4 → Fin P.q, pRaw R *
+        (((b.1 : ℝ) * (log2 (P.M0 : ℝ) - 4 * (P.kPow : ℝ)) -
+          permTestRa P * ∑ i : Fin b.1, (if S_mask R i then (1 : ℝ) else 0)) +
+          ∑ ℓ : Fin P.lSig, (P.aSig ℓ.1 : ℝ) * ∑ i : Fin b.1,
+            (if S_mask R i then ∑ y, pFib R y *
+              tvDist (stepCondAt (b.1 * (P.lSig + 1)) (stepAlpha P b.1) (stepAlphaInhab P b.1)
+                  (pFib R) (prodStepEquiv P b.1 (i, ℓ.castSucc)) y)
+                (idealFibStepMarg P b.1 (S_mask R) (pFib R)
+                  (prodStepEquiv P b.1 (i, ℓ.castSucc)))
+            else 0))) =
+        (b.1 : ℝ) * log2 (P.M0 : ℝ) - (b.1 : ℝ) * 4 * (P.kPow : ℝ) -
+          permTestRa P * ∑ R : Fin b.1 → Fin 4 → Fin P.q,
+            pRaw R * ∑ i : Fin b.1, (if S_mask R i then (1 : ℝ) else 0) +
+          ∑ R : Fin b.1 → Fin 4 → Fin P.q, pRaw R *
+            ∑ ℓ : Fin P.lSig, (P.aSig ℓ.1 : ℝ) * ∑ i : Fin b.1,
+              (if S_mask R i then ∑ y, pFib R y *
+                tvDist (stepCondAt (b.1 * (P.lSig + 1)) (stepAlpha P b.1) (stepAlphaInhab P b.1)
+                    (pFib R) (prodStepEquiv P b.1 (i, ℓ.castSucc)) y)
+                  (idealFibStepMarg P b.1 (S_mask R) (pFib R)
+                    (prodStepEquiv P b.1 (i, ℓ.castSucc)))
+              else 0) := by
+      rw [Finset.sum_congr rfl (fun R _ => by rw [mul_add, mul_sub])]
+      rw [Finset.sum_add_distrib, Finset.sum_sub_distrib, hconst_R, hRa_sum, hb_dist]
+    rw [hsum_R_rew] at hsum_R
     linarith
   exact ⟨hfib_hamming, hH_px_bound⟩
 
