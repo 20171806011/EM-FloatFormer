@@ -297,9 +297,18 @@ private lemma expectedStepSum_right_const_prod :
           exact le_antisymm (le_trans (Finset.single_le_sum (fun x0 _ => hγ_init.1.1 (x0, x'))
             (Finset.mem_univ x)) hsum.le) (hγ_init.1.1 (x, x'))
         refine Finset.sum_congr rfl (fun x _ => ?_)
-        simp [hzero x]
+        have hzero_goal : buildStepCoupling n (fun i => α i.castSucc)
+            (fun i => inhab i.castSucc)
+            (fun x0 => ∑ a : α (Fin.last n), p ((Fin.snocEquiv α) (a, x0))) q_prod_init
+            (fun i => op i.castSucc) (x, x') = 0 := hzero x
+        rw [hzero_goal, zero_mul, zero_mul]
       · refine Finset.sum_congr rfl (fun x _ => ?_)
-        simp [hx', hq_step_eq x' hx']
+        have hq_st : (fun b => if q_prod_init x' = 0 then
+            (if b = inhab (Fin.last n) then 1 else 0)
+            else q_prod ((Fin.snocEquiv α) (b, x')) / q_prod_init x') = q_marg (Fin.last n) := by
+          simp only [hx', ↓reduceIte]
+          exact hq_step_eq x' hx'
+        rw [hq_st]
 
 private lemma expectedStepSum_congr :
     ∀ (N : ℕ) (α : Fin N → Type*) [∀ i, Fintype (α i)] [∀ i, DecidableEq (α i)]
@@ -468,11 +477,14 @@ private lemma stepCondAt_isProbDist :
       · rw [stepCondAt_last]
         let y_init : ∀ i : Fin n, α i.castSucc := fun i => y i.castSucc
         dsimp only
-        by_cases hy : p_init y_init = 0
+        by_cases hy : (∑ b : α (Fin.last n),
+            p ((Fin.snocEquiv α) (b, fun i => y i.castSucc))) = 0
         · simp only [hy, ↓reduceIte]; exact isProbDist_dirac_step _
         · refine ⟨fun a => ?_, ?_⟩
-          · simp only [hy, ↓reduceIte]; exact div_nonneg (hp.1 _) (hp_init.1 y_init)
-          · simp only [hy, ↓reduceIte, ← finset_sum_div]; exact div_self hy
+          · simp only [hy, ↓reduceIte]
+            exact div_nonneg (hp.1 _) (hp_init.1 y_init)
+          · simp only [hy, ↓reduceIte, ← finset_sum_div]
+            exact div_self hy
       · intro j
         dsimp [stepCondAt]
         simp only [Fin.lastCases_castSucc]
@@ -542,7 +554,6 @@ private lemma expectedStepSum_stepCondAt :
         have hinit_eq : (fun i : Fin n => e (a, x) i.castSucc) = x := by ext i; simp [e]
         dsimp only
         rw [hinit_eq]
-        rfl
       rw [← Fintype.sum_equiv eProd _ _ (fun _ => rfl)]
       have hpt : ∀ abxy : (α (Fin.last n) × (∀ i : Fin n, α i.castSucc)) ×
             (α (Fin.last n) × (∀ i : Fin n, α i.castSucc)),
@@ -633,7 +644,6 @@ private lemma expectedStepSum_stepCondAt :
       rw [← expectedStepSum_stepCondAt n (fun i => α i.castSucc) (fun i => inhab i.castSucc)
         p_init q_init hp_init hq_init hρ (fun i => op i.castSucc) (fun i => hop i.castSucc)
         (fun i => f i.castSucc)]
-      rfl
 
 private lemma expectedStepSum_stepCondAt_single
     (N : ℕ) (α : Fin N → Type*) [∀ i, Fintype (α i)] [∀ i, DecidableEq (α i)]
@@ -897,8 +907,8 @@ lemma boolean_anova_offdiag_corr {q d : ℕ} (hq : 32 ≤ q) {Ξ : Type*} [Finty
       ext x y; exact (anova_sum_all Ybar x y).symm
     conv_lhs => rw [hsumY]
     rw [applyCoordList_sum (offDiagCoordOp (q := q) (d := d))
-      (fun _ => offDiagCoordOp_add (q := q) (d := d))
-      (fun _ => offDiagCoordOp_zero (q := q) (d := d)) Finset.univ (List.finRange d)]
+      (offDiagCoordOp_add (q := q) (d := d))
+      (offDiagCoordOp_zero (q := q) (d := d)) Finset.univ (List.finRange d)]
     ext x y
     refine Finset.sum_congr rfl (fun S _ => ?_)
     exact congrFun (congrFun (offDiagCoordOp_anovaComp hq2 S Ybar) x) y
@@ -1379,7 +1389,7 @@ private lemma eq63_fib_deficit_aux (P : CompilerParams) (b : ℕ+) (maskR : Fin 
           (P.lSig : ℝ) * (P.kPow : ℝ) := by
         have h1 : ∀ j : Fin P.lSig, logAlph (prodStepEquiv P b.1 (i, j.castSucc)) =
             (P.kPow : ℝ) := fun j => by
-          dsimp [logAlph]; rw [hk_mod j.castSucc]; simp only [j.2, ↓reduceIte]
+          dsimp [logAlph]; rw [hk_mod j.castSucc]; simp only [Fin.val_castSucc, j.2, ↓reduceIte]
         rw [Finset.sum_congr rfl (fun j _ => h1 j), Finset.sum_const, Finset.card_fin,
           nsmul_eq_mul]
       have hlast : logAlph (prodStepEquiv P b.1 (i, Fin.last P.lSig)) = log2 (P.T_tag : ℝ) := by
@@ -1418,7 +1428,8 @@ private lemma eq63_fib_deficit_aux (P : CompilerParams) (b : ℕ+) (maskR : Fin 
           have h1 : ∀ j : Fin P.lSig, activeCap (prodStepEquiv P b.1 (i, j.castSucc)) =
               (P.kPow : ℝ) := fun j => by
             dsimp [activeCap, logAlph]
-            rw [hi_eq j.castSucc, hk_mod j.castSucc]; simp only [hm, ↓reduceIte, j.2]
+            rw [hi_eq j.castSucc, hk_mod j.castSucc]
+            simp only [hm, ↓reduceIte, Fin.val_castSucc, j.2]
           rw [Finset.sum_congr rfl (fun j _ => h1 j), Finset.sum_const, Finset.card_fin,
             nsmul_eq_mul]
         have hlast : activeCap (prodStepEquiv P b.1 (i, Fin.last P.lSig)) =
@@ -1716,6 +1727,51 @@ private lemma eq63_buf_bound_aux (P : CompilerParams) (b : ℕ+)
   rw [mul_add] at hmul_tri
   linarith
 
+private lemma eq63_active_mass_arith
+    {bReal D1 rt u s kPow lSig logT logN logM0 hPx hCond hRawDeficit hSlack
+      gammaCorr gammaBuf diffSum actSum : ℝ}
+    (hb_pos : 0 < bReal) (hD1_pos : 0 < D1) (hlogN_nn : 0 ≤ logN) (hsu1 : s ≤ u)
+    (hdiff_nn : 0 ≤ diffSum) (hS_nn : 0 ≤ actSum)
+    (hgc_nn : 0 ≤ gammaCorr) (hgb_nn : 0 ≤ gammaBuf)
+    (hraw_nn : 0 ≤ hRawDeficit) (hslack_nn : 0 ≤ hSlack)
+    (hlogN_le_D1 : logN ≤ D1) (hsum_le_D1 : lSig * kPow + logT + logN ≤ D1)
+    (heq62_main : gammaCorr + gammaBuf + hRawDeficit + (hSlack + (1 / 4 : ℝ) * diffSum) ≤
+      bReal * s)
+    (hmain_def : bReal * logM0 - hPx ≤
+      hRawDeficit + hSlack + (lSig * kPow + logT) * actSum)
+    (hbuf_def : bReal * logN - hCond ≤
+      gammaCorr + 4 * gammaBuf + logN * actSum + logN * diffSum)
+    (htot_eq : bReal * rt + bReal * s = (bReal * logM0 - hPx) + (bReal * logN - hCond)) :
+    bReal * (rt - (5 + 4 * D1) * u) / D1 ≤ actSum := by
+  have hdiff_le4 : diffSum ≤ 4 * (bReal * s) := by
+    have h1 : (1 / 4 : ℝ) * diffSum ≤ bReal * s := by linarith
+    linarith
+  have hcomb_1 : hRawDeficit + hSlack + gammaCorr + 4 * gammaBuf ≤ 4 * (bReal * s) := by
+    have hgb_le : gammaBuf ≤ bReal * s := by linarith
+    linarith
+  have hdiff_bound_D1 : logN * diffSum ≤ D1 * (4 * (bReal * s)) := by
+    calc
+      logN * diffSum ≤ logN * (4 * (bReal * s)) :=
+        mul_le_mul_of_nonneg_left hdiff_le4 hlogN_nn
+      _ ≤ D1 * (4 * (bReal * s)) :=
+        mul_le_mul_of_nonneg_right hlogN_le_D1 (by linarith)
+  have hD1_sum_coeff : (lSig * kPow + logT + logN) * actSum ≤ D1 * actSum :=
+    mul_le_mul_of_nonneg_right hsum_le_D1 hS_nn
+  have hbs_le : bReal * s ≤ bReal * u :=
+    mul_le_mul_of_nonneg_left hsu1 hb_pos.le
+  have hD1_bs : D1 * (bReal * s) ≤ D1 * (bReal * u) :=
+    mul_le_mul_of_nonneg_left hbs_le hD1_pos.le
+  have hD1_sum_split : (lSig * kPow + logT) * actSum + logN * actSum ≤ D1 * actSum := by
+    rw [← add_mul]; exact hD1_sum_coeff
+  have hgoal_rew : bReal * (rt - (5 + 4 * D1) * u) =
+      bReal * rt - 5 * (bReal * u) - 4 * (D1 * (bReal * u)) := by ring
+  have hdiff_rew : D1 * (4 * (bReal * s)) = 4 * (D1 * (bReal * s)) := by ring
+  have hfinal_mul : bReal * (rt - (5 + 4 * D1) * u) ≤ D1 * actSum := by
+    rw [hgoal_rew]
+    linarith
+  rw [div_le_iff₀ hD1_pos]
+  linarith [mul_comm D1 actSum]
+
 lemma eq63_active_mass_bound (T : PermTest) {D r0 rt : ℚ}
     (hD0 : 0 < D) (hD1 : D < 1) (hr0 : 0 < r0) (hrt1 : r0 / 2 ≤ rt) (hrt2 : rt ≤ r0)
     (b : ℕ+) {μ l : Word (permTestToLossTable T D r0 rt).X b.1 → ℝ}
@@ -1882,14 +1938,14 @@ lemma eq63_active_mass_bound (T : PermTest) {D r0 rt : ℚ}
               (if S_mask R i then (1 : ℝ) else 0)| :=
     eq63_buf_bound_aux P b (fun xy => μ (eMB.symm xy)) px pbuf eRF pRaw pFib S_mask
       hjoint hpx_prob rfl hpRaw_prob hpFib_prob (fun _ _ _ => rfl) (fun _ => rfl)
-      (fun R y hR => by dsimp [pFib]; simp [hR, condProb, pRaw])
+      (fun R y hR => by dsimp only [pFib]; simp only [hR, ↓reduceIte]; rfl)
   have heq62_main := heq62.2.2.2.2
   simp only [Finset.univ_unique, Finset.sum_singleton, one_mul] at heq62_main
   have hgc_gb := heq62.2.1 Unit.unit
   have hgc_nn : 0 ≤ gammaCorr := hgc_gb.1
   have hgb_nn : 0 ≤ gammaBuf := hgc_gb.2
-  have hraw_nn : 0 ≤ (b.1 : ℝ) * 4 * (P.kPow : ℝ) - shannonEntropy pRaw := by
-    have h1 := heq62.2.2.1 Unit.unit; simpa using h1
+  have hraw_nn : 0 ≤ (b.1 : ℝ) * 4 * (P.kPow : ℝ) - shannonEntropy pRaw :=
+    heq62.2.2.1 Unit.unit
   have hslack_nn : 0 ≤ ∑ R : Fin b.1 → Fin 4 → Fin P.q, pRaw R *
       expectedStepSum (b.1 * (P.lSig + 1)) (stepAlpha P b.1) (stepAlphaInhab P b.1)
         (pFib R) (pFib R) (permTestStepOp P b.1 (S_mask R))
@@ -1918,26 +1974,13 @@ lemma eq63_active_mass_bound (T : PermTest) {D r0 rt : ℚ}
     congr 1
     rw [Finset.mul_sum]
     refine Finset.sum_congr rfl (fun R _ => by ring)
-  have hdiff_le4 : diffSum ≤ 4 * ((b.1 : ℝ) * s) := by
-    have h1 : (1 / 4 : ℝ) * diffSum ≤ (b.1 : ℝ) * s := by
-      dsimp only at heq62_main
-      linarith
-    linarith
-  have hgb_le : gammaBuf ≤ (b.1 : ℝ) * s := by
-    have h1 : gammaCorr + gammaBuf + ((b.1 : ℝ) * 4 * (P.kPow : ℝ) - shannonEntropy pRaw) +
-        (∑ R, pRaw R * expectedStepSum (b.1 * (P.lSig + 1)) (stepAlpha P b.1)
-          (stepAlphaInhab P b.1) (pFib R) (pFib R) (permTestStepOp P b.1 (S_mask R))
-          (permTestStepSlack P b.1 (S_mask R))) ≤ (b.1 : ℝ) * s := by
-      dsimp only at heq62_main
-      linarith
-    linarith
-  have hcomb_1 : ((b.1 : ℝ) * 4 * (P.kPow : ℝ) - shannonEntropy pRaw) +
-      (∑ R, pRaw R * expectedStepSum (b.1 * (P.lSig + 1)) (stepAlpha P b.1)
-        (stepAlphaInhab P b.1) (pFib R) (pFib R) (permTestStepOp P b.1 (S_mask R))
-        (permTestStepSlack P b.1 (S_mask R))) +
-      gammaCorr + 4 * gammaBuf ≤ 4 * ((b.1 : ℝ) * s) := by
-    dsimp only at heq62_main
-    linarith
+  have heq62' : gammaCorr + gammaBuf + ((b.1 : ℝ) * 4 * (P.kPow : ℝ) - shannonEntropy pRaw) +
+      ((∑ R : Fin b.1 → Fin 4 → Fin P.q, pRaw R *
+        expectedStepSum (b.1 * (P.lSig + 1)) (stepAlpha P b.1) (stepAlphaInhab P b.1)
+          (pFib R) (pFib R) (permTestStepOp P b.1 (S_mask R))
+          (permTestStepSlack P b.1 (S_mask R))) + (1 / 4 : ℝ) * diffSum) ≤ (b.1 : ℝ) * s := by
+    rw [← hsplit_main]
+    exact heq62_main
   have hS_nn : 0 ≤ ∑ R : Fin b.1 → Fin 4 → Fin P.q, pRaw R *
       ∑ i : Fin b.1, (if S_mask R i then (1 : ℝ) else 0) :=
     Finset.sum_nonneg (fun R _ => mul_nonneg (hpRaw_prob.1 R)
@@ -1951,45 +1994,9 @@ lemma eq63_active_mass_bound (T : PermTest) {D r0 rt : ℚ}
       ((b.1 : ℝ) * log2 (P.N_buf : ℝ) -
         ∑ x : Word P.M0 b.1, px x * shannonEntropy (condProb (fun xy => μ (eMB.symm xy)) x)) := by
     rw [hs_eq, hlogMN, hH_μ]; ring
-  have hdiff_bound_D1 : log2 (P.N_buf : ℝ) * diffSum ≤ D1 * (4 * ((b.1 : ℝ) * s)) := by
-    calc
-      log2 (P.N_buf : ℝ) * diffSum ≤ log2 (P.N_buf : ℝ) * (4 * ((b.1 : ℝ) * s)) :=
-        mul_le_mul_of_nonneg_left hdiff_le4 hlogN_nn
-      _ ≤ D1 * (4 * ((b.1 : ℝ) * s)) :=
-        mul_le_mul_of_nonneg_right hD1_bnd.2.2.1 (by positivity)
-  have hD1_sum_coeff : ((P.lSig : ℝ) * (P.kPow : ℝ) + log2 (P.T_tag : ℝ) + log2 (P.N_buf : ℝ)) *
-      (∑ R : Fin b.1 → Fin 4 → Fin P.q, pRaw R *
-        ∑ i : Fin b.1, (if S_mask R i then (1 : ℝ) else 0)) ≤
-      D1 * (∑ R : Fin b.1 → Fin 4 → Fin P.q, pRaw R *
-        ∑ i : Fin b.1, (if S_mask R i then (1 : ℝ) else 0)) :=
-    mul_le_mul_of_nonneg_right hD1_bnd.2.2.2.1 hS_nn
-  have hbs_le : (b.1 : ℝ) * s ≤ (b.1 : ℝ) * u :=
-    mul_le_mul_of_nonneg_left hsu1 hb_pos.le
   have hD1_posR : 0 < D1 := by exact_mod_cast hD1_bnd.1
-  have hfinal_mul : (b.1 : ℝ) * ((rt : ℝ) - (5 + 4 * D1) * u) ≤
-      D1 * ∑ R : Fin b.1 → Fin 4 → Fin P.q, pRaw R *
-        ∑ i : Fin b.1, (if S_mask R i then (1 : ℝ) else 0) := by
-    have hD1_sum_split :
-        ((P.lSig : ℝ) * (P.kPow : ℝ) + log2 (P.T_tag : ℝ)) *
-            (∑ R : Fin b.1 → Fin 4 → Fin P.q, pRaw R *
-              ∑ i : Fin b.1, (if S_mask R i then (1 : ℝ) else 0)) +
-          log2 (P.N_buf : ℝ) * (∑ R : Fin b.1 → Fin 4 → Fin P.q, pRaw R *
-            ∑ i : Fin b.1, (if S_mask R i then (1 : ℝ) else 0)) ≤
-        D1 * (∑ R : Fin b.1 → Fin 4 → Fin P.q, pRaw R *
-          ∑ i : Fin b.1, (if S_mask R i then (1 : ℝ) else 0)) := by
-      rw [← add_mul]; exact hD1_sum_coeff
-    have hD1_bs : D1 * ((b.1 : ℝ) * s) ≤ D1 * ((b.1 : ℝ) * u) :=
-      mul_le_mul_of_nonneg_left hbs_le hD1_posR.le
-    have hgoal_rew : (b.1 : ℝ) * ((rt : ℝ) - (5 + 4 * D1) * u) =
-        (b.1 : ℝ) * (rt : ℝ) - 5 * ((b.1 : ℝ) * u) - 4 * (D1 * ((b.1 : ℝ) * u)) := by ring
-    have hdiff_rew : D1 * (4 * ((b.1 : ℝ) * s)) = 4 * (D1 * ((b.1 : ℝ) * s)) := by ring
-    rw [hgoal_rew]
-    linarith [htot_eq, hmain_def, hbuf_def, hcomb_1, hdiff_bound_D1, hdiff_rew,
-      hD1_sum_split, hbs_le, hD1_bs]
-  refine ⟨hs_nn, ?_⟩
-  rw [div_le_iff₀ hD1_posR]
-  linarith [mul_comm D1 (∑ R : Fin b.1 → Fin 4 → Fin P.q, pRaw R *
-    ∑ i : Fin b.1, (if S_mask R i then (1 : ℝ) else 0))]
+  exact ⟨hs_nn, eq63_active_mass_arith hb_pos hD1_posR hlogN_nn hsu1 hdiff_nn hS_nn hgc_nn hgb_nn
+    hraw_nn hslack_nn hD1_bnd.2.2.1 hD1_bnd.2.2.2.1 heq62' hmain_def hbuf_def htot_eq⟩
 
 noncomputable def rawSlotFlatEquiv (q b : ℕ) :
     (Fin b → Fin 4 → Fin q) ≃ (Fin (b * 4) → Fin q) where
@@ -2001,7 +2008,7 @@ noncomputable def rawSlotFlatEquiv (q b : ℕ) :
       _ = (i.1 + 1) * 4 := by ring
       _ ≤ b * 4 := Nat.mul_le_mul_right _ i.2⟩
   left_inv R := by
-    ext i s
+    funext i s
     have hdiv : (i.1 * 4 + s.1) / 4 = i.1 := by
       rw [add_comm, mul_comm, Nat.add_mul_div_left _ _ (by omega : 0 < 4),
         Nat.div_eq_of_lt s.2, zero_add]
@@ -2013,7 +2020,7 @@ noncomputable def rawSlotFlatEquiv (q b : ℕ) :
       fun hm _ => Fin.ext hm
     exact congrArg₂ R (h1 hdiv _) (h2 hmod _)
   right_inv v := by
-    ext k
+    funext k
     have hk : k.1 / 4 * 4 + k.1 % 4 = k.1 := by
       have := Nat.div_add_mod k.1 4; omega
     have hfin : ∀ {m : ℕ} (hm : m = k.1) (hm2 : m < b * 4), (⟨m, hm2⟩ : Fin (b * 4)) = k :=
@@ -2097,10 +2104,12 @@ lemma oneRole_raw_coupling_bound (P : CompilerParams) (b : ℕ+)
         obtain ⟨s0, hs0⟩ := hex
         have h1 : (if R i ≠ R' i then (1 : ℝ) else 0) = 1 := by simp [hi]
         rw [h1]
+        have hite_nn : ∀ s : Fin 4, (0 : ℝ) ≤ (if R i s ≠ R' i s then 1 else 0) :=
+          fun s => by split_ifs <;> norm_num
         calc
           (1 : ℝ) = if R i s0 ≠ R' i s0 then (1 : ℝ) else 0 := by simp [hs0]
           _ ≤ ∑ s : Fin 4, (if R i s ≠ R' i s then (1 : ℝ) else 0) :=
-            Finset.single_le_sum (fun s _ => by split_ifs <;> norm_num) (Finset.mem_univ s0)
+            Finset.single_le_sum (fun s _ => hite_nn s) (Finset.mem_univ s0)
     have hsum4 : (∑ k : Fin (b.1 * 4), (if eFlat R k ≠ eFlat R' k then (1 : ℝ) else 0)) =
         ∑ i : Fin b.1, ∑ s : Fin 4, (if R i s ≠ R' i s then (1 : ℝ) else 0) := by
       let e4 : Fin b.1 × Fin 4 ≃ Fin (b.1 * 4) :=
@@ -2532,7 +2541,6 @@ private lemma expectedStepSum_both_stepCondAt :
         have hinit_eq : (fun i : Fin n => e (a, x) i.castSucc) = x := by ext i; simp [e]
         dsimp only
         rw [hinit_eq]
-        rfl
       have hcond_eq_last_q : ∀ (b : α (Fin.last n)) (x' : ∀ i : Fin n, α i.castSucc),
           stepCondAt (n + 1) α inhab q (Fin.last n) (e (b, x')) = q_step x' := by
         intro b x'
@@ -2540,7 +2548,6 @@ private lemma expectedStepSum_both_stepCondAt :
         have hinit_eq : (fun i : Fin n => e (b, x') i.castSucc) = x' := by ext i; simp [e]
         dsimp only
         rw [hinit_eq]
-        rfl
       rw [← Fintype.sum_equiv eProd _ _ (fun _ => rfl)]
       have hpt : ∀ abxy : (α (Fin.last n) × (∀ i : Fin n, α i.castSucc)) ×
             (α (Fin.last n) × (∀ i : Fin n, α i.castSucc)),
@@ -2645,7 +2652,6 @@ private lemma expectedStepSum_both_stepCondAt :
       rw [← expectedStepSum_both_stepCondAt n (fun i => α i.castSucc) (fun i => inhab i.castSucc)
         p_init q_init hp_init hq_init hρ (fun i => op i.castSucc) (fun i => hop i.castSucc)
         (fun i => f i.castSucc)]
-      rfl
 
 private lemma expectedStepSum_both_stepCondAt_single
     (N : ℕ) (α : Fin N → Type*) [∀ i, Fintype (α i)] [∀ i, DecidableEq (α i)]
@@ -2895,7 +2901,11 @@ private lemma stepCondAt_mode_collapse (P : CompilerParams) (b : ℕ+) (mask : F
     have hsum_F_eq : ∀ yy' : (∀ j : Fin (b.1 * (P.lSig + 1)), stepAlpha P b.1 j) ×
           (∀ j : Fin (b.1 * (P.lSig + 1)), stepAlpha P b.1 j),
         (∑ j : Fin (b.1 * (P.lSig + 1)),
-          F_ind j (stepCondAt _ _ _ pFibR j yy'.1) (stepCondAt _ _ _ pFibR j yy'.2)) =
+          F_ind j
+            (stepCondAt (b.1 * (P.lSig + 1)) (stepAlpha P b.1) (stepAlphaInhab P b.1)
+              pFibR j yy'.1)
+            (stepCondAt (b.1 * (P.lSig + 1)) (stepAlpha P b.1) (stepAlphaInhab P b.1)
+              pFibR j yy'.2)) =
         if ¬ ∃ c : Fin P.q,
           (3 / 4 : ℝ) ≤ stepCondAt (b.1 * (P.lSig + 1)) (stepAlpha P b.1)
             (stepAlphaInhab P b.1) pFibR k yy'.1 (e.symm c) ∧
@@ -3303,8 +3313,10 @@ lemma oneRole_fib_coupling_and_H_bound (P : CompilerParams) (b : ℕ+)
           Nat.div_lt_of_lt_mul (Nat.lt_of_lt_of_eq k.2 (Nat.mul_comm _ _))⟩
       dsimp only [f_ord]
       by_cases hm : S_mask R i = true
-      · by_cases hs : k.1 % (P.lSig + 1) < P.lSig
-        · simp only [hm, ↓reduceDIte, hs]
+      · have hm' : S_mask R ⟨k.1 / (P.lSig + 1),
+            Nat.div_lt_of_lt_mul (Nat.lt_of_lt_of_eq k.2 (Nat.mul_comm _ _))⟩ = true := hm
+        by_cases hs : k.1 % (P.lSig + 1) < P.lSig
+        · simp only [hm', ↓reduceDIte, hs]
           set cStar := stepDetCenter P b.1 (S_mask R) (pFib R) k
           split_ifs with hcommon
           · have hkl := (hsl.2.1 hm hs).1 cStar hcommon
@@ -3312,10 +3324,10 @@ lemma oneRole_fib_coupling_and_H_bound (P : CompilerParams) (b : ℕ+)
                 tvDist (fun x => p0 ((stepAlphaEquivSig P b.1 hs).symm x))
                   (gibbsSigCenterProb P ⟨k.1 % (P.lSig + 1), hs⟩ cStar) := by
               unfold tvDist idealFibStepMarg
-              simp only [hm, ↓reduceIte, hs, ↓reduceDIte]
+              simp only [hm', ↓reduceIte, hs, ↓reduceDIte]
               congr 1
               exact (Fintype.sum_equiv (stepAlphaEquivSig P b.1 hs).symm _ _
-                (fun _ => by simp)).symm
+                (fun _ => by rw [Equiv.apply_symm_apply])).symm
             have hp0' : IsProbDist (fun x => p0 ((stepAlphaEquivSig P b.1 hs).symm x)) :=
               ⟨fun _ => hp0.1 _, (Fintype.sum_equiv (stepAlphaEquivSig P b.1 hs).symm _ _
                 (fun _ => rfl)).trans hp0.2⟩
@@ -3323,28 +3335,32 @@ lemma oneRole_fib_coupling_and_H_bound (P : CompilerParams) (b : ℕ+)
             have hpk := klDiv_ge_two_sq_tv hp0' hg.1 (fun x _ => hg.2.1 x)
             rw [htv_eq]; linarith
           · norm_num; exact hsl.1
-        · simp only [hm, ↓reduceDIte, hs]
+        · simp only [hm', ↓reduceDIte, hs]
           split_ifs with htag
           · have hkl := (hsl.2.2.1 hm hs).1 htag
             have htv_eq : tvDist p0 (idealFibStepMarg P b.1 (S_mask R) (pFib R) k) =
                 tvDist (fun t => p0 ((stepAlphaEquivTag P b.1 hs).symm t))
                   (fun _ => 1 / (P.T_tag : ℝ)) := by
               unfold tvDist idealFibStepMarg
-              simp only [hm, ↓reduceIte, hs, ↓reduceDIte]
+              simp only [hm', ↓reduceIte, hs, ↓reduceDIte]
               congr 1
               exact (Fintype.sum_equiv (stepAlphaEquivTag P b.1 hs).symm _ _
-                (fun _ => by simp)).symm
+                (fun _ => by rw [Equiv.apply_symm_apply])).symm
             have hp0' : IsProbDist (fun t => p0 ((stepAlphaEquivTag P b.1 hs).symm t)) :=
               ⟨fun _ => hp0.1 _, (Fintype.sum_equiv (stepAlphaEquivTag P b.1 hs).symm _ _
                 (fun _ => rfl)).trans hp0.2⟩
             have hu' : IsProbDist (fun _ : Fin P.T_tag => 1 / (P.T_tag : ℝ)) :=
-              ⟨fun _ => by positivity, by simp [(Nat.cast_pos.mpr hT_pos).ne']⟩
+              ⟨fun _ => by positivity, by
+                rw [Finset.sum_const, Finset.card_fin, nsmul_eq_mul,
+                  mul_one_div_cancel (Nat.cast_pos.mpr hT_pos).ne']⟩
             have hpk := klDiv_ge_two_sq_tv hp0' hu'
               (fun _ _ => one_div_pos.mpr (Nat.cast_pos.mpr hT_pos))
             rw [htv_eq]; linarith
           · norm_num; exact hsl.1
       · have hmf : S_mask R i = false := Bool.eq_false_iff.mpr hm
-        simp only [hmf, Bool.false_eq_true, ↓reduceDIte]
+        have hmf' : S_mask R ⟨k.1 / (P.lSig + 1),
+            Nat.div_lt_of_lt_mul (Nat.lt_of_lt_of_eq k.2 (Nat.mul_comm _ _))⟩ = false := hmf
+        simp only [hmf', Bool.false_eq_true, ↓reduceDIte]
         have hkl_unif_eq : ∀ (β : Type*) [Fintype β] [Nonempty β] (p' : β →
             ℝ) (hp' : IsProbDist p'),
             klDiv p' (fun _ => 1 / (Fintype.card β : ℝ)) =
@@ -3368,7 +3384,7 @@ lemma oneRole_fib_coupling_and_H_bound (P : CompilerParams) (b : ℕ+)
           (fun x _ => idealFibStepMarg_pos P b.1 (S_mask R) (pFib R) k x)
         have hid_unif : idealFibStepMarg P b.1 (S_mask R) (pFib R) k =
             fun _ => 1 / (Fintype.card (stepAlpha P b.1 k) : ℝ) := by
-          ext a; unfold idealFibStepMarg; simp [hmf]
+          ext a; unfold idealFibStepMarg; simp only [hmf', Bool.false_eq_true, ↓reduceIte]
         rw [hid_unif, hkl_unif_eq _ p0 hp0] at hpk
         by_cases hs : k.1 % (P.lSig + 1) < P.lSig
         · have hcard : (Fintype.card (stepAlpha P b.1 k) : ℝ) = (P.q : ℝ) := by
@@ -3387,7 +3403,7 @@ lemma oneRole_fib_coupling_and_H_bound (P : CompilerParams) (b : ℕ+)
       (fun yy' => Real.sqrt (γp yy') * f_ord yy')
     have hl : (∑ yy', Real.sqrt (γp yy') * (Real.sqrt (γp yy') * f_ord yy')) = ordTerm R k := by
       refine Finset.sum_congr rfl (fun yy' _ => by
-        rw [← mul_assoc, Real.mul_self_sqrt (hγp.1.1 yy')]; rfl)
+        rw [← mul_assoc, Real.mul_self_sqrt (hγp.1.1 yy')])
     have hr1 : (∑ yy', (Real.sqrt (γp yy')) ^ 2) = 1 := by
       rw [Finset.sum_congr rfl (fun yy' _ => Real.sq_sqrt (hγp.1.1 yy'))]; exact hγp.1.2
     have hr2 : (∑ yy', (Real.sqrt (γp yy') * f_ord yy') ^ 2) ≤ stepSlack R k := by
