@@ -109,7 +109,7 @@ and `UMT2.Ch04_P3D_AnovaColoring6D`: Pinsker, method of types, 32-color balanced
 `permTest_completeness`, and ANOVA coloring), and `UMT2.Ch04_P4_Soundness` (umbrella aggregating
 `UMT2.Ch04_P4A_OneRoleCoupling`, `UMT2.Ch04_P4B_QRoleAndExtraction` (with submodule
 `UMT2.Ch04_P4B1_QRoleMaskVar`), and `UMT2.Ch04_P4C_RigidityAndSoundness` (with submodule
-`UMT2.Ch04_P4C1_RigidityRepairAndStep4`): one-role coupling,
+`UMT2.Ch04_P4C1_RigidityRepairAndStep4`, `UMT2.Ch04_P4C2_RigidityStep4`): one-role coupling,
 Q-role lift & extraction, rigidity,
 `permTest_soundness_core`, `permTest_equality_iff`, `permTest_gap_transfer`, and `S`-reductions
 in the `Ch04` chain).

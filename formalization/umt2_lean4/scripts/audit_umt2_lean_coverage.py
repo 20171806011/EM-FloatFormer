@@ -51,6 +51,7 @@ CHAPTER_SUBMODULES: dict[str, list[str]] = {
     ],
     "Ch04_P4C_RigidityAndSoundness": [
         "Ch04_P4C1_RigidityRepairAndStep4",
+        "Ch04_P4C2_RigidityStep4",
     ],
     "Ch05_BinaryLiftAndTwoPrices": [
         "Ch05_P1_BinaryLift",

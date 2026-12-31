@@ -13,6 +13,7 @@ public import UMT2.Ch04_P3_Combinatorics
 public import UMT2.Ch04_P4A_OneRoleCoupling
 public import UMT2.Ch04_P4B_QRoleAndExtraction
 public import UMT2.Ch04_P4C1_RigidityRepairAndStep4
+public import UMT2.Ch04_P4C2_RigidityStep4
 public import Mathlib.Computability.Primrec.Basic
 public import Mathlib.Computability.Primrec.List
 public import Mathlib.Algebra.Polynomial.Basic
