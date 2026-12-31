@@ -1,0 +1,142 @@
+{
+  "project": "UMT-1",
+  "isolation": "Only this workspace is writable; no open-tail premises.",
+  "milestones": {
+    "M0": "Complete: version-pinned, read-only reference ledger with drift recorded.",
+    "M1": "Complete: M1–5, DR, BK, BL, GR, RG and PC including fixed and common prior minimax prices.",
+    "M2": "Complete with negative universal result: ED0/ED0a and scoped replacements GE/FW/SC/SL/SF/UM. No open tail used.",
+    "M3": "Complete within stated domains: quotient, finite and continuous frame, CFO profile, scheduling and contact-order laws.",
+    "M4": "Complete: nine internal adversarial passes. Original reports and dispositions preserved. Integer-zero promotion in the FW checker repaired and dynamically rechecked.",
+    "M5": "Complete: 61/61, zero failures. Source and extracted release produced identical receipts. Monograph, offline edition, proof ledger, reviews and replay package assembled."
+  },
+  "history": [
+    {
+      "utc": "2026-12-29 05:04:57 UTC",
+      "event": "Pinned local and remote reference versions. Distinguish label-rate overhead, endpoint error slack, and edit geometry; test universal existence before any positive cushion claim."
+    },
+    {
+      "utc": "2026-12-29 05:26:26 UTC",
+      "event": "M1-M5 master reductions, DR1-DR6 and BK1-BK9 certificates passed individually; EQ1-EQ9 draft delivered. Corrected A72 witness worst-case 11/64 (the earlier 13/64 was only a loose upper bound)."
+    },
+    {
+      "utc": "2026-12-29 05:42:07 UTC",
+      "event": "ED0-3 and FW1-10 finite tests passed, including all 256 binary joint-label encoders of one pair and a calibration sign. BK8 attainment and EQ9 rate-quantifier clarifications applied. Noncritical archive, finite-n and interruption chapter delivered; independent core and edge audits active."
+    },
+    {
+      "utc": "2026-12-29 06:09:04 UTC",
+      "event": "Validated the fixed-cap tradeoff under consistent presentation-tape exposure and almost-sure soundness. Added independent Bernstein and four-corner proof for AR5e, finite thinning, exact four-label A72 optimum 15/88, no-diameter greedy penalty and full frame-loss transition diagram. Replayed physical and master certificates."
+    },
+    {
+      "utc": "2026-12-29 06:36:35 UTC",
+      "event": "Added private-seed exact marginal coding and SC4: one cap across bank, panel and frame, transcript-dependent allocations and quadratic radius cost. New finite RA1-RA8 chapter under independent challenge. All 23 current certificates returned PASS; release gate correctly rejected an in-flight inventory change. No final receipt yet."
+    },
+    {
+      "utc": "2026-12-29 06:54:18 UTC",
+      "event": "BL1–3 finite and Haar blindness, EQ10, vanishing-dependence tradeoff SC6, and exact-moment RA9–9a added. Author BL tests passed on 4,341 words. A small-gap one-read counterexample identified by an independent reviewer ruled out use of the whole RA rectangle for the AR depth cut; narrowed that use to its proven neighborhood."
+    },
+    {
+      "utc": "2026-12-29 07:09:43 UTC",
+      "event": "Added full-range radius/weak-frame and free interleaving laws. On a common cap K=L+d at C2 energy Γ=ln(L)/L, the ordered excess rate is larger by order ln L/ln ln L at the proved contact. Exact selective-pilot and support checks passed. Added BL4–5, IV1 and expanded acceptance register."
+    },
+    {
+      "utc": "2026-12-29 07:26:54 UTC",
+      "event": "An adaptive scheduling converse and construction passed independent audit with the fixed deployment reserve. Added GE5–7a exact positivity and local geometry, ED0a, QC1–4 tangent law. Independent stopping audits continue. A preflight entered a review file while it was still being drafted and correctly refused to issue a receipt; final replay will use a quiescent inventory."
+    },
+    {
+      "utc": "2026-12-29 07:43:51 UTC",
+      "event": "The two-probe binary greedy threshold includes the exact endpoint 3/4. An independent certificate covered 1,510 compact rectangles, 53 tail and 744 prior intervals. No k>=3 sharp constant claimed."
+    },
+    {
+      "utc": "2026-12-29 08:00:24 UTC",
+      "event": "The three-time CFO profile depends on arithmetic phase at every positive interior budget. Pass 5 independently enclosed two values at budget 2. The locked global update example changes four-site label count from three to four; its rational check passed including all 65,535 nonempty cells. No conjectural input."
+    },
+    {
+      "utc": "2026-12-29 08:28:06 UTC",
+      "event": "Combined UM1-3 derived. SF2 independent fixed-width result confirmed: 11,323,325 bits at n=60,000,000, not the exact count of labels."
+    },
+    {
+      "utc": "2026-12-29 08:42:01 UTC",
+      "event": "Mixed coefficient independently confirmed; exact rational master-law tests passed and all 52 check files linked. Preparing a quantitative decision certificate refinement for arbitrary history prices."
+    },
+    {
+      "utc": "2026-12-29 09:14:00 UTC",
+      "event": "Orders of optimizing the binary price and choosing the prior separated analytically. Explicit PC critical value (1.517886336690,1.517886336691) and finite penalties independently computable. RG7 uniform tariff and horizon check passed, including sunk prefixes."
+    },
+    {
+      "utc": "2026-12-29 09:35:39 UTC",
+      "event": "Stable source receipt written after all 60 checkers and the assembly passed. 30 sources, 195 proof markers, 361 bookmarks and 39 reports. The arithmetic gate also replayed all 57 mathematical programs instrumented."
+    },
+    {
+      "utc": "2026-12-29 09:50:31 UTC",
+      "event": "Verified the extracted 149-member release with --verify-record; the entire console transcript and SHA-256 matched. Re-rendering reproduced the supplied reader. Closing this tracker changes only live STATUS.json, not any receipt input."
+    }
+  ],
+  "updated_utc": "2026-12-29 09:50:31 UTC",
+  "outcome": {
+    "universal_positive_threshold": "REFUTED (ED0, ED0a). This is a resolved negative result.",
+    "conditional_replacements": [
+      "GE5",
+      "FW7",
+      "UM1",
+      "UM2",
+      "UM3a"
+    ],
+    "transfer": [
+      "DR1",
+      "DR4",
+      "DR5",
+      "BK1",
+      "RG3",
+      "RG6",
+      "PC2"
+    ],
+    "physical": [
+      "EQ1",
+      "EQ4",
+      "GX2",
+      "CL7",
+      "ZR1"
+    ],
+    "unproved_assumptions_used": [],
+    "open_exclusions": [
+      "R304-L2 T1.2b",
+      "R304-L2 T2.1b/T2.2c",
+      "R304-L2 T3.2b",
+      "unfinished Theory B tails"
+    ],
+    "full_scope": "UMT_ACCEPTANCE_MATRIX.md"
+  },
+  "release": {
+    "runtime": "CPython 3.12.7; standard library replay with UTF-8 and active assertions",
+    "commands": [
+      "python -B -X utf8 repro/run_all_umt.py",
+      "python -B -X utf8 repro/build_umt_monograph.py --check",
+      "python -B -X utf8 repro/run_all_umt.py --verify-record"
+    ],
+    "manuscript_sources": 30,
+    "proof_markers": 195,
+    "numbered_displays": 267,
+    "bookmarks": 361,
+    "math_spans": 12011,
+    "audit_passes": 9,
+    "independent_reports": 39,
+    "check_files": 60,
+    "arithmetic_instrumented_math_programs": 57,
+    "passed_including_build": 61,
+    "failed": 0,
+    "files_in_package": 149,
+    "receipt": "REPLAY.json",
+    "receipt_sha256": "82d531452ca3fd50ed06110deb215b9a3788638598261dc199c1daf7dd87f38e",
+    "monograph_sha256": "5a94d644dca85f7b8a6d65841a2bee5b8fa098d38bab01119ea94303c3dee7ea",
+    "notes": "Counts are separate inventories, not an additive theorem count. The receipt excludes itself and this live tracker. The ZIP includes both.",
+    "portable_replay": "PASS 61/61. Extracted all 149 ZIP members into the workspace-local preflight folder. --verify-record matched every saved source digest and check output; the console transcript matched the --record run.",
+    "reader_check": "PASS. Reassembled 30 chapters, re-rendered offline MathML and verified 12011 original TeX annotations, 267 displays, 361 bookmarks and 7 tables.",
+    "transport": "UMT-1_REPLAY.zip",
+    "assembly": "repro/build_umt_monograph.py --check",
+    "integrity": {
+      "internal_links": 1446,
+      "static_assert_statements": 3345,
+      "receipt_files": 147
+    }
+  }
+}
