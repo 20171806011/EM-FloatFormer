@@ -384,7 +384,7 @@ lemma guardCols_isUpperVector (T : LossTable) (l : Fin T.X → ℚ) (hl : l ∈ 
     · rw [← hl_eq]; exact ⟨fun _ => ⟨zero_le_one, le_rfl⟩,
         by simpa [ch05_pnat_one_val] using const_upperVector T 1⟩
 private lemma exists_guardCol_le_upperVector (T : LossTable) (p : Fin T.X → ℝ)
-    (hp : IsProbDist p) (l0 : Word T.X 1 → ℝ) (hl0 : IsUpperVector T 1 l0) :
+    (_hp : IsProbDist p) (l0 : Word T.X 1 → ℝ) (hl0 : IsUpperVector T 1 l0) :
     ∃ l ∈ guardCols T, ∑ x : Fin T.X, p x * (l x : ℝ) ≤ ∑ x : Fin T.X, p x * l0 (fun _ => x) := by
   classical
   let d := T.X + T.Q * T.A; let m := 2 * T.X + T.Q * T.A + T.X * T.Q + 2 * T.Q
@@ -538,7 +538,7 @@ private lemma exists_guardCol_le_upperVector (T : LossTable) (p : Fin T.X → �
             simpa [Matrix.mulVec, dotProduct] using hrow
           have hM_eq : ∀ j : Fin d, Mpad ⟨r0.1, lt_trans hr_lt hB_lt⟩ j =
               (uvPolyRow T i j : ℝ) := by
-            intro j; dsimp [Mpad]; simp [hr_lt]
+            intro j; dsimp [Mpad]; simp only [Fin.is_lt, ↓reduceIte, Rat.cast_inj]
             have he : (eB.symm ⟨r0.1, hr_lt⟩).1 = i := by
               have : eB.symm r0 = ⟨i, hi⟩ := eB.symm_apply_apply ⟨i, hi⟩
               exact congrArg Subtype.val this
@@ -4442,10 +4442,11 @@ private lemma metricPadCost_proj_le {L H : ℚ} (hL0 : 0 < L) (hLH : L < H)
   dsimp [metricPadCost, padAux]
   have hge : ¬ 100 * N + b.1 < 100 * N := by omega
   by_cases hx : x.1 < 100 * N
-  · simp only [hx, hge, ↓reduceDIte]; push_cast
-    exact le_of_eq (congrArg (fun z : ℚ => (L : ℝ) + ((H - L : ℚ) : ℝ) * (z : ℝ))
-      (congr (congr (congrArg table100.c (Fin.ext rfl)) (Fin.ext rfl))
-        (Fin.ext (by dsimp; omega))))
+  · simp only [hx, hge, ↓reduceDIte]
+    rw [Rat.cast_add, Rat.cast_mul]
+    refine le_of_eq (congrArg (fun z : ℚ => (L : ℝ) + ((H - L : ℚ) : ℝ) * (z : ℝ)) ?_)
+    refine congr (congr (congrArg table100.c (Fin.ext rfl)) (Fin.ext rfl))
+      (Fin.ext (by dsimp; omega))
   · simp only [hx, hge, ↓reduceDIte]
     have hc0 := (table100.h_bounds (Fin.cast table100_X.symm 0) (Fin.cast table100_Q.symm q)
       (Fin.cast table100_A.symm b)).1
@@ -4465,11 +4466,12 @@ private lemma metricPadCost_padAux_eq (L H : ℚ) (N : ℕ) (hN : 0 < N)
   dsimp [metricPadCost, padLive, padAux]
   have hlt1 : x.1 * N + i.1 < 100 * N := by have := x.2; have := i.2; nlinarith
   have ha_ge : ¬ 100 * N + a.1 < 100 * N := by omega
-  simp only [hlt1, ha_ge, ↓reduceDIte]; push_cast
-  exact congrArg (fun z : ℚ => (L : ℝ) + ((H - L : ℚ) : ℝ) * (z : ℝ))
-    (congr (congr (congrArg table100.c (Fin.ext (by
-      dsimp; rw [mul_comm x.1 N, Nat.mul_add_div hN, Nat.div_eq_of_lt i.2, add_zero])))
-      (Fin.ext rfl)) (Fin.ext (by dsimp; omega)))
+  simp only [hlt1, ha_ge, ↓reduceDIte]
+  rw [Rat.cast_add, Rat.cast_mul]
+  refine congrArg (fun z : ℚ => (L : ℝ) + ((H - L : ℚ) : ℝ) * (z : ℝ)) ?_
+  refine congr (congr (congrArg table100.c (Fin.ext (by
+    dsimp; rw [mul_comm x.1 N, Nat.mul_add_div hN, Nat.div_eq_of_lt i.2, add_zero])))
+    (Fin.ext rfl)) (Fin.ext (by dsimp; omega))
 
 private lemma metricPadCost_padLive_lt_eq (L H : ℚ) (N : ℕ) (hN : 0 < N)
     (x : Fin (100 * N + 3)) (q : Fin 30) (u : Fin (100 * N + 3))
@@ -5037,7 +5039,8 @@ private lemma metricPadding_V1_ub {L H : ℚ} (hL0 : 0 < L) (hLH : L < H)
               (2 : ℝ) ^ (-s1 *
                 metricPad_lrho N T hTA μq (fun _ => Fin.cast table100_X.symm x)) := by
         rw [Finset.mul_sum]; refine Finset.sum_le_sum fun x _ => ?_
-        have hx := mul_le_mul_of_nonneg_left (hexp_le x) (div_nonneg (hPopt.1 _) hN_pos.le)
+        have hx := mul_le_mul_of_nonneg_left (hexp_le x)
+          (div_nonneg (hPopt.1 (fun _ => Fin.cast table100_X.symm x)) hN_pos.le)
         exact le_trans hx (le_of_eq (by ring))
       have hpos_m : 0 ≤ (2 : ℝ) ^ (-u1 * (L : ℝ) + u1 * (H : ℝ) / (M : ℝ)) / (N.1 : ℝ) := by
         positivity
@@ -5046,7 +5049,7 @@ private lemma metricPadding_V1_ub {L H : ℚ} (hL0 : 0 < L) (hLH : L < H)
           V_b table100 1 s1 ≤ (base_term * (2 : ℝ) ^ (gap / 3)) / (N.1 : ℝ) := by
         rw [div_mul_eq_mul_div, show base_term * (2 : ℝ) ^ (gap / 3) =
           (2 : ℝ) ^ (-u1 * (L : ℝ)) * (2 : ℝ) ^ (gap / 3) * V_b table100 1 s1 by
-            dsimp [base_term]; ring, ← Real.rpow_add (by norm_num), mul_div_right_comm]
+            dsimp [base_term]; ring, ← Real.rpow_add (by norm_num)]
         refine div_le_div_of_nonneg_right
           (mul_le_mul_of_nonneg_right
             (Real.rpow_le_rpow_of_exponent_le (by norm_num : (1 : ℝ) ≤ 2) ?_) hV1_nn)

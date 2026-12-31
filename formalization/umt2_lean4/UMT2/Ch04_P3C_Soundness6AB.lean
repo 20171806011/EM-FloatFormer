@@ -270,10 +270,13 @@ lemma mainG_bounds (T : PermTest) (P : CompilerParams)
             dite_eq_left_of_eq_true (eq_true r_min.2), Fin.eta]
           by_cases hm_eq : m = xs r_min
           · subst hm_eq
-            rw [ite_eq_left_of_eq_true _ _ (eq_true rfl), Rat.cast_mul, Rat.cast_natCast]
-            dsimp [H]; ring
+            rw [ite_eq_left_of_eq_true _ _ (eq_true rfl),
+              ite_eq_left_of_eq_true _ _ (eq_true (rfl : xs r_min = xs r_min)),
+              Rat.cast_mul, Rat.cast_natCast]
+            exact mul_comm _ _
           · have hne : (xs r_min).1 ≠ m.1 := fun h => hm_eq (Fin.ext h.symm)
-            rw [ite_eq_right_of_eq_false _ _ (eq_false hne), Rat.cast_zero, mul_zero]
+            rw [ite_eq_right_of_eq_false _ _ (eq_false hne), Rat.cast_zero, mul_zero,
+              ite_eq_right_of_eq_false _ _ (eq_false hm_eq)]
         simp only [hcost, Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
         have hqp_le1 : (P.q : ℝ) * p_main (xs r_min) ≤ 1 := by
           calc
@@ -872,13 +875,13 @@ private lemma permTest_g_lower_split_aux (T : PermTest) (P : CompilerParams) (L 
   let e : Fin P.M0 × Fin P.N_buf ≃ Fin L.X :=
     (finMulEquiv P.M0 P.N_buf hN_pos).trans (finCongr heq_X.symm)
   have he_val : ∀ m y, (e (m, y)).1 = m.1 * P.N_buf + y.1 := fun m y =>
-    fin_val_cast heq_X.symm _
+    fin_val_cast heq_X.symm ((finMulEquiv P.M0 P.N_buf hN_pos) (m, y))
   have hp_main_eq : ∀ m, p_main m = ∑ y : Fin P.N_buf, p (e (m, y)) := fun m => by
     dsimp only [p_main]
-    exact Finset.sum_congr rfl (fun _ _ => congrArg p (Fin.ext (fin_val_cast heq_X.symm _).symm))
+    exact Finset.sum_congr rfl (fun y _ => congrArg p (Fin.ext (he_val m y).symm))
   have hp_buf_eq : ∀ y, p_buf y = ∑ m : Fin P.M0, p (e (m, y)) := fun y => by
     dsimp only [p_buf]
-    exact Finset.sum_congr rfl (fun _ _ => congrArg p (Fin.ext (fin_val_cast heq_X.symm _).symm))
+    exact Finset.sum_congr rfl (fun m _ => congrArg p (Fin.ext (he_val m y).symm))
   obtain ⟨qStar, _, hqStar⟩ := Finset.exists_mem_eq_sup'
     (fin_univ_nonempty (by positivity : 0 < P.M0 * P.M0 + P.M0 ^ P.q))
     (fun qIdx => mainBayesLoss T P qIdx p_main)
@@ -2828,17 +2831,24 @@ lemma history_coupling_corr_bound :
             if γ_init xy = 0 then 0 else γ_init xy *
               probCov (fun ab => γ (e (ab.1, xy.1), e (ab.2, xy.2)) / γ_init xy)
                 (fun a => F (e (a, xy.1))) (fun b => G (e (b, xy.2))) := by
-        unfold probCov
-        rw [hEF, hEG]
+        have hunf_lhs : probCov γ F G = ∑ uv : (∀ i, α i) × (∀ i, α i),
+            γ uv * ((F uv.1 - probExp (margLeft γ) F) *
+              (G uv.2 - probExp (margRight γ) G)) := rfl
+        have hunf_r1 : probCov γ_init F_bar G_bar =
+            ∑ xy : (∀ i : Fin n, α i.castSucc) × (∀ i : Fin n, α i.castSucc),
+              γ_init xy * ((F_bar xy.1 - probExp (margLeft γ_init) F_bar) *
+                (G_bar xy.2 - probExp (margRight γ_init) G_bar)) := rfl
+        rw [hunf_lhs, hunf_r1, hEF, hEG]
         let he_prod : ((α (Fin.last n) × (∀ i : Fin n, α i.castSucc)) ×
             (α (Fin.last n) × (∀ i : Fin n, α i.castSucc))) ≃
             ((∀ i, α i) × (∀ i, α i)) := Equiv.prodCongr e e
-        conv_lhs => rw [← Equiv.sum_comp he_prod]
-        conv_lhs => simp_rw [Fintype.sum_prod_type]
+        conv_lhs =>
+          rw [← Equiv.sum_comp he_prod]
+          simp only [Fintype.sum_prod_type]
         have hprod_eq : ∀ a x b x', he_prod ((a, x), (b, x')) = (e (a, x), e (b, x')) :=
           fun _ _ _ _ => by dsimp [he_prod]; rfl
         simp_rw [hprod_eq]
-        conv_rhs => simp_rw [Fintype.sum_prod_type]
+        conv_rhs => rw [Fintype.sum_prod_type, Fintype.sum_prod_type]
         have hml_eq : margLeft γ_init = p_init := rfl
         have hmr_eq : margRight γ_init = q_init := rfl
         rw [hml_eq, hmr_eq]
@@ -3818,8 +3828,9 @@ lemma expectedStepSum_pair_eval :
             ∑ i : Fin n, f i.castSucc (uv.1 i.castSucc, uv.2 i.castSucc) =
           ∑ xy : (∀ i : Fin n, α i.castSucc) × (∀ i : Fin n, α i.castSucc),
             γ_init xy * ∑ i : Fin n, f i.castSucc (xy.1 i, xy.2 i) := by
-        conv_lhs => rw [← Equiv.sum_comp he_prod]
-        conv_lhs => simp_rw [Fintype.sum_prod_type]
+        conv_lhs =>
+          rw [← Equiv.sum_comp he_prod]
+          simp only [Fintype.sum_prod_type]
         have hprod_eq : ∀ a x b x', he_prod ((a, x), (b, x')) = (e (a, x), e (b, x')) :=
           fun _ _ _ _ => by dsimp [he_prod]; rfl
         simp_rw [hprod_eq]
@@ -3855,8 +3866,9 @@ lemma expectedStepSum_pair_eval :
           ∑ xy : (∀ i : Fin n, α i.castSucc) × (∀ i : Fin n, α i.castSucc),
             γ_init xy * ∑ ab : α (Fin.last n) × α (Fin.last n),
               stepOp (Fin.last n) (p_step xy.1) (q_step xy.2) ab * f (Fin.last n) ab := by
-        conv_lhs => rw [← Equiv.sum_comp he_prod]
-        conv_lhs => simp_rw [Fintype.sum_prod_type]
+        conv_lhs =>
+          rw [← Equiv.sum_comp he_prod]
+          simp only [Fintype.sum_prod_type]
         have hprod_eq : ∀ a x b x', he_prod ((a, x), (b, x')) = (e (a, x), e (b, x')) :=
           fun _ _ _ _ => by dsimp [he_prod]; rfl
         simp_rw [hprod_eq]
@@ -5120,28 +5132,40 @@ def eq62WitnessSMaskProp (P : CompilerParams) (b : ℕ+) {ι : Type*}
           (1 : ℝ) else 0)) ∨
     True
 
-structure Eq62Witness (T : PermTest) (D r0 rt : ℚ) (b : ℕ+) (ι : Type*) [Fintype ι] where
+structure Eq62WitnessBase (b : ℕ+) (ι : Type*) [Fintype ι] where
   P : CompilerParams
   w : ι → ℝ
   hw : IsProbDist w
   px : ι → Word P.M0 b.1 → ℝ
   hpx : ∀ z, IsProbDist (px z)
+
+structure Eq62WitnessFibers (b : ℕ+) (ι : Type*) [Fintype ι]
+    extends Eq62WitnessBase b ι where
   pRaw : ι → (Fin b.1 → Fin 4 → Fin P.q) → ℝ
   hpRaw : ∀ z, IsProbDist (pRaw z)
   pFib : ι → (Fin b.1 → Fin 4 → Fin P.q) →
     (∀ k : Fin (b.1 * (P.lSig + 1)), stepAlpha P b.1 k) → ℝ
   hpFib : ∀ z R, IsProbDist (pFib z R)
+
+structure Eq62WitnessScalars (b : ℕ+) (ι : Type*) [Fintype ι]
+    extends Eq62WitnessFibers b ι where
   S_mask : ι → (Fin b.1 → Fin 4 → Fin P.q) → Fin b.1 → Bool
   gammaCorr : ι → ℝ
   hgammaCorr : ∀ z, 0 ≤ gammaCorr z
   gammaBuf : ι → ℝ
   hgammaBuf : ∀ z, 0 ≤ gammaBuf z
+
+structure Eq62WitnessTerms (b : ℕ+) (ι : Type*) [Fintype ι]
+    extends Eq62WitnessScalars b ι where
   thetaDiffExp : ι → (Fin b.1 → Fin 4 → Fin P.q) → ℝ
   hthetaDiffExp : ∀ z R, 0 ≤ thetaDiffExp z R
   thetaModeDist : ι → (Fin b.1 → Fin 4 → Fin P.q) → ℝ
   hthetaMode_le : ∀ z R, thetaModeDist z R ≤ 4 * thetaDiffExp z R
   s_tot : ℝ
   hs_nn : 0 ≤ s_tot
+
+structure Eq62Witness (T : PermTest) (D r0 rt : ℚ) (b : ℕ+) (ι : Type*) [Fintype ι]
+    extends Eq62WitnessTerms b ι where
   h_main_eq62 : eq62WitnessMainProp P b w pRaw pFib S_mask gammaCorr gammaBuf thetaDiffExp s_tot
   h_rawDeficit_nn : eq62WitnessRawDeficitProp P b pRaw
   h_stepSlack_nn : eq62WitnessStepSlackProp P b pFib S_mask
@@ -5843,7 +5867,7 @@ lemma permTest_eq_6_2 (T : PermTest) {D r0 rt : ℚ} (hD0 : 0 < D) (hD1 : D < 1)
           have hnn : 0 ≤ ∑ yy, γ z R yy * |θ yy.1 - θ yy.2| :=
             Finset.sum_nonneg (fun yy _ => mul_nonneg ((hγ_prop z R).1.1 yy) (abs_nonneg _))
           have hm0 := mul_le_mul_of_nonneg_right hH0_slack hnn
-          rw [one_mul, sub_mul, mul_assoc 8 (P.B : ℝ)] at hm0
+          rw [one_mul, sub_mul] at hm0
           exact hm0
         have hm_eq := hmb.1
         have hdiff_ge := hmb.2
@@ -5856,8 +5880,9 @@ lemma permTest_eq_6_2 (T : PermTest) {D r0 rt : ℚ} (hD0 : 0 < D) (hD1 : D < 1)
           have hrew : 2 * (P.B : ℝ) * (4 * ∑ yy, γ z R yy * |θ yy.1 - θ yy.2|) =
               8 * (P.B : ℝ) * ∑ yy, γ z R yy * |θ yy.1 - θ yy.2| := by ring
           exact hrew ▸ hmul
-        unfold probExp at hm_eq hS_l hBE_le
-        linarith
+        unfold probExp at hm_eq hS_l hE_le hBE_le
+        dsimp only at hS_l hE_le hBE_le
+        linarith [havg_i, hS_l, h1_mul, hE_le, hBE_le]
       -- Combine Steps 1, 2, 3 for fixed `R`
       have htheta_eq : ∀ yy : (∀ k : Fin (b.1 * (P.lSig + 1)), stepAlpha P b.1 k) ×
           (∀ k : Fin (b.1 * (P.lSig + 1)), stepAlpha P b.1 k), ∀ i : Fin b.1,
