@@ -1019,8 +1019,8 @@ lemma maskSlotDist_props {q : ℕ} (hq : 0 < q) (b : Bool) :
         refine Fintype.sum_equiv eS _ _ (fun π => ?_)
         have h : (π r = y) ↔ (eS π r = x) := by
           change π r = y ↔ (Equiv.swap y x) (π r) = x
-          rw [← Equiv.eq_symm_apply, Equiv.symm_swap, Equiv.swap_apply_right]
-          exact Iff.rfl
+          exact ⟨fun h => by rw [h, Equiv.swap_apply_left],
+            fun h => (Equiv.swap y x).injective (h.trans (Equiv.swap_apply_left y x).symm)⟩
         simp only [h]
       have hsum1 : (∑ y : Fin q, ∑ π : Equiv.Perm (Fin q), if π r = y then (1 : ℝ) else 0) =
           (Fintype.card (Equiv.Perm (Fin q)) : ℝ) := by rw [Finset.sum_comm]; simp
@@ -1137,7 +1137,7 @@ lemma permTestJMask_valid (P : CompilerParams) {n_len : ℕ}
 
 lemma permTest_sig_step_eval (P : CompilerParams) (ℓ : Fin P.lSig)
     (C_ℓ raw_ℓ : Fin P.q → Fin P.q)
-    (hraw : isPureTuple P.q (lt_of_lt_of_le (by norm_num) P.q_ge_32) raw_ℓ = true ∨
+    (_hraw : isPureTuple P.q (lt_of_lt_of_le (by norm_num) P.q_ge_32) raw_ℓ = true ∨
       isLatinTuple P.q raw_ℓ = true) :
     let hq := lt_of_lt_of_le (by norm_num) P.q_ge_32
     let t_sig : ℝ := (∑ idx : DisjointErrIdx P.q, disjointErrSigDist P ℓ idx *
@@ -1708,7 +1708,7 @@ lemma permTest_M2_signal0 (T : PermTest) (P : CompilerParams) (hq : 0 < P.q)
   have hbi := (Equiv.sum_comp (π_fn ℓ) (fun i =>
     64 * (CompilerParams.wSig ℓ.1 : ℝ) *
       (if z i (sigRawSlot P ℓ) then (1 : ℝ) else 0))).symm
-  dsimp only at hbi; rw [hbi, sub_self]
+  rw [hbi, sub_self]
 
 private lemma permTest_aff_nine_lt (m k : ℕ) (hk : 5 ≤ k) (hle : 2 * 9 ^ m ≤ 2 ^ k) :
     9 ^ m < 2 ^ k / 2 := by
