@@ -2069,6 +2069,16 @@ noncomputable def fintypeQRolePosChoice (P : CompilerParams) :
   classical
   exact inferInstance
 
+private lemma fintype_sum_inst_congr {α : Type*} (inst1 inst2 : Fintype α) (f : α → ℝ) :
+    @Finset.sum α ℝ _ (@Finset.univ α inst1) f =
+      @Finset.sum α ℝ _ (@Finset.univ α inst2) f :=
+  Finset.sum_congr (Finset.ext fun _ => ⟨fun _ => @Finset.mem_univ _ inst2 _,
+    fun _ => @Finset.mem_univ _ inst1 _⟩) (fun _ _ => rfl)
+
+private lemma isProbDist_fintype_congr {α : Type*} (inst1 inst2 : Fintype α) {p : α → ℝ}
+    (hp : @IsProbDist α inst1 p) : @IsProbDist α inst2 p :=
+  ⟨hp.1, (fintype_sum_inst_congr inst2 inst1 p).trans hp.2⟩
+
 private lemma mainBayesLoss_le_mainG (T : PermTest) (P : CompilerParams)
     (qIdx : Fin (P.M0 * P.M0 + P.M0 ^ P.q)) (p_main : Fin P.M0 → ℝ) :
     mainBayesLoss T P qIdx p_main ≤ mainG T P p_main := by
@@ -2357,14 +2367,14 @@ private lemma qRole_anova_eta_eq (q : ℕ) (b : ℕ+)
           else if r = r1 then (if fs r = s' then pSeedRaw s' else 0)
           else pSeedRaw (fs r) := fun fs => by
       by_cases h01 : fs r0 = s ∧ fs r1 = s'
-      · simp only [h01, ↓reduceIte]
+      · simp only [h01, ite_true]
         refine Finset.prod_congr rfl (fun r _ => ?_)
         by_cases h0 : r = r0
         · subst h0; simp only [↓reduceIte, h01.1]
         · by_cases h1 : r = r1
           · subst h1; simp only [h0, ↓reduceIte, h01.2]
           · simp only [h0, h1, ↓reduceIte]
-      · simp only [h01, ↓reduceIte]
+      · simp only [h01, ite_false]
         by_cases h0 : fs r0 = s
         · have h1 : fs r1 ≠ s' := fun h => h01 ⟨h0, h⟩
           symm; refine Finset.prod_eq_zero (Finset.mem_univ r1) ?_
@@ -2381,10 +2391,15 @@ private lemma qRole_anova_eta_eq (q : ℕ) (b : ℕ+)
         (if sr = s' then pSeedRaw s' else 0) else pSeedRaw sr) =
         if r = r0 then pSeedRaw s else if r = r1 then pSeedRaw s' else 1 := fun r => by
       by_cases h0 : r = r0
-      · simp only [h0, ↓reduceIte, Finset.sum_ite_eq, Finset.mem_univ]
+      · simp only [h0, ite_true]
+        rw [Finset.sum_ite_eq']
+        simp only [Finset.mem_univ, ite_true]
       · by_cases h1 : r = r1
-        · simp only [h0, h1, ↓reduceIte, Finset.sum_ite_eq, Finset.mem_univ]
-        · simp only [h0, h1, ↓reduceIte, hpSeedRaw.2]
+        · simp only [h0, h1, ite_false, ite_true]
+          rw [Finset.sum_ite_eq']
+          simp only [Finset.mem_univ, ite_true]
+        · simp only [h0, h1, ite_false]
+          exact hpSeedRaw.2
     simp_rw [hfac]
     rw [← Finset.mul_prod_erase Finset.univ _ (Finset.mem_univ r0)]
     simp only [↓reduceIte]
@@ -2399,7 +2414,7 @@ private lemma qRole_anova_eta_eq (q : ℕ) (b : ℕ+)
       have hr0 := Finset.mem_erase.mp hr1.2
       simp [hr0.1, hr1.1]
     rw [hrest, mul_one]
-  simp_rw [hsplit_fs]
+  rw [Finset.sum_congr rfl (fun π _ => congrArg (pPerm π * ·) (hsplit_fs π))]
   have hswap_all : (∑ π : PermSpace, pPerm π * ∑ s : SeedRaw, ∑ s' : SeedRaw,
       pSeedRaw s * pSeedRaw s' *
         (if S_mask (s (fun i' s0 => (π i' s0) r0)) i ≠
@@ -2579,7 +2594,6 @@ private lemma qRole_anova_coord_bound (q : ℕ) (hq32 : 32 ≤ q) (b : ℕ+)
     rw [Finset.sum_congr rfl (fun R_id _ => (h1 R_id).trans (Finset.mul_sum _ _ _))]
     rw [Finset.sum_comm]
     refine Eq.trans (Finset.sum_congr rfl (fun R_tr _ => ?_)) hp_mask_i.symm
-    rw [← Finset.sum_mul]
     have hsum_R : (∑ R_id, uRaw R_id * condRightDist γRaw R_id R_tr) = pRaw R_tr := by
       rw [huRaw_mr, hcondRaw.2 R_tr, hraw_left]
     have hrew : (∑ R_id, uRaw R_id * (condRightDist γRaw R_id R_tr *
@@ -2663,6 +2677,7 @@ private lemma qRole_anova_coord_bound (q : ℕ) (hq32 : 32 ≤ q) (b : ℕ+)
           (if S_mask (fs r (fun i' s => (π i' s) r)) i then (1 : ℝ) else 0) :=
         lt_of_lt_of_le (by positivity) hge1
       simp only [hgt0, hlt1, and_self, ↓reduceIte]
+      exact le_rfl
     · simp only [hneq, ↓reduceIte]
       split_ifs <;> norm_num
   rw [hp_eq, hη_eq] at hba
@@ -2674,11 +2689,9 @@ private lemma qRole_posChoice_sum_prod (P : CompilerParams) [Fintype (QRolePosCh
       ∑ η : ProbeNoiseSpace P, ∑ fr : Fin P.q → (Fin P.lSig → Fin P.q) × Fin P.T_tag,
         g (η, fr) := by
   classical
-  have heq := @Fintype.sum_equiv (QRolePosChoice P)
-    (ProbeNoiseSpace P × (Fin P.q → (Fin P.lSig → Fin P.q) × Fin P.T_tag)) ℝ _
-    inferInstance (@instFintypeProd (ProbeNoiseSpace P)
-      (Fin P.q → (Fin P.lSig → Fin P.q) × Fin P.T_tag) inferInstance inferInstance)
-    (Equiv.refl _) g g (fun _ => rfl)
+  have heq := fintype_sum_inst_congr (α := QRolePosChoice P) inferInstance
+    (@instFintypeProd (ProbeNoiseSpace P)
+      (Fin P.q → (Fin P.lSig → Fin P.q) × Fin P.T_tag) inferInstance inferInstance) g
   exact heq.trans (Fintype.sum_prod_type g)
 
 lemma qRole_pi_eval_expectation {b : ℕ+} {α : Type*} [Fintype α]
@@ -2947,10 +2960,14 @@ private lemma qRole_mask_pos_coord_eq (P : CompilerParams) (b : ℕ+)
       · dsimp [probeNoiseTuple] at h
         constructor
         · funext ℓ; have h1 := mainSig_mainIdxEncode P ((fun r' s => (π i s) r') r)
-            (fun ℓ' => applyDisjointErr _ (η.1 ℓ') r) (η.2 r) ℓ
+            (fun ℓ' => applyDisjointErr (fun r' => stepDetCenter P b.1
+              (S_mask (fs r' (R_id r'))) (pFib (fs r' (R_id r')))
+              (prodStepEquiv P b.1 (i, ℓ'.castSucc))) (η.1 ℓ') r) (η.2 r) ℓ
           rw [h] at h1; exact h1.symm
         · have h1 := mainTag_mainIdxEncode P ((fun r' s => (π i s) r') r)
-            (fun ℓ' => applyDisjointErr _ (η.1 ℓ') r) (η.2 r)
+            (fun ℓ' => applyDisjointErr (fun r' => stepDetCenter P b.1
+              (S_mask (fs r' (R_id r'))) (pFib (fs r' (R_id r')))
+              (prodStepEquiv P b.1 (i, ℓ'.castSucc))) (η.1 ℓ') r) (η.2 r)
           rw [h] at h1; exact h1.symm
       · dsimp [probeNoiseTuple]
         have hraw_r : (fun s => (π i s) r) = mainRaw P (y_id0 i).1 := hR_raw_eq
@@ -3172,10 +3189,13 @@ private lemma qRole_mask_hmarg_all (P : CompilerParams) (b : ℕ+) (hq : 0 < P.q
           (@Finset.univ _ Pi.instFintype)
           (fun π => if (fun i s => (π i s) r) = R_id0 then
             1 / ((@Fintype.card (Fin b.1 → Fin 4 → Equiv.Perm (Fin P.q))
-              Pi.instFintype : ℕ) : ℝ) else 0) :=
-      @Fintype.sum_equiv (QRolePermSpace P b) (Fin b.1 → Fin 4 → Equiv.Perm (Fin P.q)) ℝ _
-        inferInstance Pi.instFintype (Equiv.refl _) _ _ (fun π => by
-          rw [hpPerm_eq π, @Fintype.card_congr _ _ inferInstance Pi.instFintype (Equiv.refl _)])
+              Pi.instFintype : ℕ) : ℝ) else 0) := by
+      refine (fintype_sum_inst_congr (α := QRolePermSpace P b) inferInstance Pi.instFintype _).trans
+        (Finset.sum_congr rfl (fun π _ => ?_))
+      by_cases hπ : (fun i s => (π i s) r) = R_id0
+      · simp only [hπ, ↓reduceIte, hpPerm_eq π]
+        rw [@Fintype.card_congr _ _ inferInstance Pi.instFintype (Equiv.refl _)]
+      · simp only [hπ, ↓reduceIte]
     exact hsum_eq.trans (qRole_pi_perm_marginal P.q hq b r R_id0)
   have hseed_m : (∑ fs : Fin P.q → QRoleSeedRaw P b,
       if fs r = f0 then ∏ r', pSeedRaw (fs r') else 0) = pSeedRaw f0 :=
@@ -3229,7 +3249,7 @@ private lemma qRole_mask_hprobe_all_ge (T : PermTest) (P : CompilerParams)
   have hCm_sub_Ra : permTestCmain P - permTestRa P = (P.B : ℝ) + permTestDs P := by
     unfold permTestRa permTestCmain; ring
   have hg_sub_le : -(2 * (P.B : ℝ)) ≤ mainG T P p_α_i - permTestCmain P + permTestRa P := by
-    linarith only [hg_bnd.1, hCm.2.1, hRa_bnd.2]
+    linarith only [hg_bnd.1, hCm.2.1, hRa_bnd.1]
   have hH0_gt : 2 * (P.B : ℝ) + 1 ≤ permTestH0 P / (P.q : ℝ) := permTestH0_div_q_lower P
   have herr_nn : 0 ≤ 2 * (P.B : ℝ) * ∑ r : Fin P.q, ∑ x : Word P.M0 b.1,
       condRightDist γ_1role (projAll α r) x * (if x i ≠ (projAll α r).2 i then (1 : ℝ) else 0) :=
@@ -3572,7 +3592,7 @@ private lemma qRole_mask_hSbar_sum_eq (P : CompilerParams) (b : ℕ+) (hqR : (0 
           (if S_mask (xy.2.1 (eRF xy.2.2).1) i then (1 : ℝ) else 0) := by
       conv_rhs => rw [Fintype.sum_prod_type, Finset.sum_comm]
       refine Finset.sum_congr rfl (fun y _ => ?_)
-      dsimp only; rw [Finset.sum_mul]; rfl
+      dsimp only [margRight]; rw [Finset.sum_mul]
     rw [hswap, Fintype.sum_prod_type, Finset.sum_comm, Fintype.sum_prod_type, Finset.sum_comm]
     have hu_eq_mr : uRaw = margRight γRaw := by
       ext R_id; rw [huRaw_eq R_id]; exact (hraw_cpl.2.2.1 R_id).symm
@@ -3613,7 +3633,8 @@ private lemma qRole_mask_hSbar_sum_eq (P : CompilerParams) (b : ℕ+) (hqR : (0 
                 rw [ha, hb]; simp only [↓reduceIte]
               simp_rw [h2, ← Finset.mul_sum]
               congr 1; exact congrFun (hfib_cpl.1 (f R_id)).2.2.2 y_fib_id
-            simp_rw [hpt, ← Finset.mul_sum, (hfib_cpl.1 (f R_id)).2.1.2, mul_one]
+            rw [Finset.sum_congr rfl (fun y_fib_id _ => hpt y_fib_id), ← Finset.mul_sum,
+              (hfib_cpl.1 (f R_id)).1.2, mul_one]
           · intro R_tr _ hne; refine Finset.sum_eq_zero (fun y_fib_id _ =>
               Finset.sum_eq_zero (fun y_fib_tr _ => by
                 rw [hγ1_eq]
@@ -3647,8 +3668,9 @@ private lemma qRole_mask_hSbar_sum_eq (P : CompilerParams) (b : ℕ+) (hqR : (0 
       · have h0 : γRaw (R_tr, R_id) = 0 := by
           have hsum : ∑ R', γRaw (R', R_id) = margRight γRaw R_id := rfl
           rw [hu0] at hsum
-          exact le_antisymm (le_trans (Finset.single_le_sum (fun R' _ => hraw_cpl.1.1 _)
-            (Finset.mem_univ R_tr)) hsum.le) (hraw_cpl.1.1 _)
+          exact le_antisymm (le_trans (Finset.single_le_sum (f := fun R' => γRaw (R', R_id))
+            (fun R' _ => hraw_cpl.1.1 (R', R_id)) (Finset.mem_univ R_tr)) hsum.le)
+            (hraw_cpl.1.1 _)
         rw [hu0, zero_mul, h0, zero_mul]
       · simp only [condRightDist, hu0, ↓reduceIte]; rw [mul_div_cancel₀ _ hu0]
     simp_rw [hstep1]
@@ -3841,7 +3863,18 @@ private lemma qRole_mask_hmix_bound (T : PermTest) (P : CompilerParams) (b : ℕ
       mul_le_mul_of_nonneg_left
         (Finset.sum_le_sum (s := (Finset.univ : Finset (Fin b.1))) (fun i _ => hprobe_all_ge α i))
         (hpAll.1 α))
-  have hsum_ge :
+  have hsplit_lhs : (∑ α : QRoleKappaAll P b, pAll α * ∑ i : Fin b.1,
+      (((if 0 < ((1 / (P.q : ℝ)) * ∑ r : Fin P.q,
+          (if S_mask (α.2.1 r (fun i' s => (α.1 i' s) r)) i then (1 : ℝ) else 0)) ∧
+          ((1 / (P.q : ℝ)) * ∑ r : Fin P.q,
+          (if S_mask (α.2.1 r (fun i' s => (α.1 i' s) r)) i then (1 : ℝ) else 0)) < 1
+        then (1 : ℝ) else 0) +
+        (if ∀ r, S_mask (α.2.1 r (fun i' s => (α.1 i' s) r)) i = true then
+          (probeHeightQ T P (fun r => (projAll α r).2 i) : ℝ) - ((P.B : ℝ) + permTestDs P)
+          else 0)) -
+        2 * (P.B : ℝ) * ∑ r : Fin P.q, ∑ x : Word P.M0 b.1,
+          condRightDist γ_1role (projAll α r) x *
+            (if x i ≠ (projAll α r).2 i then (1 : ℝ) else 0))) =
       ((∑ α : QRoleKappaAll P b, pAll α * ∑ i : Fin b.1,
         (if 0 < ((1 / (P.q : ℝ)) * ∑ r : Fin P.q,
             (if S_mask (α.2.1 r (fun i' s => (α.1 i' s) r)) i then (1 : ℝ) else 0)) ∧
@@ -3854,35 +3887,10 @@ private lemma qRole_mask_hmix_bound (T : PermTest) (P : CompilerParams) (b : ℕ
           else 0))) -
       (∑ α : QRoleKappaAll P b, pAll α * ∑ i : Fin b.1, 2 * (P.B : ℝ) * ∑ r : Fin P.q,
         ∑ x : Word P.M0 b.1, condRightDist γ_1role (projAll α r) x *
-          (if x i ≠ (projAll α r).2 i then (1 : ℝ) else 0)) ≤ _ := by
-    have hsplit_lhs : (∑ α : QRoleKappaAll P b, pAll α * ∑ i : Fin b.1,
-        (((if 0 < ((1 / (P.q : ℝ)) * ∑ r : Fin P.q,
-            (if S_mask (α.2.1 r (fun i' s => (α.1 i' s) r)) i then (1 : ℝ) else 0)) ∧
-            ((1 / (P.q : ℝ)) * ∑ r : Fin P.q,
-            (if S_mask (α.2.1 r (fun i' s => (α.1 i' s) r)) i then (1 : ℝ) else 0)) < 1
-          then (1 : ℝ) else 0) +
-          (if ∀ r, S_mask (α.2.1 r (fun i' s => (α.1 i' s) r)) i = true then
-            (probeHeightQ T P (fun r => (projAll α r).2 i) : ℝ) - ((P.B : ℝ) + permTestDs P)
-            else 0)) -
-          2 * (P.B : ℝ) * ∑ r : Fin P.q, ∑ x : Word P.M0 b.1,
-            condRightDist γ_1role (projAll α r) x *
-              (if x i ≠ (projAll α r).2 i then (1 : ℝ) else 0))) =
-        ((∑ α : QRoleKappaAll P b, pAll α * ∑ i : Fin b.1,
-          (if 0 < ((1 / (P.q : ℝ)) * ∑ r : Fin P.q,
-              (if S_mask (α.2.1 r (fun i' s => (α.1 i' s) r)) i then (1 : ℝ) else 0)) ∧
-              ((1 / (P.q : ℝ)) * ∑ r : Fin P.q,
-              (if S_mask (α.2.1 r (fun i' s => (α.1 i' s) r)) i then (1 : ℝ) else 0)) < 1
-            then (1 : ℝ) else 0)) +
-        (∑ α : QRoleKappaAll P b, pAll α * ∑ i : Fin b.1,
-          (if ∀ r, S_mask (α.2.1 r (fun i' s => (α.1 i' s) r)) i = true then
-            (probeHeightQ T P (fun r => (projAll α r).2 i) : ℝ) - ((P.B : ℝ) + permTestDs P)
-            else 0))) -
-        (∑ α : QRoleKappaAll P b, pAll α * ∑ i : Fin b.1, 2 * (P.B : ℝ) * ∑ r : Fin P.q,
-          ∑ x : Word P.M0 b.1, condRightDist γ_1role (projAll α r) x *
-            (if x i ≠ (projAll α r).2 i then (1 : ℝ) else 0)) := by
-      simp_rw [Finset.sum_sub_distrib, Finset.sum_add_distrib, mul_sub, mul_add,
-        Finset.sum_sub_distrib, Finset.sum_add_distrib]
-    exact hsplit_lhs ▸ hsum_ge_raw
+          (if x i ≠ (projAll α r).2 i then (1 : ℝ) else 0)) := by
+    simp_rw [Finset.sum_sub_distrib, Finset.sum_add_distrib, mul_sub, mul_add,
+      Finset.sum_sub_distrib, Finset.sum_add_distrib]
+  have hsum_ge := hsplit_lhs ▸ hsum_ge_raw
   have hE0_le : 1 + (P.Sa : ℝ) * ((P.lSig : ℝ) + 5) +
       4 * (2 * (P.B : ℝ) + permTestH0 P) + 2 * (P.B : ℝ) * (P.q : ℝ) * ((P.lSig : ℝ) + 8) ≤
       (permTestE0 P : ℝ) := permTestE0_lower P
@@ -3993,7 +4001,9 @@ private lemma qRole_mask_posProb_isProbDist (P : CompilerParams) (b : ℕ+)
   by_cases ha : ∀ r, S_mask (fs r (R_id r)) i = true
   · have hval : ∀ pc, posProb π fs i pc =
         probeNoiseProb P pc.1 * (if pc.2 = freeDef then 1 else 0) := fun pc => by
-      rw [hpos_eq]; simp only [ha, ↓reduceIte]
+      rw [hpos_eq]; split_ifs with h1
+      · rfl
+      · exact absurd ha h1
     refine ⟨fun pc => ?_, ?_⟩
     · rw [hval pc]; split_ifs
       · exact mul_nonneg (hpn.1 _) zero_le_one
@@ -4006,7 +4016,9 @@ private lemma qRole_mask_posProb_isProbDist (P : CompilerParams) (b : ℕ+)
   · have hval : ∀ pc, posProb π fs i pc =
         (if pc.1 = ηDef then 1 else 0) * ∏ r : Fin P.q,
           fibPosMarg (fs r (R_id r)) i (pc.2 r) := fun pc => by
-      rw [hpos_eq]; simp only [ha, ↓reduceIte]
+      rw [hpos_eq]; split_ifs with h1
+      · exact absurd h1 ha
+      · rfl
     refine ⟨fun pc => ?_, ?_⟩
     · rw [hval pc]; split_ifs
       · exact mul_nonneg zero_le_one (hfp.1 _)
@@ -4064,14 +4076,11 @@ private lemma qRole_mask_hp_mask_var (P : CompilerParams) (hq32 : 32 ≤ P.q) (b
       (fun π => hpPerm.1 π)
       (fun π => by
         rw [hpPerm_eq π, @Fintype.card_congr _ _ inferInstance Pi.instFintype (Equiv.refl _)])
-      hraw_left hcondRaw hpSeedRaw huRaw_eq hu_mr
-      (fun R_id R_tr => by
-        have heq := @Fintype.sum_equiv (QRoleSeedRaw P b)
-          ((Fin b.1 → Fin 4 → Fin P.q) → Fin b.1 → Fin 4 → Fin P.q) ℝ _
-          Pi.instFintype inferInstance (Equiv.refl _)
-          (fun f => if f R_id = R_tr then pSeedRaw f else 0)
-          (fun f => if f R_id = R_tr then pSeedRaw f else 0) (fun _ => rfl)
-        exact heq.trans (hseed_marg R_id R_tr))
+      hraw_left hcondRaw (isProbDist_fintype_congr (α := QRoleSeedRaw P b) inferInstance
+        Pi.instFintype hpSeedRaw)
+      huRaw_eq hu_mr
+      (fun R_id R_tr => (fintype_sum_inst_congr (α := QRoleSeedRaw P b) Pi.instFintype
+        inferInstance _).trans (hseed_marg R_id R_tr))
       i (p_mask i) (hp_mask_eq i)
     have hsum_pv : (∑ α : QRoleKappaAll P b, pAll α *
         (if 0 < ((1 / (P.q : ℝ)) * ∑ r : Fin P.q,
@@ -4094,12 +4103,12 @@ private lemma qRole_mask_hp_mask_var (P : CompilerParams) (hq32 : 32 ≤ P.q) (b
           pPerm π * ∏ r, pSeedRaw (fs r) := by
         simp_rw [hpAll_eq, ← Finset.mul_sum]
         rw [(prod_pi_isProbDist _ (posProb π fs) (hposProb π fs)).2, mul_one]
+      dsimp only
       rw [← Finset.sum_mul, hpi_sum, mul_assoc]
-    exact le_trans hbd (le_of_eq ((@Fintype.sum_equiv
-      (Fin b.1 → Fin 4 → Equiv.Perm (Fin P.q)) (QRolePermSpace P b) ℝ _ _ inferInstance
-      (Equiv.refl _) _ _ (fun π => congrArg (pPerm π * ·) (@Fintype.sum_equiv
-        (Fin P.q → QRoleSeedRaw P b) (Fin P.q → QRoleSeedRaw P b) ℝ _ _ inferInstance
-        (Equiv.refl _) _ _ (fun _ => rfl)))).trans hsum_pv.symm))
+    refine le_trans hbd (le_of_eq (Eq.trans ?_ hsum_pv.symm))
+    refine (fintype_sum_inst_congr (α := QRolePermSpace P b) _ inferInstance _).trans ?_
+    exact Finset.sum_congr rfl (fun π _ => congrArg (pPerm π * ·)
+      (fintype_sum_inst_congr (α := Fin P.q → QRoleSeedRaw P b) _ inferInstance _))
   have hsum_i := Finset.sum_le_sum (fun i _ => hi_le i)
   have hswap : (∑ i : Fin b.1, ∑ α : QRoleKappaAll P b, pAll α *
       (if 0 < ((1 / (P.q : ℝ)) * ∑ r : Fin P.q,
@@ -4361,14 +4370,20 @@ lemma permTest_extract_mask_var (T : PermTest) {D r0 rt : ℚ}
   have hseed_marg : ∀ R_id R_tr : Fin b.1 → Fin 4 → Fin P.q,
       (∑ f : SeedRaw, if f R_id = R_tr then pSeedRaw f else 0) = condRightDist γRaw R_id R_tr := by
     intro R_id R_tr
-    have heqv : (∑ f : SeedRaw, if f R_id = R_tr then pSeedRaw f else 0) =
+    have h1 : (∑ f : SeedRaw, if f R_id = R_tr then pSeedRaw f else 0) =
+        @Finset.sum ((Fin b.1 → Fin 4 → Fin P.q) → Fin b.1 → Fin 4 → Fin P.q) ℝ _
+          (@Finset.univ _ Pi.instFintype)
+          (fun f => if f R_id = R_tr then pSeedRaw f else 0) :=
+      fintype_sum_inst_congr (α := SeedRaw) inferInstance Pi.instFintype _
+    have h2 : @Finset.sum ((Fin b.1 → Fin 4 → Fin P.q) → Fin b.1 → Fin 4 → Fin P.q) ℝ _
+          (@Finset.univ _ Pi.instFintype)
+          (fun f => if f R_id = R_tr then pSeedRaw f else 0) =
         @Finset.sum ((Fin b.1 → Fin 4 → Fin P.q) → Fin b.1 → Fin 4 → Fin P.q) ℝ _
           (@Finset.univ _ Pi.instFintype)
           (fun f => if f R_id = R_tr then ∏ R', condRightDist γRaw R' (f R') else 0) :=
-      @Fintype.sum_equiv SeedRaw ((Fin b.1 → Fin 4 → Fin P.q) → Fin b.1 → Fin 4 → Fin P.q) ℝ _
-        inferInstance Pi.instFintype (Equiv.refl _) _ _ (fun f => by rw [hpSeed_eq f])
-    exact heqv.trans (prod_pi_eval_marginal (fun _ => Fin b.1 → Fin 4 → Fin P.q)
-      (fun R' => condRightDist γRaw R') (fun R' => hcondRaw.1 R') R_id R_tr)
+      Finset.sum_congr rfl (fun f _ => by rw [hpSeed_eq f])
+    exact h1.trans (h2.trans (prod_pi_eval_marginal (fun _ => Fin b.1 → Fin 4 → Fin P.q)
+      (fun R' => condRightDist γRaw R') (fun R' => hcondRaw.1 R') R_id R_tr))
   have hprobe_all_ge := qRole_mask_hprobe_all_ge T P hm hn hr hq hqR b
     ⟨hD1_bnd.2.2.2.2.2.2.1, hD1_bnd.2.2.2.2.2.2.2.1⟩ pFib S_mask γ_1role hγ1_prob projAll
     (fun _ _ => rfl)
