@@ -3747,7 +3747,8 @@ lemma oneRole_fib_coupling_and_H_bound (P : CompilerParams) (b : ℕ+)
         by_cases htag : (∀ t, p0 ((stepAlphaEquivTag P b.1 hs).symm t) ≤ 1 / 4) ∧
             (∀ t, q0 ((stepAlphaEquivTag P b.1 hs).symm t) ≤ 1 / 4)
         · simp only [eq_true htag, ↓reduceIte, not_true_eq_false, add_zero]; exact le_rfl
-        · simp only [eq_false htag, ↓reduceIte, not_false_eq_true, zero_add]; exact htv_le1
+        · simp only [eq_false htag, ↓reduceIte, not_false_eq_true, zero_add, add_zero]
+          exact htv_le1
     · have hmf : S_mask R i = false := Bool.eq_false_iff.mpr hm
       have hmf' : S_mask R ⟨k.1 / (P.lSig + 1),
           Nat.div_lt_of_lt_mul (Nat.lt_of_lt_of_eq k.2 (Nat.mul_comm _ _))⟩ = false := hmf
