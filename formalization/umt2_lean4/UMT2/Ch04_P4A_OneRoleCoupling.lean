@@ -3599,6 +3599,7 @@ lemma oneRole_fib_coupling_and_H_bound (P : CompilerParams) (b : ℕ+)
       rw [Fintype.sum_prod_type]
       refine Finset.sum_congr rfl (fun y₁ _ => ?_)
       have hm : ∑ y₂, γp (y₁, y₂) = pFib R y₁ := by rw [← hγp.2.1]; rfl
+      dsimp only
       rw [← Finset.sum_mul, hm]
     have hmode_marg : modeTerm R k = ∑ yy', γp yy' *
         let i : Fin b.1 := ⟨k.1 / (P.lSig + 1),
@@ -3633,7 +3634,9 @@ lemma oneRole_fib_coupling_and_H_bound (P : CompilerParams) (b : ℕ+)
             have hm1 : ∑ y₂, γp (y₁, y₂) = pFib R y₁ := by rw [← hγp.2.1]; rfl
             rw [← Finset.sum_mul, hm1]
             split_ifs <;> ring
-          simp_rw [hsub, mul_sub, mul_one, Finset.sum_sub_distrib, (hpFib R).2]
+          rw [Finset.sum_congr rfl (fun y₁ _ => hsub y₁)]
+          rw [Finset.sum_congr rfl (fun y₁ _ => by rw [mul_sub, mul_one])]
+          rw [Finset.sum_sub_distrib, (hpFib R).2]
         · dsimp [modeTerm]; simp [hm', hs]
       · have hmf : S_mask R i = false := Bool.eq_false_iff.mpr hm
         have hmf' : S_mask R ⟨k.1 / (P.lSig + 1),
@@ -3692,10 +3695,12 @@ lemma oneRole_fib_coupling_and_H_bound (P : CompilerParams) (b : ℕ+)
                 by_contra hne
                 have hsum : p0 (e.symm c) + p0 (e.symm cStar) ≤ 1 := by
                   have hne' : e.symm c ≠ e.symm cStar := e.symm.injective.ne hne
+                  have hsum1 : ∑ x, p0 x = 1 := hp0.2
                   rw [← Finset.add_sum_erase Finset.univ p0 (Finset.mem_univ (e.symm cStar))]
+                    at hsum1
                   have hle := Finset.single_le_sum (fun x _ => hp0.1 x)
                     (Finset.mem_erase.mpr ⟨hne', Finset.mem_univ _⟩)
-                  linarith [hp0.2]
+                  linarith [hp0.2, hsum1]
                 linarith
               subst hceq; exact hc2 hqc
             have hnot : ¬ (3 / 4 ≤ p0 (e.symm cStar) ∧ 3 / 4 ≤ q0 (e.symm cStar)) :=
@@ -3704,19 +3709,22 @@ lemma oneRole_fib_coupling_and_H_bound (P : CompilerParams) (b : ℕ+)
             split_ifs <;> first | linarith [htv_le1] | contradiction
         · simp only [hc1, false_and, ↓reduceIte, zero_add]
           split_ifs with hno <;> linarith [htv_le1]
-      · simp only [hm', ↓reduceDIte, hs, add_zero]
-        split_ifs with h1 <;> linarith [htv_le1]
+      · simp only [hm', ↓reduceDIte, hs]
+        by_cases htag : (∀ t, p0 ((stepAlphaEquivTag P b.1 hs).symm t) ≤ 1 / 4) ∧
+            (∀ t, q0 ((stepAlphaEquivTag P b.1 hs).symm t) ≤ 1 / 4)
+        · simp only [htag, not_true_eq_false, ↓reduceIte, add_zero]; exact le_rfl
+        · simp only [htag, not_false_eq_true, ↓reduceIte, zero_add]; exact htv_le1
     · have hmf : S_mask R i = false := Bool.eq_false_iff.mpr hm
       have hmf' : S_mask R ⟨k.1 / (P.lSig + 1),
           Nat.div_lt_of_lt_mul (Nat.lt_of_lt_of_eq k.2 (Nat.mul_comm _ _))⟩ = false := hmf
-      simp only [hmf', Bool.false_eq_true, ↓reduceDIte, add_zero, le_rfl]
-  -- Now prove the two required bounds: (1) expected Hamming edits on fiber ≤ b*(lSig+7)*u
+      simp only [hmf', Bool.false_eq_true, ↓reduceDIte, add_zero]
+  -- Now prove the two required bounds: (1) expected Hamming edits on fiber ≤ b*(lSig+6)*u
   have hfib_hamming : (∑ R : Fin b.1 → Fin 4 → Fin P.q, pRaw R *
       ∑ yy' : (∀ k : Fin (b.1 * (P.lSig + 1)), stepAlpha P b.1 k) ×
         (∀ k : Fin (b.1 * (P.lSig + 1)), stepAlpha P b.1 k),
         γFib R yy' * ∑ k : Fin (b.1 * (P.lSig + 1)),
           (if yy'.1 k ≠ yy'.2 k then (1 : ℝ) else 0)) ≤
-      (b.1 : ℝ) * ((P.lSig : ℝ) + 7) * u := by
+      (b.1 : ℝ) * ((P.lSig : ℝ) + 6) * u := by
     have hR_rew : ∀ R, (∑ yy', γFib R yy' * ∑ k : Fin (b.1 * (P.lSig + 1)),
         (if yy'.1 k ≠ yy'.2 k then (1 : ℝ) else 0)) =
         ∑ k : Fin (b.1 * (P.lSig + 1)), ∑ y, pFib R y *
@@ -3768,7 +3776,9 @@ lemma oneRole_fib_coupling_and_H_bound (P : CompilerParams) (b : ℕ+)
         rw [← Finset.sum_mul]
         have hm1 : ∑ y₂, γFib R (y₁, y₂) = pFib R y₁ := by rw [← (hγFib_prop R).2.1]; rfl
         rw [hm1]
-      simp_rw [hm_eq, Finset.mul_sum]; exact Finset.sum_comm
+      rw [Finset.sum_congr rfl (fun y₁ _ => hm_eq y₁),
+        Finset.sum_congr rfl (fun y₁ _ => Finset.mul_sum _ _ _)]
+      exact Finset.sum_comm
     have hsum_le : (∑ R : Fin b.1 → Fin 4 → Fin P.q, pRaw R *
         ∑ k : Fin (b.1 * (P.lSig + 1)), ∑ y, pFib R y *
           tvDist (stepCondAt (b.1 * (P.lSig + 1)) (stepAlpha P b.1) (stepAlphaInhab P b.1)
@@ -3789,8 +3799,12 @@ lemma oneRole_fib_coupling_and_H_bound (P : CompilerParams) (b : ℕ+)
           ∑ R, pRaw R * ∑ k, stepSlack R k :=
         Finset.sum_le_sum (fun R _ => mul_le_mul_of_nonneg_left
           (Finset.sum_le_sum (fun k _ => (hexc_le R k).2)) (hpRaw.1 R))
+      have hu_sq : u ^ 2 ≤ u := calc
+        u ^ 2 = u * u := sq u
+        _ ≤ 1 * u := mul_le_mul_of_nonneg_right hu1 hu0.le
+        _ = u := one_mul u
       have hbu : (b.1 : ℝ) * u ^ 2 ≤ (b.1 : ℝ) * u :=
-        mul_le_mul_of_nonneg_left (by nlinarith) hb_pos.le
+        mul_le_mul_of_nonneg_left hu_sq hb_pos.le
       exact le_trans h1 (le_trans htot_slack hbu)
     have hmode_tot : (∑ R, pRaw R * ∑ k, modeTerm R k) ≤ 4 * ((b.1 : ℝ) * u) := by
       have h1 : (∑ R, pRaw R * ∑ k, modeTerm R k) ≤
@@ -3801,8 +3815,12 @@ lemma oneRole_fib_coupling_and_H_bound (P : CompilerParams) (b : ℕ+)
           rw [Finset.mul_sum]
           exact Finset.sum_le_sum (fun k _ => (hmode_le R k).2)
         linarith [mul_le_mul_of_nonneg_left h2 (hpRaw.1 R)]
+      have hu_sq : u ^ 2 ≤ u := calc
+        u ^ 2 = u * u := sq u
+        _ ≤ 1 * u := mul_le_mul_of_nonneg_right hu1 hu0.le
+        _ = u := one_mul u
       have hbu : (b.1 : ℝ) * u ^ 2 ≤ (b.1 : ℝ) * u :=
-        mul_le_mul_of_nonneg_left (by nlinarith) hb_pos.le
+        mul_le_mul_of_nonneg_left hu_sq hb_pos.le
       exact le_trans h1 (by linarith [htot_slack, hbu])
     have hord_sig_le : ∀ ℓ : Fin P.lSig,
         (∑ R : Fin b.1 → Fin 4 → Fin P.q, pRaw R * ∑ i : Fin b.1,
@@ -3827,7 +3845,7 @@ lemma oneRole_fib_coupling_and_H_bound (P : CompilerParams) (b : ℕ+)
         rw [Finset.sum_congr rfl (fun R _ => by
           rw [Finset.sum_congr rfl (fun _ _ => Real.sq_sqrt (hpRaw.1 R)),
             Finset.sum_const, Finset.card_fin, nsmul_eq_mul]),
-          ← Finset.sum_mul, hpRaw.2, one_mul]
+          ← Finset.mul_sum, hpRaw.2, mul_one]
       have hr2 : (∑ Ri : (Fin b.1 → Fin 4 → Fin P.q) × Fin b.1,
           (Real.sqrt (pRaw Ri.1) * ordTerm Ri.1 (idx Ri.2)) ^ 2) ≤ (b.1 : ℝ) * u ^ 2 := by
         rw [Fintype.sum_prod_type]
@@ -3894,7 +3912,7 @@ lemma oneRole_fib_coupling_and_H_bound (P : CompilerParams) (b : ℕ+)
         rw [Finset.sum_congr rfl (fun R _ => by
           rw [Finset.sum_congr rfl (fun _ _ => Real.sq_sqrt (hpRaw.1 R)),
             Finset.sum_const, Finset.card_fin, nsmul_eq_mul]),
-          ← Finset.sum_mul, hpRaw.2, one_mul]
+          ← Finset.mul_sum, hpRaw.2, mul_one]
       have hr2 : (∑ Ri : (Fin b.1 → Fin 4 → Fin P.q) × Fin b.1,
           (Real.sqrt (pRaw Ri.1) * ordTerm Ri.1 (idx Ri.2)) ^ 2) ≤ (b.1 : ℝ) * u ^ 2 := by
         rw [Fintype.sum_prod_type]
@@ -3967,14 +3985,9 @@ lemma oneRole_fib_coupling_and_H_bound (P : CompilerParams) (b : ℕ+)
           (P.lSig : ℝ) * ((b.1 : ℝ) * u) + (b.1 : ℝ) * u := by ring
       linarith [hadd1]
     simp_rw [hR_rew]
-    have h6_le_7 : ((P.lSig : ℝ) + 1) * ((b.1 : ℝ) * u) + (b.1 : ℝ) * u +
-        4 * ((b.1 : ℝ) * u) ≤ (b.1 : ℝ) * ((P.lSig : ℝ) + 7) * u := by
-      have hbu_nn : 0 ≤ (b.1 : ℝ) * u := mul_nonneg hb_pos.le hu0.le
-      have hr : (b.1 : ℝ) * ((P.lSig : ℝ) + 7) * u -
-          (((P.lSig : ℝ) + 1) * ((b.1 : ℝ) * u) + (b.1 : ℝ) * u + 4 * ((b.1 : ℝ) * u)) =
-          (b.1 : ℝ) * u := by ring
-      linarith
-    linarith [hsum_le, hord_tot, hexc_tot, hmode_tot, h6_le_7]
+    have h6_eq : ((P.lSig : ℝ) + 1) * ((b.1 : ℝ) * u) + (b.1 : ℝ) * u +
+        4 * ((b.1 : ℝ) * u) = (b.1 : ℝ) * ((P.lSig : ℝ) + 6) * u := by ring
+    linarith [hsum_le, hord_tot, hexc_tot, hmode_tot, h6_eq]
   -- Now prove (2) the upper bound on `shannonEntropy px`
   have hH_px_bound : ((b.1 : ℝ) * 4 * (P.kPow : ℝ) +
       ∑ R : Fin b.1 → Fin 4 → Fin P.q, pRaw R * shannonEntropy (pFib R)) ≤
@@ -4063,10 +4076,13 @@ lemma oneRole_fib_coupling_and_H_bound (P : CompilerParams) (b : ℕ+)
               unfold gibbsSigCenterProb gibbsSigProb gibbsSigCost; simp
             have htv_eq : tvDist p0 (idealFibStepMarg P b.1 (S_mask R) (pFib R) k) =
                 tvDist p' (gibbsSigCenterProb P ℓ cStar) := by
+              have hm' : S_mask R ⟨k.1 / (P.lSig + 1),
+                  Nat.div_lt_of_lt_mul (Nat.lt_of_lt_of_eq k.2 (Nat.mul_comm _ _))⟩ = true := hm
+              have hs' : k.1 % (P.lSig + 1) < P.lSig := hs
               unfold tvDist idealFibStepMarg
-              simp only [hm, ↓reduceIte, hs, ↓reduceDIte]
-              congr 1
-              exact (Fintype.sum_equiv e.symm _ _ (fun _ => by simp)).symm
+              simp only [hm', ↓reduceIte, hs', ↓reduceDIte]
+              exact congrArg ((1 / 2 : ℝ) * ·)
+                (Fintype.sum_equiv e.symm _ _ (fun _ => by rw [Equiv.apply_symm_apply])).symm
             have hpt_tv : gibbsSigCenterProb P ℓ cStar cStar - p' cStar ≤
                 tvDist p' (gibbsSigCenterProb P ℓ cStar) := by
               have h1 := (tvDist_pos_sum_eq hgb.1 hp').1
@@ -4074,7 +4090,9 @@ lemma oneRole_fib_coupling_and_H_bound (P : CompilerParams) (b : ℕ+)
                   max (gibbsSigCenterProb P ℓ cStar cStar - p' cStar) 0 := le_max_left _ _
               have hsum_le : max (gibbsSigCenterProb P ℓ cStar cStar - p' cStar) 0 ≤
                   ∑ x : Fin P.q, max (gibbsSigCenterProb P ℓ cStar x - p' x) 0 :=
-                Finset.single_le_sum (fun x _ => le_max_right _ _) (Finset.mem_univ cStar)
+                Finset.single_le_sum
+                  (f := fun x : Fin P.q => max (gibbsSigCenterProb P ℓ cStar x - p' x) 0)
+                  (fun x _ => le_max_right _ _) (Finset.mem_univ cStar)
               have hS_eq : (∑ x ∈ Finset.univ.filter (fun x : Fin P.q =>
                   p' x ≤ gibbsSigCenterProb P ℓ cStar x),
                   (gibbsSigCenterProb P ℓ cStar x - p' x)) =
@@ -4146,7 +4164,9 @@ lemma oneRole_fib_coupling_and_H_bound (P : CompilerParams) (b : ℕ+)
           rw [← Finset.sum_mul]
           have hm1 : ∑ y₂, γp (y₁, y₂) = pFib R y₁ := by rw [← hγp.2.1]; rfl
           rw [hm1]
-        simp_rw [h1, Finset.mul_sum]; exact Finset.sum_comm
+        rw [Finset.sum_congr rfl (fun y₁ _ => h1 y₁),
+          Finset.sum_congr rfl (fun y₁ _ => Finset.mul_sum _ _ _)]
+        exact Finset.sum_comm
       rw [hm_rew]
       have hsum_k : ∑ k : Fin (b.1 * (P.lSig + 1)), ∑ y, pFib R y *
           shannonEntropy (stepCondAt (b.1 * (P.lSig + 1)) (stepAlpha P b.1)
@@ -4246,9 +4266,16 @@ lemma oneRole_fib_coupling_and_H_bound (P : CompilerParams) (b : ℕ+)
               dsimp only
               rw [hi_eq j.castSucc, hk_mod j.castSucc]
               simp only [hm, ↓reduceDIte, Fin.val_castSucc, j.2]
-              simp_rw [mul_add, Finset.sum_add_distrib, ← Finset.sum_mul, (hpFib R).2, one_mul,
-                ← mul_assoc, ← Finset.mul_sum]
-              rfl
+              rw [Finset.sum_congr rfl (fun y _ => mul_add (pFib R y)
+                (log2 (gibbsSigZ P j) + ds_step j) ((P.aSig j.1 : ℝ) * tvDist
+                  (stepCondAt (b.1 * (P.lSig + 1)) (stepAlpha P b.1) (stepAlphaInhab P b.1)
+                    (pFib R) (prodStepEquiv P b.1 (i, j.castSucc)) y)
+                  (idealFibStepMarg P b.1 (S_mask R) (pFib R)
+                    (prodStepEquiv P b.1 (i, j.castSucc)))))]
+              rw [Finset.sum_add_distrib, ← Finset.sum_mul, (hpFib R).2, one_mul]
+              congr 1
+              rw [Finset.mul_sum]
+              exact Finset.sum_congr rfl (fun y _ => by ring)
             rw [Finset.sum_congr rfl (fun j _ => hpt j), Finset.sum_add_distrib,
               Finset.sum_add_distrib]
             rfl
@@ -4326,10 +4353,16 @@ lemma oneRole_fib_coupling_and_H_bound (P : CompilerParams) (b : ℕ+)
             simp only [hmf, Bool.false_eq_true, ↓reduceDIte, Fin.val_last, Nat.lt_irrefl,
               ↓reduceIte, ← Finset.sum_mul, (hpFib R).2, one_mul]
           rw [hhead, hlast]
-          simp [hmf, hM0_sub_4k]
+          simp only [hmf, Bool.false_eq_true, ↓reduceIte, mul_zero, Finset.sum_const_zero,
+            sub_zero, add_zero]
+          exact hM0_sub_4k.symm
+      have hsum_ra : (∑ x : Fin b.1, if S_mask R x then permTestRa P else 0) =
+          permTestRa P * ∑ i : Fin b.1, (if S_mask R i then (1 : ℝ) else 0) := by
+        rw [Finset.mul_sum]
+        refine Finset.sum_congr rfl (fun i _ => by split_ifs <;> ring)
       rw [Finset.sum_congr rfl (fun i _ => hrow_eq i), Finset.sum_add_distrib,
           Finset.sum_sub_distrib,
-        Finset.sum_const, Finset.card_fin, nsmul_eq_mul, ← Finset.mul_sum]
+        Finset.sum_const, Finset.card_fin, nsmul_eq_mul, hsum_ra]
       refine le_of_eq ?_
       congr 1
       rw [Finset.sum_comm]
@@ -4556,8 +4589,12 @@ lemma oneRole_fib_coupling_and_H_bound (P : CompilerParams) (b : ℕ+)
       have hexc_tot : (∑ R, pRaw R * ∑ k, excTerm R k) ≤ (b.1 : ℝ) * u := by
         have h1 := Finset.sum_le_sum (fun R _ => mul_le_mul_of_nonneg_left
           (Finset.sum_le_sum (fun k _ => (hexc_le R k).2)) (hpRaw.1 R))
+        have hu_sq : u ^ 2 ≤ u := calc
+          u ^ 2 = u * u := sq u
+          _ ≤ 1 * u := mul_le_mul_of_nonneg_right hu1 hu0.le
+          _ = u := one_mul u
         have hbu : (b.1 : ℝ) * u ^ 2 ≤ (b.1 : ℝ) * u :=
-          mul_le_mul_of_nonneg_left (by nlinarith) hb_pos.le
+          mul_le_mul_of_nonneg_left hu_sq hb_pos.le
         exact le_trans h1 (le_trans htot_slack hbu)
       have hmode_tot : (∑ R, pRaw R * ∑ k, modeTerm R k) ≤ 4 * ((b.1 : ℝ) * u) := by
         have h1 : (∑ R, pRaw R * ∑ k, modeTerm R k) ≤
@@ -4567,8 +4604,12 @@ lemma oneRole_fib_coupling_and_H_bound (P : CompilerParams) (b : ℕ+)
           have h2 : ∑ k, modeTerm R k ≤ 4 * ∑ k, stepSlack R k := by
             rw [Finset.mul_sum]; exact Finset.sum_le_sum (fun k _ => (hmode_le R k).2)
           linarith [mul_le_mul_of_nonneg_left h2 (hpRaw.1 R)]
+        have hu_sq : u ^ 2 ≤ u := calc
+          u ^ 2 = u * u := sq u
+          _ ≤ 1 * u := mul_le_mul_of_nonneg_right hu1 hu0.le
+          _ = u := one_mul u
         have hbu : (b.1 : ℝ) * u ^ 2 ≤ (b.1 : ℝ) * u :=
-          mul_le_mul_of_nonneg_left (by nlinarith) hb_pos.le
+          mul_le_mul_of_nonneg_left hu_sq hb_pos.le
         exact le_trans h1 (by linarith [htot_slack, hbu])
       have h1_le_l : (1 : ℝ) ≤ (P.lSig : ℝ) := by exact_mod_cast P.lSig_pos
       have h6_le : 6 * ((P.Sa : ℝ) * ((b.1 : ℝ) * u)) ≤
