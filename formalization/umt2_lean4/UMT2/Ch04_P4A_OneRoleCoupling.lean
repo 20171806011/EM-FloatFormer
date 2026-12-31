@@ -4415,8 +4415,8 @@ lemma oneRole_fib_coupling_and_H_bound (P : CompilerParams) (b : ℕ+)
       rw [Finset.sum_congr rfl (fun i _ => hrow_eq i), Finset.sum_add_distrib,
           Finset.sum_sub_distrib,
         Finset.sum_const, Finset.card_fin, nsmul_eq_mul, hsum_ra, hcomm]
-    have hsum_R := Finset.sum_le_sum (fun R _ => mul_le_mul_of_nonneg_left (hH_R_bound R) (hpRaw.1
-        R))
+    have hsum_R := Finset.sum_le_sum (s := (Finset.univ : Finset (Fin b.1 → Fin 4 → Fin P.q)))
+      (fun R _ => mul_le_mul_of_nonneg_left (hH_R_bound R) (hpRaw.1 R))
     have hconst_R : ∑ R : Fin b.1 → Fin 4 → Fin P.q,
         pRaw R * ((b.1 : ℝ) * (log2 (P.M0 : ℝ) - 4 * (P.kPow : ℝ))) =
         (b.1 : ℝ) * (log2 (P.M0 : ℝ) - 4 * (P.kPow : ℝ)) := by
@@ -4590,7 +4590,7 @@ lemma oneRole_fib_coupling_and_H_bound (P : CompilerParams) (b : ℕ+)
           rw [Finset.sum_congr rfl (fun R _ => by
             rw [Finset.sum_congr rfl (fun _ _ => Real.sq_sqrt (hpRaw.1 R)),
               Finset.sum_const, Finset.card_fin, nsmul_eq_mul]),
-            ← Finset.sum_mul, hpRaw.2, one_mul]
+            ← Finset.mul_sum, hpRaw.2, mul_one]
         have hr2 : (∑ Ri : (Fin b.1 → Fin 4 → Fin P.q) × Fin b.1,
             (Real.sqrt (pRaw Ri.1) * ordTerm Ri.1 (idx Ri.2)) ^ 2) ≤ (b.1 : ℝ) * u ^ 2 := by
           rw [Fintype.sum_prod_type]
@@ -4634,7 +4634,7 @@ lemma oneRole_fib_coupling_and_H_bound (P : CompilerParams) (b : ℕ+)
           _ ≤ ∑ ℓ : Fin P.lSig, (P.aSig ℓ.1 : ℝ) * ((b.1 : ℝ) * u) :=
             Finset.sum_le_sum (fun ℓ _ => mul_le_mul_of_nonneg_left (hord_sig_le ℓ)
               (Nat.cast_nonneg _))
-          _ = (P.Sa : ℝ) * ((b.1 : ℝ) * u) := by rw [← Finset.sum_mul, hSa_sum]
+          _ = (P.Sa : ℝ) * ((b.1 : ℝ) * u) := by rw [← Finset.sum_mul, hSa_eq]
       have hexc_tot : (∑ R, pRaw R * ∑ k, excTerm R k) ≤ (b.1 : ℝ) * u := by
         have h1 := Finset.sum_le_sum (fun R _ => mul_le_mul_of_nonneg_left
           (Finset.sum_le_sum (fun k _ => (hexc_le R k).2)) (hpRaw.1 R))
@@ -4652,14 +4652,15 @@ lemma oneRole_fib_coupling_and_H_bound (P : CompilerParams) (b : ℕ+)
           refine Finset.sum_le_sum (fun R _ => ?_)
           have h2 : ∑ k, modeTerm R k ≤ 4 * ∑ k, stepSlack R k := by
             rw [Finset.mul_sum]; exact Finset.sum_le_sum (fun k _ => (hmode_le R k).2)
-          linarith [mul_le_mul_of_nonneg_left h2 (hpRaw.1 R)]
+          rw [mul_left_comm]
+          exact mul_le_mul_of_nonneg_left h2 (hpRaw.1 R)
         have hu_sq : u ^ 2 ≤ u := calc
           u ^ 2 = u * u := sq u
           _ ≤ 1 * u := mul_le_mul_of_nonneg_right hu1 hu0.le
           _ = u := one_mul u
         have hbu : (b.1 : ℝ) * u ^ 2 ≤ (b.1 : ℝ) * u :=
           mul_le_mul_of_nonneg_left hu_sq hb_pos.le
-        exact le_trans h1 (by linarith [htot_slack, hbu])
+        exact le_trans h1 (mul_le_mul_of_nonneg_left (le_trans htot_slack hbu) (by norm_num))
       have h1_le_l : (1 : ℝ) ≤ (P.lSig : ℝ) := by exact_mod_cast P.lSig_pos
       have h6_le : 6 * ((P.Sa : ℝ) * ((b.1 : ℝ) * u)) ≤
           (b.1 : ℝ) * (P.Sa : ℝ) * ((P.lSig : ℝ) + 5) * u := by
