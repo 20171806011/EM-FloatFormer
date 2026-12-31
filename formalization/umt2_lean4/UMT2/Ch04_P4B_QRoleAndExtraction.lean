@@ -1722,17 +1722,17 @@ private lemma qRole_lift_eq61_ensemble (T : PermTest) {D r0 rt : ℚ}
   have hlogK : log2 K_bound = (b.1 : ℝ) * (rt : ℝ) + (b.1 : ℝ) * s := by
     unfold log2 K_bound; rw [Real.log_rpow (by norm_num)]; field [log_two_pos.ne']
   have hcond_p := condRightDist_props hγ_prob
-  let nu : PUnit → κ_q → Word P.M0 b.1 → ℝ := fun _ α x =>
+  let nu : Unit → κ_q → Word P.M0 b.1 → ℝ := fun _ α x =>
     (1 / (P.q : ℝ)) * ∑ r : Fin P.q, condRightDist γ_1role (projRole α r) x
-  have hnu_prob : ∀ (_ : PUnit) (α : κ_q), IsProbDist (nu PUnit.unit α) := fun _ α => by
+  have hnu_prob : ∀ (_ : Unit) (α : κ_q), IsProbDist (nu Unit.unit α) := fun _ α => by
     refine ⟨fun x => mul_nonneg (by positivity) (Finset.sum_nonneg (fun r _ =>
       (hcond_p.1 _).1 x)), ?_⟩
     dsimp [nu]; rw [← Finset.mul_sum, Finset.sum_comm]
     rw [Finset.sum_congr rfl (fun r _ => (hcond_p.1 (projRole α r)).2),
       Finset.sum_const, Finset.card_fin, nsmul_eq_mul, mul_one]
     exact one_div_mul_cancel hqR.ne'
-  have hmean : ∀ (_ : PUnit) (x : Word P.M0 b.1),
-      ∑ α : κ_q, pQ α * nu PUnit.unit α x = px x := by
+  have hmean : ∀ (_ : Unit) (x : Word P.M0 b.1),
+      ∑ α : κ_q, pQ α * nu Unit.unit α x = px x := by
     intro _ x; dsimp [nu]
     have hpt0 : ∀ α : κ_q, pQ α * ((1 / (P.q : ℝ)) * ∑ r : Fin P.q,
         condRightDist γ_1role (projRole α r) x) =
@@ -1760,7 +1760,7 @@ private lemma qRole_lift_eq61_ensemble (T : PermTest) {D r0 rt : ℚ}
       rw [hcond_p.2 x, hγ_left]
     rw [Finset.sum_congr rfl (fun r _ => hrole r), Finset.sum_const, Finset.card_fin,
       nsmul_eq_mul, ← mul_assoc, one_div_mul_cancel hqR.ne', one_mul]
-  have heq61 := permTest_eq_6_1_ensemble T hD0 hD1 hr0 hrt1 hrt2 b (ι := PUnit)
+  have heq61 := permTest_eq_6_1_ensemble T hD0 hD1 hr0 hrt1 hrt2 b (ι := Unit)
     (fun _ => (1 : ℝ)) ⟨fun _ => zero_le_one, by simp⟩ (fun _ => μ) (fun _ => hμ)
     (fun _ => l) (fun _ => hl) (fun _ => κ_q) (fun _ => pQ) (fun _ => hpQ) nu hnu_prob
     hmean (D_lim := (D : ℝ)) (K_bound := K_bound) hK_pos
@@ -1771,24 +1771,24 @@ private lemma qRole_lift_eq61_ensemble (T : PermTest) {D r0 rt : ℚ}
   simp only [Finset.univ_unique, Finset.sum_singleton, one_mul, hlogK, sub_self, mul_zero,
     add_zero] at heq61_m
   have hgc_nn : 0 ≤ ∑ x : Word P.M0 b.1, px x * ((∑ i : Fin b.1, shannonEntropy (pbuf x i)) -
-      shannonEntropy (condProb (fun xy => μ (eMB.symm xy)) x)) := heq61.1 PUnit.unit
+      shannonEntropy (condProb (fun xy => μ (eMB.symm xy)) x)) := heq61.1 Unit.unit
   have hgb_nn : 0 ≤ ∑ x : Word P.M0 b.1, px x * ∑ i : Fin b.1, permTestJp P (pbuf x i) :=
-    heq61.2.1 PUnit.unit
+    heq61.2.1 Unit.unit
   have heq61_pure : (∑ α : κ_q, pQ α * ∑ i : Fin b.1,
-      ((∑ x : Word P.M0 b.1, nu PUnit.unit α x * permTestTheta P (pbuf x i)) *
-        (mainG T P (fun m => ∑ x : Word P.M0 b.1, if x i = m then nu PUnit.unit α x else 0) -
+      ((∑ x : Word P.M0 b.1, nu Unit.unit α x * permTestTheta P (pbuf x i)) *
+        (mainG T P (fun m => ∑ x : Word P.M0 b.1, if x i = m then nu Unit.unit α x else 0) -
           permTestCmain P) +
-       permTestH0 P * min (∑ x : Word P.M0 b.1, nu PUnit.unit α x * permTestTheta P (pbuf x i))
-         (1 - ∑ x : Word P.M0 b.1, nu PUnit.unit α x * permTestTheta P (pbuf x i)))) ≤
+       permTestH0 P * min (∑ x : Word P.M0 b.1, nu Unit.unit α x * permTestTheta P (pbuf x i))
+         (1 - ∑ x : Word P.M0 b.1, nu Unit.unit α x * permTestTheta P (pbuf x i)))) ≤
       shannonEntropy px - (b.1 : ℝ) * log2 (P.M0 : ℝ) + (b.1 : ℝ) * s := by
     have hrew : (b.1 : ℝ) * (rt : ℝ) + (b.1 : ℝ) * s - (b.1 : ℝ) * (rt : ℝ) = (b.1 : ℝ) *
         s := by ring
     linarith [hrew]
-  have hm_rew : ∀ α i m, (∑ x : Word P.M0 b.1, if x i = m then nu PUnit.unit α x else 0) =
+  have hm_rew : ∀ α i m, (∑ x : Word P.M0 b.1, if x i = m then nu Unit.unit α x else 0) =
       (1 / (P.q : ℝ)) * ∑ r : Fin P.q, ∑ x : Word P.M0 b.1,
         condRightDist γ_1role (projRole α r) x * (if x i = m then (1 : ℝ) else 0) := fun α i m => by
     have hpt : ∀ x : Word P.M0 b.1,
-        (if x i = m then nu PUnit.unit α x else 0) =
+        (if x i = m then nu Unit.unit α x else 0) =
         ∑ r : Fin P.q, (1 / (P.q : ℝ)) *
           (condRightDist γ_1role (projRole α r) x * (if x i = m then (1 : ℝ) else 0)) := by
       intro x; dsimp [nu]
@@ -1817,30 +1817,30 @@ private lemma qRole_lift_eq61_ensemble (T : PermTest) {D r0 rt : ℚ}
           ∑ x : Word P.M0 b.1, condRightDist γ_1role (projRole α r) x *
             (if x i = m then (1 : ℝ) else 0)) - permTestCmain P) +
         permTestH0 P * min (Sbar α i) (1 - Sbar α i) ≤
-      (∑ x : Word P.M0 b.1, nu PUnit.unit α x * permTestTheta P (pbuf x i)) *
-        (mainG T P (fun m => ∑ x : Word P.M0 b.1, if x i = m then nu PUnit.unit α x else 0) -
+      (∑ x : Word P.M0 b.1, nu Unit.unit α x * permTestTheta P (pbuf x i)) *
+        (mainG T P (fun m => ∑ x : Word P.M0 b.1, if x i = m then nu Unit.unit α x else 0) -
           permTestCmain P) +
-       permTestH0 P * min (∑ x : Word P.M0 b.1, nu PUnit.unit α x * permTestTheta P (pbuf x i))
-         (1 - ∑ x : Word P.M0 b.1, nu PUnit.unit α x * permTestTheta P (pbuf x i)) +
+       permTestH0 P * min (∑ x : Word P.M0 b.1, nu Unit.unit α x * permTestTheta P (pbuf x i))
+         (1 - ∑ x : Word P.M0 b.1, nu Unit.unit α x * permTestTheta P (pbuf x i)) +
       (2 * (P.B : ℝ) + permTestH0 P) *
-        |(∑ x : Word P.M0 b.1, nu PUnit.unit α x * permTestTheta P (pbuf x i)) - Sbar α i| := by
+        |(∑ x : Word P.M0 b.1, nu Unit.unit α x * permTestTheta P (pbuf x i)) - Sbar α i| := by
     intro α i
     have hmar_prob : IsProbDist (fun m : Fin P.M0 => ∑ x : Word P.M0 b.1,
-        if x i = m then nu PUnit.unit α x else 0) :=
-      marginal_isProbDist (hnu_prob PUnit.unit α) i
+        if x i = m then nu Unit.unit α x else 0) :=
+      marginal_isProbDist (hnu_prob Unit.unit α) i
     have hg_bnd := mainG_bounds T P hm hn hr hmar_prob
     have hg_abs : |mainG T P (fun m => ∑ x : Word P.M0 b.1,
-        if x i = m then nu PUnit.unit α x else 0) - permTestCmain P| ≤ 2 * (P.B : ℝ) := by
+        if x i = m then nu Unit.unit α x else 0) - permTestCmain P| ≤ 2 * (P.B : ℝ) := by
       rw [abs_le]; constructor <;> linarith
     have hrew_m : (fun m => (1 / (P.q : ℝ)) * ∑ r : Fin P.q, ∑ x : Word P.M0 b.1,
         condRightDist γ_1role (projRole α r) x * (if x i = m then (1 : ℝ) else 0)) =
-        (fun m => ∑ x : Word P.M0 b.1, if x i = m then nu PUnit.unit α x else 0) := by
+        (fun m => ∑ x : Word P.M0 b.1, if x i = m then nu Unit.unit α x else 0) := by
       ext m; exact (hm_rew α i m).symm
     rw [hrew_m]
-    let t1 := ∑ x : Word P.M0 b.1, nu PUnit.unit α x * permTestTheta P (pbuf x i)
+    let t1 := ∑ x : Word P.M0 b.1, nu Unit.unit α x * permTestTheta P (pbuf x i)
     let t2 := Sbar α i
     let g_diff := mainG T P (fun m => ∑ x : Word P.M0 b.1,
-      if x i = m then nu PUnit.unit α x else 0) - permTestCmain P
+      if x i = m then nu Unit.unit α x else 0) - permTestCmain P
     have hdiff1 : t2 * g_diff - t1 * g_diff ≤ 2 * (P.B : ℝ) * |t1 - t2| := by
       have h1 : t2 * g_diff - t1 * g_diff = (t2 - t1) * g_diff := by ring
       rw [h1]
@@ -1857,15 +1857,15 @@ private lemma qRole_lift_eq61_ensemble (T : PermTest) {D r0 rt : ℚ}
         from by rw [abs_sub_comm]; exact le_abs_self _]
     linarith
   have hmask_sum : (∑ α : κ_q, pQ α * ∑ i : Fin b.1,
-      |(∑ x : Word P.M0 b.1, nu PUnit.unit α x * permTestTheta P (pbuf x i)) - Sbar α i|) ≤
+      |(∑ x : Word P.M0 b.1, nu Unit.unit α x * permTestTheta P (pbuf x i)) - Sbar α i|) ≤
       maskDiff1 := by
     have hpt_abs : ∀ α i,
-        |(∑ x : Word P.M0 b.1, nu PUnit.unit α x * permTestTheta P (pbuf x i)) - Sbar α i| ≤
+        |(∑ x : Word P.M0 b.1, nu Unit.unit α x * permTestTheta P (pbuf x i)) - Sbar α i| ≤
         (1 / (P.q : ℝ)) * ∑ r : Fin P.q, ∑ x : Word P.M0 b.1,
           condRightDist γ_1role (projRole α r) x *
             |permTestTheta P (pbuf x i) - (if toMask (projRole α r) i then (1 : ℝ) else 0)| := by
       intro α i
-      have hdiff_eq : (∑ x : Word P.M0 b.1, nu PUnit.unit α x * permTestTheta P (pbuf x i)) -
+      have hdiff_eq : (∑ x : Word P.M0 b.1, nu Unit.unit α x * permTestTheta P (pbuf x i)) -
           Sbar α i = (1 / (P.q : ℝ)) * ∑ r : Fin P.q, ∑ x : Word P.M0 b.1,
             condRightDist γ_1role (projRole α r) x *
               (permTestTheta P (pbuf x i) - (if toMask (projRole α r) i then (1 : ℝ) else 0)) := by
@@ -1916,7 +1916,7 @@ private lemma qRole_lift_eq61_ensemble (T : PermTest) {D r0 rt : ℚ}
           rw [abs_mul, abs_of_nonneg ((hcond_p.1 _).1 x)]))))
     calc
       ∑ α : κ_q, pQ α * ∑ i : Fin b.1,
-          |(∑ x : Word P.M0 b.1, nu PUnit.unit α x * permTestTheta P (pbuf x i)) - Sbar α i|
+          |(∑ x : Word P.M0 b.1, nu Unit.unit α x * permTestTheta P (pbuf x i)) - Sbar α i|
           ≤ ∑ α : κ_q, pQ α * ∑ i : Fin b.1, (1 / (P.q : ℝ)) * ∑ r : Fin P.q,
               ∑ x : Word P.M0 b.1, condRightDist γ_1role (projRole α r) x *
                 |permTestTheta P (pbuf x i) - (if toMask (projRole α r) i then (1 : ℝ) else 0)| :=
@@ -1984,26 +1984,26 @@ private lemma qRole_lift_eq61_ensemble (T : PermTest) {D r0 rt : ℚ}
       (Finset.sum_le_sum (s := (Finset.univ : Finset (Fin b.1))) (fun i _ => hpt_swap α i))
       (hpQ.1 α))
   have hrhs_pull : (∑ α : κ_q, pQ α * ∑ i : Fin b.1,
-      ((∑ x : Word P.M0 b.1, nu PUnit.unit α x * permTestTheta P (pbuf x i)) *
-        (mainG T P (fun m => ∑ x : Word P.M0 b.1, if x i = m then nu PUnit.unit α x else 0) -
+      ((∑ x : Word P.M0 b.1, nu Unit.unit α x * permTestTheta P (pbuf x i)) *
+        (mainG T P (fun m => ∑ x : Word P.M0 b.1, if x i = m then nu Unit.unit α x else 0) -
           permTestCmain P) +
-       permTestH0 P * min (∑ x : Word P.M0 b.1, nu PUnit.unit α x * permTestTheta P (pbuf x i))
-         (1 - ∑ x : Word P.M0 b.1, nu PUnit.unit α x * permTestTheta P (pbuf x i)) +
+       permTestH0 P * min (∑ x : Word P.M0 b.1, nu Unit.unit α x * permTestTheta P (pbuf x i))
+         (1 - ∑ x : Word P.M0 b.1, nu Unit.unit α x * permTestTheta P (pbuf x i)) +
        (2 * (P.B : ℝ) + permTestH0 P) *
-         |(∑ x : Word P.M0 b.1, nu PUnit.unit α x * permTestTheta P (pbuf x i)) - Sbar α i|)) =
+         |(∑ x : Word P.M0 b.1, nu Unit.unit α x * permTestTheta P (pbuf x i)) - Sbar α i|)) =
       (∑ α : κ_q, pQ α * ∑ i : Fin b.1,
-        ((∑ x : Word P.M0 b.1, nu PUnit.unit α x * permTestTheta P (pbuf x i)) *
-          (mainG T P (fun m => ∑ x : Word P.M0 b.1, if x i = m then nu PUnit.unit α x else 0) -
+        ((∑ x : Word P.M0 b.1, nu Unit.unit α x * permTestTheta P (pbuf x i)) *
+          (mainG T P (fun m => ∑ x : Word P.M0 b.1, if x i = m then nu Unit.unit α x else 0) -
             permTestCmain P) +
-         permTestH0 P * min (∑ x : Word P.M0 b.1, nu PUnit.unit α x * permTestTheta P (pbuf x i))
-           (1 - ∑ x : Word P.M0 b.1, nu PUnit.unit α x * permTestTheta P (pbuf x i)))) +
+         permTestH0 P * min (∑ x : Word P.M0 b.1, nu Unit.unit α x * permTestTheta P (pbuf x i))
+           (1 - ∑ x : Word P.M0 b.1, nu Unit.unit α x * permTestTheta P (pbuf x i)))) +
       (2 * (P.B : ℝ) + permTestH0 P) * ∑ α : κ_q, pQ α * ∑ i : Fin b.1,
-        |(∑ x : Word P.M0 b.1, nu PUnit.unit α x * permTestTheta P (pbuf x i)) - Sbar α i| := by
+        |(∑ x : Word P.M0 b.1, nu Unit.unit α x * permTestTheta P (pbuf x i)) - Sbar α i| := by
     simp_rw [Finset.sum_add_distrib, mul_add, Finset.sum_add_distrib]
     congr 1; simp_rw [← Finset.mul_sum, mul_left_comm (pQ _)]; rw [← Finset.mul_sum]
   rw [hrhs_pull] at hsum_all
   have h_bound_add : (2 * (P.B : ℝ) + permTestH0 P) * ∑ α : κ_q, pQ α * ∑ i : Fin b.1,
-      |(∑ x : Word P.M0 b.1, nu PUnit.unit α x * permTestTheta P (pbuf x i)) - Sbar α i| ≤
+      |(∑ x : Word P.M0 b.1, nu Unit.unit α x * permTestTheta P (pbuf x i)) - Sbar α i| ≤
       (2 * (P.B : ℝ) + permTestH0 P) * maskDiff1 :=
     mul_le_mul_of_nonneg_left hmask_sum (by positivity)
   linarith
@@ -2052,15 +2052,18 @@ private abbrev QRoleKappaAll (P : CompilerParams) (b : ℕ+) : Type :=
 
 private noncomputable def fintypeQRolePermSpace (P : CompilerParams) (b : ℕ+) :
     Fintype (QRolePermSpace P b) := by
-  classical; exact inferInstance
+  classical
+  exact inferInstance
 
 private noncomputable def fintypeQRoleSeedRaw (P : CompilerParams) (b : ℕ+) :
     Fintype (QRoleSeedRaw P b) := by
-  classical; exact inferInstance
+  classical
+  exact inferInstance
 
 private noncomputable def fintypeQRolePosChoice (P : CompilerParams) :
     Fintype (QRolePosChoice P) := by
-  classical; exact inferInstance
+  classical
+  exact inferInstance
 
 private lemma mainBayesLoss_le_mainG (T : PermTest) (P : CompilerParams)
     (qIdx : Fin (P.M0 * P.M0 + P.M0 ^ P.q)) (p_main : Fin P.M0 → ℝ) :
@@ -2142,16 +2145,24 @@ private lemma qRole_perm_pair (q : ℕ) (hq : 2 ≤ q) (b : ℕ+)
       ∏ k : Fin (b.1 * 4),
         if g k r0 = x k ∧ g k r1 = x' k then
           1 / ((Fintype.card (Equiv.Perm (Fin q)) : ℕ) : ℝ) else 0 := fun g => by
-    rw [hiff]
+    have hiff_g := hiff g
     by_cases hg : ∀ k, g k r0 = x k ∧ g k r1 = x' k
-    · simp only [hg, ↓reduceIte, mul_one, Finset.prod_const, Finset.card_fin, hc_eq,
+    · have hg' : (fun i s => ePermFlat g i s r0) = (rawSlotFlatEquiv q b.1).symm x ∧
+          (fun i s => ePermFlat g i s r1) = (rawSlotFlatEquiv q b.1).symm x' := hiff_g.mpr hg
+      simp only [hg', hg, ↓reduceIte, mul_one, Finset.prod_const, Finset.card_fin, hc_eq,
         one_div_pow]
-    · simp only [hg, ↓reduceIte, mul_zero]
+    · have hg' : ¬ ((fun i s => ePermFlat g i s r0) = (rawSlotFlatEquiv q b.1).symm x ∧
+          (fun i s => ePermFlat g i s r1) = (rawSlotFlatEquiv q b.1).symm x') :=
+        fun h => hg (hiff_g.mp h)
+      simp only [hg', hg, ↓reduceIte, mul_zero]
       have hex : ∃ k0, ¬ (g k0 r0 = x k0 ∧ g k0 r1 = x' k0) := by
         by_contra hall; apply hg; intro k; by_contra hne; exact hall ⟨k, hne⟩
       obtain ⟨k0, hk0⟩ := hex
       exact (Finset.prod_eq_zero (Finset.mem_univ k0) (by simp [hk0])).symm
-  rw [Finset.sum_congr rfl (fun g _ => hprod_g g), ← Fintype.prod_sum]
+  have hps := (Fintype.prod_sum (fun k (σ : Equiv.Perm (Fin q)) =>
+    if σ r0 = x k ∧ σ r1 = x' k then
+      1 / ((Fintype.card (Equiv.Perm (Fin q)) : ℕ) : ℝ) else 0)).symm
+  rw [Finset.sum_congr rfl (fun g _ => hprod_g g), hps]
   have hpt : ∀ k : Fin (b.1 * 4),
       (∑ σ : Equiv.Perm (Fin q), if σ r0 = x k ∧ σ r1 = x' k then
         1 / ((Fintype.card (Equiv.Perm (Fin q)) : ℕ) : ℝ) else 0) =
@@ -2460,7 +2471,10 @@ private lemma permTest_extract_mask_var (T : PermTest) {D r0 rt : ℚ}
       · rw [hval pc]; split_ifs
         · exact mul_nonneg (hpn.1 _) zero_le_one
         · exact le_of_eq (mul_zero _).symm
-      · simp_rw [hval]; rw [Fintype.sum_prod_type]
+      · simp_rw [hval]
+        rw [show (∑ pc : PosChoice, probeNoiseProb P pc.1 * (if pc.2 = freeDef then 1 else 0)) =
+            ∑ η : ProbeNoiseSpace P, ∑ fr : Fin P.q → (Fin P.lSig → Fin P.q) × Fin P.T_tag,
+              probeNoiseProb P η * (if fr = freeDef then 1 else 0) from Fintype.sum_prod_type _]
         simp_rw [← Finset.mul_sum, Finset.sum_ite_eq', Finset.mem_univ]
         simp only [↓reduceIte, mul_one]; exact hpn.2
     · have hval : ∀ pc, posProb π fs i pc =
@@ -2473,7 +2487,12 @@ private lemma permTest_extract_mask_var (T : PermTest) {D r0 rt : ℚ}
         · exact mul_nonneg zero_le_one (hfp.1 _)
         · exact le_of_eq (zero_mul _).symm
       · simp_rw [hval]
-        rw [Fintype.sum_prod_type, Finset.sum_eq_single ηDef]
+        rw [show (∑ pc : PosChoice, (if pc.1 = ηDef then 1 else 0) * ∏ r : Fin P.q,
+              fibPosMarg (fs r (R_id r)) i (pc.2 r)) =
+            ∑ η : ProbeNoiseSpace P, ∑ fr : Fin P.q → (Fin P.lSig → Fin P.q) × Fin P.T_tag,
+              (if η = ηDef then 1 else 0) * ∏ r : Fin P.q,
+                fibPosMarg (fs r (R_id r)) i (fr r) from Fintype.sum_prod_type _]
+        rw [Finset.sum_eq_single ηDef]
         · simp only [↓reduceIte, one_mul]; exact hfp.2
         · intro η _ hne; simp [hne]
         · intro hk; exact (hk (Finset.mem_univ _)).elim
@@ -2573,6 +2592,9 @@ private lemma permTest_extract_mask_var (T : PermTest) {D r0 rt : ℚ}
         have hR_eq_f : fs r (R_id r) = f0 R_id0 := by
           have h1 : R_id r = R_id0 := hrf.1
           rw [h1, hrf.2]
+        have hsum_pc : ∀ g : PosChoice → ℝ, (∑ pc : PosChoice, g pc) =
+            ∑ η : ProbeNoiseSpace P, ∑ fr : Fin P.q → (Fin P.lSig → Fin P.q) × Fin P.T_tag,
+              g (η, fr) := fun g => Fintype.sum_prod_type g
         by_cases ha : ∀ r', S_mask (fs r' (fun i' s => (π i' s) r')) i = true
         · have hm_i : S_mask (f0 R_id0) i = true := hR_eq_f ▸ ha r
           have hfib_eq_pos : fibPosMarg (f0 R_id0) i
@@ -2580,9 +2602,9 @@ private lemma permTest_extract_mask_var (T : PermTest) {D r0 rt : ℚ}
               (∏ ℓ : Fin P.lSig, gibbsSigCenterProb P ℓ (stepDetCenter P b.1 (S_mask (f0 R_id0))
                 (pFib (f0 R_id0)) (prodStepEquiv P b.1 (i, ℓ.castSucc)))
                 (mainSig P (y_id0 i).1 ℓ)) * (1 / (P.T_tag : ℝ)) := by
-            rw [hfibPos_eq]; simp only [hm_i, ↓reduceIte]
+            rw [hfibPos_eq]; dsimp only; simp only [hm_i, ↓reduceIte]
           rw [hfib_eq_pos]
-          rw [Fintype.sum_prod_type]
+          rw [hsum_pc]
           have hpos_sum : (∑ η : ProbeNoiseSpace P, ∑ fr : Fin P.q → (Fin P.lSig →
               Fin P.q) × Fin P.T_tag,
               if probeNoiseTuple P (fun r' s => (π i s) r')
@@ -2645,22 +2667,7 @@ private lemma permTest_extract_mask_var (T : PermTest) {D r0 rt : ℚ}
               (pFib (fs r' (R_id r'))) (prodStepEquiv P b.1 (i, ℓ.castSucc)))).2.2
             r (fun ℓ => mainSig P (y_id0 i).1 ℓ) (mainTag P (y_id0 i).1)
           rw [hpn_m, hR_eq_f]; rfl
-        · rw [show (∑ pc : PosChoice, (let R_id : Fin P.q → Fin b.1 → Fin 4 → Fin P.q :=
-              fun r' i' s => (π i' s) r'; let y_i : Fin P.M0 :=
-              if ∀ r', S_mask (fs r' (R_id r')) i = true then
-                probeNoiseTuple P (fun r' s => (π i s) r')
-                  (fun ℓ r' => stepDetCenter P b.1 (S_mask (fs r' (R_id r')))
-                    (pFib (fs r' (R_id r'))) (prodStepEquiv P b.1 (i, ℓ.castSucc))) pc.1 r
-              else mainIdxEncode P (R_id r i) (pc.2 r).1 (pc.2 r).2
-              if y_i = y_id0 i then posProb π fs i pc else 0)) =
-              ∑ η : ProbeNoiseSpace P, ∑ fr : Fin P.q → (Fin P.lSig → Fin P.q) × Fin P.T_tag,
-                if (if ∀ r', S_mask (fs r' (fun i' s => (π i' s) r')) i = true then
-                    probeNoiseTuple P (fun r' s => (π i s) r')
-                      (fun ℓ r' => stepDetCenter P b.1 (S_mask (fs r' (R_id r')))
-                        (pFib (fs r' (R_id r'))) (prodStepEquiv P b.1 (i, ℓ.castSucc))) η r
-                  else mainIdxEncode P (R_id r i) (fr r).1 (fr r).2) = y_id0 i
-                then posProb π fs i (η, fr) else 0 from Fintype.sum_prod_type _]
-          rw [Finset.sum_eq_single ηDef]
+        · rw [hsum_pc, Finset.sum_eq_single ηDef]
           · have hpos_val : ∀ fr : Fin P.q → (Fin P.lSig → Fin P.q) × Fin P.T_tag,
                 (if (if ∀ r', S_mask (fs r' (fun i' s => (π i' s) r')) i = true then
                     probeNoiseTuple P (fun r' s => (π i s) r')
@@ -3774,6 +3781,336 @@ private lemma permTest_extract_mask_var (T : PermTest) {D r0 rt : ℚ}
     exact le_trans hsum_i hmix_bound
   exact hp_mask_var
 
+private lemma qRole_1role_edits_bound (P : CompilerParams) (b : ℕ+)
+    (pRaw : (Fin b.1 → Fin 4 → Fin P.q) → ℝ)
+    (pFib pIdealFib : (Fin b.1 → Fin 4 → Fin P.q) →
+      (∀ k : Fin (b.1 * (P.lSig + 1)), stepAlpha P b.1 k) → ℝ)
+    (hpFib_prob : ∀ R, IsProbDist (pFib R))
+    (γRaw : (Fin b.1 → Fin 4 → Fin P.q) × (Fin b.1 → Fin 4 → Fin P.q) → ℝ)
+    (uRaw : (Fin b.1 → Fin 4 → Fin P.q) → ℝ)
+    (γFib : (Fin b.1 → Fin 4 → Fin P.q) →
+      ((∀ k : Fin (b.1 * (P.lSig + 1)), stepAlpha P b.1 k) ×
+       (∀ k : Fin (b.1 * (P.lSig + 1)), stepAlpha P b.1 k) → ℝ))
+    (pSeedRaw : ((Fin b.1 → Fin 4 → Fin P.q) → Fin b.1 → Fin 4 → Fin P.q) → ℝ)
+    (γ_1role : Word P.M0 b.1 ×
+      (((Fin b.1 → Fin 4 → Fin P.q) → Fin b.1 → Fin 4 → Fin P.q) × Word P.M0 b.1) → ℝ)
+    {u : ℝ} (hu0 : 0 < u)
+    (hraw_def_le : (b.1 : ℝ) * 4 * (P.kPow : ℝ) - shannonEntropy pRaw ≤ (b.1 : ℝ) * u ^ 2)
+    (hraw_cpl : IsProbDist γRaw ∧ margLeft γRaw = pRaw ∧ margRight γRaw = uRaw ∧
+      ∑ RR' : (Fin b.1 → Fin 4 → Fin P.q) × (Fin b.1 → Fin 4 → Fin P.q),
+        γRaw RR' * ∑ i : Fin b.1, (if RR'.1 i ≠ RR'.2 i then (1 : ℝ) else 0) ≤
+        Real.sqrt (2 * (b.1 : ℝ) * ((b.1 : ℝ) * 4 * (P.kPow : ℝ) - shannonEntropy pRaw)))
+    (hfib_prob : ∀ R, IsProbDist (γFib R))
+    (hfib_left : ∀ R, margLeft (γFib R) = pFib R)
+    (hfib_right : ∀ R, margRight (γFib R) = pIdealFib R)
+    (hfib_bd : (∑ R : Fin b.1 → Fin 4 → Fin P.q, pRaw R *
+      ∑ yy' : (∀ k : Fin (b.1 * (P.lSig + 1)), stepAlpha P b.1 k) ×
+        (∀ k : Fin (b.1 * (P.lSig + 1)), stepAlpha P b.1 k),
+        γFib R yy' * ∑ k : Fin (b.1 * (P.lSig + 1)),
+          (if yy'.1 k ≠ yy'.2 k then (1 : ℝ) else 0)) ≤
+      (b.1 : ℝ) * ((P.lSig : ℝ) + 6) * u)
+    (hseed_marg : ∀ R_id R_tr : Fin b.1 → Fin 4 → Fin P.q,
+      (∑ f : (Fin b.1 → Fin 4 → Fin P.q) → Fin b.1 → Fin 4 → Fin P.q,
+        if f R_id = R_tr then pSeedRaw f else 0) = condRightDist γRaw R_id R_tr)
+    (hγ1_prob : IsProbDist γ_1role)
+    (hγ1_eq : ∀ x_tr f y_id, γ_1role (x_tr, (f, y_id)) =
+      if (rawFiberEquiv P b.1 x_tr).1 = f (rawFiberEquiv P b.1 y_id).1 then
+        uRaw (rawFiberEquiv P b.1 y_id).1 * pSeedRaw f *
+          γFib (f (rawFiberEquiv P b.1 y_id).1)
+            ((rawFiberEquiv P b.1 x_tr).2, (rawFiberEquiv P b.1 y_id).2)
+      else 0) :
+    ∑ xy : Word P.M0 b.1 ×
+        (((Fin b.1 → Fin 4 → Fin P.q) → Fin b.1 → Fin 4 → Fin P.q) × Word P.M0 b.1),
+      γ_1role xy * ∑ i : Fin b.1, (if xy.1 i ≠ xy.2.2 i then (1 : ℝ) else 0) ≤
+      (b.1 : ℝ) * ((P.lSig : ℝ) + 8) * u := by
+  let eRF := rawFiberEquiv P b.1
+  let SeedRaw := (Fin b.1 → Fin 4 → Fin P.q) → Fin b.1 → Fin 4 → Fin P.q
+  let Ω1 := SeedRaw × Word P.M0 b.1
+  have hcondRaw := condRightDist_props hraw_cpl.1
+  have hpt_word : ∀ (x_tr y_id : Word P.M0 b.1) (i : Fin b.1),
+      (if x_tr i ≠ y_id i then (1 : ℝ) else 0) ≤
+      (if (eRF x_tr).1 i ≠ (eRF y_id).1 i then (1 : ℝ) else 0) +
+      ∑ s : Fin (P.lSig + 1), (if (eRF x_tr).2 (prodStepEquiv P b.1 (i, s)) ≠
+        (eRF y_id).2 (prodStepEquiv P b.1 (i, s)) then (1 : ℝ) else 0) := by
+    intro x_tr y_id i
+    by_cases hxy : x_tr i = y_id i
+    · simp only [hxy, ne_eq, not_true_eq_false, ↓reduceIte]
+      exact add_nonneg (by split_ifs <;> norm_num)
+        (Finset.sum_nonneg (fun _ _ => by split_ifs <;> norm_num))
+    · simp only [hxy, ne_eq, not_false_eq_true, ↓reduceIte]
+      by_contra hlt
+      have hlt' : (if (eRF x_tr).1 i ≠ (eRF y_id).1 i then (1 : ℝ) else 0) +
+          ∑ s : Fin (P.lSig + 1), (if (eRF x_tr).2 (prodStepEquiv P b.1 (i, s)) ≠
+            (eRF y_id).2 (prodStepEquiv P b.1 (i, s)) then (1 : ℝ) else 0) < 1 :=
+        lt_of_not_ge hlt
+      have hnn_sum : 0 ≤ ∑ s : Fin (P.lSig + 1),
+          (if (eRF x_tr).2 (prodStepEquiv P b.1 (i, s)) ≠
+            (eRF y_id).2 (prodStepEquiv P b.1 (i, s)) then (1 : ℝ) else 0) :=
+        Finset.sum_nonneg (fun _ _ => by split_ifs <;> norm_num)
+      have hR_eq : (eRF x_tr).1 i = (eRF y_id).1 i := by
+        by_contra hne
+        have h1 : (if (eRF x_tr).1 i ≠ (eRF y_id).1 i then (1 : ℝ) else 0) = 1 := by simp [hne]
+        linarith
+      have hS_eq : ∀ s : Fin (P.lSig + 1),
+          (eRF x_tr).2 (prodStepEquiv P b.1 (i, s)) =
+          (eRF y_id).2 (prodStepEquiv P b.1 (i, s)) := fun s => by
+        by_contra hne
+        have h1 : (1 : ℝ) ≤ ∑ s' : Fin (P.lSig + 1),
+            (if (eRF x_tr).2 (prodStepEquiv P b.1 (i, s')) ≠
+              (eRF y_id).2 (prodStepEquiv P b.1 (i, s')) then (1 : ℝ) else 0) :=
+          le_trans (by simp [hne]) (Finset.single_le_sum
+            (f := fun s' : Fin (P.lSig + 1) =>
+              if (eRF x_tr).2 (prodStepEquiv P b.1 (i, s')) ≠
+                (eRF y_id).2 (prodStepEquiv P b.1 (i, s')) then (1 : ℝ) else 0)
+            (fun _ _ => by split_ifs <;> norm_num) (Finset.mem_univ s))
+        linarith [show 0 ≤ if (eRF x_tr).1 i ≠ (eRF y_id).1 i then (1 : ℝ) else 0 from by
+          split_ifs <;> norm_num]
+      have hx1 : x_tr = eRF.symm ((eRF x_tr).1, (eRF x_tr).2) := (eRF.symm_apply_apply x_tr).symm
+      have hy1 : y_id = eRF.symm ((eRF y_id).1, (eRF y_id).2) := (eRF.symm_apply_apply y_id).symm
+      have hm_raw : mainRaw P (x_tr i).1 = mainRaw P (y_id i).1 := by
+        rw [hx1, hy1, rawFiberEquiv_symm_mainRaw, rawFiberEquiv_symm_mainRaw]; exact hR_eq
+      have hm_sig : ∀ ℓ : Fin P.lSig, mainSig P (x_tr i).1 ℓ =
+          mainSig P (y_id i).1 ℓ := fun ℓ => by
+        have hs_lt : (prodStepEquiv P b.1 (i, ℓ.castSucc)).1 % (P.lSig + 1) < P.lSig := by
+          dsimp [prodStepEquiv]
+          rw [add_comm, mul_comm, Nat.add_mul_mod_self_left,
+            Nat.mod_eq_of_lt (Nat.lt_succ_of_lt ℓ.2)]
+          exact ℓ.2
+        rw [hx1, hy1, rawFiberEquiv_symm_mainSig P b.1 _ _ i ℓ hs_lt,
+          rawFiberEquiv_symm_mainSig P b.1 _ _ i ℓ hs_lt, hS_eq ℓ.castSucc]
+      have hm_tag : mainTag P (x_tr i).1 = mainTag P (y_id i).1 := by
+        have hns : ¬ (prodStepEquiv P b.1 (i, Fin.last P.lSig)).1 % (P.lSig + 1) < P.lSig := by
+          dsimp [prodStepEquiv]
+          rw [add_comm, mul_comm, Nat.add_mul_mod_self_left,
+            Nat.mod_eq_of_lt (Nat.lt_succ_self _)]
+          simp
+        rw [hx1, hy1, rawFiberEquiv_symm_mainTag P b.1 _ _ i hns,
+          rawFiberEquiv_symm_mainTag P b.1 _ _ i hns, hS_eq (Fin.last P.lSig)]
+      have heq_m : x_tr i = y_id i := by
+        rw [← mainIdxEncode_eta P (x_tr i), ← mainIdxEncode_eta P (y_id i), hm_raw,
+          funext hm_sig, hm_tag]
+      exact hxy heq_m
+  have hsum1 : (∑ xy : Word P.M0 b.1 × Ω1, γ_1role xy *
+      ∑ i : Fin b.1, (if xy.1 i ≠ xy.2.2 i then (1 : ℝ) else 0)) ≤
+      (∑ xy : Word P.M0 b.1 × Ω1, γ_1role xy *
+        ∑ i : Fin b.1, (if (eRF xy.1).1 i ≠ (eRF xy.2.2).1 i then (1 : ℝ) else 0)) +
+      (∑ xy : Word P.M0 b.1 × Ω1, γ_1role xy *
+        ∑ k : Fin (b.1 * (P.lSig + 1)),
+          (if (eRF xy.1).2 k ≠ (eRF xy.2.2).2 k then (1 : ℝ) else 0)) := by
+    have hrew_k : ∀ x_tr y_id : Word P.M0 b.1,
+        (∑ i : Fin b.1, ∑ s : Fin (P.lSig + 1), (if (eRF x_tr).2 (prodStepEquiv P b.1 (i, s)) ≠
+          (eRF y_id).2 (prodStepEquiv P b.1 (i, s)) then (1 : ℝ) else 0)) =
+        ∑ k : Fin (b.1 * (P.lSig + 1)),
+            (if (eRF x_tr).2 k ≠ (eRF y_id).2 k then (1 : ℝ) else 0) :=
+      fun x_tr y_id => by rw [← Equiv.sum_comp (prodStepEquiv P b.1), Fintype.sum_prod_type]
+    calc
+      _ ≤ ∑ xy, γ_1role xy * ((∑ i, (if (eRF xy.1).1 i ≠ (eRF xy.2.2).1 i then (1 : ℝ) else 0)) +
+            ∑ k, (if (eRF xy.1).2 k ≠ (eRF xy.2.2).2 k then (1 : ℝ) else 0)) := by
+          refine Finset.sum_le_sum (fun xy _ => mul_le_mul_of_nonneg_left ?_ (hγ1_prob.1 xy))
+          rw [← hrew_k, ← Finset.sum_add_distrib]
+          exact Finset.sum_le_sum (fun i _ => hpt_word xy.1 xy.2.2 i)
+      _ = _ := by simp_rw [mul_add, Finset.sum_add_distrib]
+  have hraw_part : (∑ xy : Word P.M0 b.1 × Ω1, γ_1role xy *
+      ∑ i : Fin b.1, (if (eRF xy.1).1 i ≠ (eRF xy.2.2).1 i then (1 : ℝ) else 0)) ≤
+      2 * (b.1 : ℝ) * u := by
+    have heq_raw : (∑ xy : Word P.M0 b.1 × Ω1, γ_1role xy *
+        ∑ i : Fin b.1, (if (eRF xy.1).1 i ≠ (eRF xy.2.2).1 i then (1 : ℝ) else 0)) =
+        ∑ RR' : (Fin b.1 → Fin 4 → Fin P.q) × (Fin b.1 → Fin 4 → Fin P.q),
+          γRaw RR' * ∑ i : Fin b.1, (if RR'.1 i ≠ RR'.2 i then (1 : ℝ) else 0) := by
+      rw [Fintype.sum_prod_type, ← Equiv.sum_comp eRF.symm, Fintype.sum_prod_type]
+      conv_rhs => rw [Fintype.sum_prod_type]
+      have hinner_R : ∀ R_tr y_fib_tr, (∑ f : SeedRaw, ∑ y_id : Word P.M0 b.1,
+          γ_1role (eRF.symm (R_tr, y_fib_tr), (f, y_id)) *
+            ∑ i : Fin b.1, (if (eRF (eRF.symm (R_tr, y_fib_tr))).1 i ≠ (eRF y_id).1 i
+              then (1 : ℝ) else 0)) =
+          ∑ R_id : Fin b.1 → Fin 4 → Fin P.q,
+            uRaw R_id * condRightDist γRaw R_id R_tr * pFib R_tr y_fib_tr *
+              ∑ i : Fin b.1, (if R_tr i ≠ R_id i then (1 : ℝ) else 0) := by
+        intro R_tr y_fib_tr
+        rw [Finset.sum_comm, ← Equiv.sum_comp eRF.symm, Fintype.sum_prod_type]
+        refine Finset.sum_congr rfl (fun R_id _ => ?_)
+        rw [Finset.sum_comm]
+        have hf_step : ∀ f : SeedRaw, (∑ y_fib_id,
+            γ_1role (eRF.symm (R_tr, y_fib_tr), (f, eRF.symm (R_id, y_fib_id))) *
+              ∑ i : Fin b.1, (if (eRF (eRF.symm (R_tr, y_fib_tr))).1 i ≠
+                (eRF (eRF.symm (R_id, y_fib_id))).1 i then (1 : ℝ) else 0)) =
+            (if f R_id = R_tr then pSeedRaw f else 0) *
+              (uRaw R_id * pFib R_tr y_fib_tr *
+                ∑ i : Fin b.1, (if R_tr i ≠ R_id i then (1 : ℝ) else 0)) := by
+          intro f
+          have he1 : (eRF (eRF.symm (R_tr, y_fib_tr))).1 = R_tr :=
+            congrArg Prod.fst (eRF.apply_symm_apply _)
+          have he2 : ∀ y_fib_id, (eRF (eRF.symm (R_id, y_fib_id))).1 = R_id := fun _ =>
+            congrArg Prod.fst (eRF.apply_symm_apply _)
+          simp_rw [he1, he2]
+          by_cases hf : f R_id = R_tr
+          · simp only [hf, ↓reduceIte]
+            have hm_f : ∑ y_fib_id, uRaw R_id * pSeedRaw f * γFib R_tr (y_fib_tr, y_fib_id) =
+                uRaw R_id * pSeedRaw f * pFib R_tr y_fib_tr := by
+              rw [← Finset.mul_sum]; congr 1
+              exact congrFun (hfib_left R_tr) y_fib_tr
+            have hpt_f : ∀ y_fib_id, γ_1role (eRF.symm (R_tr, y_fib_tr),
+                (f, eRF.symm (R_id, y_fib_id))) =
+                uRaw R_id * pSeedRaw f * γFib R_tr (y_fib_tr, y_fib_id) := fun y_fib_id => by
+              rw [hγ1_eq]; simp only [eRF.apply_symm_apply, hf, eq_self_iff_true, ↓reduceIte]
+            simp_rw [hpt_f, ← Finset.sum_mul, hm_f]; ring
+          · have hne : R_tr ≠ f R_id := Ne.symm hf
+            simp only [hf, ↓reduceIte, zero_mul]
+            exact Finset.sum_eq_zero (fun y_fib_id _ => by
+              rw [hγ1_eq]; simp only [eRF.apply_symm_apply, hne, ↓reduceIte, zero_mul])
+        rw [Finset.sum_congr rfl (fun f _ => hf_step f), ← Finset.sum_mul, hseed_marg R_id R_tr]
+        ring
+      have hsum_Ω1 : ∀ g : Ω1 → ℝ, (∑ y : Ω1, g y) =
+          ∑ f : SeedRaw, ∑ y_id : Word P.M0 b.1, g (f, y_id) := fun g =>
+        Fintype.sum_prod_type g
+      have houter_R : ∀ R_tr y_fib_tr, (∑ y : Ω1,
+          γ_1role (eRF.symm (R_tr, y_fib_tr), y) *
+            ∑ i : Fin b.1, (if (eRF (eRF.symm (R_tr, y_fib_tr))).1 i ≠ (eRF y.2).1 i
+              then (1 : ℝ) else 0)) =
+          ∑ R_id : Fin b.1 → Fin 4 → Fin P.q,
+            uRaw R_id * condRightDist γRaw R_id R_tr * pFib R_tr y_fib_tr *
+              ∑ i : Fin b.1, (if R_tr i ≠ R_id i then (1 : ℝ) else 0) :=
+        fun R_tr y_fib_tr =>
+          (hsum_Ω1 (fun y => γ_1role (eRF.symm (R_tr, y_fib_tr), y) *
+            ∑ i : Fin b.1, (if (eRF (eRF.symm (R_tr, y_fib_tr))).1 i ≠ (eRF y.2).1 i
+              then (1 : ℝ) else 0))).trans (hinner_R R_tr y_fib_tr)
+      rw [Finset.sum_congr rfl (fun R_tr _ =>
+        Finset.sum_congr rfl (fun y_fib_tr _ => houter_R R_tr y_fib_tr))]
+      rw [Finset.sum_comm]
+      have hsum_yfib : ∀ R_tr R_id, (∑ y_fib_tr,
+          uRaw R_id * condRightDist γRaw R_id R_tr * pFib R_tr y_fib_tr *
+            ∑ i : Fin b.1, (if R_tr i ≠ R_id i then (1 : ℝ) else 0)) =
+          γRaw (R_tr, R_id) * ∑ i : Fin b.1, (if R_tr i ≠ R_id i then (1 : ℝ) else 0) := by
+        intro R_tr R_id
+        have hmul : (∑ y_fib_tr, uRaw R_id * condRightDist γRaw R_id R_tr * pFib R_tr y_fib_tr *
+            ∑ i : Fin b.1, (if R_tr i ≠ R_id i then (1 : ℝ) else 0)) =
+            (∑ y_fib_tr, pFib R_tr y_fib_tr) * (uRaw R_id * condRightDist γRaw R_id R_tr *
+              ∑ i : Fin b.1, (if R_tr i ≠ R_id i then (1 : ℝ) else 0)) := by
+          rw [Finset.sum_mul]; refine Finset.sum_congr rfl (fun _ _ => by ring)
+        rw [hmul, (hpFib_prob R_tr).2, one_mul]
+        by_cases hu0 : margRight γRaw R_id = 0
+        · have h0 : γRaw (R_tr, R_id) = 0 := by
+            have hsum : ∑ R', γRaw (R', R_id) = margRight γRaw R_id := rfl
+            rw [hu0] at hsum
+            exact le_antisymm (le_trans (Finset.single_le_sum
+              (f := fun R' : Fin b.1 → Fin 4 → Fin P.q => γRaw (R', R_id))
+              (fun R' _ => hraw_cpl.1.1 (R', R_id))
+              (Finset.mem_univ R_tr)) hsum.le) (hraw_cpl.1.1 _)
+          have huR : uRaw R_id = 0 := by
+            have := hraw_cpl.2.2.1; rw [← this] at hu0; exact hu0
+          rw [huR, h0]; ring
+        · have hu_eq : uRaw R_id = margRight γRaw R_id := by rw [hraw_cpl.2.2.1]
+          rw [hu_eq]
+          dsimp [condRightDist]; simp only [hu0, ↓reduceIte]
+          rw [mul_div_cancel₀ _ hu0]
+      have hswap_R : (∑ R_tr, ∑ y_fib_tr, ∑ R_id,
+          uRaw R_id * condRightDist γRaw R_id R_tr * pFib R_tr y_fib_tr *
+            ∑ i : Fin b.1, (if R_tr i ≠ R_id i then (1 : ℝ) else 0)) =
+          ∑ R_tr, ∑ R_id, γRaw (R_tr, R_id) *
+            ∑ i : Fin b.1, (if R_tr i ≠ R_id i then (1 : ℝ) else 0) := by
+        refine Finset.sum_congr rfl (fun R_tr _ => ?_)
+        rw [Finset.sum_comm]
+        exact Finset.sum_congr rfl (fun R_id _ => hsum_yfib R_tr R_id)
+      rw [Finset.sum_comm]; exact hswap_R
+    have hsq : 2 * (b.1 : ℝ) * ((b.1 : ℝ) * 4 * (P.kPow : ℝ) - shannonEntropy pRaw) ≤
+        (2 * (b.1 : ℝ) * u) ^ 2 := by
+      have h1 : 2 * (b.1 : ℝ) * ((b.1 : ℝ) * 4 * (P.kPow : ℝ) - shannonEntropy pRaw) ≤
+          2 * (b.1 : ℝ) * ((b.1 : ℝ) * u ^ 2) :=
+        mul_le_mul_of_nonneg_left hraw_def_le (by positivity)
+      have h2 : 0 ≤ 2 * ((b.1 : ℝ) ^ 2 * u ^ 2) := by positivity
+      have h3 : (2 * (b.1 : ℝ) * u) ^ 2 - 2 * (b.1 : ℝ) * ((b.1 : ℝ) * u ^ 2) =
+          2 * ((b.1 : ℝ) ^ 2 * u ^ 2) := by ring
+      linarith
+    have hrt := Real.sqrt_le_sqrt hsq
+    rw [Real.sqrt_sq (by positivity)] at hrt
+    exact le_trans heq_raw.le (le_trans hraw_cpl.2.2.2 hrt)
+  have hfib_part : (∑ xy : Word P.M0 b.1 × Ω1, γ_1role xy *
+      ∑ k : Fin (b.1 * (P.lSig + 1)),
+        (if (eRF xy.1).2 k ≠ (eRF xy.2.2).2 k then (1 : ℝ) else 0)) ≤
+      (b.1 : ℝ) * ((P.lSig : ℝ) + 6) * u := by
+    have heq_fib : (∑ xy : Word P.M0 b.1 × Ω1, γ_1role xy *
+        ∑ k : Fin (b.1 * (P.lSig + 1)),
+          (if (eRF xy.1).2 k ≠ (eRF xy.2.2).2 k then (1 : ℝ) else 0)) =
+        ∑ R : Fin b.1 → Fin 4 → Fin P.q, pRaw R *
+          ∑ yy', γFib R yy' * ∑ k : Fin (b.1 * (P.lSig + 1)),
+            (if yy'.1 k ≠ yy'.2 k then (1 : ℝ) else 0) := by
+      rw [Fintype.sum_prod_type, ← Equiv.sum_comp eRF.symm, Fintype.sum_prod_type]
+      have hsum_Ω1 : ∀ g : Ω1 → ℝ, (∑ y : Ω1, g y) =
+          ∑ f : SeedRaw, ∑ y_id : Word P.M0 b.1, g (f, y_id) := fun g =>
+        Fintype.sum_prod_type g
+      have hstep : ∀ R_tr y_fib_tr, (∑ f : SeedRaw, ∑ y_id : Word P.M0 b.1,
+          γ_1role (eRF.symm (R_tr, y_fib_tr), (f, y_id)) * ∑ k,
+            (if (eRF (eRF.symm (R_tr, y_fib_tr))).2 k ≠ (eRF y_id).2 k then (1 : ℝ) else 0)) =
+          ∑ y_fib_id, γFib R_tr (y_fib_tr, y_fib_id) *
+            (∑ R_id, uRaw R_id * condRightDist γRaw R_id R_tr) *
+            ∑ k, (if y_fib_tr k ≠ y_fib_id k then (1 : ℝ) else 0) := by
+        intro R_tr y_fib_tr
+        rw [Finset.sum_comm, ← Equiv.sum_comp eRF.symm, Fintype.sum_prod_type, Finset.sum_comm]
+        refine Finset.sum_congr rfl (fun y_fib_id _ => ?_)
+        simp_rw [eRF.apply_symm_apply]
+        have hR_step : ∀ R_id, (∑ f : SeedRaw,
+            γ_1role (eRF.symm (R_tr, y_fib_tr), (f, eRF.symm (R_id, y_fib_id))) *
+              ∑ k, (if y_fib_tr k ≠ y_fib_id k then (1 : ℝ) else 0)) =
+            (uRaw R_id * condRightDist γRaw R_id R_tr) *
+              (γFib R_tr (y_fib_tr, y_fib_id) *
+                ∑ k, (if y_fib_tr k ≠ y_fib_id k then (1 : ℝ) else 0)) := by
+          intro R_id
+          have hf_pt : ∀ f : SeedRaw,
+              γ_1role (eRF.symm (R_tr, y_fib_tr), (f, eRF.symm (R_id, y_fib_id))) *
+                ∑ k, (if y_fib_tr k ≠ y_fib_id k then (1 : ℝ) else 0) =
+              (if f R_id = R_tr then pSeedRaw f else 0) * (uRaw R_id *
+                γFib R_tr (y_fib_tr, y_fib_id) *
+                ∑ k, (if y_fib_tr k ≠ y_fib_id k then (1 : ℝ) else 0)) := by
+            intro f; by_cases hf : f R_id = R_tr
+            · simp only [hf, ↓reduceIte]
+              rw [hγ1_eq]; simp only [eRF.apply_symm_apply, hf, eq_self_iff_true, ↓reduceIte]
+              ring
+            · have hne : R_tr ≠ f R_id := Ne.symm hf
+              simp only [hf, ↓reduceIte]
+              rw [hγ1_eq]; simp only [eRF.apply_symm_apply, hne, ↓reduceIte, zero_mul]
+          rw [Finset.sum_congr rfl (fun f _ => hf_pt f), ← Finset.sum_mul, hseed_marg R_id R_tr]
+          ring
+        rw [Finset.sum_congr rfl (fun R_id _ => hR_step R_id), ← Finset.sum_mul]; ring
+      have hu_eq_mr : uRaw = margRight γRaw := hraw_cpl.2.2.1.symm
+      have hp_eq : ∀ R_tr, (∑ R_id, uRaw R_id * condRightDist γRaw R_id R_tr) = pRaw R_tr :=
+        fun R_tr => by rw [hu_eq_mr, hcondRaw.2 R_tr, hraw_cpl.2.1]
+      have hstep' : ∀ R_tr y_fib_tr, (∑ f : SeedRaw, ∑ y_id : Word P.M0 b.1,
+          γ_1role (eRF.symm (R_tr, y_fib_tr), (f, y_id)) * ∑ k,
+            (if (eRF (eRF.symm (R_tr, y_fib_tr))).2 k ≠ (eRF y_id).2 k then (1 : ℝ) else 0)) =
+          ∑ y_fib_id, γFib R_tr (y_fib_tr, y_fib_id) * pRaw R_tr *
+            ∑ k, (if y_fib_tr k ≠ y_fib_id k then (1 : ℝ) else 0) := by
+        intro R_tr y_fib_tr
+        rw [hstep R_tr y_fib_tr]
+        exact Finset.sum_congr rfl (fun y_fib_id _ => by rw [hp_eq R_tr])
+      have hstep'' : ∀ R_tr y_fib_tr, (∑ y : Ω1,
+          γ_1role (eRF.symm (R_tr, y_fib_tr), y) * ∑ k,
+            (if (eRF (eRF.symm (R_tr, y_fib_tr))).2 k ≠ (eRF y.2).2 k then (1 : ℝ) else 0)) =
+          ∑ y_fib_id, γFib R_tr (y_fib_tr, y_fib_id) * pRaw R_tr *
+            ∑ k, (if y_fib_tr k ≠ y_fib_id k then (1 : ℝ) else 0) :=
+        fun R_tr y_fib_tr =>
+          (hsum_Ω1 (fun y => γ_1role (eRF.symm (R_tr, y_fib_tr), y) *
+            ∑ k, (if (eRF (eRF.symm (R_tr, y_fib_tr))).2 k ≠ (eRF y.2).2 k
+              then (1 : ℝ) else 0))).trans (hstep' R_tr y_fib_tr)
+      rw [Finset.sum_congr rfl (fun R_tr _ =>
+        Finset.sum_congr rfl (fun y_fib_tr _ => hstep'' R_tr y_fib_tr))]
+      refine Finset.sum_congr rfl (fun R_tr _ => ?_)
+      rw [Fintype.sum_prod_type, Finset.mul_sum]
+      refine Finset.sum_congr rfl (fun y_fib_tr _ => ?_)
+      rw [Finset.mul_sum]
+      refine Finset.sum_congr rfl (fun y_fib_id _ => by ring)
+    rw [heq_fib]; exact hfib_bd
+  calc
+    ∑ xy : Word P.M0 b.1 × Ω1, γ_1role xy *
+        ∑ i : Fin b.1, (if xy.1 i ≠ xy.2.2 i then (1 : ℝ) else 0)
+      ≤ (∑ xy : Word P.M0 b.1 × Ω1, γ_1role xy *
+          ∑ i : Fin b.1, (if (eRF xy.1).1 i ≠ (eRF xy.2.2).1 i then (1 : ℝ) else 0)) +
+        (∑ xy : Word P.M0 b.1 × Ω1, γ_1role xy *
+          ∑ k : Fin (b.1 * (P.lSig + 1)),
+            (if (eRF xy.1).2 k ≠ (eRF xy.2.2).2 k then (1 : ℝ) else 0)) := hsum1
+    _ ≤ 2 * (b.1 : ℝ) * u + (b.1 : ℝ) * ((P.lSig : ℝ) + 6) * u :=
+        add_le_add hraw_part hfib_part
+    _ = (b.1 : ℝ) * ((P.lSig : ℝ) + 8) * u := by ring
+
 lemma permTest_extract_forced_model (T : PermTest) {D r0 rt : ℚ}
     (hD0 : 0 < D) (hD1 : D < 1) (hr0 : 0 < r0) (hrt1 : r0 / 2 ≤ rt) (hrt2 : rt ≤ r0)
     (b : ℕ+) {μ l : Word (permTestToLossTable T D r0 rt).X b.1 → ℝ}
@@ -3833,7 +4170,7 @@ lemma permTest_extract_forced_model (T : PermTest) {D r0 rt : ℚ}
   have hK_pos : 0 < K_bound := Real.rpow_pos_of_pos (by norm_num) _
   have hlogK : log2 K_bound = (b.1 : ℝ) * (rt : ℝ) + (b.1 : ℝ) * s := by
     unfold log2 K_bound; rw [Real.log_rpow (by norm_num)]; field [log_two_pos.ne']
-  have heq62 := permTest_eq_6_2 T hD0 hD1 hr0 hrt1 hrt2 b (ι := PUnit) (fun _ => (1 : ℝ))
+  have heq62 := permTest_eq_6_2 T hD0 hD1 hr0 hrt1 hrt2 b (ι := Unit) (fun _ => (1 : ℝ))
     ⟨fun _ => zero_le_one, by simp⟩ (fun _ => μ) (fun _ => hμ) (fun _ => l) (fun _ => hl)
     (D_lim := (D : ℝ)) (K_bound := K_bound) hK_pos
     (by rw [Finset.univ_unique, Finset.sum_singleton, one_mul]; exact hcost)
@@ -3848,14 +4185,14 @@ lemma permTest_extract_forced_model (T : PermTest) {D r0 rt : ℚ}
     ((∑ i : Fin b.1, shannonEntropy (pbuf x i)) -
       shannonEntropy (condProb (fun xy => μ (eMB.symm xy)) x))
   let gammaBuf : ℝ := ∑ x : Word P.M0 b.1, px x * ∑ i : Fin b.1, permTestJp P (pbuf x i)
-  have hgc_nn : 0 ≤ gammaCorr := (heq62.2.1 PUnit.unit).1
-  have hgb_nn : 0 ≤ gammaBuf := (heq62.2.1 PUnit.unit).2
+  have hgc_nn : 0 ≤ gammaCorr := (heq62.2.1 Unit.unit).1
+  have hgb_nn : 0 ≤ gammaBuf := (heq62.2.1 Unit.unit).2
   have hraw_nn : 0 ≤ (b.1 : ℝ) * 4 * (P.kPow : ℝ) - shannonEntropy pRaw :=
-    heq62.2.2.1 PUnit.unit
+    heq62.2.2.1 Unit.unit
   have hslack_nn : 0 ≤ ∑ R, pRaw R * expectedStepSum (b.1 * (P.lSig + 1)) (stepAlpha P b.1)
       (stepAlphaInhab P b.1) (pFib R) (pFib R) (permTestStepOp P b.1 (S_mask R))
       (permTestStepSlack P b.1 (S_mask R)) :=
-    Finset.sum_nonneg (fun R _ => mul_nonneg (hpRaw_prob.1 R) (heq62.2.2.2.1 PUnit.unit R))
+    Finset.sum_nonneg (fun R _ => mul_nonneg (hpRaw_prob.1 R) (heq62.2.2.2.1 Unit.unit R))
   have heq62_m' : (gammaCorr + gammaBuf) +
       ((b.1 : ℝ) * 4 * (P.kPow : ℝ) - shannonEntropy pRaw) +
       ∑ R : Fin b.1 → Fin 4 → Fin P.q, pRaw R *
@@ -3929,7 +4266,7 @@ lemma permTest_extract_forced_model (T : PermTest) {D r0 rt : ℚ}
   have hraw_cpl := oneRole_raw_coupling_bound P b pRaw hpRaw_prob
   have hfib_cpl := oneRole_fib_coupling_and_H_bound P b pRaw hpRaw_prob pFib hpFib_prob S_mask
     hu0 hu1 hslack_le
-  dsimp only at hraw_cpl
+  dsimp only at hraw_cpl hfib_cpl
   let γRaw : (Fin b.1 → Fin 4 → Fin P.q) × (Fin b.1 → Fin 4 → Fin P.q) → ℝ :=
     fun RR' => buildStepCoupling (b.1 * 4) (fun _ => Fin P.q) (fun _ => ⟨0, hq⟩)
       (fun v => pRaw ((rawSlotFlatEquiv P.q b.1).symm v))
@@ -4089,264 +4426,20 @@ lemma permTest_extract_forced_model (T : PermTest) {D r0 rt : ℚ}
   have hγ1_edits : ∑ xy : Word P.M0 b.1 × Ω1, γ_1role xy *
       ∑ i : Fin b.1, (if xy.1 i ≠ xy.2.2 i then (1 : ℝ) else 0) ≤
       (b.1 : ℝ) * ((P.lSig : ℝ) + 8) * u := by
-    have hpt_word : ∀ (x_tr y_id : Word P.M0 b.1) (i : Fin b.1),
-        (if x_tr i ≠ y_id i then (1 : ℝ) else 0) ≤
-        (if (eRF x_tr).1 i ≠ (eRF y_id).1 i then (1 : ℝ) else 0) +
-        ∑ s : Fin (P.lSig + 1), (if (eRF x_tr).2 (prodStepEquiv P b.1 (i, s)) ≠
-          (eRF y_id).2 (prodStepEquiv P b.1 (i, s)) then (1 : ℝ) else 0) := by
-      intro x_tr y_id i
-      by_cases hxy : x_tr i = y_id i
-      · simp only [hxy, ne_eq, not_true_eq_false, ↓reduceIte]
-        exact add_nonneg (by split_ifs <;> norm_num)
-          (Finset.sum_nonneg (fun _ _ => by split_ifs <;> norm_num))
-      · simp only [hxy, ne_eq, not_false_eq_true, ↓reduceIte]
-        by_contra hlt
-        have hlt' : (if (eRF x_tr).1 i ≠ (eRF y_id).1 i then (1 : ℝ) else 0) +
-            ∑ s : Fin (P.lSig + 1), (if (eRF x_tr).2 (prodStepEquiv P b.1 (i, s)) ≠
-              (eRF y_id).2 (prodStepEquiv P b.1 (i, s)) then (1 : ℝ) else 0) < 1 :=
-          lt_of_not_ge hlt
-        have hnn_sum : 0 ≤ ∑ s : Fin (P.lSig + 1),
-            (if (eRF x_tr).2 (prodStepEquiv P b.1 (i, s)) ≠
-              (eRF y_id).2 (prodStepEquiv P b.1 (i, s)) then (1 : ℝ) else 0) :=
-          Finset.sum_nonneg (fun _ _ => by split_ifs <;> norm_num)
-        have hR_eq : (eRF x_tr).1 i = (eRF y_id).1 i := by
-          by_contra hne
-          have h1 : (if (eRF x_tr).1 i ≠ (eRF y_id).1 i then (1 : ℝ) else 0) = 1 := by simp [hne]
-          linarith
-        have hS_eq : ∀ s : Fin (P.lSig + 1),
-            (eRF x_tr).2 (prodStepEquiv P b.1 (i, s)) =
-            (eRF y_id).2 (prodStepEquiv P b.1 (i, s)) := fun s => by
-          by_contra hne
-          have h1 : (1 : ℝ) ≤ ∑ s' : Fin (P.lSig + 1),
-              (if (eRF x_tr).2 (prodStepEquiv P b.1 (i, s')) ≠
-                (eRF y_id).2 (prodStepEquiv P b.1 (i, s')) then (1 : ℝ) else 0) :=
-            le_trans (by simp [hne]) (Finset.single_le_sum
-              (f := fun s' : Fin (P.lSig + 1) =>
-                if (eRF x_tr).2 (prodStepEquiv P b.1 (i, s')) ≠
-                  (eRF y_id).2 (prodStepEquiv P b.1 (i, s')) then (1 : ℝ) else 0)
-              (fun _ _ => by split_ifs <;> norm_num) (Finset.mem_univ s))
-          linarith [show 0 ≤ if (eRF x_tr).1 i ≠ (eRF y_id).1 i then (1 : ℝ) else 0 from by
-            split_ifs <;> norm_num]
-        have hx1 : x_tr = eRF.symm ((eRF x_tr).1, (eRF x_tr).2) := (eRF.symm_apply_apply x_tr).symm
-        have hy1 : y_id = eRF.symm ((eRF y_id).1, (eRF y_id).2) := (eRF.symm_apply_apply y_id).symm
-        have hm_raw : mainRaw P (x_tr i).1 = mainRaw P (y_id i).1 := by
-          rw [hx1, hy1, rawFiberEquiv_symm_mainRaw, rawFiberEquiv_symm_mainRaw]; exact hR_eq
-        have hm_sig : ∀ ℓ : Fin P.lSig, mainSig P (x_tr i).1 ℓ =
-            mainSig P (y_id i).1 ℓ := fun ℓ => by
-          have hs_lt : (prodStepEquiv P b.1 (i, ℓ.castSucc)).1 % (P.lSig + 1) < P.lSig := by
-            dsimp [prodStepEquiv]
-            rw [add_comm, mul_comm, Nat.add_mul_mod_self_left,
-              Nat.mod_eq_of_lt (Nat.lt_succ_of_lt ℓ.2)]
-            exact ℓ.2
-          rw [hx1, hy1, rawFiberEquiv_symm_mainSig P b.1 _ _ i ℓ hs_lt,
-            rawFiberEquiv_symm_mainSig P b.1 _ _ i ℓ hs_lt, hS_eq ℓ.castSucc]
-        have hm_tag : mainTag P (x_tr i).1 = mainTag P (y_id i).1 := by
-          have hns : ¬ (prodStepEquiv P b.1 (i, Fin.last P.lSig)).1 % (P.lSig + 1) < P.lSig := by
-            dsimp [prodStepEquiv]
-            rw [add_comm, mul_comm, Nat.add_mul_mod_self_left,
-              Nat.mod_eq_of_lt (Nat.lt_succ_self _)]
-            simp
-          rw [hx1, hy1, rawFiberEquiv_symm_mainTag P b.1 _ _ i hns,
-            rawFiberEquiv_symm_mainTag P b.1 _ _ i hns, hS_eq (Fin.last P.lSig)]
-        have heq_m : x_tr i = y_id i := by
-          rw [← mainIdxEncode_eta P (x_tr i), ← mainIdxEncode_eta P (y_id i), hm_raw,
-            funext hm_sig, hm_tag]
-        exact hxy heq_m
-    have hsum1 : (∑ xy : Word P.M0 b.1 × Ω1, γ_1role xy *
-        ∑ i : Fin b.1, (if xy.1 i ≠ xy.2.2 i then (1 : ℝ) else 0)) ≤
-        (∑ xy : Word P.M0 b.1 × Ω1, γ_1role xy *
-          ∑ i : Fin b.1, (if (eRF xy.1).1 i ≠ (eRF xy.2.2).1 i then (1 : ℝ) else 0)) +
-        (∑ xy : Word P.M0 b.1 × Ω1, γ_1role xy *
-          ∑ k : Fin (b.1 * (P.lSig + 1)),
-            (if (eRF xy.1).2 k ≠ (eRF xy.2.2).2 k then (1 : ℝ) else 0)) := by
-      have hrew_k : ∀ x_tr y_id : Word P.M0 b.1,
-          (∑ i : Fin b.1, ∑ s : Fin (P.lSig + 1), (if (eRF x_tr).2 (prodStepEquiv P b.1 (i, s)) ≠
-            (eRF y_id).2 (prodStepEquiv P b.1 (i, s)) then (1 : ℝ) else 0)) =
-          ∑ k : Fin (b.1 * (P.lSig + 1)),
-              (if (eRF x_tr).2 k ≠ (eRF y_id).2 k then (1 : ℝ) else 0) :=
-        fun x_tr y_id => by rw [← Equiv.sum_comp (prodStepEquiv P b.1), Fintype.sum_prod_type]
-      calc
-        _ ≤ ∑ xy, γ_1role xy * ((∑ i, (if (eRF xy.1).1 i ≠ (eRF xy.2.2).1 i then (1 : ℝ) else 0)) +
-              ∑ k, (if (eRF xy.1).2 k ≠ (eRF xy.2.2).2 k then (1 : ℝ) else 0)) := by
-            refine Finset.sum_le_sum (fun xy _ => mul_le_mul_of_nonneg_left ?_ (hγ1_prob.1 xy))
-            rw [← hrew_k, ← Finset.sum_add_distrib]
-            exact Finset.sum_le_sum (fun i _ => hpt_word xy.1 xy.2.2 i)
-        _ = _ := by simp_rw [mul_add, Finset.sum_add_distrib]
-    have hraw_part : (∑ xy : Word P.M0 b.1 × Ω1, γ_1role xy *
-        ∑ i : Fin b.1, (if (eRF xy.1).1 i ≠ (eRF xy.2.2).1 i then (1 : ℝ) else 0)) ≤
-        2 * (b.1 : ℝ) * u := by
-      have heq_raw : (∑ xy : Word P.M0 b.1 × Ω1, γ_1role xy *
-          ∑ i : Fin b.1, (if (eRF xy.1).1 i ≠ (eRF xy.2.2).1 i then (1 : ℝ) else 0)) =
-          ∑ RR' : (Fin b.1 → Fin 4 → Fin P.q) × (Fin b.1 → Fin 4 → Fin P.q),
-            γRaw RR' * ∑ i : Fin b.1, (if RR'.1 i ≠ RR'.2 i then (1 : ℝ) else 0) := by
-        rw [Fintype.sum_prod_type, ← Equiv.sum_comp eRF.symm, Fintype.sum_prod_type]
-        conv_rhs => rw [Fintype.sum_prod_type]
-        have hinner_R : ∀ R_tr y_fib_tr, (∑ f : SeedRaw, ∑ y_id : Word P.M0 b.1,
-            γ_1role (eRF.symm (R_tr, y_fib_tr), (f, y_id)) *
-              ∑ i : Fin b.1, (if (eRF (eRF.symm (R_tr, y_fib_tr))).1 i ≠ (eRF y_id).1 i
-                then (1 : ℝ) else 0)) =
-            ∑ R_id : Fin b.1 → Fin 4 → Fin P.q,
-              uRaw R_id * condRightDist γRaw R_id R_tr * pFib R_tr y_fib_tr *
-                ∑ i : Fin b.1, (if R_tr i ≠ R_id i then (1 : ℝ) else 0) := by
-          intro R_tr y_fib_tr
-          rw [Finset.sum_comm, ← Equiv.sum_comp eRF.symm, Fintype.sum_prod_type]
-          refine Finset.sum_congr rfl (fun R_id _ => ?_)
-          rw [Finset.sum_comm]
-          have hf_step : ∀ f : SeedRaw, (∑ y_fib_id,
-              γ_1role (eRF.symm (R_tr, y_fib_tr), (f, eRF.symm (R_id, y_fib_id))) *
-                ∑ i : Fin b.1, (if (eRF (eRF.symm (R_tr, y_fib_tr))).1 i ≠
-                  (eRF (eRF.symm (R_id, y_fib_id))).1 i then (1 : ℝ) else 0)) =
-              (if f R_id = R_tr then pSeedRaw f else 0) *
-                (uRaw R_id * pFib R_tr y_fib_tr *
-                  ∑ i : Fin b.1, (if R_tr i ≠ R_id i then (1 : ℝ) else 0)) := by
-            intro f
-            have he1 : (eRF (eRF.symm (R_tr, y_fib_tr))).1 = R_tr :=
-              congrArg Prod.fst (eRF.apply_symm_apply _)
-            have he2 : ∀ y_fib_id, (eRF (eRF.symm (R_id, y_fib_id))).1 = R_id := fun _ =>
-              congrArg Prod.fst (eRF.apply_symm_apply _)
-            simp_rw [he1, he2]
-            by_cases hf : f R_id = R_tr
-            · simp only [hf, ↓reduceIte, γ_1role, eRF.apply_symm_apply]
-              have hm_f : ∑ y_fib_id, uRaw R_id * pSeedRaw f * γFib R_tr (y_fib_tr, y_fib_id) =
-                  uRaw R_id * pSeedRaw f * pFib R_tr y_fib_tr := by
-                rw [← Finset.mul_sum]; congr 1
-                exact congrFun (hfib_cpl.1 R_tr).2.2.1 y_fib_tr
-              rw [← Finset.sum_mul, hm_f]; ring
-            · have hne : R_tr ≠ f R_id := Ne.symm hf
-              simp only [hf, ↓reduceIte, zero_mul]
-              exact Finset.sum_eq_zero (fun y_fib_id _ => by dsimp [γ_1role]; simp [hne])
-          rw [Finset.sum_congr rfl (fun f _ => hf_step f), ← Finset.sum_mul,
-            prod_pi_eval_marginal (fun _ => Fin b.1 → Fin 4 → Fin P.q)
-              (fun R' => condRightDist γRaw R') (fun R' => hcondRaw.1 R') R_id R_tr]
-          ring
-        have hsum_Ω1 : ∀ g : Ω1 → ℝ, (∑ y : Ω1, g y) =
-            ∑ f : SeedRaw, ∑ y_id : Word P.M0 b.1, g (f, y_id) := fun g =>
-          Fintype.sum_prod_type g
-        rw [Finset.sum_congr rfl (fun R_tr _ =>
-          Finset.sum_congr rfl (fun y_fib_tr _ => (hsum_Ω1 _).trans (hinner_R R_tr y_fib_tr)))]
-        rw [Finset.sum_comm]
-        have hsum_yfib : ∀ R_tr R_id, (∑ y_fib_tr,
-            uRaw R_id * condRightDist γRaw R_id R_tr * pFib R_tr y_fib_tr *
-              ∑ i : Fin b.1, (if R_tr i ≠ R_id i then (1 : ℝ) else 0)) =
-            γRaw (R_tr, R_id) * ∑ i : Fin b.1, (if R_tr i ≠ R_id i then (1 : ℝ) else 0) := by
-          intro R_tr R_id
-          have hmul : (∑ y_fib_tr, uRaw R_id * condRightDist γRaw R_id R_tr * pFib R_tr y_fib_tr *
-              ∑ i : Fin b.1, (if R_tr i ≠ R_id i then (1 : ℝ) else 0)) =
-              (∑ y_fib_tr, pFib R_tr y_fib_tr) * (uRaw R_id * condRightDist γRaw R_id R_tr *
-                ∑ i : Fin b.1, (if R_tr i ≠ R_id i then (1 : ℝ) else 0)) := by
-            rw [Finset.sum_mul]; refine Finset.sum_congr rfl (fun _ _ => by ring)
-          rw [hmul, (hpFib_prob R_tr).2, one_mul]
-          by_cases hu0 : margRight γRaw R_id = 0
-          · have h0 : γRaw (R_tr, R_id) = 0 := by
-              have hsum : ∑ R', γRaw (R', R_id) = margRight γRaw R_id := rfl
-              rw [hu0] at hsum
-              exact le_antisymm (le_trans (Finset.single_le_sum
-                (f := fun R' : Fin b.1 → Fin 4 → Fin P.q => γRaw (R', R_id))
-                (fun R' _ => hraw_cpl.1.1 (R', R_id))
-                (Finset.mem_univ R_tr)) hsum.le) (hraw_cpl.1.1 _)
-            have huR : uRaw R_id = 0 := by
-              dsimp [uRaw]; have := hraw_cpl.2.2.1 R_id; rw [hu0] at this; exact this.symm
-            rw [huR, h0]; ring
-          · have hu_eq : uRaw R_id = margRight γRaw R_id := (hraw_cpl.2.2.1 R_id).symm
-            rw [hu_eq]
-            dsimp [condRightDist]; simp only [hu0, ↓reduceIte]
-            rw [mul_div_cancel₀ _ hu0]
-        have hswap_R : (∑ R_tr, ∑ y_fib_tr, ∑ R_id,
-            uRaw R_id * condRightDist γRaw R_id R_tr * pFib R_tr y_fib_tr *
-              ∑ i : Fin b.1, (if R_tr i ≠ R_id i then (1 : ℝ) else 0)) =
-            ∑ R_tr, ∑ R_id, γRaw (R_tr, R_id) *
-              ∑ i : Fin b.1, (if R_tr i ≠ R_id i then (1 : ℝ) else 0) := by
-          refine Finset.sum_congr rfl (fun R_tr _ => ?_)
-          rw [Finset.sum_comm]
-          exact Finset.sum_congr rfl (fun R_id _ => hsum_yfib R_tr R_id)
-        rw [Finset.sum_comm]; exact hswap_R
-      have hsq : 2 * (b.1 : ℝ) * ((b.1 : ℝ) * 4 * (P.kPow : ℝ) - shannonEntropy pRaw) ≤
-          (2 * (b.1 : ℝ) * u) ^ 2 := by
-        have h1 : 2 * (b.1 : ℝ) * ((b.1 : ℝ) * 4 * (P.kPow : ℝ) - shannonEntropy pRaw) ≤
-            2 * (b.1 : ℝ) * ((b.1 : ℝ) * u ^ 2) :=
-          mul_le_mul_of_nonneg_left hraw_def_le (by positivity)
-        have h2 : 0 ≤ 2 * ((b.1 : ℝ) ^ 2 * u ^ 2) := by positivity
-        have h3 : (2 * (b.1 : ℝ) * u) ^ 2 - 2 * (b.1 : ℝ) * ((b.1 : ℝ) * u ^ 2) =
-            2 * ((b.1 : ℝ) ^ 2 * u ^ 2) := by ring
-        linarith
-      have hrt := Real.sqrt_le_sqrt hsq
-      rw [Real.sqrt_sq (by positivity)] at hrt
-      exact le_trans heq_raw.le (le_trans hraw_cpl.2.2.2 hrt)
-    have hfib_part : (∑ xy : Word P.M0 b.1 × Ω1, γ_1role xy *
-        ∑ k : Fin (b.1 * (P.lSig + 1)),
-          (if (eRF xy.1).2 k ≠ (eRF xy.2.2).2 k then (1 : ℝ) else 0)) ≤
-        (b.1 : ℝ) * ((P.lSig : ℝ) + 6) * u := by
-      have heq_fib : (∑ xy : Word P.M0 b.1 × Ω1, γ_1role xy *
-          ∑ k : Fin (b.1 * (P.lSig + 1)),
-            (if (eRF xy.1).2 k ≠ (eRF xy.2.2).2 k then (1 : ℝ) else 0)) =
-          ∑ R : Fin b.1 → Fin 4 → Fin P.q, pRaw R *
-            ∑ yy', γFib R yy' * ∑ k : Fin (b.1 * (P.lSig + 1)),
-              (if yy'.1 k ≠ yy'.2 k then (1 : ℝ) else 0) := by
-        rw [Fintype.sum_prod_type, ← Equiv.sum_comp eRF.symm, Fintype.sum_prod_type]
-        have hsum_Ω1 : ∀ g : Ω1 → ℝ, (∑ y : Ω1, g y) =
-            ∑ f : SeedRaw, ∑ y_id : Word P.M0 b.1, g (f, y_id) := fun g =>
-          Fintype.sum_prod_type g
-        have hstep : ∀ R_tr y_fib_tr, (∑ f : SeedRaw, ∑ y_id : Word P.M0 b.1,
-            γ_1role (eRF.symm (R_tr, y_fib_tr), (f, y_id)) * ∑ k,
-              (if (eRF (eRF.symm (R_tr, y_fib_tr))).2 k ≠ (eRF y_id).2 k then (1 : ℝ) else 0)) =
-            ∑ y_fib_id, γFib R_tr (y_fib_tr, y_fib_id) *
-              (∑ R_id, uRaw R_id * condRightDist γRaw R_id R_tr) *
-              ∑ k, (if y_fib_tr k ≠ y_fib_id k then (1 : ℝ) else 0) := by
-          intro R_tr y_fib_tr
-          rw [Finset.sum_comm, ← Equiv.sum_comp eRF.symm, Fintype.sum_prod_type, Finset.sum_comm]
-          refine Finset.sum_congr rfl (fun y_fib_id _ => ?_)
-          simp_rw [eRF.apply_symm_apply]
-          have hR_step : ∀ R_id, (∑ f : SeedRaw,
-              γ_1role (eRF.symm (R_tr, y_fib_tr), (f, eRF.symm (R_id, y_fib_id))) *
-                ∑ k, (if y_fib_tr k ≠ y_fib_id k then (1 : ℝ) else 0)) =
-              (uRaw R_id * condRightDist γRaw R_id R_tr) *
-                (γFib R_tr (y_fib_tr, y_fib_id) *
-                  ∑ k, (if y_fib_tr k ≠ y_fib_id k then (1 : ℝ) else 0)) := by
-            intro R_id
-            have hf_pt : ∀ f : SeedRaw,
-                γ_1role (eRF.symm (R_tr, y_fib_tr), (f, eRF.symm (R_id, y_fib_id))) *
-                  ∑ k, (if y_fib_tr k ≠ y_fib_id k then (1 : ℝ) else 0) =
-                (if f R_id = R_tr then pSeedRaw f else 0) * (uRaw R_id *
-                  γFib R_tr (y_fib_tr, y_fib_id) *
-                  ∑ k, (if y_fib_tr k ≠ y_fib_id k then (1 : ℝ) else 0)) := by
-              intro f; by_cases hf : f R_id = R_tr
-              · simp only [hf, ↓reduceIte, γ_1role, eRF.apply_symm_apply]; ring
-              · have hne : R_tr ≠ f R_id := Ne.symm hf
-                dsimp [γ_1role]; simp [hf, hne]
-            rw [Finset.sum_congr rfl (fun f _ => hf_pt f), ← Finset.sum_mul,
-              prod_pi_eval_marginal (fun _ => Fin b.1 → Fin 4 → Fin P.q)
-                (fun R' => condRightDist γRaw R') (fun R' => hcondRaw.1 R') R_id R_tr]
-            ring
-          rw [Finset.sum_congr rfl (fun R_id _ => hR_step R_id), ← Finset.sum_mul]; ring
-        have hu_eq_mr : uRaw = margRight γRaw := by ext R_id; exact (hraw_cpl.2.2.1 R_id).symm
-        have hp_eq : ∀ R_tr, (∑ R_id, uRaw R_id * condRightDist γRaw R_id R_tr) = pRaw R_tr :=
-          fun R_tr => by rw [hu_eq_mr, hcondRaw.2 R_tr, hraw_cpl.2.1]
-        have hstep' : ∀ R_tr y_fib_tr, (∑ f : SeedRaw, ∑ y_id : Word P.M0 b.1,
-            γ_1role (eRF.symm (R_tr, y_fib_tr), (f, y_id)) * ∑ k,
-              (if (eRF (eRF.symm (R_tr, y_fib_tr))).2 k ≠ (eRF y_id).2 k then (1 : ℝ) else 0)) =
-            ∑ y_fib_id, γFib R_tr (y_fib_tr, y_fib_id) * pRaw R_tr *
-              ∑ k, (if y_fib_tr k ≠ y_fib_id k then (1 : ℝ) else 0) := by
-          intro R_tr y_fib_tr
-          rw [hstep R_tr y_fib_tr]
-          exact Finset.sum_congr rfl (fun y_fib_id _ => by rw [hp_eq R_tr])
-        rw [Finset.sum_congr rfl (fun R_tr _ =>
-          Finset.sum_congr rfl (fun y_fib_tr _ => (hsum_Ω1 _).trans (hstep' R_tr y_fib_tr)))]
-        refine Finset.sum_congr rfl (fun R_tr _ => ?_)
-        rw [Fintype.sum_prod_type, Finset.mul_sum]
-        refine Finset.sum_congr rfl (fun y_fib_tr _ => Finset.sum_congr rfl (fun y_fib_id _ => by
-            ring))
-      rw [heq_fib]; exact hfib_cpl.2.1
-    calc
-      ∑ xy : Word P.M0 b.1 × Ω1, γ_1role xy *
-          ∑ i : Fin b.1, (if xy.1 i ≠ xy.2.2 i then (1 : ℝ) else 0)
-        ≤ (∑ xy : Word P.M0 b.1 × Ω1, γ_1role xy *
-            ∑ i : Fin b.1, (if (eRF xy.1).1 i ≠ (eRF xy.2.2).1 i then (1 : ℝ) else 0)) +
-          (∑ xy : Word P.M0 b.1 × Ω1, γ_1role xy *
-            ∑ k : Fin (b.1 * (P.lSig + 1)),
-              (if (eRF xy.1).2 k ≠ (eRF xy.2.2).2 k then (1 : ℝ) else 0)) := hsum1
-      _ ≤ 2 * (b.1 : ℝ) * u + (b.1 : ℝ) * ((P.lSig : ℝ) + 6) * u :=
-          add_le_add hraw_part hfib_part
-      _ = (b.1 : ℝ) * ((P.lSig : ℝ) + 8) * u := by ring
+    have hγ1_prob' : IsProbDist γ_1role := ⟨hγ1_prob.1,
+      (Finset.sum_congr (Subsingleton.elim _ _) (fun _ _ => rfl)).symm.trans hγ1_prob.2⟩
+    have hbd := qRole_1role_edits_bound P b pRaw pFib pIdealFib hpFib_prob γRaw uRaw γFib
+      pSeedRaw γ_1role hu0 hraw_def_le
+      ⟨hraw_cpl.1, hraw_cpl.2.1, hraw_cpl.2.2.1, hraw_cpl.2.2.2⟩
+      (fun R => (hfib_cpl.1 R).2.1) (fun R => (hfib_cpl.1 R).2.2.1)
+      (fun R => (hfib_cpl.1 R).2.2.2) hfib_cpl.2.1
+      (fun R_id R_tr => (Finset.sum_congr (Subsingleton.elim _ _) (fun _ _ => rfl)).trans
+        (prod_pi_eval_marginal (fun _ => Fin b.1 → Fin 4 → Fin P.q)
+          (fun R' => condRightDist γRaw R') (fun R' => hcondRaw.1 R') R_id R_tr))
+      hγ1_prob' (fun _ _ _ => ite_congr rfl (fun _ => rfl) (fun _ => rfl))
+    exact le_of_eq_of_le (Finset.sum_congr (Subsingleton.elim _ _) (fun xy _ =>
+      congrArg (γ_1role xy * ·)
+        (Finset.sum_congr (Subsingleton.elim _ _) (fun _ _ => rfl)))) hbd
   have hγ1_mask : ∑ xy : Word P.M0 b.1 × Ω1, γ_1role xy *
       ∑ i : Fin b.1, |permTestTheta P (pbuf xy.1 i) -
         (if S_mask (xy.2.1 (eRF xy.2.2).1) i then (1 : ℝ) else 0)| ≤
