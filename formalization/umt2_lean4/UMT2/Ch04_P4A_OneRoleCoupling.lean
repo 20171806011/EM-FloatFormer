@@ -3446,10 +3446,12 @@ lemma oneRole_fib_coupling_and_H_bound (P : CompilerParams) (b : ℕ+)
           have hlogq : log2 (P.q : ℝ) = (P.kPow : ℝ) := by
             unfold CompilerParams.q; exact log2_two_pow P.kPow
           rw [hcard, hlogq] at hpk
+          rw [hcard]
           linarith [((hsl.2.2.2 hmf).1 hs).1]
         · have hcard : (Fintype.card (stepAlpha P b.1 k) : ℝ) = (P.T_tag : ℝ) := by
             rw [Fintype.card_congr (stepAlphaEquivTag P b.1 hs), Fintype.card_fin]
           rw [hcard] at hpk
+          rw [hcard]
           linarith [((hsl.2.2.2 hmf).2 hs).1]
     have hcs := finset_cauchy_schwarz Finset.univ
       (fun yy' : (∀ j : Fin (b.1 * (P.lSig + 1)), stepAlpha P b.1 j) ×
