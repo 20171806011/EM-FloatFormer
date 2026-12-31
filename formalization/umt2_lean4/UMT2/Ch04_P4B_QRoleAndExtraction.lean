@@ -2025,7 +2025,8 @@ private lemma permTest_extract_mask_var (T : PermTest) {D r0 rt : ℚ}
     · refine ⟨fun pc => by dsimp [posProb]; simp only [ha, ↓reduceIte]
         split_ifs <;> [exact mul_nonneg (hpn.1 _) zero_le_one; exact (mul_zero _).le], ?_⟩
       dsimp [posProb]; simp only [ha, ↓reduceIte]; rw [Fintype.sum_prod_type]
-      simp_rw [Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte, mul_one]; exact hpn.2
+      simp_rw [← Finset.mul_sum, Finset.sum_ite_eq', Finset.mem_univ]
+      simp only [↓reduceIte, mul_one]; exact hpn.2
     · refine ⟨fun pc => by dsimp [posProb]; simp only [ha, ↓reduceIte]
         split_ifs <;> [exact mul_nonneg zero_le_one (hfp.1 _); exact (zero_mul _).le], ?_⟩
       dsimp [posProb]; simp only [ha, ↓reduceIte]
@@ -2372,7 +2373,8 @@ private lemma permTest_extract_mask_var (T : PermTest) {D r0 rt : ℚ}
       have hr1 : ∀ r, (∑ m : Fin P.M0, ∑ x : Word P.M0 b.1,
           condRightDist γ_1role (projAll α r) x * (if x i = m then (1 : ℝ) else 0)) = 1 := by
         intro r; rw [Finset.sum_comm]
-        simp_rw [← Finset.mul_sum, Finset.sum_ite_eq, Finset.mem_univ, ↓reduceIte, mul_one]
+        simp_rw [← Finset.mul_sum, Finset.sum_ite_eq, Finset.mem_univ]
+        simp only [↓reduceIte, mul_one]
         exact (hcond_p.1 _).2
       simp_rw [hr1, Finset.sum_const, Finset.card_fin, nsmul_eq_mul, mul_one]
       exact one_div_mul_cancel hqR.ne'
@@ -2655,7 +2657,7 @@ private lemma permTest_extract_mask_var (T : PermTest) {D r0 rt : ℚ}
                   (prodStepEquiv P b.1 (i, ℓ.castSucc))) η) : ℝ) -
                 ((P.B : ℝ) + permTestDs P)) else 0 := fun fr => by
           split_ifs <;> ring
-        simp_rw [hpt_fr, Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
+        simp_rw [hpt_fr, Finset.sum_ite_eq', Finset.mem_univ]; simp only [↓reduceIte]
       rw [hsplit_pv]
       exact mul_nonneg (mul_nonneg (hpPerm.1 π) (Finset.prod_nonneg (fun r _ => hpSeedRaw.1 _)))
         hpr
@@ -2974,7 +2976,8 @@ private lemma permTest_extract_mask_var (T : PermTest) {D r0 rt : ℚ}
             i.1 * 4 + s.1 < i.1 * 4 + 4 := Nat.add_lt_add_left s.2 _
             _ = (i.1 + 1) * 4 := by ring
             _ ≤ b.1 * 4 := Nat.mul_le_mul_right _ i.2⟩
-        invFun := fun π k => π ⟨k.1 / 4, Nat.div_lt_of_lt_mul (by rw [mul_comm]; exact k.2)⟩
+        invFun := fun π k => π ⟨k.1 / 4,
+          Nat.div_lt_of_lt_mul (Nat.lt_of_lt_of_eq k.2 (Nat.mul_comm _ _))⟩
           ⟨k.1 % 4, Nat.mod_lt _ (by omega)⟩
         left_inv := fun g => by
           ext k x; dsimp only [ePermFlat]
@@ -3020,10 +3023,10 @@ private lemma permTest_extract_mask_var (T : PermTest) {D r0 rt : ℚ}
         constructor <;> intro h
         · intro k
           have h0 := congrFun (congrFun h.1 ⟨k.1 / 4,
-              Nat.div_lt_of_lt_mul (by rw [mul_comm]; exact k.2)⟩)
+              Nat.div_lt_of_lt_mul (Nat.lt_of_lt_of_eq k.2 (Nat.mul_comm _ _))⟩)
             ⟨k.1 % 4, Nat.mod_lt _ (by omega)⟩
           have h1 := congrFun (congrFun h.2 ⟨k.1 / 4,
-              Nat.div_lt_of_lt_mul (by rw [mul_comm]; exact k.2)⟩)
+              Nat.div_lt_of_lt_mul (Nat.lt_of_lt_of_eq k.2 (Nat.mul_comm _ _))⟩)
             ⟨k.1 % 4, Nat.mod_lt _ (by omega)⟩
           dsimp [ePermFlat, rawSlotFlatEquiv] at h0 h1
           have hk : (⟨(k.1 / 4) * 4 + k.1 % 4, by
@@ -3613,7 +3616,7 @@ lemma permTest_extract_forced_model (T : PermTest) {D r0 rt : ℚ}
           ∑ f : SeedRaw, pSeedRaw f * ∑ R_id : Fin b.1 → Fin 4 → Fin P.q, uRaw R_id * 1 := by
         refine Finset.sum_congr rfl (fun f _ => congrArg (pSeedRaw f * ·)
           (Finset.sum_congr rfl (fun R_id _ => congrArg (uRaw R_id * ·) ?_)))
-        rw [← Fintype.sum_prod_type]
+        rw [Finset.sum_comm, ← Fintype.sum_prod_type]
         exact (hfib_cpl.1 (f R_id)).2.1.2
       simp_rw [hmid, mul_one, huRaw_prob.2, mul_one, hpSeedRaw.2]
   have hγ1_left : margLeft γ_1role = px := by
@@ -4023,8 +4026,8 @@ lemma permTest_extract_forced_model (T : PermTest) {D r0 rt : ℚ}
           Nat.mod_eq_of_lt (Fin.last P.lSig).2]
       dsimp [idealFibStepMarg]
       have hi' : (⟨(prodStepEquiv P b.1 (i, Fin.last P.lSig)).1 / (P.lSig + 1),
-          Nat.div_lt_of_lt_mul (by rw [mul_comm]; exact (prodStepEquiv P b.1 (i,
-              Fin.last P.lSig)).2)⟩ :
+          Nat.div_lt_of_lt_mul (Nat.lt_of_lt_of_eq
+            (prodStepEquiv P b.1 (i, Fin.last P.lSig)).2 (Nat.mul_comm _ _))⟩ :
           Fin b.1) = i := by ext; exact hk_div
       rw [hi', hk_mod]
       by_cases hm : S_mask R_tr i
@@ -4049,7 +4052,8 @@ lemma permTest_extract_forced_model (T : PermTest) {D r0 rt : ℚ}
         dsimp [prodStepEquiv]; rw [add_comm, mul_comm, Nat.add_mul_mod_self_left,
           Nat.mod_eq_of_lt (Nat.lt_succ_of_lt ℓ.2)]
       have hi' : (⟨(prodStepEquiv P b.1 (i, ℓ.castSucc)).1 / (P.lSig + 1),
-          Nat.div_lt_of_lt_mul (by rw [mul_comm]; exact (prodStepEquiv P b.1 (i, ℓ.castSucc)).2)⟩ :
+          Nat.div_lt_of_lt_mul (Nat.lt_of_lt_of_eq
+            (prodStepEquiv P b.1 (i, ℓ.castSucc)).2 (Nat.mul_comm _ _))⟩ :
           Fin b.1) = i := by ext; exact hk_div
       have hs_lt : (prodStepEquiv P b.1 (i, ℓ.castSucc)).1 % (P.lSig + 1) < P.lSig := by
         rw [hk_mod]; exact ℓ.2
@@ -4219,7 +4223,8 @@ lemma permTest_extract_forced_model (T : PermTest) {D r0 rt : ℚ}
           (Finset.prod_nonneg (fun r _ => (hfibPos_prob _ i).1 _))
     · dsimp [posProbJ]; rw [Fintype.sum_prod_type]
       split_ifs
-      · simp_rw [← Finset.mul_sum, Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte, mul_one]
+      · simp_rw [← Finset.mul_sum, Finset.sum_ite_eq', Finset.mem_univ]
+        simp only [↓reduceIte, mul_one]
         exact hp1.2
       · simp_rw [← Finset.mul_sum]
         have hprod : ∑ f : Fin P.q → (Fin P.lSig → Fin P.q) × Fin P.T_tag,
@@ -4349,8 +4354,8 @@ lemma permTest_extract_forced_model (T : PermTest) {D r0 rt : ℚ}
                       (fun r' => M.C (Rq r') (sq r') (eA.symm ⟨i, hcond.1.1⟩) ℓ) (η.1 ℓ) r)
                     (η.2 r) = y_id0 i then probeNoiseProb P η else 0) := fun f => by
               rw [hR_raw_eq]; split_ifs <;> ring
-            simp_rw [hpt_f, ← Finset.sum_mul, Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte,
-              one_mul]
+            simp_rw [hpt_f, ← Finset.sum_mul, Finset.sum_ite_eq', Finset.mem_univ]
+            simp only [↓reduceIte, one_mul]
             have hm_iff : mainIdxEncode P (R_id0 i)
                 (fun ℓ => applyDisjointErr
                   (fun r' => M.C (Rq r') (sq r') (eA.symm ⟨i, hcond.1.1⟩) ℓ) (η.1 ℓ) r)
@@ -4398,8 +4403,8 @@ lemma permTest_extract_forced_model (T : PermTest) {D r0 rt : ℚ}
                       (congrArg (fun m => mainTag P m.1) h)
                 · rw [← mainIdxEncode_eta P (y_id0 i), hraw_y, h]; rfl
               rw [hm_iff]; split_ifs <;> ring
-            simp_rw [hη, ← Finset.sum_mul, Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte,
-              one_mul]
+            simp_rw [hη, ← Finset.sum_mul, Finset.sum_ite_eq', Finset.mem_univ]
+            simp only [↓reduceIte, one_mul]
             have hm_f := prod_pi_eval_marginal
               (fun _ => (Fin P.lSig → Fin P.q) × Fin P.T_tag)
               (fun r' => fibPosMarg ((sq r').1 (splice (Rq r') (sq r').2)) i)
@@ -4644,7 +4649,8 @@ lemma permTest_extract_forced_model (T : PermTest) {D r0 rt : ℚ}
       have hr1 : ∀ r, (∑ m : Fin P.M0, ∑ x : Word P.M0 b.1,
           condRightDist γ_1role (projJ α r) x * (if x i = m then (1 : ℝ) else 0)) = 1 := by
         intro r; rw [Finset.sum_comm]
-        simp_rw [← Finset.mul_sum, Finset.sum_ite_eq, Finset.mem_univ, ↓reduceIte, mul_one]
+        simp_rw [← Finset.mul_sum, Finset.sum_ite_eq, Finset.mem_univ]
+        simp only [↓reduceIte, mul_one]
         exact (hcond_p.1 _).2
       simp_rw [hr1, Finset.sum_const, Finset.card_fin, nsmul_eq_mul, mul_one]
       exact one_div_mul_cancel hqR.ne'
@@ -5673,7 +5679,7 @@ lemma permTest_extract_forced_model (T : PermTest) {D r0 rt : ℚ}
             · intro hk; exact (hk (Finset.mem_univ _)).elim
           rw [Finset.sum_congr rfl (fun pv _ => hpt pv), Finset.sum_comm]
           refine Finset.sum_congr rfl (fun pc0 _ => by rw [← Finset.sum_mul, hm pc0])
-        simp_rw [hall, ↓reduceIte]
+        simp_rw [hall]; simp only [↓reduceIte]
         rw [hsplit_pv, Fintype.sum_prod_type]
         refine le_of_eq (Finset.sum_congr rfl (fun η _ => ?_))
         dsimp [posProbJ]; simp only [hi, hall, hJnz, and_self, ↓reduceIte]
@@ -5686,7 +5692,7 @@ lemma permTest_extract_forced_model (T : PermTest) {D r0 rt : ℚ}
               ((probeHeightQ T P (probeNoiseTuple P (fun r => Rq r (eA.symm ⟨i, hi⟩))
                 (fun ℓ r => M.C (Rq r) (sq r) (eA.symm ⟨i, hi⟩) ℓ) η) : ℝ) -
                 ((P.B : ℝ) + permTestDs P)) else 0 := fun f => by split_ifs <;> ring
-        simp_rw [hpt_f, Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
+        simp_rw [hpt_f, Finset.sum_ite_eq', Finset.mem_univ]; simp only [↓reduceIte]
       · have hex : ∃ r0, S_mask ((sq r0).1 (splice (Rq r0) (sq r0).2)) i = false := by
           by_contra hno; apply hall; intro r; by_contra hf
           exact hno ⟨r, Bool.eq_false_iff.mpr hf⟩

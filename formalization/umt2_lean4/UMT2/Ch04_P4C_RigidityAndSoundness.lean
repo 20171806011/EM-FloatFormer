@@ -709,10 +709,11 @@ private lemma permTest_repair_slots (P : CompilerParams) {n_len : ℕ} (hn : 0 <
           have h1 : ∀ r : Fin 4, (∑ j : Fin n_len, if r = r0 ∧ j ∈ omitJ then w else 0) =
               if r = r0 then w * omitJ.card else 0 := fun r => by
             by_cases hr : r = r0
-            · subst hr; simp only [true_and, ↓reduceIte]
+            · subst hr; simp only [eq_self_iff_true, true_and, ↓reduceIte]
               rw [← Finset.sum_filter]; simp [mul_comm]
             · simp [hr]
-          simp_rw [h1, Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
+          simp_rw [h1]
+          simp only [Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
         have hIco : Finset.Ico (P.lSig - (m + 1)) P.lSig =
             insert ℓ0.1 (Finset.Ico (P.lSig - m) P.lSig) := by
           ext t; simp only [Finset.mem_Ico, Finset.mem_insert]; omega
@@ -1696,13 +1697,14 @@ private lemma permTest_soundness_step3_Bm (T : PermTest) (P : CompilerParams)
                         (List.finRange P.q).take r.1, (List.finRange P.q).drop (r.1 + 1),
                         ?_, fun r' hr' => ?_⟩
                       · have hget : (List.finRange P.q)[r.1]'(by simp) = r := by simp
-                        rw [← List.take_append_getElem (List.finRange P.q) (by simp : r.1 < _),
+                        rw [← List.take_append_drop r.1 (List.finRange P.q),
+                          List.drop_eq_getElem_cons (by simp : r.1 < (List.finRange P.q).length),
                           hget]
-                        simp [List.drop_eq_getElem_cons]
                       · have hlt : r'.1 < r.1 := by
                           have := List.mem_take_iff_getElem.mp hr'
                           rcases this with ⟨k, hk, hkr⟩
-                          simp only [List.getElem_finRange, Fin.ext_iff] at hkr; omega
+                          simp only [List.getElem_finRange, Fin.ext_iff] at hkr
+                          dsimp only at hkr; omega
                         have hne' : r' ≠ r := fun h => by subst h; omega
                         simp [huniq r', hne']
                     unfold probeObservedMarker; rw [hfind]
@@ -2038,11 +2040,12 @@ private lemma permTest_soundness_step4 (T : PermTest) (P : CompilerParams)
                   (List.finRange P.q).take r.1, (List.finRange P.q).drop (r.1 + 1), ?_,
                       fun r' hr' => ?_⟩
                 · have hget : (List.finRange P.q)[r.1]'(by simp) = r := by simp
-                  rw [← List.take_append_getElem (List.finRange P.q) (by simp : r.1 < _), hget]
-                  simp [List.drop_eq_getElem_cons]
+                  rw [← List.take_append_drop r.1 (List.finRange P.q),
+                    List.drop_eq_getElem_cons (by simp : r.1 < (List.finRange P.q).length), hget]
                 · have hlt : r'.1 < r.1 := by
                     rcases List.mem_take_iff_getElem.mp hr' with ⟨k, hk, hkr⟩
-                    simp only [List.getElem_finRange, Fin.ext_iff] at hkr; omega
+                    simp only [List.getElem_finRange, Fin.ext_iff] at hkr
+                    dsimp only at hkr; omega
                   have hne' : r' ≠ r := fun h => by subst h; omega
                   simp [huniq r', hne']
               unfold probeObservedMarker; rw [hfind]
@@ -2087,11 +2090,12 @@ private lemma permTest_soundness_step4 (T : PermTest) (P : CompilerParams)
                   (List.finRange P.q).take r.1, (List.finRange P.q).drop (r.1 + 1), ?_,
                       fun r' hr' => ?_⟩
                 · have hget : (List.finRange P.q)[r.1]'(by simp) = r := by simp
-                  rw [← List.take_append_getElem (List.finRange P.q) (by simp : r.1 < _), hget]
-                  simp [List.drop_eq_getElem_cons]
+                  rw [← List.take_append_drop r.1 (List.finRange P.q),
+                    List.drop_eq_getElem_cons (by simp : r.1 < (List.finRange P.q).length), hget]
                 · have hlt : r'.1 < r.1 := by
                     rcases List.mem_take_iff_getElem.mp hr' with ⟨k, hk, hkr⟩
-                    simp only [List.getElem_finRange, Fin.ext_iff] at hkr; omega
+                    simp only [List.getElem_finRange, Fin.ext_iff] at hkr
+                    dsimp only at hkr; omega
                   have hne' : r' ≠ r := fun h => by subst h; omega
                   simp [huniq r', hne']
               unfold probeObservedMarker; rw [hfind]
@@ -2168,9 +2172,8 @@ private lemma permTest_soundness_step4 (T : PermTest) (P : CompilerParams)
             (List.range (9 ^ P.mWords)).drop (j_i i + 1), ?_, fun j' hj' => ?_⟩
           · have hget : (List.range (9 ^ P.mWords))[j_i i]'(by simp [(hjγ_lt i).1]) =
                 j_i i := by simp
-            rw [← List.take_append_getElem (List.range (9 ^ P.mWords)) (by simp [(hjγ_lt i).1]),
-                hget]
-            simp [List.drop_eq_getElem_cons]
+            rw [← List.take_append_drop (j_i i) (List.range (9 ^ P.mWords)),
+              List.drop_eq_getElem_cons (by simp [(hjγ_lt i).1]), hget]
           · rw [List.any_eq_true]; rintro ⟨γ', hγ', hlen⟩
             have hlt : j' < j_i i := by
               rcases List.mem_take_iff_getElem.mp hj' with ⟨k, hk, hkj⟩
@@ -3153,7 +3156,7 @@ private lemma permTest_soundness_aux (T : PermTest) {D r0 rt : ℚ}
       have hrew : (16 * (permTestD1 P : ℝ) * (permTestE0 P : ℝ) / (r0 : ℝ) * u) * (r0 : ℝ) =
           u * (16 * (permTestD1 P : ℝ) * (permTestE0 P : ℝ)) := by field [hr0R.ne']
       linarith
-    obtain ⟨n_len, hn_pos, hc_le, M, hM_probe⟩ := permTest_extract_forced_model T hD0 hD1 hr0 hrt1
+    obtain ⟨n_len, hn_pos, _hc_le, M, hM_probe⟩ := permTest_extract_forced_model T hD0 hD1 hr0 hrt1
       hrt2 b hμ hl hcost hs_eq hu0 hu1 hsu ⟨hu_u0_1, hu_u0_2⟩
     dsimp only at hM_probe
     let c : ℝ := (r0 : ℝ) / (8 * (permTestD1 P : ℝ))
@@ -3467,15 +3470,17 @@ private lemma permTest_soundness_aux (T : PermTest) {D r0 rt : ℚ}
             ext; rw [add_comm, mul_comm, Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt s.2]
           rw [hi, hs] at h0 h1; exact ⟨h0, h1⟩
         · constructor <;> ext k
-          · have hk := h ⟨k.1 / 4, Nat.div_lt_of_lt_mul (by rw [mul_comm]; exact k.2)⟩
+          · have hk := h ⟨k.1 / 4, Nat.div_lt_of_lt_mul (Nat.lt_of_lt_of_eq k.2 (Nat.mul_comm _ _))⟩
               ⟨k.1 % 4, Nat.mod_lt _ (by omega)⟩
-            have hkeq : idx4 ⟨k.1 / 4, Nat.div_lt_of_lt_mul (by rw [mul_comm]; exact k.2)⟩
+            have hkeq : idx4 ⟨k.1 / 4,
+                Nat.div_lt_of_lt_mul (Nat.lt_of_lt_of_eq k.2 (Nat.mul_comm _ _))⟩
                 ⟨k.1 % 4, Nat.mod_lt _ (by omega)⟩ = k := by
               ext; dsimp [idx4]; have := Nat.div_add_mod k.1 4; omega
             rw [hkeq] at hk; exact hk.1
-          · have hk := h ⟨k.1 / 4, Nat.div_lt_of_lt_mul (by rw [mul_comm]; exact k.2)⟩
+          · have hk := h ⟨k.1 / 4, Nat.div_lt_of_lt_mul (Nat.lt_of_lt_of_eq k.2 (Nat.mul_comm _ _))⟩
               ⟨k.1 % 4, Nat.mod_lt _ (by omega)⟩
-            have hkeq : idx4 ⟨k.1 / 4, Nat.div_lt_of_lt_mul (by rw [mul_comm]; exact k.2)⟩
+            have hkeq : idx4 ⟨k.1 / 4,
+                Nat.div_lt_of_lt_mul (Nat.lt_of_lt_of_eq k.2 (Nat.mul_comm _ _))⟩
                 ⟨k.1 % 4, Nat.mod_lt _ (by omega)⟩ = k := by
               ext; dsimp [idx4]; have := Nat.div_add_mod k.1 4; omega
             rw [hkeq] at hk; exact hk.2
@@ -3512,8 +3517,9 @@ private lemma permTest_soundness_aux (T : PermTest) {D r0 rt : ℚ}
           ∏ k : Fin (n_len * 4), if x' k = x k then (0 : ℝ) else 1 / ((P.q : ℝ) - 1) := by
         let ePair : Fin n_len × Fin 4 ≃ Fin (n_len * 4) :=
           { toFun := fun is => idx4 is.1 is.2
-            invFun := fun k => (⟨k.1 / 4, Nat.div_lt_of_lt_mul (by rw [mul_comm]; exact k.2)⟩,
-              ⟨k.1 % 4, Nat.mod_lt _ (by omega)⟩)
+            invFun := fun k =>
+              (⟨k.1 / 4, Nat.div_lt_of_lt_mul (Nat.lt_of_lt_of_eq k.2 (Nat.mul_comm _ _))⟩,
+               ⟨k.1 % 4, Nat.mod_lt _ (by omega)⟩)
             left_inv := fun ⟨i, s⟩ => by
               ext
               · dsimp only [idx4]
@@ -3645,7 +3651,7 @@ private lemma permTest_soundness_aux (T : PermTest) {D r0 rt : ℚ}
       · simp [hcol]
     choose k1 σ1 hkσ1 using hcol_ex
     let p1 : Fin n_len → Fin P.lSig → Fin n_len × Fin 4 := fun i ℓ =>
-      (⟨(k1 i ℓ).1 / 4, Nat.div_lt_of_lt_mul (by rw [mul_comm]; exact (k1 i ℓ).2)⟩,
+      (⟨(k1 i ℓ).1 / 4, Nat.div_lt_of_lt_mul (Nat.lt_of_lt_of_eq (k1 i ℓ).2 (Nat.mul_comm _ _))⟩,
        ⟨(k1 i ℓ).1 % 4, Nat.mod_lt _ (by omega)⟩)
     let C1 : (Fin n_len → Fin 4 → Fin P.q) → PUnit → Fin n_len → Fin P.lSig → Fin P.q :=
       fun R _ i ℓ => σ1 i ℓ (R (p1 i ℓ).1 (p1 i ℓ).2)
@@ -3881,7 +3887,8 @@ private lemma permTest_soundness_aux (T : PermTest) {D r0 rt : ℚ}
                     have hpart : (∑ iℓ ∈ Bad_src.filter (fun x => (p1 x.1 x.2).1 = j),
                         CompilerParams.wSig iℓ.2.1) ≤ ∑ i : Fin n_len, ∑ ℓ : Fin P.lSig,
                         if p1 i ℓ = (j, r0) then CompilerParams.wSig ℓ.1 else 0 := by
-                      rw [← Fintype.sum_prod_type]
+                      rw [← Fintype.sum_prod_type (f := fun iℓ : Fin n_len × Fin P.lSig =>
+                        if p1 iℓ.1 iℓ.2 = (j, r0) then CompilerParams.wSig iℓ.2.1 else 0)]
                       refine Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _)
                         (fun _ _ _ => Nat.zero_le _) |>.trans' (le_of_eq (Finset.sum_congr rfl
                         (fun x hx => by
@@ -4004,7 +4011,7 @@ private lemma permTest_soundness_aux (T : PermTest) {D r0 rt : ℚ}
               have hiB : i ∉ B1 := fun h => hi (Finset.mem_filter.mpr ⟨Finset.mem_univ _, Or.inl h⟩)
               have hiS : ∀ ℓ : Fin P.lSig, ¬ ((p1 i ℓ).2 = r0 ∧ (p1 i ℓ).1 ∈ B1) := fun ℓ h =>
                 hi (Finset.mem_filter.mpr ⟨Finset.mem_univ _, Or.inr ⟨ℓ, h⟩⟩)
-              have hz_raw0 : ∀ s : Fin 4, z_r0 i s = false := fun s => by
+              have hz_raw0 : ∀ s : Fin 4, z_r0 i s = false := fun _ => by
                 dsimp [z_r0]; rw [decide_eq_false_iff_not]; intro h
                 exact hiB (Finset.mem_filter.mpr ⟨Finset.mem_univ _, h.2⟩)
               have hz_sig0 : ∀ ℓ : Fin P.lSig, z_r0 (p1 i ℓ).1 (p1 i ℓ).2 = false := fun ℓ => by
@@ -4206,7 +4213,9 @@ private lemma permTest_soundness_aux (T : PermTest) {D r0 rt : ℚ}
                   p1 i ℓ ≠ (π_op ℓ i, sigRawSlot P ℓ))).card =
                   ∑ ℓ : Fin P.lSig, if p1 i ℓ ≠ (π_op ℓ i, sigRawSlot P ℓ) then 1 else 0 :=
                 fun i => by simp [Finset.card_filter]
-              simp_rw [hcard_i, ← Fintype.sum_prod_type, Finset.card_filter]
+              simp_rw [hcard_i]; rw [Finset.card_filter]
+              exact (Fintype.sum_prod_type (f := fun iℓ : Fin n_len × Fin P.lSig =>
+                if p1 iℓ.1 iℓ.2 ≠ (π_op iℓ.2 iℓ.1, sigRawSlot P iℓ.2) then 1 else 0)).symm
           _ ≤ ((P.lSig * P.Gprod * P_plus : ℕ) : ℝ) := by exact_mod_cast hπ_diff
       have hm2_eq : (m2 : ℝ) = (m1 : ℝ) +
           2 * (P.B : ℝ) * (P.q : ℝ) * (P.lSig : ℝ) * (P.Gprod : ℝ) * 8 * (P.q : ℝ) * (m1 : ℝ) := by
@@ -4429,8 +4438,9 @@ private lemma permTest_soundness_aux (T : PermTest) {D r0 rt : ℚ}
                     (List.finRange P.q).take r.1, (List.finRange P.q).drop (r.1 + 1), ?_,
                         fun r' hr' => ?_⟩
                   · have hget : (List.finRange P.q)[r.1]'(by simp) = r := by simp
-                    rw [← List.take_append_getElem (List.finRange P.q) (by simp : r.1 < _), hget]
-                    simp [List.drop_eq_getElem_cons]
+                    rw [← List.take_append_drop r.1 (List.finRange P.q),
+                      List.drop_eq_getElem_cons (by simp : r.1 < (List.finRange P.q).length),
+                      hget]
                   · have hlt : r'.1 < r.1 := by
                       rcases List.mem_take_iff_getElem.mp hr' with ⟨k, hk, hkr⟩
                       simp only [List.getElem_finRange] at hkr
@@ -4740,7 +4750,9 @@ theorem permTest_soundness_core (T : PermTest) {D r0 rt : ℚ}
         rw [mul_add, hs_eq]
       have h2 : (b.1 : ℝ) * (log2 (K_J L b D hD0.le : ℝ) / (b.1 : ℝ)) =
           log2 (K_J L b D hD0.le : ℝ) := mul_div_cancel₀ _ hb_pos.ne'
-      linarith
+      have hrate' : (b.1 : ℝ) * log2 (L.X : ℝ) - shannonEntropy μ ≤
+          log2 (K_J L b D hD0.le : ℝ) := hrate
+      linarith [hrate']
     have hsq_le : ((1 - testValue T) / (permTestLF T D r0 : ℝ)) ^ 2 ≤ s := by
       by_cases hs0 : s = 0
       · rw [hs0]
