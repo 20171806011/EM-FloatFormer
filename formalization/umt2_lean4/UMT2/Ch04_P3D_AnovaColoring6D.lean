@@ -759,7 +759,7 @@ private lemma offDiagList_kernel {q d : ℕ} (hq : 2 ≤ q) :
               exact hne_a hxi'.symm
             simp [hnot]
           rw [h0, htoF, Finset.prod_insert hi_fin]
-          simp [hcond, hxi]
+          simp only [eq_true hcond, ↓reduceIte, hxi, zero_mul]
         · have hsingle : ∑ a ∈ Finset.univ.erase (x i), (1 / ((q : ℝ) - 1)) *
               ((if ∀ j : Fin d, j ∉ l → x' j = Function.update x i a j then
                 ∏ j ∈ l.toFinset, (if x' j = Function.update x i a j then 0
@@ -772,7 +772,7 @@ private lemma offDiagList_kernel {q d : ℕ} (hq : 2 ≤ q) :
                   by_cases hji : j = i
                   · subst hji; simp
                   · simp [hji, hcond j (by simp [hji, hj])]
-              simp [hall, hprod_eq]
+              simp only [eq_true hall, ↓reduceIte, hprod_eq (x' i)]
             · intro a ha hne_a
               have hnot : ¬ ∀ j : Fin d, j ∉ l → x' j = Function.update x i a j := by
                 intro h
@@ -784,7 +784,7 @@ private lemma offDiagList_kernel {q d : ℕ} (hq : 2 ≤ q) :
               exfalso; apply hk
               exact Finset.mem_erase.mpr ⟨hxi, Finset.mem_univ _⟩
           rw [hsingle, htoF, Finset.prod_insert hi_fin]
-          simp only [hcond, ↓reduceIte, hxi]
+          simp only [eq_true hcond, ↓reduceIte, hxi]
           ring
       · have h0 : ∑ a ∈ Finset.univ.erase (x i), (1 / ((q : ℝ) - 1)) *
             ((if ∀ j : Fin d, j ∉ l → x' j = Function.update x i a j then
@@ -801,7 +801,7 @@ private lemma offDiagList_kernel {q d : ℕ} (hq : 2 ≤ q) :
             simpa [hji] using this
           simp [hnot]
         rw [h0]
-        simp [hcond]
+        simp only [eq_false hcond, ↓reduceIte, zero_mul]
 
 lemma vecInnerQ_offDiag_eq {q d : ℕ} (hq : 2 ≤ q)
     (φ ψ : (Fin d → Fin q) → Fin q → ℝ) :
@@ -872,7 +872,7 @@ private lemma eta_ge_mu_and_e0 {q d : ℕ} (hq : 32 ≤ q) {Ξ : Type*} [Fintype
     let Ybar : (Fin d → Fin q) → Fin q → ℝ := fun x y => ∑ s : Ξ, ξLaw s * Y x s y
     let μ : (Fin d → Fin q) → Fin q → ℝ := anovaComp ∅ Ybar
     let g_coord : Fin d → (Fin d → Fin q) → Fin q → ℝ := fun i => anovaComp {i} Ybar
-    let L : (Fin d → Fin q) → Fin q → ℝ := fun x y => μ x y + ∑ i : Fin d, g_coord i x y
+    let _L : (Fin d → Fin q) → Fin q → ℝ := fun x y => μ x y + ∑ i : Fin d, g_coord i x y
     let e_seed : ℝ := 1 - vecNormSqQ Ybar
     let res : ℝ := ∑ S ∈ Finset.univ.filter (fun S : Finset (Fin d) => 2 ≤ S.card),
       vecNormSqQ (anovaComp S Ybar)
@@ -1490,7 +1490,7 @@ private lemma coord_proj_eq_anova_sum {q d : ℕ} (hq : 0 < q) :
 
 private lemma sum_merge_eq_avgComplList {q d : ℕ} (hq : 0 < q) :
     ∀ (l : List (Fin d)) (_ : l.Nodup) (S : Finset (Fin d))
-      (φ : (Fin d → Fin q) → Fin q → ℝ) (x x' : Fin d → Fin q) (y : Fin q),
+      (φ : (Fin d → Fin q) → Fin q → ℝ) (x _x' : Fin d → Fin q) (y : Fin q),
       (∑ z : Fin d → Fin q,
         φ (fun j => if j ∈ l ∧ j ∈ S then z j else x j) y) =
       (q : ℝ) ^ d *
@@ -1639,6 +1639,7 @@ private lemma rect_corner_err {q d : ℕ} (hq0 : 0 < q) {Ξ : Type*} [Fintype Ξ
           (ξLaw s2 * (ξLaw s3 * ξLaw s4)) := fun _ _ _ _ => by ring
     simp_rw [hpt, ← Finset.mul_sum]
     simp only [hξ.2, mul_one]
+    rw [← Finset.mul_sum]
   simp_rw [hss_sum]
   have hq_pow : ((q ^ d : ℕ) : ℝ) * (q : ℝ) ^ (-(d : ℤ) - (d : ℤ)) = (q : ℝ) ^ (-(d : ℤ)) := by
     push_cast; rw [sub_eq_add_neg, zpow_add₀ hq_posR.ne', zpow_neg, zpow_natCast]
@@ -1797,7 +1798,7 @@ private lemma rect_indep_L {q d : ℕ} (hq0 : 0 < q) (S : Finset (Fin d))
     (hg_dep : ∀ i x₁ x₂, x₁ i = x₂ i → ∀ y, g_coord i x₁ y = g_coord i x₂ y) :
     let merge : Finset (Fin d) → (Fin d → Fin q) → (Fin d → Fin q) → (Fin d → Fin q) :=
       fun U A B i => if i ∈ U then A i else B i
-    let L : (Fin d → Fin q) → Fin q → ℝ := fun x y => μ x y + ∑ i : Fin d, g_coord i x y
+    let _L : (Fin d → Fin q) → Fin q → ℝ := fun x y => μ x y + ∑ i : Fin d, g_coord i x y
     let z00 : ((Fin d → Fin q) × (Fin d → Fin q)) → (Fin d → Fin q) := fun xx => xx.1
     let z10 : ((Fin d → Fin q) × (Fin d → Fin q)) → (Fin d → Fin q) :=
       fun xx => merge S xx.2 xx.1
@@ -2002,7 +2003,7 @@ private lemma rect_yl_err_bound {q d : ℕ} (hq0 : 0 < q) {Ξ : Type*} [Fintype 
     let res : ℝ := ∑ U ∈ Finset.univ.filter (fun U : Finset (Fin d) => 2 ≤ U.card),
       vecNormSqQ (anovaComp U Ybar)
     let e_0 : ℝ := res + e_seed
-    let L : (Fin d → Fin q) → Fin q → ℝ := fun x y => μ x y + ∑ i : Fin d, g_coord i x y
+    let _L : (Fin d → Fin q) → Fin q → ℝ := fun x y => μ x y + ∑ i : Fin d, g_coord i x y
     (q : ℝ) ^ (-(d : ℤ)) * ∑ x : Fin d → Fin q, ∑ s : Ξ,
       ξLaw s * ∑ y : Fin q, (Y x s y - L x y) ^ 2 = e_0 := by
   intro Y Ybar μ g_coord e_seed res e_0 L
@@ -2205,16 +2206,20 @@ private lemma rect_h16_bound {q d : ℕ} {Ξ : Type*} [Fintype Ξ]
         exact sq_sum4_le_4 _ _ _ _
       have h3 : (Y (z00 p.1) p.2.1 a - L (z00 p.1) a) ^ 2 ≤
           ∑ y, (Y (z00 p.1) p.2.1 y - L (z00 p.1) y) ^ 2 :=
-        Finset.single_le_sum (fun _ _ => sq_nonneg _) (Finset.mem_univ a)
+        Finset.single_le_sum (f := fun y => (Y (z00 p.1) p.2.1 y - L (z00 p.1) y) ^ 2)
+          (fun _ _ => sq_nonneg _) (Finset.mem_univ a)
       have h4 : (Y (z10 p.1) p.2.2.1 a - L (z10 p.1) a) ^ 2 ≤
           ∑ y, (Y (z10 p.1) p.2.2.1 y - L (z10 p.1) y) ^ 2 :=
-        Finset.single_le_sum (fun _ _ => sq_nonneg _) (Finset.mem_univ a)
+        Finset.single_le_sum (f := fun y => (Y (z10 p.1) p.2.2.1 y - L (z10 p.1) y) ^ 2)
+          (fun _ _ => sq_nonneg _) (Finset.mem_univ a)
       have h5 : (Y (z01 p.1) p.2.2.2.1 a - L (z01 p.1) a) ^ 2 ≤
           ∑ y, (Y (z01 p.1) p.2.2.2.1 y - L (z01 p.1) y) ^ 2 :=
-        Finset.single_le_sum (fun _ _ => sq_nonneg _) (Finset.mem_univ a)
+        Finset.single_le_sum (f := fun y => (Y (z01 p.1) p.2.2.2.1 y - L (z01 p.1) y) ^ 2)
+          (fun _ _ => sq_nonneg _) (Finset.mem_univ a)
       have h6 : (Y (z11 p.1) p.2.2.2.2 a - L (z11 p.1) a) ^ 2 ≤
           ∑ y, (Y (z11 p.1) p.2.2.2.2 y - L (z11 p.1) y) ^ 2 :=
-        Finset.single_le_sum (fun _ _ => sq_nonneg _) (Finset.mem_univ a)
+        Finset.single_le_sum (f := fun y => (Y (z11 p.1) p.2.2.2.2 y - L (z11 p.1) y) ^ 2)
+          (fun _ _ => sq_nonneg _) (Finset.mem_univ a)
       linarith
     · simp only [eq_false hcond, ↓reduceIte]
       exact mul_nonneg (by norm_num) (add_nonneg (add_nonneg (add_nonneg
@@ -2307,7 +2312,7 @@ private lemma rect_edge_dis_bound {q d : ℕ} (hq0 : 0 < q) {Ξ : Type*} [Fintyp
           · intro y _ hy; simp [Ne.symm hy]
           · intro hk; exact (hk (Finset.mem_univ _)).elim
         · simp only [h12, ↓reduceIte, mul_zero]
-          refine Finset.sum_eq_zero (fun y _ => ?_)
+          symm; refine Finset.sum_eq_zero (fun y _ => ?_)
           by_cases hy1 : f x1 s1 = y
           · have hy2 : f x2 s2 ≠ y := fun h => h12 (hy1.trans h.symm)
             simp [hy1, hy2]
@@ -2511,7 +2516,7 @@ private lemma rect_WS_WT_le_272 {q d : ℕ} (hq : 32 ≤ q) {Ξ : Type*} [Fintyp
     refine ⟨fun p => mul_nonneg (mul_nonneg (mul_nonneg (mul_nonneg (by positivity)
       (hξ.1 _)) (hξ.1 _)) (hξ.1 _)) (hξ.1 _), ?_⟩
     dsimp [wFull]
-    simp_rw [Fintype.sum_prod_type]
+    simp_rw [Fintype.sum_prod_type, mul_assoc]
     simp_rw [← Finset.mul_sum]
     simp only [hξ.2, mul_one]
     simp_rw [Finset.sum_const, Finset.card_univ, Fintype.card_fun, Fintype.card_fin,
@@ -3218,7 +3223,7 @@ theorem coloring_lemma_5_1 {q d : ℕ} (hq : 32 ≤ q) (hd : 1 ≤ d)
       exact hgen (List.finRange d) Ybar hYbar_sum
     let v : Fin q → Fin q → ℝ := fun a y => P_iStar (fun _ => a) y
     have hv_dep : ∀ x y, P_iStar x y = v (x iStar) y := fun x y => by
-      dsimp [v, P_iStar]
+      dsimp [v, P_iStar, g_coord]
       rw [hμ_const_loc x (fun _ => x iStar) y,
         g_coord_depends_only_on_i hq0 iStar Ybar rfl y]
     let τ : Fin q → Fin q := fun a =>
@@ -3340,7 +3345,7 @@ theorem coloring_lemma_5_1 {q d : ℕ} (hq : 32 ≤ q) (hd : 1 ≤ d)
           have h1xy := h1 x y
           rw [hinter, hpow_1, Finset.sum_pair (Finset.singleton_ne_empty iStar).symm] at h1xy
           have h2xy := congrFun (congrFun hind_proj x) y
-          rw [← h2xy, ← h1xy]
+          rw [← h2xy, ← h1xy]; rfl
         have hdiff_orth : vecInnerQ (fun x y => Ybar x y - P_iStar x y) indτ = 0 := by
           have hsub : (fun x y => Ybar x y - P_iStar x y) = fun x y =>
               ∑ S ∈ Finset.univ.filter (fun S : Finset (Fin d) =>
@@ -3457,7 +3462,9 @@ theorem coloring_lemma_5_1 {q d : ℕ} (hq : 32 ≤ q) (hd : 1 ≤ d)
           have hq_pow : (q : ℝ) ^ (-(d : ℤ)) * ((q ^ d : ℕ) : ℝ) = 1 := by
             push_cast; rw [zpow_neg, zpow_natCast, inv_mul_cancel₀ (pow_pos hq_posR d).ne']
           rw [← mul_assoc, hq_pow, one_mul]
-          exact Finset.single_le_sum (fun _ _ => sq_nonneg _) (Finset.mem_univ b)
+          exact Finset.single_le_sum
+            (f := fun y => (μ (fun _ => ⟨0, hq0⟩) y - 1 / (q : ℝ)) ^ 2)
+            (fun _ _ => sq_nonneg _) (Finset.mem_univ b)
         have hsq_lt : (μ (fun _ => ⟨0, hq0⟩) b - 1 / (q : ℝ)) ^ 2 < (1 / (300 * (q : ℝ))) ^ 2 := by
           have h1 : 1 / (100000 * (q : ℝ) ^ 2) < (1 / (300 * (q : ℝ))) ^ 2 := by
             rw [one_div_pow, div_lt_div_iff₀ (by positivity) (by positivity)]
