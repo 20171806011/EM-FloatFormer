@@ -1343,65 +1343,70 @@ def FiniteEnumSet : ℕ → Prop :=
     1) `AttainingBlockSet` exact `R_b/b` minimality equivalence and `Sigma02` membership;
     2) Unconditional `Sigma02`-completeness of `FiniteEnumSet` (§20.2);
     3) §20.6 reduction from any computable `e/2`-good block selector to an `e`-approximator. -/
-theorem attaining_block_Sigma02_direct (D : ℚ) (hD0 : 0 < D) (hD1 : D < 1) :
-    (Sigma02 mathlibComputableModel (AttainingBlockSet D hD0.le) ∧
-     ∀ T : LossTable,
-       (∃ b : ℕ+, R_J T D hD0.le = R_b T b D / (b.1 : ℝ)) ↔
-         (∃ b : ℕ+, ∀ n : ℕ+, R_b T b D / (b.1 : ℝ) ≤ R_b T n D / (n.1 : ℝ))) ∧
-    (Sigma02 mathlibComputableModel FiniteEnumSet ∧
-     ∀ L : ℕ → Prop, Sigma02 mathlibComputableModel L →
-       ManyOneReducible mathlibComputableModel L FiniteEnumSet) ∧
-    (∀ (e : ℚ) (he : 0 < e) (bSel : ℕ → ℕ+),
-      Computable (fun x => (bSel x).1) →
-      (∀ T : LossTable,
-        R_b T (bSel (encodeLossTable T)) D / ((bSel (encodeLossTable T)).1 : ℝ) ≤
-          R_J T D hD0.le + (e : ℝ) / 2) →
-      ∃ approx : ℕ → ℕ, Computable approx ∧
-        ∀ T : LossTable, ∃ q : ℚ, approx (encodeLossTable T) = encodeRat q ∧
-          |(q : ℝ) - R_J T D hD0.le| ≤ (e : ℝ)) := by
-  refine ⟨⟨attaining_block_in_Sigma02 D hD0 hD1.le, fun T => ?_⟩, ⟨?_, ?_⟩, ?_⟩
-  · have hbridge := (operational_bridge_R_C_eq_R_L_eq_R_1 T D hD0.le hD1.le).2.2
-    have hbdd : BddBelow (Set.range fun n : ℕ+ => R_b T n D / (n.1 : ℝ)) := by
-      refine ⟨0, ?_⟩
-      rintro _ ⟨n, rfl⟩
-      exact div_nonneg (R_b_nonneg T n D hD0.le) (Nat.cast_nonneg _)
-    constructor
-    · rintro ⟨b, hb⟩ n
-      rw [← hb, hbridge]
-      exact ciInf_le hbdd n
-    · rintro ⟨b, hb⟩
-      refine ⟨b, le_antisymm ?_ ?_⟩
-      · rw [hbridge]; exact ciInf_le hbdd b
-      · rw [hbridge]; exact le_ciInf hb
-  · let R : ℕ → ℕ → ℕ → Bool := fun e B st =>
-      let p := Nat.unpair st
-      match evalStep e p.1 p.2 with
-      | some v => decide (v < B)
-      | none => true
-    have hR_prim : Primrec (fun t : ℕ × ℕ × ℕ => R t.1 t.2.1 t.2.2) := by
-      have hev := evalStep_primrec.comp (Primrec.pair
-        (Primrec.pair Primrec.fst (Primrec.fst.comp (Primrec.unpair.comp
-          (Primrec.snd.comp Primrec.snd))))
-        (Primrec.snd.comp (Primrec.unpair.comp (Primrec.snd.comp Primrec.snd))))
-      have hopt := Primrec.option_casesOn hev (Primrec.const true) (Primrec.to₂ (
-        (PrimrecRel.decide Primrec.nat_lt).comp
-          Primrec.snd (Primrec.fst.comp Primrec.snd |>.comp Primrec.fst)))
-      exact hopt.of_eq (fun t => by dsimp [R]; cases evalStep t.1 _ _ <;> rfl)
-    refine ⟨R, primrec_to_compPred3 hR_prim, fun e => ?_⟩
-    constructor
-    · rintro ⟨B, hB⟩
-      refine ⟨B, fun st => ?_⟩
-      dsimp [R]
-      cases hv : evalStep e (Nat.unpair st).1 (Nat.unpair st).2 with
-      | none => rfl
-      | some v => exact decide_eq_true (hB _ _ _ hv)
-    · rintro ⟨B, hB⟩
-      refine ⟨B, fun s t v hv => ?_⟩
-      have h1 := hB (Nat.pair s t)
-      dsimp [R] at h1
-      rw [Nat.unpair_pair, hv] at h1
-      exact of_decide_eq_true h1
-  · intro L ⟨R, hR_comp, hR_spec⟩
+private lemma finiteEnumSet_in_Sigma02 :
+    Sigma02 mathlibComputableModel FiniteEnumSet := by
+  let R : ℕ → ℕ → ℕ → Bool := fun e B st =>
+    let p := Nat.unpair st
+    match evalStep e p.1 p.2 with
+    | some v => decide (v < B)
+    | none => true
+  have hR_prim : Primrec (fun t : ℕ × ℕ × ℕ => R t.1 t.2.1 t.2.2) := by
+    have hev := evalStep_primrec.comp (Primrec.pair
+      (Primrec.pair Primrec.fst (Primrec.fst.comp (Primrec.unpair.comp
+        (Primrec.snd.comp Primrec.snd))))
+      (Primrec.snd.comp (Primrec.unpair.comp (Primrec.snd.comp Primrec.snd))))
+    have hopt := Primrec.option_casesOn hev (Primrec.const true) (Primrec.to₂ (
+      (PrimrecRel.decide Primrec.nat_lt).comp
+        Primrec.snd (Primrec.fst.comp Primrec.snd |>.comp Primrec.fst)))
+    exact hopt.of_eq (fun t => by dsimp [R]; cases evalStep t.1 _ _ <;> rfl)
+  refine ⟨R, primrec_to_compPred3 hR_prim, fun e => ?_⟩
+  constructor
+  · rintro ⟨B, hB⟩
+    refine ⟨B, fun st => ?_⟩
+    dsimp [R]
+    cases hv : evalStep e (Nat.unpair st).1 (Nat.unpair st).2 with
+    | none => rfl
+    | some v => exact decide_eq_true (hB _ _ _ hv)
+  · rintro ⟨B, hB⟩
+    refine ⟨B, fun s t v hv => ?_⟩
+    have h1 := hB (Nat.pair s t)
+    dsimp [R] at h1
+    rw [Nat.unpair_pair, hv] at h1
+    exact of_decide_eq_true h1
+
+private lemma leastGood_fold_le (L : List ℕ) (p : ℕ → Bool) (d i₀ : ℕ)
+    (hi₀ : i₀ ∈ L) (hp0 : p i₀ = true) :
+    L.foldr (fun i acc => if p i then (if i < acc then i else acc) else acc) d ≤ i₀ := by
+  induction L with
+  | nil => simp at hi₀
+  | cons _ _ ih =>
+    simp only [List.foldr_cons]
+    rcases List.mem_cons.mp hi₀ with rfl | hi_tl
+    · simp only [hp0, ↓reduceIte]
+      split_ifs <;> omega
+    · have htl := ih hi_tl
+      split_ifs <;> omega
+
+private lemma leastGood_fold_ge (L : List ℕ) (p : ℕ → Bool) (d B : ℕ)
+    (hp : ∀ i ∈ L, i < B → p i = false) (hBd : B ≤ d) :
+    B ≤ L.foldr (fun i acc => if p i then (if i < acc then i else acc) else acc) d := by
+  induction L with
+  | nil => exact hBd
+  | cons a _ ih =>
+    simp only [List.foldr_cons]
+    have htl := ih (fun i hi => hp i (List.mem_cons_of_mem a hi))
+    split_ifs with hpa
+    · by_contra hltB
+      have ha_lt : a < B := lt_of_not_ge hltB
+      have hfalse := hp a List.mem_cons_self ha_lt
+      simp [hpa] at hfalse
+    · exact htl
+    · exact htl
+
+private lemma sigma02_reduces_to_finiteEnumSet (L : ℕ → Prop)
+    (hL : Sigma02 mathlibComputableModel L) :
+    ManyOneReducible mathlibComputableModel L FiniteEnumSet := by
+  obtain ⟨R, hR_comp, hR_spec⟩ := hL
     have hR_code_ex : ∃ cR : Nat.Partrec.Code,
         ∀ (x i j : ℕ),
           cR.eval (Encodable.encode (x, i, j)) = Part.some (Encodable.encode (R x i j)) := by
@@ -1502,35 +1507,6 @@ theorem attaining_block_Sigma02_direct (D : ℚ) (hD0 : 0 < D) (hD1 : D < 1) :
         rw [Denumerable.ofNat_encode, Nat.Partrec.Code.eval_curry, hc_enum, Nat.unpair_pair]
         exact Part.mem_some _
       exact Nat.Partrec.Code.evaln_complete.mp hmem
-    have hfold_le : ∀ (L : List ℕ) (p : ℕ → Bool) (d i₀ : ℕ),
-        i₀ ∈ L → p i₀ = true →
-        L.foldr (fun i acc => if p i then (if i < acc then i else acc) else acc) d ≤ i₀ := by
-      intro L p d i₀ hi₀ hp0
-      induction L with
-      | nil => simp at hi₀
-      | cons _ _ ih =>
-        simp only [List.foldr_cons]
-        rcases List.mem_cons.mp hi₀ with rfl | hi_tl
-        · simp only [hp0, ↓reduceIte]
-          split_ifs <;> omega
-        · have htl := ih hi_tl
-          split_ifs <;> omega
-    have hfold_ge : ∀ (L : List ℕ) (p : ℕ → Bool) (d B : ℕ),
-        (∀ i ∈ L, i < B → p i = false) → B ≤ d →
-        B ≤ L.foldr (fun i acc => if p i then (if i < acc then i else acc) else acc) d := by
-      intro L p d B hp hBd
-      induction L with
-      | nil => exact hBd
-      | cons a _ ih =>
-        simp only [List.foldr_cons]
-        have htl := ih (fun i hi => hp i (List.mem_cons_of_mem a hi))
-        split_ifs with hpa hlt
-        · by_contra hltB
-          have ha_lt : a < B := lt_of_not_ge hltB
-          have hfalse := hp a List.mem_cons_self ha_lt
-          simp [hpa] at hfalse
-        · exact htl
-        · exact htl
     refine ⟨f, hf_comp, fun x => ?_⟩
     rw [hR_spec x]
     constructor
@@ -1552,7 +1528,7 @@ theorem attaining_block_Sigma02_direct (D : ℚ) (hD0 : 0 < D) (hD1 : D < 1) :
         have hall : allRange (s + 1) (fun jt => R_prim x i₀ jt) = true := by
           rw [allRange_iff]; intro jt _; exact hi₀' jt
         have hmem : i₀ ∈ List.range (s + 1) := List.mem_range.mpr (Nat.lt_succ_of_le hle_s)
-        have hle := hfold_le (List.range (s + 1))
+        have hle := leastGood_fold_le (List.range (s + 1))
           (fun i => allRange (s + 1) (fun jt => R_prim x i jt)) (s + 1) i₀ hmem hall
         exact Nat.lt_succ_of_le hle
     · intro hfin
@@ -1584,13 +1560,21 @@ theorem attaining_block_Sigma02_direct (D : ℚ) (hD0 : 0 < D) (hD1 : D < 1) :
         | true =>
           have ht := (allRange_iff (s + 1) (fun jt => R_prim x i jt)).mp hall_c jBad hj_lt
           rw [hj_false] at ht; simp at ht
-      have hgeB := hfold_ge (List.range (s + 1))
+      have hgeB := leastGood_fold_ge (List.range (s + 1))
         (fun i => allRange (s + 1) (fun jt => R_prim x i jt)) (s + 1) B hp_false
         (le_trans (le_max_left B S_max) (Nat.le_succ s))
       obtain ⟨t, ht⟩ := hex_step x s
       have hltB := hB s t (leastGood x s) ht
       exact absurd hgeB (not_le_of_gt hltB)
-  · intro e he bSel hb_comp hsel
+
+private lemma computable_blockSel_to_approx (D : ℚ) (hD0 : 0 < D) (hD1 : D < 1)
+    (e : ℚ) (he : 0 < e) (bSel : ℕ → ℕ+) (hb_comp : Computable (fun x => (bSel x).1))
+    (hsel : ∀ T : LossTable,
+      R_b T (bSel (encodeLossTable T)) D / ((bSel (encodeLossTable T)).1 : ℝ) ≤
+        R_J T D hD0.le + (e : ℝ) / 2) :
+    ∃ approx : ℕ → ℕ, Computable approx ∧
+      ∀ T : LossTable, ∃ q : ℚ, approx (encodeLossTable T) = encodeRat q ∧
+        |(q : ℝ) - R_J T D hD0.le| ≤ (e : ℝ) := by
     let δ : ℚ := e / 4
     have hδ : 0 < δ := by positivity
     let pred : ℕ → ℕ → Bool := fun x z =>
@@ -1792,6 +1776,43 @@ theorem attaining_block_Sigma02_direct (D : ℚ) (hD0 : 0 < D) (hD1 : D < 1) :
         rw [abs_of_nonneg (sub_nonneg.mpr hRJ_le)]; linarith
       have hδ_le : (δ : ℝ) ≤ (e : ℝ) / 2 := by dsimp [δ]; push_cast; linarith
       linarith
+
+/-- §20.3–§20.6 Structural `Σ⁰₂` kernel without `S`:
+    1) `AttainingBlockSet` exact `R_b/b` minimality equivalence and `Sigma02` membership;
+    2) Unconditional `Sigma02`-completeness of `FiniteEnumSet` (§20.2);
+    3) §20.6 reduction from any computable `e/2`-good block selector to an `e`-approximator. -/
+theorem attaining_block_Sigma02_direct (D : ℚ) (hD0 : 0 < D) (hD1 : D < 1) :
+    (Sigma02 mathlibComputableModel (AttainingBlockSet D hD0.le) ∧
+     ∀ T : LossTable,
+       (∃ b : ℕ+, R_J T D hD0.le = R_b T b D / (b.1 : ℝ)) ↔
+         (∃ b : ℕ+, ∀ n : ℕ+, R_b T b D / (b.1 : ℝ) ≤ R_b T n D / (n.1 : ℝ))) ∧
+    (Sigma02 mathlibComputableModel FiniteEnumSet ∧
+     ∀ L : ℕ → Prop, Sigma02 mathlibComputableModel L →
+       ManyOneReducible mathlibComputableModel L FiniteEnumSet) ∧
+    (∀ (e : ℚ) (he : 0 < e) (bSel : ℕ → ℕ+),
+      Computable (fun x => (bSel x).1) →
+      (∀ T : LossTable,
+        R_b T (bSel (encodeLossTable T)) D / ((bSel (encodeLossTable T)).1 : ℝ) ≤
+          R_J T D hD0.le + (e : ℝ) / 2) →
+      ∃ approx : ℕ → ℕ, Computable approx ∧
+        ∀ T : LossTable, ∃ q : ℚ, approx (encodeLossTable T) = encodeRat q ∧
+          |(q : ℝ) - R_J T D hD0.le| ≤ (e : ℝ)) := by
+  refine ⟨⟨attaining_block_in_Sigma02 D hD0 hD1.le, fun T => ?_⟩,
+    ⟨finiteEnumSet_in_Sigma02, sigma02_reduces_to_finiteEnumSet⟩,
+    fun e he bSel hb_comp hsel => computable_blockSel_to_approx D hD0 hD1 e he bSel hb_comp hsel⟩
+  have hbridge := (operational_bridge_R_C_eq_R_L_eq_R_1 T D hD0.le hD1.le).2.2
+  have hbdd : BddBelow (Set.range fun n : ℕ+ => R_b T n D / (n.1 : ℝ)) := by
+    refine ⟨0, ?_⟩
+    rintro _ ⟨n, rfl⟩
+    exact div_nonneg (R_b_nonneg T n D hD0.le) (Nat.cast_nonneg _)
+  constructor
+  · rintro ⟨b, hb⟩ n
+    rw [← hb, hbridge]
+    exact ciInf_le hbdd n
+  · rintro ⟨b, hb⟩
+    refine ⟨b, le_antisymm ?_ ?_⟩
+    · rw [hbridge]; exact ciInf_le hbdd b
+    · rw [hbridge]; exact le_ciInf hb
 
 /-- §20.7 Conditional recognition theorem combining `recognition_in_Sigma03`,
     `cofinite_or_noncomputable_index_reduction`, `Liouville_transcendence_criterion`, and `hS`. -/
