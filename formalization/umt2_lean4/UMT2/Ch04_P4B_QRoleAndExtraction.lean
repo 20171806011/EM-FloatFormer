@@ -1308,7 +1308,7 @@ private lemma qRole_forced_hmarg_J_sum_sq (P : CompilerParams) (b : ℕ+)
   have hite_rfl : ∀ (x y : ℝ), (if r = r then x else y) = x :=
     fun _ _ => qRole_ite_true_eq _ _ rfl
   have hite_ne : ∀ (r' : Fin P.q), r' ≠ r → ∀ (x y : ℝ), (if r' = r then x else y) = y :=
-    fun _ hr' _ _ => by split_ifs with h; exact (hr' h).elim; rfl
+    fun _ hr' _ _ => qRole_ite_false_eq _ _ hr'
   have hprod_sq : ∀ sq : Fin P.q → MSeed,
       (∏ r', pMSeed (sq r')) *
         (if qRoleSplice P b n_len A_set eA (Rq r) (sq r).2 = R_id0 ∧ (sq r).1 = f0
@@ -3333,7 +3333,8 @@ lemma permTest_extract_forced_model (T : PermTest) {D r0 rt : ℚ}
         rw [(prod_pi_isProbDist _ (posProbJ Rq sq) (hposProbJ Rq sq)).2, mul_one]
       refine (Finset.sum_congr rfl (fun sq _ =>
         (qRole_fintype_sum_inst_congr _ _ _).trans (h2 sq))).trans ?_
-      rw [← Finset.mul_sum]
+      refine (Finset.mul_sum Finset.univ (fun sq : Fin P.q → M.Seed =>
+        ∏ r : Fin P.q, M.pSeed (sq r)) (J Rq)).symm.trans ?_
       exact (congrArg (J Rq * ·) ((qRole_fintype_sum_inst_congr _ Pi.instFintype _).trans
         (prod_pi_isProbDist _ (fun _ => M.pSeed) (fun _ => M.hpSeed)).2)).trans (mul_one _)
     rw [Finset.sum_congr rfl (fun Rq _ => h1 Rq), hJ.1.2]
