@@ -81,14 +81,18 @@ lemma permTestDeltaL_props (P : CompilerParams) (ℓ : Fin P.lSig) :
   have hZ_pos : 0 < gibbsSigZ P ℓ := by rw [hZ_eq]; exact div_pos hnum_pos (by positivity)
   have hdelta_eq : permTestDeltaL P ℓ =
       ((P.q - 1 : ℕ) : ℝ) / ((2 ^ P.aSig ℓ.1 + P.q - 1 : ℕ) : ℝ) := by
-    unfold permTestDeltaL gibbsSigProb gibbsSigCost
-    simp [hZ_eq]
+    have hperm0 : permTestDeltaL P ℓ = 1 - gibbsSigProb P ℓ e0 := rfl
+    have h0_prob : gibbsSigProb P ℓ e0 = 1 / gibbsSigZ P ℓ := by
+      unfold gibbsSigProb gibbsSigCost; simp [e0]
+    rw [hperm0, h0_prob, hZ_eq]
     have h2pos : (0 : ℝ) < ((2 ^ P.aSig ℓ.1 : ℕ) : ℝ) := by positivity
     have hcast : ((2 ^ P.aSig ℓ.1 + P.q - 1 : ℕ) : ℝ) =
         ((2 ^ P.aSig ℓ.1 : ℕ) : ℝ) + ((P.q - 1 : ℕ) : ℝ) := by
       rw [Nat.add_sub_assoc (by omega : 1 ≤ P.q)]
       push_cast; rfl
-    rw [hcast]; field [hnum_pos.ne', h2pos.ne']
+    have hnum_pos' : (0 : ℝ) < ((2 ^ P.aSig ℓ.1 : ℕ) : ℝ) + ((P.q - 1 : ℕ) : ℝ) :=
+      hcast ▸ hnum_pos
+    rw [hcast]; field [hnum_pos'.ne', h2pos.ne']
   have hdelta_pos : 0 < permTestDeltaL P ℓ := by
     rw [hdelta_eq]
     have hqm1 : (0 : ℝ) < ((P.q - 1 : ℕ) : ℝ) := by
@@ -108,7 +112,10 @@ lemma permTestDeltaL_props (P : CompilerParams) (ℓ : Fin P.lSig) :
         have hm3 : 32 * m ^ 2 ≤ m ^ 3 := by
           calc 32 * m ^ 2 ≤ m * m ^ 2 := Nat.mul_le_mul_right _ hm
             _ = m ^ 3 := by ring
-        rw [pow_succ]; nlinarith
+        calc (m + 1) ^ 3 = m ^ 3 + 3 * m ^ 2 + 3 * m + 1 := by ring
+          _ ≤ 2 * m ^ 3 := by nlinarith
+          _ ≤ 2 * 2 ^ m := Nat.mul_le_mul_left 2 ih
+          _ = 2 ^ (m + 1) := by rw [pow_succ, mul_comm]
     have h1 : P.q * (P.q - 1) * 512 < P.aSig ℓ.1 ^ 3 := by
       have hq32 := P.q_ge_32
       have hq1 : P.q * (P.q - 1) ≤ P.q * P.q := Nat.mul_le_mul_left _ (Nat.sub_le _ _)
@@ -137,9 +144,8 @@ lemma permTestDeltaL_props (P : CompilerParams) (ℓ : Fin P.lSig) :
           ∑ e ∈ Finset.univ.erase e0, gibbsSigProb P ℓ e = 1 :=
         (Finset.add_sum_erase Finset.univ (gibbsSigProb P ℓ) (Finset.mem_univ e0)).trans
           (hsig.1 ℓ).1.2
-      have he0_eq : gibbsSigProb P ℓ ⟨0, lt_of_lt_of_le (by norm_num) P.q_ge_32⟩ =
-          gibbsSigProb P ℓ e0 := rfl
-      unfold permTestDeltaL; rw [he0_eq]; linarith
+      have hperm0 : permTestDeltaL P ℓ = 1 - gibbsSigProb P ℓ e0 := rfl
+      linarith [hperm0, hsum1]
     rw [h1, Finset.mul_sum, ← hsplit, he0, zero_add]
     refine Finset.sum_congr rfl (fun e he => ?_)
     have hne : e.1 ≠ 0 := fun h => (Finset.mem_erase.mp he).1 (Fin.ext h)
@@ -152,40 +158,25 @@ private lemma fin_add_ne_self {q : ℕ} (a b : Fin q) (hb : b.1 ≠ 0) : a + b �
   have hm : (a.1 + b.1) % q = a.1 := by simpa [Fin.val_add] using congrArg Fin.val h
   by_cases hlt : a.1 + b.1 < q
   · rw [Nat.mod_eq_of_lt hlt] at hm; exact hb (by omega)
-  · have h1 := Nat.div_pos (by omega : q ≤ a.1 + b.1) (by omega : 0 < q)
-    have hlt2 : a.1 + b.1 < 2 * q := by omega
-    have h2 := Nat.div_lt_of_lt_mul (Nat.lt_of_lt_of_eq hlt2 (Nat.mul_comm 2 q))
-    have hdiv : (a.1 + b.1) / q = 1 := by omega
-    have hdm := Nat.div_add_mod (a.1 + b.1) q
-    rw [hdiv, hm] at hdm; nlinarith
+  · rw [Nat.mod_eq_sub_mod (by omega), Nat.mod_eq_of_lt (by omega)] at hm
+    exact hb (by omega)
 
 private lemma fin_add_left_cancel {q : ℕ} (a b c : Fin q) (h : a + b = a + c) : b = c := by
   have ha := a.2; have hb := b.2; have hc := c.2
   have hm : (a.1 + b.1) % q = (a.1 + c.1) % q := by
     simpa [Fin.val_add] using congrArg Fin.val h
-  have hdb := Nat.div_add_mod (a.1 + b.1) q
-  have hdc := Nat.div_add_mod (a.1 + c.1) q
-  have hltb : a.1 + b.1 < 2 * q := by omega
-  have hltc : a.1 + c.1 < 2 * q := by omega
-  have hkb : (a.1 + b.1) / q < 2 :=
-    Nat.div_lt_of_lt_mul (Nat.lt_of_lt_of_eq hltb (Nat.mul_comm 2 q))
-  have hkc : (a.1 + c.1) / q < 2 :=
-    Nat.div_lt_of_lt_mul (Nat.lt_of_lt_of_eq hltc (Nat.mul_comm 2 q))
   apply Fin.ext
-  rcases Nat.lt_or_ge ((a.1 + b.1) / q) 1 with hb0 | hb1 <;>
-    rcases Nat.lt_or_ge ((a.1 + c.1) / q) 1 with hc0 | hc1
-  · have h1 : (a.1 + b.1) / q = 0 := by omega
-    have h2 : (a.1 + c.1) / q = 0 := by omega
-    rw [h1, h2, hm] at hdb hdc; nlinarith
-  · have h1 : (a.1 + b.1) / q = 0 := by omega
-    have h2 : (a.1 + c.1) / q = 1 := by omega
-    rw [h1, h2, hm] at hdb hdc; nlinarith
-  · have h1 : (a.1 + b.1) / q = 1 := by omega
-    have h2 : (a.1 + c.1) / q = 0 := by omega
-    rw [h1, h2, hm] at hdb hdc; nlinarith
-  · have h1 : (a.1 + b.1) / q = 1 := by omega
-    have h2 : (a.1 + c.1) / q = 1 := by omega
-    rw [h1, h2, hm] at hdb hdc; nlinarith
+  by_cases hltb : a.1 + b.1 < q <;> by_cases hltc : a.1 + c.1 < q
+  · rw [Nat.mod_eq_of_lt hltb, Nat.mod_eq_of_lt hltc] at hm; omega
+  · rw [Nat.mod_eq_of_lt hltb, Nat.mod_eq_sub_mod (by omega),
+      Nat.mod_eq_of_lt (by omega)] at hm
+    omega
+  · rw [Nat.mod_eq_sub_mod (by omega), Nat.mod_eq_of_lt (by omega),
+      Nat.mod_eq_of_lt hltc] at hm
+    omega
+  · rw [Nat.mod_eq_sub_mod (by omega), Nat.mod_eq_of_lt (by omega),
+      Nat.mod_eq_sub_mod (by omega), Nat.mod_eq_of_lt (by omega)] at hm
+    omega
 
 private lemma fin_add_diff_eq {q : ℕ} (hq : 0 < q) (a x : Fin q) :
     a + ⟨(x.1 + (q - a.1)) % q, Nat.mod_lt _ hq⟩ = x := by
@@ -200,16 +191,9 @@ private lemma fin_diff_ne_zero {q : ℕ} (hq : 0 < q) (a x : Fin q) (hne : a ≠
   intro hm
   have ha := a.2; have hx := x.2
   have hne_v : a.1 ≠ x.1 := fun h => hne (Fin.ext h)
-  have hpos : 0 < x.1 + (q - a.1) := by omega
-  have hlt2 : x.1 + (q - a.1) < 2 * q := by omega
-  have hdm := Nat.div_add_mod (x.1 + (q - a.1)) q
-  have hk : (x.1 + (q - a.1)) / q < 2 :=
-    Nat.div_lt_of_lt_mul (Nat.lt_of_lt_of_eq hlt2 (Nat.mul_comm 2 q))
-  rcases Nat.lt_or_ge ((x.1 + (q - a.1)) / q) 1 with hk0 | hk1
-  · have hk' : (x.1 + (q - a.1)) / q = 0 := by omega
-    rw [hk', hm] at hdm; nlinarith
-  · have hk' : (x.1 + (q - a.1)) / q = 1 := by omega
-    rw [hk', hm] at hdm; nlinarith
+  by_cases hlt : x.1 + (q - a.1) < q
+  · rw [Nat.mod_eq_of_lt hlt] at hm; omega
+  · rw [Nat.mod_eq_sub_mod (by omega), Nat.mod_eq_of_lt (by omega)] at hm; omega
 
 /-- Disjoint-error outcome type for a single `q`-role signal field: `none` = zero errors,
     `some (r, alt)` = only role `r` errs with nonzero shift `alt`. -/
@@ -251,7 +235,7 @@ lemma disjointErrSigDist_props (P : CompilerParams) (ℓ : Fin P.lSig) :
     · rw [Fintype.sum_option]
       dsimp [disjointErrSigDist]
       rw [Fintype.sum_prod_type]
-      simp_rw [Finset.sum_const, hcard_alt, nsmul_eq_mul, Finset.card_fin]
+      simp only [Finset.sum_const, Finset.card_univ, hcard_alt, Fintype.card_fin, nsmul_eq_mul]
       field [hqm1_pos.ne']
   refine ⟨hprob, fun c r x => ?_⟩
   rw [Fintype.sum_option]
@@ -264,15 +248,16 @@ lemma disjointErrSigDist_props (P : CompilerParams) (ℓ : Fin P.lSig) :
     rw [Fintype.sum_prod_type, ← Finset.add_sum_erase Finset.univ _ (Finset.mem_univ r)]
     congr 1
     · refine Finset.sum_congr rfl (fun p _ => ?_)
-      simp [applyDisjointErr]
+      simp [applyDisjointErr, disjointErrSigDist]
     · refine Finset.sum_congr rfl (fun r' hr' => Finset.sum_congr rfl (fun p _ => ?_))
       have hne : r ≠ r' := (Finset.mem_erase.mp hr').1.symm
-      simp [applyDisjointErr, hne]
+      simp [applyDisjointErr, disjointErrSigDist, hne]
   have hother_r : (∑ _r' ∈ Finset.univ.erase r, ∑ _p : { a : Fin P.q // a.1 ≠ 0 },
       if c r = x then permTestDeltaL P ℓ / ((P.q - 1 : ℕ) : ℝ) else 0) =
       if c r = x then ((P.q - 1 : ℕ) : ℝ) * permTestDeltaL P ℓ else 0 := by
-    simp_rw [Finset.sum_const, hcard_alt, nsmul_eq_mul,
-      Finset.card_erase_of_mem (Finset.mem_univ r), Finset.card_fin]
+    simp_rw [Finset.sum_const, Finset.card_univ, hcard_alt, nsmul_eq_mul]
+    rw [Finset.sum_const, Finset.card_erase_of_mem (Finset.mem_univ r), Finset.card_fin,
+      nsmul_eq_mul]
     split_ifs
     · field [hqm1_pos.ne']
     · simp
@@ -334,9 +319,11 @@ lemma disjointErrSigDist_props (P : CompilerParams) (ℓ : Fin P.lSig) :
     simp only [hne', ↓reduceIte]
     have hZ_eq : gibbsSigZ P ℓ =
         ((2 ^ P.aSig ℓ.1 + P.q - 1 : ℕ) : ℝ) / ((2 ^ P.aSig ℓ.1 : ℕ) : ℝ) := by
-      rw [hdp.2.2.2] at *
       have h1 : permTestDeltaL P ℓ = 1 - 1 / gibbsSigZ P ℓ := by
-        unfold permTestDeltaL gibbsSigProb gibbsSigCost; simp
+        have hperm0 : permTestDeltaL P ℓ = 1 - gibbsSigProb P ℓ ⟨0, hq⟩ := rfl
+        have h0_prob : gibbsSigProb P ℓ ⟨0, hq⟩ = 1 / gibbsSigZ P ℓ := by
+          unfold gibbsSigProb gibbsSigCost; simp
+        rw [hperm0, h0_prob]
       have heq_rec : 1 - 1 / gibbsSigZ P ℓ =
           ((P.q - 1 : ℕ) : ℝ) / ((2 ^ P.aSig ℓ.1 + P.q - 1 : ℕ) : ℝ) := h1 ▸ hdp.2.2.2
       have h2pos : (0 : ℝ) < ((2 ^ P.aSig ℓ.1 : ℕ) : ℝ) := by positivity
@@ -357,8 +344,9 @@ lemma disjointErrSigDist_props (P : CompilerParams) (ℓ : Fin P.lSig) :
             ((P.q - 1 : ℕ) : ℝ) * gibbsSigZ P ℓ := by
           field [hnum_pos.ne']
         linarith [hmul, hl, hr]
-      rw [div_eq_iff h2pos.ne']
-      linarith [hZ_clear, hcast]
+      rw [eq_div_iff h2pos.ne', hcast]
+      rw [hcast] at hZ_clear
+      nlinarith
     rw [hZ_eq, Real.rpow_neg zero_le_two, Real.rpow_natCast]
     have h2pos : (0 : ℝ) < ((2 ^ P.aSig ℓ.1 : ℕ) : ℝ) := by positivity
     push_cast
@@ -384,7 +372,7 @@ private lemma compilerParams_q_le_T_tag (P : CompilerParams) : P.q ≤ P.T_tag :
   exact le_trans (by rw [h1]) (Nat.pow_le_pow_right (by norm_num) h4)
 
 private lemma distinctTagDist_props (P : CompilerParams) :
-    let hT_ge_q : P.q ≤ P.T_tag := compilerParams_q_le_T_tag P
+    let _hT_ge_q : P.q ≤ P.T_tag := compilerParams_q_le_T_tag P
     Nonempty (Fin P.q ↪ Fin P.T_tag) ∧
     (0 < Fintype.card (Fin P.q ↪ Fin P.T_tag)) ∧
     let pTag : (Fin P.q ↪ Fin P.T_tag) → ℝ := fun _ =>
@@ -495,7 +483,8 @@ lemma perm_two_coord_offdiag {q : ℕ} (hq : 2 ≤ q) (r0 r1 : Fin q) (hne : r0 
         · simp [hne_π]
         · intro yy' _ hneq
           by_cases hcond : yy'.2 ≠ yy'.1
-          · have hno : ¬ (π r0 = yy'.1 ∧ π r1 = yy'.2) := fun h => hneq (Prod.ext h.1 h.2)
+          · have hno : ¬ (π r0 = yy'.1 ∧ π r1 = yy'.2) :=
+              fun h => hneq (Prod.ext h.1.symm h.2.symm)
             simp [hcond, hno]
           · simp [hcond]
         · intro hk; exact (hk (Finset.mem_univ _)).elim
@@ -548,6 +537,454 @@ lemma perm_two_coord_offdiag {q : ℕ} (hq : 2 ≤ q) (r0 r1 : Fin q) (hne : r0 
     rw [hrew, div_eq_div_iff hcard_pos.ne' hq_posR.ne', one_mul, mul_comm]
     linarith [hsum_all, hcount_off]
 
+private lemma V_empQ_pure_aux {q : ℕ} (hq : 32 ≤ q) (vals : Fin q → Fin q) :
+    let hq0 : 0 < q := by omega
+    isPureTuple q hq0 vals = true → V_empQ q vals = 0 ∧
+      isNearPrototypeQ q vals = true ∧ F_empQ q vals = 0 := by
+  intro hq0 hp
+  have hqR : (0 : ℚ) < (q : ℚ) := Nat.cast_pos.mpr hq0
+  have hq32R : (32 : ℚ) ≤ (q : ℚ) := by exact_mod_cast hq
+  have hconst : ∀ r : Fin q, vals r = vals ⟨0, hq0⟩ := by
+    unfold isPureTuple at hp; exact of_decide_eq_true hp
+  let c0 := vals ⟨0, hq0⟩
+  have hcnt0 : empiricalCounts q vals c0 = q := by
+    unfold empiricalCounts
+    have hf : Finset.univ.filter (fun t : Fin q => vals t = c0) = Finset.univ := by
+      ext t; simp [hconst t, c0]
+    rw [hf, Finset.card_univ, Fintype.card_fin]
+  have hcnt_other : ∀ x : Fin q, x ≠ c0 → empiricalCounts q vals x = 0 := fun x hx => by
+    unfold empiricalCounts
+    rw [Finset.card_eq_zero, Finset.filter_eq_empty_iff]
+    intro t _; simp [hconst t, c0, hx.symm]
+  have hmaxC : Finset.univ.sup (empiricalCounts q vals) = q := by
+    apply le_antisymm
+    · refine Finset.sup_le (fun x _ => ?_)
+      by_cases hx : x = c0
+      · rw [hx, hcnt0]
+      · rw [hcnt_other x hx]; exact Nat.zero_le _
+    · exact le_trans (le_of_eq hcnt0.symm) (Finset.le_sup (Finset.mem_univ c0))
+  have hdU : dU_empQ q vals = ((q - 1 : ℕ) : ℚ) / (q : ℚ) := by
+    unfold dU_empQ
+    have hsum : ∑ x : Fin q, Int.natAbs ((empiricalCounts q vals x : ℤ) - 1) = 2 * (q - 1) := by
+      rw [← Finset.add_sum_erase Finset.univ _ (Finset.mem_univ c0), hcnt0]
+      have he1 : Int.natAbs ((q : ℤ) - 1) = q - 1 := by omega
+      have he2 : ∑ x ∈ Finset.univ.erase c0, Int.natAbs ((empiricalCounts q vals x : ℤ) - 1) =
+          q - 1 := by
+        have hpt : ∀ x ∈ Finset.univ.erase c0,
+            Int.natAbs ((empiricalCounts q vals x : ℤ) - 1) = 1 := fun x hx => by
+          rw [hcnt_other x (Finset.mem_erase.mp hx).1]; norm_num
+        rw [Finset.sum_congr rfl hpt, Finset.sum_const,
+          Finset.card_erase_of_mem (Finset.mem_univ c0), Finset.card_fin, smul_eq_mul, mul_one]
+      omega
+    rw [hsum]; push_cast; field [hqR.ne']
+  have hdU_cast : ((q - 1 : ℕ) : ℚ) = (q : ℚ) - 1 := by
+    rw [Nat.cast_sub (by omega : 1 ≤ q)]; push_cast; ring
+  have hV : V_empQ q vals = 0 := by
+    unfold V_empQ; rw [hmaxC, hdU, hdU_cast]; dsimp only
+    have h1 : 1 - (q : ℚ) / (q : ℚ) = 0 := by field [hqR.ne']
+    have h2 : 0 ≤ ((q : ℚ) - 1) / (q : ℚ) - 1 / (q : ℚ) := by
+      rw [← sub_div]; exact div_nonneg (by linarith) hqR.le
+    rw [h1, min_eq_left h2]
+  have hnear : isNearPrototypeQ q vals = true := by
+    unfold isNearPrototypeQ; rw [hmaxC]; simp
+  have hF : F_empQ q vals = 0 := by
+    unfold F_empQ; rw [hdU, hdU_cast]
+    have hneg : 2 - 4 * (((q : ℚ) - 1) / (q : ℚ)) ≤ 0 := by
+      rw [div_eq_mul_inv]; nlinarith [inv_mul_cancel₀ hqR.ne']
+    rw [max_eq_left hneg, min_eq_right zero_le_one]
+  exact ⟨hV, hnear, hF⟩
+
+private lemma V_empQ_latin_aux {q : ℕ} (hq : 32 ≤ q) (vals : Fin q → Fin q) :
+    isLatinTuple q vals = true → V_empQ q vals = -(1 : ℚ) / (q : ℚ) ∧
+      isNearPrototypeQ q vals = true ∧ F_empQ q vals = 1 := by
+  intro hl
+  have hq0 : 0 < q := by omega
+  have hqR : (0 : ℚ) < (q : ℚ) := Nat.cast_pos.mpr hq0
+  have hsurj : ∀ x : Fin q, ∃ r : Fin q, vals r = x := by
+    unfold isLatinTuple at hl; exact of_decide_eq_true hl
+  have hbij : Function.Bijective vals := Finite.surjective_iff_bijective.mp hsurj
+  have hcnt : ∀ x : Fin q, empiricalCounts q vals x = 1 := fun x => by
+    obtain ⟨r, hr⟩ := hsurj x
+    unfold empiricalCounts
+    have hf : Finset.univ.filter (fun t : Fin q => vals t = x) = {r} := by
+      ext t; simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_singleton]
+      exact ⟨fun ht => hbij.1 (ht.trans hr.symm), fun ht => ht ▸ hr⟩
+    rw [hf, Finset.card_singleton]
+  have hmaxC : Finset.univ.sup (empiricalCounts q vals) = 1 := by
+    apply le_antisymm
+    · refine Finset.sup_le (fun x _ => by rw [hcnt x])
+    · let x0 : Fin q := ⟨0, hq0⟩
+      exact le_trans (le_of_eq (hcnt x0).symm) (Finset.le_sup (Finset.mem_univ x0))
+  have hdU : dU_empQ q vals = 0 := by
+    unfold dU_empQ
+    have hsum : ∑ x : Fin q, Int.natAbs ((empiricalCounts q vals x : ℤ) - 1) = 0 :=
+      Finset.sum_eq_zero (fun x _ => by rw [hcnt x]; norm_num)
+    rw [hsum]; simp
+  have hV : V_empQ q vals = -(1 : ℚ) / (q : ℚ) := by
+    unfold V_empQ; rw [hmaxC, hdU, zero_sub, neg_div]
+    have h1 : -((1 : ℚ) / (q : ℚ)) ≤ 1 - (1 : ℚ) / (q : ℚ) := by linarith
+    exact min_eq_right h1
+  have hnear : isNearPrototypeQ q vals = true := by
+    unfold isNearPrototypeQ; rw [hdU]; simp [hqR.le]
+  have hF : F_empQ q vals = 1 := by
+    unfold F_empQ; rw [hdU]; norm_num
+  exact ⟨hV, hnear, hF⟩
+
+private lemma V_empQ_nonlatin_aux {q : ℕ} (hq : 32 ≤ q) (vals : Fin q → Fin q) :
+    isLatinTuple q vals = false → 0 ≤ V_empQ q vals := by
+  intro hnl
+  have hq0 : 0 < q := by omega
+  have hqR : (0 : ℚ) < (q : ℚ) := Nat.cast_pos.mpr hq0
+  have hnot : ¬ ∀ x : Fin q, ∃ r : Fin q, vals r = x := by
+    intro h
+    have ht : isLatinTuple q vals = true := decide_eq_true h
+    rw [hnl] at ht; exact Bool.noConfusion ht
+  have hex0 : ∃ x0 : Fin q, empiricalCounts q vals x0 = 0 := by
+    by_contra hall
+    apply hnot; intro x
+    have hne0 : empiricalCounts q vals x ≠ 0 := fun h => hall ⟨x, h⟩
+    unfold empiricalCounts at hne0
+    obtain ⟨r, hr⟩ := Finset.card_pos.mp (Nat.pos_of_ne_zero hne0)
+    exact ⟨r, (Finset.mem_filter.mp hr).2⟩
+  obtain ⟨x0, hx0⟩ := hex0
+  have hex2 : ∃ x2 : Fin q, 2 ≤ empiricalCounts q vals x2 := by
+    by_contra hlt
+    have hle1 : ∀ x : Fin q, empiricalCounts q vals x ≤ 1 := fun x => by
+      by_contra h; exact hlt ⟨x, by omega⟩
+    have hsum_lt : ∑ x : Fin q, empiricalCounts q vals x < q := by
+      rw [← Finset.add_sum_erase Finset.univ _ (Finset.mem_univ x0), hx0, zero_add]
+      have hle : ∑ x ∈ Finset.univ.erase x0, empiricalCounts q vals x ≤ q - 1 := by
+        calc
+          _ ≤ ∑ _x ∈ Finset.univ.erase x0, 1 := Finset.sum_le_sum (fun x _ => hle1 x)
+          _ = q - 1 := by simp [Finset.card_erase_of_mem (Finset.mem_univ x0)]
+      omega
+    linarith [empiricalCounts_sum q vals]
+  obtain ⟨x2, hx2⟩ := hex2
+  have hmax_le_q : Finset.univ.sup (empiricalCounts q vals) ≤ q := by
+    refine Finset.sup_le (fun x _ => ?_)
+    have hle := empiricalCounts_sum q vals
+    have := Finset.single_le_sum (f := empiricalCounts q vals) (fun _ _ => Nat.zero_le _)
+      (Finset.mem_univ x)
+    linarith
+  have hsum_abs_ge2 : 2 ≤ ∑ x : Fin q, Int.natAbs ((empiricalCounts q vals x : ℤ) - 1) := by
+    have hne02 : x0 ≠ x2 := fun h => by rw [← h, hx0] at hx2; omega
+    have hpair := Finset.add_sum_erase Finset.univ
+      (fun x => Int.natAbs ((empiricalCounts q vals x : ℤ) - 1)) (Finset.mem_univ x0)
+    have hmem2 : x2 ∈ Finset.univ.erase x0 := Finset.mem_erase.mpr ⟨hne02.symm, Finset.mem_univ _⟩
+    have ht0 : Int.natAbs ((empiricalCounts q vals x0 : ℤ) - 1) = 1 := by rw [hx0]; norm_num
+    have ht2 : 1 ≤ Int.natAbs ((empiricalCounts q vals x2 : ℤ) - 1) := by omega
+    have hle2 := Finset.single_le_sum (f := fun x => Int.natAbs ((empiricalCounts q vals x : ℤ) -
+        1))
+      (fun _ _ => Nat.zero_le _) hmem2
+    omega
+  have hdU_ge : (1 : ℚ) / (q : ℚ) ≤ dU_empQ q vals := by
+    unfold dU_empQ
+    have hcast : (2 : ℚ) ≤ (∑ x : Fin q, Int.natAbs ((empiricalCounts q vals x : ℤ) -
+        1) : ℚ) := by
+      exact_mod_cast hsum_abs_ge2
+    rw [div_le_div_iff₀ hqR (by positivity : (0 : ℚ) < 2 * (q : ℚ))]
+    push_cast; nlinarith
+  have hmax_le_qR : ((Finset.univ.sup (empiricalCounts q vals) : ℕ) : ℚ) ≤ (q : ℚ) := by
+    exact_mod_cast hmax_le_q
+  unfold V_empQ
+  exact le_min (sub_nonneg.mpr ((div_le_one hqR).mpr hmax_le_qR)) (sub_nonneg.mpr hdU_ge)
+
+private lemma V_empQ_step_cnt_rel {q : ℕ} (vals : Fin q → Fin q) (r v : Fin q) :
+    let vals' := fun r' => if r' = r then v else vals r'
+    ∀ x : Fin q,
+      Int.natAbs ((empiricalCounts q vals' x : ℤ) - (empiricalCounts q vals x : ℤ)) ≤ 1 ∧
+      (empiricalCounts q vals' x : ℤ) - (empiricalCounts q vals x : ℤ) =
+        (if v = x then 1 else 0) - (if vals r = x then 1 else 0) := by
+  intro vals' x
+  have hsplit1 := Finset.add_sum_erase Finset.univ
+    (fun t : Fin q => if vals' t = x then (1 : ℤ) else 0) (Finset.mem_univ r)
+  have hsplit2 := Finset.add_sum_erase Finset.univ
+    (fun t : Fin q => if vals t = x then (1 : ℤ) else 0) (Finset.mem_univ r)
+  have hrest : ∑ t ∈ Finset.univ.erase r, (if vals' t = x then (1 : ℤ) else 0) =
+      ∑ t ∈ Finset.univ.erase r, (if vals t = x then (1 : ℤ) else 0) :=
+    Finset.sum_congr rfl (fun t ht => by simp [vals', (Finset.mem_erase.mp ht).1])
+  have hc1 : (Finset.univ.filter (fun t : Fin q => vals' t = x)).card =
+      ∑ t : Fin q, if vals' t = x then 1 else 0 := by
+    rw [Finset.card_filter]
+  have hc2 : (Finset.univ.filter (fun t : Fin q => vals t = x)).card =
+      ∑ t : Fin q, if vals t = x then 1 else 0 := by
+    rw [Finset.card_filter]
+  have hr' : vals' r = v := by simp [vals']
+  have heq_z : (empiricalCounts q vals' x : ℤ) - (empiricalCounts q vals x : ℤ) =
+      (if v = x then 1 else 0) - (if vals r = x then 1 else 0) := by
+    unfold empiricalCounts
+    rw [hc1, hc2]; push_cast
+    rw [← hsplit1, ← hsplit2, hrest, hr']; ring
+  refine ⟨by rw [heq_z]; split_ifs <;> decide, heq_z⟩
+
+private lemma V_empQ_step_lip_aux {q : ℕ} (hq : 32 ≤ q) (vals : Fin q → Fin q) (r v : Fin q) :
+    let vals' := fun r' => if r' = r then v else vals r'
+    V_empQ q vals - (1 : ℚ) / (q : ℚ) ≤ V_empQ q vals' ∧
+      V_empQ q vals' ≤ V_empQ q vals + (1 : ℚ) / (q : ℚ) := by
+  intro vals'
+  have hq0 : 0 < q := by omega
+  have hqR : (0 : ℚ) < (q : ℚ) := Nat.cast_pos.mpr hq0
+  have hcnt_rel := V_empQ_step_cnt_rel vals r v
+  have hmax_diff : ((Finset.univ.sup (empiricalCounts q vals') : ℕ) : ℤ) -
+      ((Finset.univ.sup (empiricalCounts q vals) : ℕ) : ℤ) ≤ 1 ∧
+      ((Finset.univ.sup (empiricalCounts q vals) : ℕ) : ℤ) -
+      ((Finset.univ.sup (empiricalCounts q vals') : ℕ) : ℤ) ≤ 1 := by
+    have hsup_le1 : Finset.univ.sup (empiricalCounts q vals') ≤
+        Finset.univ.sup (empiricalCounts q vals) + 1 := by
+      refine Finset.sup_le (fun x _ => ?_)
+      have hx1 := (hcnt_rel x).1
+      have hle : empiricalCounts q vals x ≤ Finset.univ.sup (empiricalCounts q vals) :=
+        Finset.le_sup (Finset.mem_univ x)
+      omega
+    have hsup_le2 : Finset.univ.sup (empiricalCounts q vals) ≤
+        Finset.univ.sup (empiricalCounts q vals') + 1 := by
+      refine Finset.sup_le (fun x _ => ?_)
+      have hx1 := (hcnt_rel x).1
+      have hle : empiricalCounts q vals' x ≤ Finset.univ.sup (empiricalCounts q vals') :=
+        Finset.le_sup (Finset.mem_univ x)
+      omega
+    omega
+  have hdU_diff : |dU_empQ q vals' - dU_empQ q vals| ≤ (1 : ℚ) / (q : ℚ) := by
+    have hnat_lip : ∀ a b : ℕ,
+        |((Int.natAbs ((a : ℤ) - 1) : ℤ) - (Int.natAbs ((b : ℤ) - 1) : ℤ))| ≤
+        |(a : ℤ) - (b : ℤ)| := fun a b => by
+      cases a <;> cases b <;> simp <;> omega
+    have hsum_diff_Z : |(∑ x : Fin q, (Int.natAbs ((empiricalCounts q vals' x : ℤ) - 1) : ℤ)) -
+        ∑ x : Fin q, (Int.natAbs ((empiricalCounts q vals x : ℤ) - 1) : ℤ)| ≤ 2 := by
+      rw [← Finset.sum_sub_distrib]
+      have htri := Finset.abs_sum_le_sum_abs
+        (fun x : Fin q => (Int.natAbs ((empiricalCounts q vals' x : ℤ) - 1) : ℤ) -
+          (Int.natAbs ((empiricalCounts q vals x : ℤ) - 1) : ℤ)) Finset.univ
+      have hsum_le2 : (∑ x : Fin q, |((Int.natAbs ((empiricalCounts q vals' x : ℤ) - 1) : ℤ) -
+          (Int.natAbs ((empiricalCounts q vals x : ℤ) - 1) : ℤ))|) ≤ 2 := by
+        have hle_pt : ∀ x : Fin q,
+            |((Int.natAbs ((empiricalCounts q vals' x : ℤ) - 1) : ℤ) -
+              (Int.natAbs ((empiricalCounts q vals x : ℤ) - 1) : ℤ))| ≤
+            ((if x = v then (1 : ℤ) else 0) + (if x = vals r then (1 : ℤ) else 0)) := fun x => by
+          have h1 := hnat_lip (empiricalCounts q vals' x) (empiricalCounts q vals x)
+          have h2 := (hcnt_rel x).2
+          by_cases hv : v = x <;> by_cases hr : vals r = x
+          · simp only [hv, hr, ↓reduceIte] at h2 ⊢; omega
+          · have hrx : x ≠ vals r := fun h => hr h.symm
+            simp only [hv, hr, hrx, ↓reduceIte] at h2 ⊢; omega
+          · have hvx : x ≠ v := fun h => hv h.symm
+            simp only [hv, hvx, hr, ↓reduceIte] at h2 ⊢; omega
+          · have hvx : x ≠ v := fun h => hv h.symm
+            have hrx : x ≠ vals r := fun h => hr h.symm
+            simp only [hv, hvx, hr, hrx, ↓reduceIte] at h2 ⊢; omega
+        calc
+          ∑ x : Fin q, _ ≤ ∑ x : Fin q,
+              ((if x = v then (1 : ℤ) else 0) + (if x = vals r then (1 : ℤ) else 0)) :=
+            Finset.sum_le_sum (fun x _ => hle_pt x)
+          _ = 2 := by simp [Finset.sum_add_distrib]
+      exact le_trans htri hsum_le2
+    have hdiff_q : dU_empQ q vals' - dU_empQ q vals =
+        ((((∑ x : Fin q, (Int.natAbs ((empiricalCounts q vals' x : ℤ) - 1) : ℤ)) -
+          ∑ x : Fin q, (Int.natAbs ((empiricalCounts q vals x : ℤ) - 1) : ℤ)) : ℤ) : ℚ) /
+          (2 * (q : ℚ)) := by
+      unfold dU_empQ; dsimp only
+      rw [Nat.cast_sum, Nat.cast_sum, Int.cast_sub, Int.cast_sum, Int.cast_sum]
+      simp only [Int.cast_natCast]
+      ring
+    have hq_abs : |((((∑ x : Fin q, (Int.natAbs ((empiricalCounts q vals' x : ℤ) - 1) : ℤ)) -
+        ∑ x : Fin q, (Int.natAbs ((empiricalCounts q vals x : ℤ) - 1) : ℤ)) : ℤ) : ℚ)| ≤ 2 := by
+      exact_mod_cast hsum_diff_Z
+    rw [hdiff_q, abs_div, abs_of_pos (by positivity : (0 : ℚ) < 2 * (q : ℚ)),
+      div_le_div_iff₀ (by positivity) hqR]
+    nlinarith
+  have hm1 : (1 - ((Finset.univ.sup (empiricalCounts q vals) : ℕ) : ℚ) / (q : ℚ)) -
+      (1 : ℚ) / (q : ℚ) ≤
+      1 - ((Finset.univ.sup (empiricalCounts q vals') : ℕ) : ℚ) / (q : ℚ) := by
+    have h1 : ((Finset.univ.sup (empiricalCounts q vals') : ℕ) : ℚ) ≤
+        ((Finset.univ.sup (empiricalCounts q vals) : ℕ) : ℚ) + 1 := by
+      exact_mod_cast (by omega : Finset.univ.sup (empiricalCounts q vals') ≤
+        Finset.univ.sup (empiricalCounts q vals) + 1)
+    have hdiv : ((Finset.univ.sup (empiricalCounts q vals') : ℕ) : ℚ) / (q : ℚ) ≤
+        ((Finset.univ.sup (empiricalCounts q vals) : ℕ) : ℚ) / (q : ℚ) +
+          (1 : ℚ) / (q : ℚ) := by
+      rw [← add_div]
+      exact div_le_div_of_nonneg_right h1 hqR.le
+    linarith
+  have hm2 : 1 - ((Finset.univ.sup (empiricalCounts q vals') : ℕ) : ℚ) / (q : ℚ) ≤
+      (1 - ((Finset.univ.sup (empiricalCounts q vals) : ℕ) : ℚ) / (q : ℚ)) +
+        (1 : ℚ) / (q : ℚ) := by
+    have h1 : ((Finset.univ.sup (empiricalCounts q vals) : ℕ) : ℚ) ≤
+        ((Finset.univ.sup (empiricalCounts q vals') : ℕ) : ℚ) + 1 := by
+      exact_mod_cast (by omega : Finset.univ.sup (empiricalCounts q vals) ≤
+        Finset.univ.sup (empiricalCounts q vals') + 1)
+    have hdiv : ((Finset.univ.sup (empiricalCounts q vals) : ℕ) : ℚ) / (q : ℚ) ≤
+        ((Finset.univ.sup (empiricalCounts q vals') : ℕ) : ℚ) / (q : ℚ) +
+          (1 : ℚ) / (q : ℚ) := by
+      rw [← add_div]
+      exact div_le_div_of_nonneg_right h1 hqR.le
+    linarith
+  rw [abs_le] at hdU_diff
+  have hdU_lip1 : dU_empQ q vals - (1 : ℚ) / (q : ℚ) - (1 : ℚ) / (q : ℚ) ≤
+      dU_empQ q vals' - (1 : ℚ) / (q : ℚ) := by linarith
+  have hdU_lip2 : dU_empQ q vals' - (1 : ℚ) / (q : ℚ) ≤
+      dU_empQ q vals - (1 : ℚ) / (q : ℚ) + (1 : ℚ) / (q : ℚ) := by linarith
+  unfold V_empQ
+  constructor
+  · refine le_min ?_ ?_
+    · exact le_trans (sub_le_sub_right (min_le_left _ _) _) hm1
+    · exact le_trans (sub_le_sub_right (min_le_right _ _) _) hdU_lip1
+  · exact min_le_min hm2 hdU_lip2
+
+private lemma V_empQ_step_cases_aux {q : ℕ} (hq : 32 ≤ q) (vals : Fin q → Fin q) (r v : Fin q) :
+    let hq0 : 0 < q := by omega
+    let vals' := fun r' => if r' = r then v else vals r'
+    (isPureTuple q hq0 vals = true → v ≠ vals r →
+      V_empQ q vals' = (1 : ℚ) / (q : ℚ) ∧
+      isNearPrototypeQ q vals' = true ∧ F_empQ q vals' = 0) ∧
+    (isLatinTuple q vals = true → v ≠ vals r →
+      V_empQ q vals' = 0 ∧
+      isNearPrototypeQ q vals' = true ∧ F_empQ q vals' = 1) := by
+  intro hq0 vals'
+  have hqR : (0 : ℚ) < (q : ℚ) := Nat.cast_pos.mpr hq0
+  have hq32R : (32 : ℚ) ≤ (q : ℚ) := by exact_mod_cast hq
+  have hcnt_rel := V_empQ_step_cnt_rel vals r v
+  constructor
+  · intro hp hne
+    have hconst : ∀ r' : Fin q, vals r' = vals ⟨0, hq0⟩ := by
+      unfold isPureTuple at hp; exact of_decide_eq_true hp
+    let c0 := vals r
+    have hvals_c0 : ∀ r', vals r' = c0 := fun r' => (hconst r').trans (hconst r).symm
+    have hcnt_c0 : empiricalCounts q vals' c0 = q - 1 := by
+      unfold empiricalCounts
+      have hf : Finset.univ.filter (fun t : Fin q => vals' t = c0) = Finset.univ.erase r := by
+        ext t
+        simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_erase, vals']
+        by_cases ht : t = r
+        · subst ht; simp [hne, c0]
+        · simp [ht, hvals_c0 t, c0]
+      rw [hf, Finset.card_erase_of_mem (Finset.mem_univ r), Finset.card_fin]
+    have hcnt_v : empiricalCounts q vals' v = 1 := by
+      unfold empiricalCounts
+      have hf : Finset.univ.filter (fun t : Fin q => vals' t = v) = {r} := by
+        ext t
+        simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_singleton, vals']
+        by_cases ht : t = r
+        · subst ht; simp
+        · simp [ht, hvals_c0 t, c0, hne.symm]
+      rw [hf, Finset.card_singleton]
+    have hcnt_0 : ∀ x : Fin q, x ≠ c0 → x ≠ v → empiricalCounts q vals' x = 0 :=
+      fun x hx1 hx2 => by
+        unfold empiricalCounts
+        rw [Finset.card_eq_zero, Finset.filter_eq_empty_iff]
+        intro t _
+        dsimp [vals']
+        split_ifs with ht
+        · exact hx2.symm
+        · rw [hvals_c0 t]; exact hx1.symm
+    have hmaxC : Finset.univ.sup (empiricalCounts q vals') = q - 1 := by
+      apply le_antisymm
+      · refine Finset.sup_le (fun x _ => ?_)
+        by_cases hx1 : x = c0
+        · rw [hx1, hcnt_c0]
+        · by_cases hx2 : x = v
+          · rw [hx2, hcnt_v]; omega
+          · rw [hcnt_0 x hx1 hx2]; omega
+      · exact le_trans (le_of_eq hcnt_c0.symm) (Finset.le_sup (Finset.mem_univ c0))
+    have hdU : dU_empQ q vals' = ((q - 2 : ℕ) : ℚ) / (q : ℚ) := by
+      unfold dU_empQ
+      have hsum : ∑ x : Fin q, Int.natAbs ((empiricalCounts q vals' x : ℤ) - 1) =
+          2 * (q - 2) := by
+        have hne_cv : c0 ≠ v := hne.symm
+        rw [← Finset.add_sum_erase Finset.univ _ (Finset.mem_univ c0),
+          ← Finset.add_sum_erase (Finset.univ.erase c0) _
+            (Finset.mem_erase.mpr ⟨hne_cv.symm, Finset.mem_univ _⟩), hcnt_c0, hcnt_v]
+        have hrest : ∑ x ∈ (Finset.univ.erase c0).erase v,
+            Int.natAbs ((empiricalCounts q vals' x : ℤ) - 1) = q - 2 := by
+          have hpt : ∀ x ∈ (Finset.univ.erase c0).erase v,
+              Int.natAbs ((empiricalCounts q vals' x : ℤ) - 1) = 1 := fun x hx => by
+            have hx2 : x ≠ v := (Finset.mem_erase.mp hx).1
+            have hx1 : x ≠ c0 := (Finset.mem_erase.mp (Finset.mem_erase.mp hx).2).1
+            rw [hcnt_0 x hx1 hx2]; norm_num
+          rw [Finset.sum_congr rfl hpt, Finset.sum_const,
+            Finset.card_erase_of_mem (Finset.mem_erase.mpr ⟨hne_cv.symm, Finset.mem_univ _⟩),
+            Finset.card_erase_of_mem (Finset.mem_univ c0), Finset.card_fin, smul_eq_mul, mul_one]
+        omega
+      rw [hsum]; push_cast; field [hqR.ne']
+    have hc1 : ((q - 1 : ℕ) : ℚ) = (q : ℚ) - 1 := by
+      rw [Nat.cast_sub (by omega : 1 ≤ q)]; push_cast; ring
+    have hc2 : ((q - 2 : ℕ) : ℚ) = (q : ℚ) - 2 := by
+      rw [Nat.cast_sub (by omega : 2 ≤ q)]; push_cast; ring
+    have hV : V_empQ q vals' = 1 / (q : ℚ) := by
+      unfold V_empQ; rw [hmaxC, hdU, hc1, hc2]; dsimp only
+      have h1 : 1 - ((q : ℚ) - 1) / (q : ℚ) = 1 / (q : ℚ) := by field [hqR.ne']
+      have h2 : 1 / (q : ℚ) ≤ ((q : ℚ) - 2) / (q : ℚ) - 1 / (q : ℚ) := by
+        rw [show ((q : ℚ) - 2) / (q : ℚ) - 1 / (q : ℚ) = ((q : ℚ) - 3) / (q : ℚ) from by ring]
+        exact div_le_div_of_nonneg_right (by linarith) hqR.le
+      rw [h1, min_eq_left h2]
+    have hnear : isNearPrototypeQ q vals' = true := by
+      unfold isNearPrototypeQ; rw [hmaxC]; simp
+    have hF : F_empQ q vals' = 0 := by
+      unfold F_empQ; rw [hdU, hc2]
+      have hneg : 2 - 4 * (((q : ℚ) - 2) / (q : ℚ)) ≤ 0 := by
+        rw [div_eq_mul_inv]; nlinarith [inv_mul_cancel₀ hqR.ne']
+      rw [max_eq_left hneg, min_eq_right zero_le_one]
+    exact ⟨hV, hnear, hF⟩
+  · intro hl hne
+    have hsurj : ∀ x : Fin q, ∃ r' : Fin q, vals r' = x := by
+      unfold isLatinTuple at hl; exact of_decide_eq_true hl
+    have hbij : Function.Bijective vals := Finite.surjective_iff_bijective.mp hsurj
+    have hcnt_orig : ∀ x : Fin q, empiricalCounts q vals x = 1 := fun x => by
+      obtain ⟨r', hr'⟩ := hsurj x
+      unfold empiricalCounts
+      have hf : Finset.univ.filter (fun t : Fin q => vals t = x) = {r'} := by
+        ext t; simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_singleton]
+        exact ⟨fun ht => hbij.1 (ht.trans hr'.symm), fun ht => ht ▸ hr'⟩
+      rw [hf, Finset.card_singleton]
+    have hcnt_v : empiricalCounts q vals' v = 2 := by
+      have h2 := (hcnt_rel v).2
+      have h1 : empiricalCounts q vals v = 1 := hcnt_orig v
+      simp only [↓reduceIte, hne.symm] at h2; omega
+    have hcnt_r : empiricalCounts q vals' (vals r) = 0 := by
+      have h2 := (hcnt_rel (vals r)).2
+      have h1 : empiricalCounts q vals (vals r) = 1 := hcnt_orig (vals r)
+      simp only [hne, ↓reduceIte] at h2; omega
+    have hcnt_o : ∀ x : Fin q, x ≠ v → x ≠ vals r → empiricalCounts q vals' x = 1 :=
+      fun x hx1 hx2 => by
+        have h2 := (hcnt_rel x).2
+        have h1 : empiricalCounts q vals x = 1 := hcnt_orig x
+        simp only [hx1.symm, hx2.symm, ↓reduceIte] at h2; omega
+    have hmaxC : Finset.univ.sup (empiricalCounts q vals') = 2 := by
+      apply le_antisymm
+      · refine Finset.sup_le (fun x _ => ?_)
+        by_cases hx1 : x = v
+        · rw [hx1, hcnt_v]
+        · by_cases hx2 : x = vals r
+          · rw [hx2, hcnt_r]; norm_num
+          · rw [hcnt_o x hx1 hx2]; norm_num
+      · exact le_trans (le_of_eq hcnt_v.symm) (Finset.le_sup (Finset.mem_univ v))
+    have hdU : dU_empQ q vals' = (1 : ℚ) / (q : ℚ) := by
+      unfold dU_empQ
+      have hsum : ∑ x : Fin q, Int.natAbs ((empiricalCounts q vals' x : ℤ) - 1) = 2 := by
+        rw [← Finset.add_sum_erase Finset.univ _ (Finset.mem_univ v),
+          ← Finset.add_sum_erase (Finset.univ.erase v) _
+            (Finset.mem_erase.mpr ⟨hne.symm, Finset.mem_univ _⟩), hcnt_v, hcnt_r]
+        have hrest : ∑ x ∈ (Finset.univ.erase v).erase (vals r),
+            Int.natAbs ((empiricalCounts q vals' x : ℤ) - 1) = 0 :=
+          Finset.sum_eq_zero (fun x hx => by
+            have hx2 : x ≠ vals r := (Finset.mem_erase.mp hx).1
+            have hx1 : x ≠ v := (Finset.mem_erase.mp (Finset.mem_erase.mp hx).2).1
+            rw [hcnt_o x hx1 hx2]; norm_num)
+        rw [hrest]; norm_num
+      rw [hsum]; push_cast; field [hqR.ne']
+    have hV : V_empQ q vals' = 0 := by
+      unfold V_empQ; rw [hmaxC, hdU, sub_self]
+      have h0 : 0 ≤ 1 - (2 : ℚ) / (q : ℚ) := by
+        rw [sub_nonneg, div_le_one hqR]; linarith
+      exact min_eq_right h0
+    have hnear : isNearPrototypeQ q vals' = true := by
+      unfold isNearPrototypeQ; rw [hdU]; simp
+    have hF : F_empQ q vals' = 1 := by
+      unfold F_empQ; rw [hdU]
+      have hge : 1 ≤ 2 - 4 * ((1 : ℚ) / (q : ℚ)) := by
+        rw [one_div]; nlinarith [inv_mul_cancel₀ hqR.ne']
+      rw [max_eq_right (by linarith), min_eq_left hge]
+    exact ⟨hV, hnear, hF⟩
+
 lemma V_empQ_pure_latin_and_err {q : ℕ} (hq : 32 ≤ q) (vals : Fin q → Fin q) :
     let hq0 : 0 < q := by omega
     (isPureTuple q hq0 vals = true → V_empQ q vals = 0 ∧
@@ -566,431 +1003,9 @@ lemma V_empQ_pure_latin_and_err {q : ℕ} (hq : 32 ≤ q) (vals : Fin q → Fin 
         V_empQ q vals' = 0 ∧
         isNearPrototypeQ q vals' = true ∧ F_empQ q vals' = 1)) := by
   intro hq0
-  have hqR : (0 : ℚ) < (q : ℚ) := Nat.cast_pos.mpr hq0
-  have hq32R : (32 : ℚ) ≤ (q : ℚ) := by exact_mod_cast hq
-  have hpure : isPureTuple q hq0 vals = true → V_empQ q vals = 0 ∧
-      isNearPrototypeQ q vals = true ∧ F_empQ q vals = 0 := by
-    intro hp
-    have hconst : ∀ r : Fin q, vals r = vals ⟨0, hq0⟩ := by
-      unfold isPureTuple at hp; exact of_decide_eq_true hp
-    let c0 := vals ⟨0, hq0⟩
-    have hcnt0 : empiricalCounts q vals c0 = q := by
-      unfold empiricalCounts
-      have hf : Finset.univ.filter (fun t : Fin q => vals t = c0) = Finset.univ := by
-        ext t; simp [hconst t, c0]
-      rw [hf, Finset.card_univ, Fintype.card_fin]
-    have hcnt_other : ∀ x : Fin q, x ≠ c0 → empiricalCounts q vals x = 0 := fun x hx => by
-      unfold empiricalCounts
-      rw [Finset.card_eq_zero, Finset.filter_eq_empty_iff]
-      intro t _; simp [hconst t, c0, hx.symm]
-    have hmaxC : Finset.univ.sup (empiricalCounts q vals) = q := by
-      apply le_antisymm
-      · refine Finset.sup_le (fun x _ => ?_)
-        by_cases hx : x = c0
-        · rw [hx, hcnt0]
-        · rw [hcnt_other x hx]; exact Nat.zero_le _
-      · rw [← hcnt0]; exact Finset.le_sup (Finset.mem_univ c0)
-    have hdU : dU_empQ q vals = ((q - 1 : ℕ) : ℚ) / (q : ℚ) := by
-      unfold dU_empQ
-      have hsum : ∑ x : Fin q, Int.natAbs ((empiricalCounts q vals x : ℤ) - 1) = 2 * (q - 1) := by
-        rw [← Finset.add_sum_erase Finset.univ _ (Finset.mem_univ c0), hcnt0]
-        have he1 : Int.natAbs ((q : ℤ) - 1) = q - 1 := by omega
-        have he2 : ∑ x ∈ Finset.univ.erase c0, Int.natAbs ((empiricalCounts q vals x : ℤ) - 1) =
-            q - 1 := by
-          have hpt : ∀ x ∈ Finset.univ.erase c0,
-              Int.natAbs ((empiricalCounts q vals x : ℤ) - 1) = 1 := fun x hx => by
-            rw [hcnt_other x (Finset.mem_erase.mp hx).1]; norm_num
-          rw [Finset.sum_congr rfl hpt, Finset.sum_const,
-            Finset.card_erase_of_mem (Finset.mem_univ c0), Finset.card_fin, smul_eq_mul, mul_one]
-        omega
-      rw [hsum]; push_cast; field [hqR.ne']
-    have hdU_cast : ((q - 1 : ℕ) : ℚ) = (q : ℚ) - 1 := by
-      rw [Nat.cast_sub (by omega : 1 ≤ q)]; push_cast; ring
-    have hV : V_empQ q vals = 0 := by
-      unfold V_empQ; rw [hmaxC, hdU, hdU_cast]; dsimp only
-      have h1 : 1 - (q : ℚ) / (q : ℚ) = 0 := by field [hqR.ne']
-      have h2 : 0 ≤ ((q : ℚ) - 1) / (q : ℚ) - 1 / (q : ℚ) := by
-        rw [← sub_div]; exact div_nonneg (by linarith) hqR.le
-      rw [h1, min_eq_left h2]
-    have hnear : isNearPrototypeQ q vals = true := by
-      unfold isNearPrototypeQ; rw [hmaxC]; simp
-    have hF : F_empQ q vals = 0 := by
-      unfold F_empQ; rw [hdU, hdU_cast]
-      have hneg : 2 - 4 * (((q : ℚ) - 1) / (q : ℚ)) ≤ 0 := by
-        rw [div_eq_mul_inv]; nlinarith [inv_mul_cancel₀ hqR.ne']
-      rw [max_eq_left hneg, min_eq_right zero_le_one]
-    exact ⟨hV, hnear, hF⟩
-  have hlatin : isLatinTuple q vals = true → V_empQ q vals = -(1 : ℚ) / (q : ℚ) ∧
-      isNearPrototypeQ q vals = true ∧ F_empQ q vals = 1 := by
-    intro hl
-    have hsurj : ∀ x : Fin q, ∃ r : Fin q, vals r = x := by
-      unfold isLatinTuple at hl; exact of_decide_eq_true hl
-    have hbij : Function.Bijective vals := Finite.surjective_iff_bijective.mp hsurj
-    have hcnt : ∀ x : Fin q, empiricalCounts q vals x = 1 := fun x => by
-      obtain ⟨r, hr⟩ := hsurj x
-      unfold empiricalCounts
-      have hf : Finset.univ.filter (fun t : Fin q => vals t = x) = {r} := by
-        ext t; simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_singleton]
-        exact ⟨fun ht => hbij.1 (ht.trans hr.symm), fun ht => ht ▸ hr⟩
-      rw [hf, Finset.card_singleton]
-    have hmaxC : Finset.univ.sup (empiricalCounts q vals) = 1 := by
-      apply le_antisymm
-      · refine Finset.sup_le (fun x _ => by rw [hcnt x])
-      · rw [← hcnt ⟨0, hq0⟩]; exact Finset.le_sup (Finset.mem_univ ⟨0, hq0⟩)
-    have hdU : dU_empQ q vals = 0 := by
-      unfold dU_empQ
-      have hsum : ∑ x : Fin q, Int.natAbs ((empiricalCounts q vals x : ℤ) - 1) = 0 :=
-        Finset.sum_eq_zero (fun x _ => by rw [hcnt x]; norm_num)
-      rw [hsum]; simp
-    have hV : V_empQ q vals = -(1 : ℚ) / (q : ℚ) := by
-      unfold V_empQ; rw [hmaxC, hdU, zero_sub, neg_div]
-      have h1 : -((1 : ℚ) / (q : ℚ)) ≤ 1 - (1 : ℚ) / (q : ℚ) := by linarith
-      exact min_eq_right h1
-    have hnear : isNearPrototypeQ q vals = true := by
-      unfold isNearPrototypeQ; rw [hdU]; simp [hqR.le]
-    have hF : F_empQ q vals = 1 := by
-      unfold F_empQ; rw [hdU]; norm_num
-    exact ⟨hV, hnear, hF⟩
-  have hnonlatin : isLatinTuple q vals = false → 0 ≤ V_empQ q vals := by
-    intro hnl
-    have hnot : ¬ ∀ x : Fin q, ∃ r : Fin q, vals r = x := by
-      intro h
-      have ht : isLatinTuple q vals = true := decide_eq_true h
-      rw [hnl] at ht; exact Bool.noConfusion ht
-    have hex0 : ∃ x0 : Fin q, empiricalCounts q vals x0 = 0 := by
-      by_contra hall
-      apply hnot; intro x
-      have hne0 : empiricalCounts q vals x ≠ 0 := fun h => hall ⟨x, h⟩
-      unfold empiricalCounts at hne0
-      obtain ⟨r, hr⟩ := Finset.card_pos.mp (Nat.pos_of_ne_zero hne0)
-      exact ⟨r, (Finset.mem_filter.mp hr).2⟩
-    obtain ⟨x0, hx0⟩ := hex0
-    have hex2 : ∃ x2 : Fin q, 2 ≤ empiricalCounts q vals x2 := by
-      by_contra hlt
-      have hle1 : ∀ x : Fin q, empiricalCounts q vals x ≤ 1 := fun x => by
-        by_contra h; exact hlt ⟨x, by omega⟩
-      have hsum_lt : ∑ x : Fin q, empiricalCounts q vals x < q := by
-        rw [← Finset.add_sum_erase Finset.univ _ (Finset.mem_univ x0), hx0, zero_add]
-        have hle : ∑ x ∈ Finset.univ.erase x0, empiricalCounts q vals x ≤ q - 1 := by
-          calc
-            _ ≤ ∑ _x ∈ Finset.univ.erase x0, 1 := Finset.sum_le_sum (fun x _ => hle1 x)
-            _ = q - 1 := by simp [Finset.card_erase_of_mem (Finset.mem_univ x0)]
-        omega
-      linarith [empiricalCounts_sum q vals]
-    obtain ⟨x2, hx2⟩ := hex2
-    have hmax_le_q : Finset.univ.sup (empiricalCounts q vals) ≤ q := by
-      refine Finset.sup_le (fun x _ => ?_)
-      have hle := empiricalCounts_sum q vals
-      have := Finset.single_le_sum (f := empiricalCounts q vals) (fun _ _ => Nat.zero_le _)
-        (Finset.mem_univ x)
-      linarith
-    have hsum_abs_ge2 : 2 ≤ ∑ x : Fin q, Int.natAbs ((empiricalCounts q vals x : ℤ) - 1) := by
-      have hne02 : x0 ≠ x2 := fun h => by rw [← h, hx0] at hx2; omega
-      have hpair := Finset.add_sum_erase Finset.univ
-        (fun x => Int.natAbs ((empiricalCounts q vals x : ℤ) - 1)) (Finset.mem_univ x0)
-      have hmem2 : x2 ∈ Finset.univ.erase x0 := Finset.mem_erase.mpr ⟨hne02.symm, Finset.mem_univ _⟩
-      have ht0 : Int.natAbs ((empiricalCounts q vals x0 : ℤ) - 1) = 1 := by rw [hx0]; norm_num
-      have ht2 : 1 ≤ Int.natAbs ((empiricalCounts q vals x2 : ℤ) - 1) := by omega
-      have hle2 := Finset.single_le_sum (f := fun x => Int.natAbs ((empiricalCounts q vals x : ℤ) -
-          1))
-        (fun _ _ => Nat.zero_le _) hmem2
-      omega
-    have hdU_ge : (1 : ℚ) / (q : ℚ) ≤ dU_empQ q vals := by
-      unfold dU_empQ
-      have hcast : (2 : ℚ) ≤ (∑ x : Fin q, Int.natAbs ((empiricalCounts q vals x : ℤ) -
-          1) : ℚ) := by
-        exact_mod_cast hsum_abs_ge2
-      rw [div_le_div_iff₀ hqR (by positivity : (0 : ℚ) < 2 * (q : ℚ))]
-      push_cast; nlinarith
-    have hmax_le_qR : ((Finset.univ.sup (empiricalCounts q vals) : ℕ) : ℚ) ≤ (q : ℚ) := by
-      exact_mod_cast hmax_le_q
-    unfold V_empQ
-    exact le_min (sub_nonneg.mpr ((div_le_one hqR).mpr hmax_le_qR)) (sub_nonneg.mpr hdU_ge)
-  have herr_all : ∀ (r : Fin q) (v : Fin q),
-      let vals' := fun r' => if r' = r then v else vals r'
-      (V_empQ q vals - (1 : ℚ) / (q : ℚ) ≤ V_empQ q vals' ∧
-        V_empQ q vals' ≤ V_empQ q vals + (1 : ℚ) / (q : ℚ)) ∧
-      (isPureTuple q hq0 vals = true → v ≠ vals r →
-        V_empQ q vals' = (1 : ℚ) / (q : ℚ) ∧
-        isNearPrototypeQ q vals' = true ∧ F_empQ q vals' = 0) ∧
-      (isLatinTuple q vals = true → v ≠ vals r →
-        V_empQ q vals' = 0 ∧
-        isNearPrototypeQ q vals' = true ∧ F_empQ q vals' = 1) := by
-    intro r v vals'
-    have hcnt_rel : ∀ x : Fin q,
-        Int.natAbs ((empiricalCounts q vals' x : ℤ) - (empiricalCounts q vals x : ℤ)) ≤ 1 ∧
-        (empiricalCounts q vals' x : ℤ) - (empiricalCounts q vals x : ℤ) =
-          (if v = x then 1 else 0) - (if vals r = x then 1 else 0) := by
-      intro x
-      have hsplit1 := Finset.add_sum_erase Finset.univ
-        (fun t : Fin q => if vals' t = x then (1 : ℤ) else 0) (Finset.mem_univ r)
-      have hsplit2 := Finset.add_sum_erase Finset.univ
-        (fun t : Fin q => if vals t = x then (1 : ℤ) else 0) (Finset.mem_univ r)
-      have hrest : ∑ t ∈ Finset.univ.erase r, (if vals' t = x then (1 : ℤ) else 0) =
-          ∑ t ∈ Finset.univ.erase r, (if vals t = x then (1 : ℤ) else 0) :=
-        Finset.sum_congr rfl (fun t ht => by simp [vals', (Finset.mem_erase.mp ht).1])
-      have hc1 : (Finset.univ.filter (fun t : Fin q => vals' t = x)).card =
-          ∑ t : Fin q, if vals' t = x then 1 else 0 := by
-        rw [Finset.card_filter]
-      have hc2 : (Finset.univ.filter (fun t : Fin q => vals t = x)).card =
-          ∑ t : Fin q, if vals t = x then 1 else 0 := by
-        rw [Finset.card_filter]
-      have hr' : vals' r = v := by simp [vals']
-      have heq_z : (empiricalCounts q vals' x : ℤ) - (empiricalCounts q vals x : ℤ) =
-          (if v = x then 1 else 0) - (if vals r = x then 1 else 0) := by
-        unfold empiricalCounts
-        rw [hc1, hc2]; push_cast
-        rw [← hsplit1, ← hsplit2, hrest, hr']; ring
-      refine ⟨by rw [heq_z]; split_ifs <;> decide, heq_z⟩
-    have hmax_diff : ((Finset.univ.sup (empiricalCounts q vals') : ℕ) : ℤ) -
-        ((Finset.univ.sup (empiricalCounts q vals) : ℕ) : ℤ) ≤ 1 ∧
-        ((Finset.univ.sup (empiricalCounts q vals) : ℕ) : ℤ) -
-        ((Finset.univ.sup (empiricalCounts q vals') : ℕ) : ℤ) ≤ 1 := by
-      have hsup_le1 : Finset.univ.sup (empiricalCounts q vals') ≤
-          Finset.univ.sup (empiricalCounts q vals) + 1 := by
-        refine Finset.sup_le (fun x _ => ?_)
-        have hx1 := (hcnt_rel x).1
-        have hle : empiricalCounts q vals x ≤ Finset.univ.sup (empiricalCounts q vals) :=
-          Finset.le_sup (Finset.mem_univ x)
-        omega
-      have hsup_le2 : Finset.univ.sup (empiricalCounts q vals) ≤
-          Finset.univ.sup (empiricalCounts q vals') + 1 := by
-        refine Finset.sup_le (fun x _ => ?_)
-        have hx1 := (hcnt_rel x).1
-        have hle : empiricalCounts q vals' x ≤ Finset.univ.sup (empiricalCounts q vals') :=
-          Finset.le_sup (Finset.mem_univ x)
-        omega
-      omega
-    have hdU_diff : |dU_empQ q vals' - dU_empQ q vals| ≤ (1 : ℚ) / (q : ℚ) := by
-      unfold dU_empQ
-      have hsum_diff : Int.natAbs ((∑ x : Fin q, (Int.natAbs ((empiricalCounts q vals' x : ℤ) -
-          1) : ℤ)) -
-          ∑ x : Fin q, (Int.natAbs ((empiricalCounts q vals x : ℤ) - 1) : ℤ)) ≤ 2 := by
-        rw [← Finset.sum_sub_distrib]
-        have hpt : ∀ x : Fin q,
-            Int.natAbs ((Int.natAbs ((empiricalCounts q vals' x : ℤ) - 1) : ℤ) -
-              (Int.natAbs ((empiricalCounts q vals x : ℤ) - 1) : ℤ)) ≤
-            if x = v ∨ x = vals r then
-              Int.natAbs ((empiricalCounts q vals' x : ℤ) - (empiricalCounts q vals x : ℤ))
-            else 0 := fun x => by
-          have h2 := (hcnt_rel x).2
-          by_cases hx : x = v ∨ x = vals r
-          · simp only [hx, ↓reduceIte]; omega
-          · have h0 : (empiricalCounts q vals' x : ℤ) = (empiricalCounts q vals x : ℤ) := by
-              have hnv : v ≠ x := fun h => hx (Or.inl h.symm)
-              have hnr : vals r ≠ x := fun h => hx (Or.inr h.symm)
-              simp only [hnv, hnr, ↓reduceIte] at h2; omega
-            simp [hx, h0]
-        have htri := Finset.abs_sum_le_sum_abs
-          (fun x : Fin q => (Int.natAbs ((empiricalCounts q vals' x : ℤ) - 1) : ℤ) -
-            (Int.natAbs ((empiricalCounts q vals x : ℤ) - 1) : ℤ)) Finset.univ
-        have hsum_le2 : (∑ x : Fin q, |((Int.natAbs ((empiricalCounts q vals' x : ℤ) - 1) : ℤ) -
-            (Int.natAbs ((empiricalCounts q vals x : ℤ) - 1) : ℤ))|) ≤ 2 := by
-          have hle_pt : ∀ x : Fin q,
-              |((Int.natAbs ((empiricalCounts q vals' x : ℤ) - 1) : ℤ) -
-                (Int.natAbs ((empiricalCounts q vals x : ℤ) - 1) : ℤ))| ≤
-              ((if x = v then (1 : ℤ) else 0) + (if x = vals r then (1 : ℤ) else 0)) := fun x => by
-            have h2 := (hcnt_rel x).2
-            by_cases hv : v = x <;> by_cases hr : vals r = x
-            · simp only [hv, hr, ↓reduceIte] at h2 ⊢; omega
-            · have hrx : x ≠ vals r := fun h => hr h.symm
-              simp only [hv, hr, hrx, ↓reduceIte] at h2 ⊢; omega
-            · have hvx : x ≠ v := fun h => hv h.symm
-              simp only [hv, hvx, hr, ↓reduceIte] at h2 ⊢; omega
-            · have hvx : x ≠ v := fun h => hv h.symm
-              have hrx : x ≠ vals r := fun h => hr h.symm
-              simp only [hv, hvx, hr, hrx, ↓reduceIte] at h2 ⊢; omega
-          calc
-            ∑ x : Fin q, _ ≤ ∑ x : Fin q,
-                ((if x = v then (1 : ℤ) else 0) + (if x = vals r then (1 : ℤ) else 0)) :=
-              Finset.sum_le_sum (fun x _ => hle_pt x)
-            _ = 2 := by simp [Finset.sum_add_distrib]
-        omega
-      have hdiff_q : dU_empQ q vals' - dU_empQ q vals =
-          (((∑ x : Fin q, (Int.natAbs ((empiricalCounts q vals' x : ℤ) - 1) : ℤ)) -
-            ∑ x : Fin q, (Int.natAbs ((empiricalCounts q vals x : ℤ) - 1) : ℤ)) : ℚ) /
-            (2 * (q : ℚ)) := by
-        unfold dU_empQ; push_cast; ring
-      have hq_abs : |∑ x : Fin q, ((Int.natAbs ((empiricalCounts q vals' x : ℤ) - 1) : ℕ) : ℚ) -
-          ∑ x : Fin q, ((Int.natAbs ((empiricalCounts q vals x : ℤ) - 1) : ℕ) : ℚ)| ≤ 2 := by
-        exact_mod_cast (show |((∑ x : Fin q, (Int.natAbs ((empiricalCounts q vals' x : ℤ) -
-            1) : ℤ)) -
-          ∑ x : Fin q, (Int.natAbs ((empiricalCounts q vals x : ℤ) - 1) : ℤ))| ≤ 2 from by omega)
-      rw [hdiff_q, abs_div, abs_of_pos (by positivity : (0 : ℚ) < 2 * (q : ℚ)),
-        div_le_div_iff₀ (by positivity) hqR]
-      nlinarith
-    have hV_lip : V_empQ q vals - (1 : ℚ) / (q : ℚ) ≤ V_empQ q vals' ∧
-        V_empQ q vals' ≤ V_empQ q vals + (1 : ℚ) / (q : ℚ) := by
-      have hm1 : (1 - ((Finset.univ.sup (empiricalCounts q vals) : ℕ) : ℚ) / (q : ℚ)) -
-          (1 : ℚ) / (q : ℚ) ≤
-          1 - ((Finset.univ.sup (empiricalCounts q vals') : ℕ) : ℚ) / (q : ℚ) := by
-        have h1 : ((Finset.univ.sup (empiricalCounts q vals') : ℕ) : ℚ) ≤
-            ((Finset.univ.sup (empiricalCounts q vals) : ℕ) : ℚ) + 1 := by
-          exact_mod_cast (by omega : Finset.univ.sup (empiricalCounts q vals') ≤
-            Finset.univ.sup (empiricalCounts q vals) + 1)
-        have hdiv : ((Finset.univ.sup (empiricalCounts q vals') : ℕ) : ℚ) / (q : ℚ) ≤
-            ((Finset.univ.sup (empiricalCounts q vals) : ℕ) : ℚ) / (q : ℚ) +
-              (1 : ℚ) / (q : ℚ) := by
-          rw [← add_div]
-          exact div_le_div_of_nonneg_right h1 hqR.le
-        linarith
-      have hm2 : 1 - ((Finset.univ.sup (empiricalCounts q vals') : ℕ) : ℚ) / (q : ℚ) ≤
-          (1 - ((Finset.univ.sup (empiricalCounts q vals) : ℕ) : ℚ) / (q : ℚ)) +
-            (1 : ℚ) / (q : ℚ) := by
-        have h1 : ((Finset.univ.sup (empiricalCounts q vals) : ℕ) : ℚ) ≤
-            ((Finset.univ.sup (empiricalCounts q vals') : ℕ) : ℚ) + 1 := by
-          exact_mod_cast (by omega : Finset.univ.sup (empiricalCounts q vals) ≤
-            Finset.univ.sup (empiricalCounts q vals') + 1)
-        nlinarith [div_le_div_iff_of_pos_right hqR |>.mpr h1]
-      rw [abs_le] at hdU_diff
-      unfold V_empQ
-      constructor
-      · refine le_min ?_ ?_
-        · exact le_trans (sub_le_sub_right (min_le_left _ _) _) hm1
-        · exact le_trans (sub_le_sub_right (min_le_right _ _) _) (by linarith)
-      · exact min_le_min hm2 (by linarith)
-    refine ⟨hV_lip, ?_, ?_⟩
-    · intro hp hne
-      have hconst : ∀ r' : Fin q, vals r' = vals ⟨0, hq0⟩ := by
-        unfold isPureTuple at hp; exact of_decide_eq_true hp
-      let c0 := vals r
-      have hvals_c0 : ∀ r', vals r' = c0 := fun r' => (hconst r').trans (hconst r).symm
-      have hcnt_c0 : empiricalCounts q vals' c0 = q - 1 := by
-        unfold empiricalCounts
-        have hf : Finset.univ.filter (fun t : Fin q => vals' t = c0) = Finset.univ.erase r := by
-          ext t
-          simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_erase, vals']
-          by_cases ht : t = r
-          · subst ht; simp [hne, c0]
-          · simp [ht, hvals_c0 t, c0]
-        rw [hf, Finset.card_erase_of_mem (Finset.mem_univ r), Finset.card_fin]
-      have hcnt_v : empiricalCounts q vals' v = 1 := by
-        unfold empiricalCounts
-        have hf : Finset.univ.filter (fun t : Fin q => vals' t = v) = {r} := by
-          ext t
-          simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_singleton, vals']
-          by_cases ht : t = r
-          · subst ht; simp
-          · simp [ht, hvals_c0 t, c0, hne.symm]
-        rw [hf, Finset.card_singleton]
-      have hcnt_0 : ∀ x : Fin q, x ≠ c0 → x ≠ v → empiricalCounts q vals' x =
-          0 := fun x hx1 hx2 => by
-        unfold empiricalCounts
-        rw [Finset.card_eq_zero, Finset.filter_eq_empty_iff]
-        intro t _
-        dsimp [vals']
-        split_ifs with ht
-        · exact hx2.symm
-        · rw [hvals_c0 t]; exact hx1.symm
-      have hmaxC : Finset.univ.sup (empiricalCounts q vals') = q - 1 := by
-        apply le_antisymm
-        · refine Finset.sup_le (fun x _ => ?_)
-          by_cases hx1 : x = c0
-          · rw [hx1, hcnt_c0]
-          · by_cases hx2 : x = v
-            · rw [hx2, hcnt_v]; omega
-            · rw [hcnt_0 x hx1 hx2]; omega
-        · rw [← hcnt_c0]; exact Finset.le_sup (Finset.mem_univ c0)
-      have hdU : dU_empQ q vals' = ((q - 2 : ℕ) : ℚ) / (q : ℚ) := by
-        unfold dU_empQ
-        have hsum : ∑ x : Fin q, Int.natAbs ((empiricalCounts q vals' x : ℤ) - 1) =
-            2 * (q - 2) := by
-          have hne_cv : c0 ≠ v := hne.symm
-          rw [← Finset.add_sum_erase Finset.univ _ (Finset.mem_univ c0),
-            ← Finset.add_sum_erase (Finset.univ.erase c0) _
-              (Finset.mem_erase.mpr ⟨hne_cv.symm, Finset.mem_univ _⟩), hcnt_c0, hcnt_v]
-          have hrest : ∑ x ∈ (Finset.univ.erase c0).erase v,
-              Int.natAbs ((empiricalCounts q vals' x : ℤ) - 1) = q - 2 := by
-            have hpt : ∀ x ∈ (Finset.univ.erase c0).erase v,
-                Int.natAbs ((empiricalCounts q vals' x : ℤ) - 1) = 1 := fun x hx => by
-              have hx2 : x ≠ v := (Finset.mem_erase.mp hx).1
-              have hx1 : x ≠ c0 := (Finset.mem_erase.mp (Finset.mem_erase.mp hx).2).1
-              rw [hcnt_0 x hx1 hx2]; norm_num
-            rw [Finset.sum_congr rfl hpt, Finset.sum_const,
-              Finset.card_erase_of_mem (Finset.mem_erase.mpr ⟨hne_cv.symm, Finset.mem_univ _⟩),
-              Finset.card_erase_of_mem (Finset.mem_univ c0), Finset.card_fin, smul_eq_mul, mul_one]
-          omega
-        rw [hsum]; push_cast; field [hqR.ne']
-      have hc1 : ((q - 1 : ℕ) : ℚ) = (q : ℚ) - 1 := by
-        rw [Nat.cast_sub (by omega : 1 ≤ q)]; push_cast; ring
-      have hc2 : ((q - 2 : ℕ) : ℚ) = (q : ℚ) - 2 := by
-        rw [Nat.cast_sub (by omega : 2 ≤ q)]; push_cast; ring
-      have hV : V_empQ q vals' = 1 / (q : ℚ) := by
-        unfold V_empQ; rw [hmaxC, hdU, hc1, hc2]; dsimp only
-        have h1 : 1 - ((q : ℚ) - 1) / (q : ℚ) = 1 / (q : ℚ) := by field [hqR.ne']
-        have h2 : 1 / (q : ℚ) ≤ ((q : ℚ) - 2) / (q : ℚ) - 1 / (q : ℚ) := by
-          rw [show ((q : ℚ) - 2) / (q : ℚ) - 1 / (q : ℚ) = ((q : ℚ) - 3) / (q : ℚ) from by ring]
-          exact div_le_div_of_nonneg_right (by linarith) hqR.le
-        rw [h1, min_eq_left h2]
-      have hnear : isNearPrototypeQ q vals' = true := by
-        unfold isNearPrototypeQ; rw [hmaxC]; simp
-      have hF : F_empQ q vals' = 0 := by
-        unfold F_empQ; rw [hdU, hc2]
-        have hneg : 2 - 4 * (((q : ℚ) - 2) / (q : ℚ)) ≤ 0 := by
-          rw [div_eq_mul_inv]; nlinarith [inv_mul_cancel₀ hqR.ne']
-        rw [max_eq_left hneg, min_eq_right zero_le_one]
-      exact ⟨hV, hnear, hF⟩
-    · intro hl hne
-      have hsurj : ∀ x : Fin q, ∃ r' : Fin q, vals r' = x := by
-        unfold isLatinTuple at hl; exact of_decide_eq_true hl
-      have hbij : Function.Bijective vals := Finite.surjective_iff_bijective.mp hsurj
-      have hcnt_orig : ∀ x : Fin q, empiricalCounts q vals x = 1 := fun x => by
-        obtain ⟨r', hr'⟩ := hsurj x
-        unfold empiricalCounts
-        have hf : Finset.univ.filter (fun t : Fin q => vals t = x) = {r'} := by
-          ext t; simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_singleton]
-          exact ⟨fun ht => hbij.1 (ht.trans hr'.symm), fun ht => ht ▸ hr'⟩
-        rw [hf, Finset.card_singleton]
-      have hcnt_v : empiricalCounts q vals' v = 2 := by
-        have h2 := (hcnt_rel v).2
-        have h1 : empiricalCounts q vals v = 1 := hcnt_orig v
-        simp only [↓reduceIte, hne.symm] at h2; omega
-      have hcnt_r : empiricalCounts q vals' (vals r) = 0 := by
-        have h2 := (hcnt_rel (vals r)).2
-        have h1 : empiricalCounts q vals (vals r) = 1 := hcnt_orig (vals r)
-        simp only [hne, ↓reduceIte] at h2; omega
-      have hcnt_o : ∀ x : Fin q, x ≠ v → x ≠ vals r → empiricalCounts q vals' x = 1 :=
-        fun x hx1 hx2 => by
-          have h2 := (hcnt_rel x).2
-          have h1 : empiricalCounts q vals x = 1 := hcnt_orig x
-          simp only [hx1.symm, hx2.symm, ↓reduceIte] at h2; omega
-      have hmaxC : Finset.univ.sup (empiricalCounts q vals') = 2 := by
-        apply le_antisymm
-        · refine Finset.sup_le (fun x _ => ?_)
-          by_cases hx1 : x = v
-          · rw [hx1, hcnt_v]
-          · by_cases hx2 : x = vals r
-            · rw [hx2, hcnt_r]; norm_num
-            · rw [hcnt_o x hx1 hx2]; norm_num
-        · rw [← hcnt_v]; exact Finset.le_sup (Finset.mem_univ v)
-      have hdU : dU_empQ q vals' = (1 : ℚ) / (q : ℚ) := by
-        unfold dU_empQ
-        have hsum : ∑ x : Fin q, Int.natAbs ((empiricalCounts q vals' x : ℤ) - 1) = 2 := by
-          rw [← Finset.add_sum_erase Finset.univ _ (Finset.mem_univ v),
-            ← Finset.add_sum_erase (Finset.univ.erase v) _
-              (Finset.mem_erase.mpr ⟨hne.symm, Finset.mem_univ _⟩), hcnt_v, hcnt_r]
-          have hrest : ∑ x ∈ (Finset.univ.erase v).erase (vals r),
-              Int.natAbs ((empiricalCounts q vals' x : ℤ) - 1) = 0 :=
-            Finset.sum_eq_zero (fun x hx => by
-              have hx2 : x ≠ vals r := (Finset.mem_erase.mp hx).1
-              have hx1 : x ≠ v := (Finset.mem_erase.mp (Finset.mem_erase.mp hx).2).1
-              rw [hcnt_o x hx1 hx2]; norm_num)
-          rw [hrest]; norm_num
-        rw [hsum]; push_cast; field [hqR.ne']
-      have hV : V_empQ q vals' = 0 := by
-        unfold V_empQ; rw [hmaxC, hdU, sub_self]
-        have h0 : 0 ≤ 1 - (2 : ℚ) / (q : ℚ) := by
-          rw [sub_nonneg, div_le_one hqR]; linarith
-        exact min_eq_right h0
-      have hnear : isNearPrototypeQ q vals' = true := by
-        unfold isNearPrototypeQ; rw [hdU]; simp
-      have hF : F_empQ q vals' = 1 := by
-        unfold F_empQ; rw [hdU]
-        have hge : 1 ≤ 2 - 4 * ((1 : ℚ) / (q : ℚ)) := by
-          rw [one_div]; nlinarith [inv_mul_cancel₀ hqR.ne']
-        rw [max_eq_right (by linarith), min_eq_left hge]
-      exact ⟨hV, hnear, hF⟩
-  exact ⟨hpure, hlatin, hnonlatin, herr_all⟩
+  refine ⟨V_empQ_pure_aux hq vals, V_empQ_latin_aux hq vals, V_empQ_nonlatin_aux hq vals,
+    fun r v => ?_⟩
+  exact ⟨V_empQ_step_lip_aux hq vals r v, V_empQ_step_cases_aux hq vals r v⟩
 
 abbrev ProbeNoiseSpace (P : CompilerParams) : Type :=
   (Fin P.lSig → DisjointErrIdx P.q) × (Fin P.q ↪ Fin P.T_tag)
@@ -1088,7 +1103,7 @@ lemma probeNoiseProb_props (P : CompilerParams)
         symm
         refine Finset.prod_eq_zero (Finset.mem_univ ℓ0) ?_
         simp [hℓ0]
-    rw [hlhs_eq, ← hpi_sum]
+    rw [hlhs_eq, hpi_sum]
     refine Finset.prod_congr rfl (fun ℓ _ => (disjointErrSigDist_props P ℓ).2 (C_sig ℓ) r (sig ℓ))
 
 lemma probeHeightQ_disjoint_err_lower (T : PermTest) (P : CompilerParams)
@@ -1155,9 +1170,13 @@ lemma probeHeightQ_disjoint_err_lower (T : PermTest) (P : CompilerParams)
     intro η
     unfold probeHeightQ
     push_cast
+    have hlin : ∀ A B C D : ℝ, (A + B + C) - (A + D) = (B - D) + C := fun _ _ _ _ => by ring
     rw [hds_eq]
-    simp_rw [hsig_eq η, hraw_slot_eq η, ← Finset.sum_sub_distrib, ← mul_sub]
-    ring
+    simp_rw [hsig_eq η, hraw_slot_eq η]
+    rw [hlin]
+    congr 1
+    rw [← Finset.sum_sub_distrib]
+    refine Finset.sum_congr rfl (fun ℓ _ => by ring)
   have hsum_eq : (∑ η : ProbeNoiseSpace P, probeNoiseProb P η *
       ((probeHeightQ T P (xs η) : ℝ) - ((P.B : ℝ) + permTestDs P))) =
       (∑ ℓ : Fin P.lSig, (P.aSig ℓ.1 : ℝ) *
@@ -1175,12 +1194,19 @@ lemma probeHeightQ_disjoint_err_lower (T : PermTest) (P : CompilerParams)
           (P.aSig ℓ.1 : ℝ) * ((∑ η : ProbeNoiseSpace P, probeNoiseProb P η *
             (V_empQ P.q (applyDisjointErr (C_sig ℓ) (η.1 ℓ)) : ℝ)) -
             (V_empQ P.q (fun r => rawRow r (sigRawSlot P ℓ)) : ℝ) - permTestDeltaL P ℓ) := by
-        simp_rw [mul_sub, mul_add, Finset.sum_sub_distrib, ← Finset.sum_mul, hpn.1.2, one_mul]
-        rw [Finset.mul_sum]
-        simp_rw [mul_sub]
+        have hpull : (∑ η : ProbeNoiseSpace P, probeNoiseProb P η * ((P.aSig ℓ.1 : ℝ) *
+            ((V_empQ P.q (applyDisjointErr (C_sig ℓ) (η.1 ℓ)) : ℝ) -
+              (V_empQ P.q (fun r => rawRow r (sigRawSlot P ℓ)) : ℝ) -
+              permTestDeltaL P ℓ))) =
+            (P.aSig ℓ.1 : ℝ) * ∑ η : ProbeNoiseSpace P, probeNoiseProb P η *
+              ((V_empQ P.q (applyDisjointErr (C_sig ℓ) (η.1 ℓ)) : ℝ) -
+                (V_empQ P.q (fun r => rawRow r (sigRawSlot P ℓ)) : ℝ) -
+                permTestDeltaL P ℓ) := by
+          rw [Finset.mul_sum]
+          refine Finset.sum_congr rfl (fun η _ => by ring)
+        rw [hpull]
         congr 1
-        · congr 1; refine Finset.sum_congr rfl (fun η _ => by ring)
-        · ring
+        simp_rw [mul_sub, Finset.sum_sub_distrib, ← Finset.sum_mul, hpn.1.2, one_mul]
       rw [hterm1]
       congr 3
       have hsplit_idx : (∑ η : ProbeNoiseSpace P, probeNoiseProb P η *
@@ -1200,8 +1226,7 @@ lemma probeHeightQ_disjoint_err_lower (T : PermTest) (P : CompilerParams)
         refine Finset.sum_congr rfl (fun idx _ => (Finset.sum_mul _ _ _).symm)
       rw [hsplit_idx]
       refine Finset.sum_congr rfl (fun idx _ => by rw [hpn.2.1 ℓ idx])
-    · conv_rhs => rw [Finset.mul_sum]
-      refine Finset.sum_congr rfl (fun η _ => by ring)
+    · refine Finset.sum_congr rfl (fun η _ => by ring)
   refine ⟨hvalid, hsum_eq, ?_⟩
   intro hall_latin
   rw [hsum_eq]
@@ -1246,7 +1271,7 @@ lemma probeHeightQ_disjoint_err_lower (T : PermTest) (P : CompilerParams)
           fin_add_ne_self (C_sig ℓ p.1) p.2.1 p.2.2
         have hv0 : V_empQ P.q (applyDisjointErr (C_sig ℓ) (some p)) = 0 :=
           ((hV_props.2.2.2 p.1 (C_sig ℓ p.1 + p.2.1)).2.2 hl hne).1
-        simp [applyDisjointErr, hv0]
+        simp only [hv0, Rat.cast_zero, mul_zero]
       rw [hnone, hsome, add_zero]
       field [hqR.ne']
     · intro hnl
@@ -1268,13 +1293,15 @@ lemma probeHeightQ_disjoint_err_lower (T : PermTest) (P : CompilerParams)
           refine mul_le_mul_of_nonneg_left ?_ (hd_prop.1 (some p))
           have hlip : (V_empQ P.q (C_sig ℓ) : ℝ) - 1 / (P.q : ℝ) ≤
               (V_empQ P.q (applyDisjointErr (C_sig ℓ) (some p)) : ℝ) := by
+            dsimp [applyDisjointErr]
             exact_mod_cast ((hV_props.2.2.2 p.1 (C_sig ℓ p.1 + p.2.1)).1).1
           exact hlip
         have hsum_some : ∑ p : Fin P.q × { a : Fin P.q // a.1 ≠ 0 },
             disjointErrSigDist P ℓ (some p) = (P.q : ℝ) * permTestDeltaL P ℓ := by
           dsimp [disjointErrSigDist]
           rw [Fintype.sum_prod_type]
-          simp_rw [Finset.sum_const, hcard_alt, nsmul_eq_mul, Finset.card_fin]
+          simp only [Finset.sum_const, Finset.card_univ, hcard_alt, Fintype.card_fin,
+            nsmul_eq_mul]
           field [hqm1R.ne']
         have h1 := Finset.sum_le_sum (fun p _ => hpt p)
         rw [← Finset.sum_mul, hsum_some] at h1
@@ -1363,20 +1390,20 @@ lemma probeHeightQ_disjoint_err_lower (T : PermTest) (P : CompilerParams)
           refine add_nonneg (add_nonneg (add_nonneg (add_nonneg ?_ ?_) ?_) ?_) ?_
           · split_ifs <;> norm_num
           · refine Finset.sum_nonneg (fun r _ => ?_)
-            split_ifs
-            · exact sq_nonneg _
-            · exact le_rfl
+            split_ifs <;> first | exact le_rfl | exact sq_nonneg _
           · refine le_of_eq (Eq.symm (Finset.sum_eq_zero (fun idx _ => ?_)))
             have hlt := opRelList_lt T (opRelList T)[idx] (List.getElem_mem idx.2)
             rw [hread1 _ (Or.inr (hn ▸ hlt.1)) 0, hread1 _ (Or.inr (hn ▸ hlt.2.1)) 1,
-              hread1 _ (Or.inr (hn ▸ hlt.2.2)) 0]
+              hread1 _ (Or.inr (hn ▸ hlt.2.2)) 0, hread1 0 (Or.inl rfl) 1]
             ring
           · refine le_of_eq (Eq.symm (Finset.sum_eq_zero (fun u _ => ?_)))
-            rw [hread1 u.1 (Or.inr u.2) 0, hread1 u.1 (Or.inr u.2) 2]
+            rw [hread1 u.1 (Or.inr u.2) 0, hread1 u.1 (Or.inr u.2) 2,
+              hread1 0 (Or.inl rfl) 0, hread1 0 (Or.inl rfl) 2]
             ring
           · refine le_of_eq (Eq.symm (Finset.sum_eq_zero (fun rd _ => ?_)))
             have hlt : wordNameIdx T rd.1.1 < P.nOps := hn ▸ wordNameIdx_lt T rd.1.1
-            rw [hread1 _ (Or.inr hlt) 0, hread1 _ (Or.inr hlt) 1, hread1 _ (Or.inr hlt) 2]
+            rw [hread1 _ (Or.inr hlt) 0, hread1 _ (Or.inr hlt) 1, hread1 _ (Or.inr hlt) 2,
+              hread1 0 (Or.inl rfl) 0, hread1 0 (Or.inl rfl) 1, hread1 0 (Or.inl rfl) 2]
             ring
         cases hfind : findAffineDatum P.q P.mWords (probeObservedMarker P (xs η)) with
         | none => exact Nat.cast_nonneg _
@@ -1412,6 +1439,7 @@ lemma probeHeightQ_disjoint_err_lower (T : PermTest) (P : CompilerParams)
         have hqR : (0 : ℝ) < (P.q : ℝ) := Nat.cast_pos.mpr hq
         have h3 : 2 * permTestDeltaL P ℓ ≤ 1 / (P.q : ℝ) := by
           rw [le_div_iff₀ hqR]; linarith
+        rw [neg_div]
         linarith
     have hterm_ℓ0 : 32 ≤ (P.aSig ℓ0.1 : ℝ) *
         ((∑ idx : DisjointErrIdx P.q, disjointErrSigDist P ℓ0 idx *
@@ -1427,6 +1455,9 @@ lemma probeHeightQ_disjoint_err_lower (T : PermTest) (P : CompilerParams)
           (-(1 : ℝ) / (P.q : ℝ)) - permTestDeltaL P ℓ0 := by
         have h2d : 2 * permTestDeltaL P ℓ0 ≤ 1 / (2 * (P.q : ℝ)) := by
           rw [le_div_iff₀ (by positivity)]; linarith
+        have hhalf : 1 / (P.q : ℝ) - 1 / (2 * (P.q : ℝ)) = 1 / (2 * (P.q : ℝ)) := by
+          field [hqR.ne']
+        rw [neg_div]
         linarith
       have ha_ge : (64 : ℝ) * (P.q : ℝ) ≤ (P.aSig ℓ0.1 : ℝ) := by
         exact_mod_cast (show 64 * P.q ≤ P.aSig ℓ0.1 from by
@@ -1459,22 +1490,30 @@ lemma probeHeightQ_disjoint_err_lower (T : PermTest) (P : CompilerParams)
       nlinarith
     linarith
 
-open Classical in
-noncomputable def condRightDist {α β : Type*} [Fintype α] [Fintype β] [Nonempty α]
+noncomputable def condRightDist {α β : Type*} [Fintype α] [Fintype β]
     (γ : α × β → ℝ) (b : β) (a : α) : ℝ :=
-  if margRight γ b = 0 then (if a = Classical.arbitrary α then 1 else 0)
+  if margRight γ b = 0 then 1 / (Fintype.card α : ℝ)
   else γ (a, b) / margRight γ b
 
-private lemma condRightDist_props {α β : Type*} [Fintype α] [Fintype β] [Nonempty α]
+private lemma condRightDist_props {α β : Type*} [Fintype α] [Fintype β]
     {γ : α × β → ℝ} (hγ : IsProbDist γ) :
     (∀ b, IsProbDist (condRightDist γ b)) ∧
     (∀ a, ∑ b : β, margRight γ b * condRightDist γ b a = margLeft γ a) := by
   classical
+  have hcard_pos : 0 < Fintype.card α := by
+    by_contra h0
+    have hc0 : Fintype.card α = 0 := Nat.eq_zero_of_not_pos h0
+    have hu : (Finset.univ : Finset α) = ∅ := Finset.card_eq_zero.mp (by simpa using hc0)
+    have hs := hγ.2
+    rw [Fintype.sum_prod_type, hu, Finset.sum_empty] at hs
+    norm_num at hs
+  have hcard_posR : (0 : ℝ) < (Fintype.card α : ℝ) := Nat.cast_pos.mpr hcard_pos
   constructor
   · intro b
     by_cases hb : margRight γ b = 0
-    · refine ⟨fun a => by simp only [condRightDist, hb, ↓reduceIte]; split_ifs <;> norm_num, ?_⟩
-      simp [condRightDist, hb]
+    · refine ⟨fun a => by simp only [condRightDist, hb, ↓reduceIte]; positivity, ?_⟩
+      simp only [condRightDist, hb, ↓reduceIte, Finset.sum_const, Finset.card_univ,
+        nsmul_eq_mul, mul_one_div, div_self hcard_posR.ne']
     · refine ⟨fun a => by
         simp only [condRightDist, hb, ↓reduceIte]
         exact div_nonneg (hγ.1 (a, b)) ((margRight_isProbDist hγ).1 b), ?_⟩
@@ -1714,14 +1753,18 @@ private lemma qRole_lift_eq61_ensemble (T : PermTest) {D r0 rt : ℚ}
     refine Finset.sum_congr rfl (fun r _ => Finset.sum_congr rfl (fun x _ => by
       split_ifs <;> ring))
   have hCm := permTestCmain_bounds P
+  have hmin_half : ∀ x y : ℝ, min y (1 - y) ≤ min x (1 - x) + |x - y| := fun x y => by
+    have h1 : x - y ≤ |x - y| := le_abs_self _
+    have h2 : -(x - y) ≤ |x - y| := neg_le_abs _
+    rw [← min_add_add_right]
+    exact le_min (le_trans (min_le_left _ _) (by linarith))
+      (le_trans (min_le_right _ _) (by linarith))
   have hmin_lip : ∀ a b' : ℝ, |min a (1 - a) - min b' (1 - b')| ≤ |a - b'| := fun a b' => by
-    rw [abs_le]; constructor
-    · exact le_min (le_trans (min_le_left _ _) (by linarith [le_abs_self (a - b')]))
-        (le_trans (min_le_right _ _) (by linarith [neg_le_abs (a - b')]))
-    · have h1' : min b' (1 - b') ≤ min a (1 - a) + |a - b'| :=
-        le_min (by linarith [min_le_left a (1 - a), le_abs_self (b' - a), abs_sub_comm a b'])
-          (by linarith [min_le_right a (1 - a), le_abs_self (b' - a), abs_sub_comm a b'])
-      linarith
+    rw [abs_le]
+    have h1 := hmin_half a b'
+    have h2 := hmin_half b' a
+    rw [abs_sub_comm] at h2
+    constructor <;> linarith
   have hH0_nn : 0 ≤ permTestH0 P := by unfold permTestH0; positivity
   have hpt_swap : ∀ α i,
       Sbar α i * (mainG T P (fun m => (1 / (P.q : ℝ)) * ∑ r : Fin P.q,
@@ -1756,7 +1799,8 @@ private lemma qRole_lift_eq61_ensemble (T : PermTest) {D r0 rt : ℚ}
       have h1 : t2 * g_diff - t1 * g_diff = (t2 - t1) * g_diff := by ring
       rw [h1]
       exact le_trans (le_abs_self _) (by
-        rw [abs_mul, abs_sub_comm]; exact mul_le_mul hg_abs le_rfl (abs_nonneg _) (by positivity))
+        rw [abs_mul, abs_sub_comm, mul_comm]
+        exact mul_le_mul hg_abs le_rfl (abs_nonneg _) (by positivity))
     have hdiff2 : permTestH0 P * min t2 (1 - t2) - permTestH0 P * min t1 (1 - t1) ≤
         permTestH0 P * |t1 - t2| := by
       have h1 : permTestH0 P * min t2 (1 - t2) - permTestH0 P * min t1 (1 - t1) =
@@ -1829,8 +1873,6 @@ private lemma qRole_lift_eq61_ensemble (T : PermTest) {D r0 rt : ℚ}
               refine Finset.sum_congr rfl (fun x _ => (Finset.mul_sum _ _ _).symm)
             simp_rw [hswap_α, mul_left_comm (pQ _), ← Finset.mul_sum]
             congr 1; simp_rw [Finset.mul_sum]; rw [Finset.sum_comm]
-            refine Finset.sum_congr rfl (fun r _ => Finset.sum_congr rfl (fun α _ =>
-              (Finset.mul_sum _ _ _).symm))
       _ = maskDiff1 := by
             have hrole : ∀ r : Fin P.q, (∑ α : κ_q, pQ α * ∑ x : Word P.M0 b.1,
                 condRightDist γ_1role (projRole α r) x * ∑ i : Fin b.1,
@@ -2096,18 +2138,29 @@ private lemma permTest_extract_mask_var (T : PermTest) {D r0 rt : ℚ}
     have hfp := prod_pi_isProbDist (fun _ : Fin P.q => (Fin P.lSig → Fin P.q) × Fin P.T_tag)
       (fun r => fibPosMarg (fs r (R_id r)) i) (fun r => hfibPos_prob (fs r (R_id r)) i)
     by_cases ha : ∀ r, S_mask (fs r (R_id r)) i = true
-    · refine ⟨fun pc => by dsimp [posProb]; simp only [ha, ↓reduceIte]
-        split_ifs <;> [exact mul_nonneg (hpn.1 _) zero_le_one; exact (mul_zero _).le], ?_⟩
-      dsimp [posProb]; simp only [ha, ↓reduceIte]; rw [Fintype.sum_prod_type]
-      simp_rw [← Finset.mul_sum, Finset.sum_ite_eq', Finset.mem_univ]
-      simp only [↓reduceIte, mul_one]; exact hpn.2
-    · refine ⟨fun pc => by dsimp [posProb]; simp only [ha, ↓reduceIte]
-        split_ifs <;> [exact mul_nonneg zero_le_one (hfp.1 _); exact (zero_mul _).le], ?_⟩
-      dsimp [posProb]; simp only [ha, ↓reduceIte]
-      rw [Fintype.sum_prod_type, Finset.sum_eq_single ηDef]
-      · simp only [↓reduceIte, one_mul]; exact hfp.2
-      · intro η _ hne; simp [hne]
-      · intro hk; exact (hk (Finset.mem_univ _)).elim
+    · have hval : ∀ pc, posProb π fs i pc =
+          probeNoiseProb P pc.1 * (if pc.2 = freeDef then 1 else 0) := fun pc => by
+        dsimp [posProb]; split_ifs with h; · rfl; · exact absurd ha h
+      refine ⟨fun pc => ?_, ?_⟩
+      · rw [hval pc]; split_ifs
+        · exact mul_nonneg (hpn.1 _) zero_le_one
+        · exact (mul_zero _).le
+      · simp_rw [hval]; rw [Fintype.sum_prod_type]
+        simp_rw [← Finset.mul_sum, Finset.sum_ite_eq', Finset.mem_univ]
+        simp only [↓reduceIte, mul_one]; exact hpn.2
+    · have hval : ∀ pc, posProb π fs i pc =
+          (if pc.1 = ηDef then 1 else 0) * ∏ r : Fin P.q,
+            fibPosMarg (fs r (R_id r)) i (pc.2 r) := fun pc => by
+        dsimp [posProb]; split_ifs with h; · exact absurd h ha; · rfl
+      refine ⟨fun pc => ?_, ?_⟩
+      · rw [hval pc]; split_ifs
+        · exact mul_nonneg zero_le_one (hfp.1 _)
+        · exact (zero_mul _).le
+      · simp_rw [hval]
+        rw [Fintype.sum_prod_type, Finset.sum_eq_single ηDef]
+        · simp only [↓reduceIte, one_mul]; exact hfp.2
+        · intro η _ hne; simp [hne]
+        · intro hk; exact (hk (Finset.mem_univ _)).elim
   let pAll : κ_all → ℝ := fun α =>
     pPerm α.1 * (∏ r : Fin P.q, pSeedRaw (α.2.1 r)) *
       ∏ i : Fin b.1, posProb α.1 α.2.1 i (α.2.2 i)
@@ -3490,7 +3543,6 @@ lemma permTest_extract_forced_model (T : PermTest) {D r0 rt : ℚ}
         probeEq44LHS T P n_len M J ≤ (n_len : ℝ) * ((permTestE2 P : ℝ) / c) * u := by
   classical
   intro P c
-  have hP_exact := compilerParamsOf_exact hD0 hD1 hr0 hrt1 hrt2
   have hm : P.mWords = T.words.length := rfl
   have hn : P.nOps = totalOps T := rfl
   have hr : P.numRels = (opRelList T).length := rfl
