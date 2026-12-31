@@ -217,10 +217,10 @@ private lemma expectedStepSum_left_only :
 private lemma expectedStepSum_right_const_prod :
     ∀ (N : ℕ) (α : Fin N → Type*) [∀ i, Fintype (α i)] [∀ i, DecidableEq (α i)]
       (inhab : ∀ i, α i) (p : (∀ i, α i) → ℝ) (q_marg : ∀ i, α i → ℝ)
-      (hp : IsProbDist p) (hq : ∀ i, IsProbDist (q_marg i))
-      {ρ : ℝ} (hρ : 0 ≤ ρ)
+      (_hp : IsProbDist p) (_hq : ∀ i, IsProbDist (q_marg i))
+      {ρ : ℝ} (_hρ : 0 ≤ ρ)
       (op : ∀ (i : Fin N), (α i → ℝ) → (α i → ℝ) → (α i × α i → ℝ))
-      (hop : ∀ (i : Fin N) (p0 q0 : α i → ℝ), IsProbDist p0 → IsProbDist q0 →
+      (_hop : ∀ (i : Fin N) (p0 q0 : α i → ℝ), IsProbDist p0 → IsProbDist q0 →
         let κ := op i p0 q0
         IsProbDist κ ∧ margLeft κ = p0 ∧ margRight κ = q0 ∧
         (∀ f g : α i → ℝ, |probCov κ f g| ≤ ρ * Real.sqrt (probVar p0 f * probVar q0 g)))
@@ -1912,7 +1912,11 @@ private lemma eq63_active_mass_core (P : CompilerParams) (b : ℕ+) {X_num : ℕ
   have hM0_pos : 0 < P.M0 := by
     unfold CompilerParams.M0; exact Nat.mul_pos (pow_pos hq_pos _) P.T_tag_pos
   have hb_pos : (0 : ℝ) < (b.1 : ℝ) := Nat.cast_pos.mpr b.2
-  have hsu1 : s ≤ u := le_trans hsu (by nlinarith [hu0, hu1])
+  have hu_sq : u ^ 2 ≤ u := calc
+    u ^ 2 = u * u := sq u
+    _ ≤ 1 * u := mul_le_mul_of_nonneg_right hu1 hu0.le
+    _ = u := one_mul u
+  have hsu1 : s ≤ u := le_trans hsu hu_sq
   have hjoint : IsProbDist (fun xy : Word P.M0 b.1 × Word P.N_buf b.1 => μ (eMB.symm xy)) :=
     ⟨fun _ => hμ.1 _, (Fintype.sum_equiv eMB.symm _ _ (fun _ => rfl)).trans hμ.2⟩
   have hpx_prob : IsProbDist px := by rw [hpx_eq]; exact margLeft_isProbDist hjoint
@@ -1944,7 +1948,9 @@ private lemma eq63_active_mass_core (P : CompilerParams) (b : ℕ+) {X_num : ℕ
     hpFib_prob hpRaw_eq hpFib_eq
   have hlogN_nn : 0 ≤ log2 (P.N_buf : ℝ) := log2_nonneg (by exact_mod_cast hN_pos)
   have hbuf_def := eq63_buf_bound_aux P b (fun xy => μ (eMB.symm xy)) px pbuf eRF pRaw pFib S_mask
-    hjoint hpx_prob hpx_eq hpRaw_prob hpFib_prob hpbuf_eq hpRaw_eq hpFib_eq
+    hjoint hpx_prob hpx_eq hpRaw_prob hpFib_prob hpbuf_eq hpRaw_eq
+    (fun R y hR => by
+      rw [hpFib_eq R y hR]; unfold condProb; rw [← hpRaw_eq R]; simp only [hR, ↓reduceIte])
   let diffSum : ℝ := ∑ R : Fin b.1 → Fin 4 → Fin P.q, pRaw R * ∑ i : Fin b.1,
       ∑ y : ∀ k : Fin (b.1 * (P.lSig + 1)), stepAlpha P b.1 k,
         pFib R y * |permTestTheta P (pbuf (eRF.symm (R, y)) i) -
@@ -2038,7 +2044,7 @@ lemma eq63_active_mass_bound (T : PermTest) {D r0 rt : ℚ}
   have hgc_gb := heq62.2.1 Unit.unit
   refine ⟨hs_nn, eq63_active_mass_core P b hX_eq (rt : ℝ) s u hu0 hu1 hsu μ hμ eMB px pbuf
     eRF pRaw pFib S_mask rfl (fun _ _ _ => rfl) (fun _ => rfl)
-    (fun R y hR => by dsimp only [pFib]; simp only [hR, ↓reduceIte]; rfl)
+    (fun R y hR => by dsimp only [pFib]; simp only [hR, ↓reduceIte])
     (fun R y hR => by dsimp only [pFib]; simp only [hR, ↓reduceIte]) hs_eq
     hgc_gb.1 hgc_gb.2 (heq62.2.2.1 Unit.unit)
     (Finset.sum_nonneg (fun R _ => mul_nonneg
@@ -2754,7 +2760,7 @@ private lemma stepCondAt_mode_collapse (P : CompilerParams) (b : ℕ+) (mask : F
     (hs : k.1 % (P.lSig + 1) < P.lSig) :
     let e := stepAlphaEquivSig P b.1 hs
     let cStar := stepDetCenter P b.1 mask pFibR k
-    let γ := buildStepCoupling (b.1 * (P.lSig + 1)) (stepAlpha P b.1) (stepAlphaInhab P b.1)
+    let _γ := buildStepCoupling (b.1 * (P.lSig + 1)) (stepAlpha P b.1) (stepAlphaInhab P b.1)
       pFibR pFibR (permTestStepOp P b.1 mask)
     1 - (∑ y : ∀ j : Fin (b.1 * (P.lSig + 1)), stepAlpha P b.1 j,
       pFibR y * if (3 / 4 : ℝ) ≤ stepCondAt (b.1 * (P.lSig + 1)) (stepAlpha P b.1)
@@ -3433,17 +3439,18 @@ lemma oneRole_fib_coupling_and_H_bound (P : CompilerParams) (b : ℕ+)
             fun _ => 1 / (Fintype.card (stepAlpha P b.1 k) : ℝ) := by
           ext a; unfold idealFibStepMarg; simp only [hmf', Bool.false_eq_true, ↓reduceIte]
         rw [hid_unif, hkl_unif_eq] at hpk
+        rw [hid_unif]
         by_cases hs : k.1 % (P.lSig + 1) < P.lSig
         · have hcard : (Fintype.card (stepAlpha P b.1 k) : ℝ) = (P.q : ℝ) := by
             rw [Fintype.card_congr (stepAlphaEquivSig P b.1 hs), Fintype.card_fin]
           have hlogq : log2 (P.q : ℝ) = (P.kPow : ℝ) := by
             unfold CompilerParams.q; exact log2_two_pow P.kPow
           rw [hcard, hlogq] at hpk
-          linarith [(hsl.2.2.2 hmf).1 hs]
+          linarith [((hsl.2.2.2 hmf).1 hs).1]
         · have hcard : (Fintype.card (stepAlpha P b.1 k) : ℝ) = (P.T_tag : ℝ) := by
             rw [Fintype.card_congr (stepAlphaEquivTag P b.1 hs), Fintype.card_fin]
           rw [hcard] at hpk
-          linarith [(hsl.2.2.2 hmf).2 hs]
+          linarith [((hsl.2.2.2 hmf).2 hs).1]
     have hcs := finset_cauchy_schwarz Finset.univ
       (fun yy' : (∀ j : Fin (b.1 * (P.lSig + 1)), stepAlpha P b.1 j) ×
         (∀ j : Fin (b.1 * (P.lSig + 1)), stepAlpha P b.1 j) => Real.sqrt (γp yy'))
