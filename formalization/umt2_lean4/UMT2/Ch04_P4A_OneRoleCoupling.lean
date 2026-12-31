@@ -3555,11 +3555,18 @@ lemma oneRole_fib_coupling_and_H_bound (P : CompilerParams) (b : ℕ+)
           dsimp [modeTerm]; simp only [hm', hs, ↓reduceDIte]
         have hnn : 0 ≤ modeTerm R k := by
           rw [hmt]
-          have hle1 : ∑ y, pFib R y * (if (3 / 4 : ℝ) ≤ _ then (1 : ℝ) else 0) ≤ 1 := by
+          have hite_le1 : ∀ y, (if (3 / 4 : ℝ) ≤ stepCondAt (b.1 * (P.lSig + 1))
+              (stepAlpha P b.1) (stepAlphaInhab P b.1) (pFib R) k y
+              ((stepAlphaEquivSig P b.1 hs).symm (stepDetCenter P b.1 (S_mask R) (pFib R) k))
+              then (1 : ℝ) else 0) ≤ 1 := fun _ => by split_ifs <;> norm_num
+          have hle1 : ∑ y, pFib R y * (if (3 / 4 : ℝ) ≤ stepCondAt (b.1 * (P.lSig + 1))
+              (stepAlpha P b.1) (stepAlphaInhab P b.1) (pFib R) k y
+              ((stepAlphaEquivSig P b.1 hs).symm (stepDetCenter P b.1 (S_mask R) (pFib R) k))
+              then (1 : ℝ) else 0) ≤ 1 := by
             calc
               _ ≤ ∑ y, pFib R y * 1 := Finset.sum_le_sum (fun y _ => mul_le_mul_of_nonneg_left
-                (by split_ifs <;> norm_num) ((hpFib R).1 y))
-              _ = 1 := by simp [(hpFib R).2]
+                (hite_le1 y) ((hpFib R).1 y))
+              _ = 1 := by simp only [mul_one, (hpFib R).2]
           linarith
         refine ⟨hnn, ?_⟩
         rw [hmt]
