@@ -316,8 +316,9 @@ private lemma offDiagCoordOp_diff {q d : ℕ} (hq : 2 ≤ q) (i j : Fin d)
       diffCoordOp j (avgCoordOp i φ) x y -
       (1 / ((q : ℝ) - 1)) * diffCoordOp j (diffCoordOp i φ) x y := by
     unfold diffCoordOp avgCoordOp
-    simp_rw [sub_eq_add_neg, mul_add, mul_neg, Finset.sum_add_distrib,
-      Finset.sum_neg_distrib, ← Finset.mul_sum]
+    simp_rw [sub_eq_add_neg, mul_add, mul_neg, neg_add, neg_neg]
+    simp_rw [Finset.sum_add_distrib, Finset.sum_neg_distrib]
+    simp_rw [mul_add, mul_neg, ← Finset.mul_sum]
     ring
   rw [h1, diffCoordOp_comm_avg j i φ, diffCoordOp_comm i j φ]
 
@@ -712,7 +713,12 @@ private lemma offDiagList_kernel {q d : ℕ} (hq : 2 ≤ q) :
       have hl' : l.Nodup := (List.nodup_cons.mp hl).2
       have hi_fin : i ∉ l.toFinset := by simpa using hi_not
       dsimp only [applyCoordList]
-      unfold offDiagCoordOp
+      change (1 / ((q : ℝ) - 1)) * ∑ a ∈ Finset.univ.erase (x i),
+          applyCoordList offDiagCoordOp l ψ (Function.update x i a) y =
+        ∑ x' : Fin d → Fin q,
+          (if ∀ j : Fin d, j ∉ i :: l → x' j = x j then
+            ∏ j ∈ (i :: l).toFinset, (if x' j = x j then 0
+              else (1 : ℝ) / ((q : ℝ) - 1)) else 0) * ψ x' y
       have hih : ∀ a : Fin q,
           applyCoordList offDiagCoordOp l ψ (Function.update x i a) y =
           ∑ x' : Fin d → Fin q,
@@ -947,7 +953,7 @@ private lemma eta_ge_mu_and_e0 {q d : ℕ} (hq : 32 ≤ q) {Ξ : Type*} [Fintype
   have hres_nn : 0 ≤ res := Finset.sum_nonneg (fun _ _ => vecNormSqQ_nonneg _)
   have he0_nn : 0 ≤ e_0 := add_nonneg hres_nn he_seed_nn
   have hμ_eq_avg : μ = applyCoordList avgCoordOp (List.finRange d) Ybar := by
-    dsimp [μ, anovaComp]; simp only [Finset.notMem_empty, ↓reduceIte]
+    dsimp [μ, anovaComp]
   have hμ_nn : ∀ x y, 0 ≤ μ x y := by
     rw [hμ_eq_avg]
     have havg_nn : ∀ (l : List (Fin d)) (φ : (Fin d → Fin q) → Fin q → ℝ),
@@ -1144,7 +1150,7 @@ private lemma eta_ge_mu_and_e0 {q d : ℕ} (hq : 32 ≤ q) {Ξ : Type*} [Fintype
       rcases Finset.mem_image.mp hS1 with ⟨i, _, rfl⟩
       have hc := (Finset.mem_filter.mp hS2).2
       simp at hc
-    rw [hu_eq, Finset.sum_union hd0, Finset.sum_union hd12]
+    conv_lhs => rw [hu_eq, Finset.sum_union hd0, Finset.sum_union hd12]
     have hs0 : ∑ S ∈ S0, (-lam) ^ S.card * vecNormSqQ (anovaComp S Ybar) = vecNormSqQ μ := by
       simp [S0, μ]
     have hs1 : ∑ S ∈ S1, (-lam) ^ S.card * vecNormSqQ (anovaComp S Ybar) =
@@ -1152,7 +1158,7 @@ private lemma eta_ge_mu_and_e0 {q d : ℕ} (hq : 32 ≤ q) {Ξ : Type*} [Fintype
       dsimp [S1]
       rw [Finset.sum_image (fun i₁ _ i₂ _ h => Finset.singleton_injective h), Finset.mul_sum]
       refine Finset.sum_congr rfl (fun i _ => by rw [Finset.card_singleton, pow_one])
-    rw [hs0, hs1]; ring
+    rw [hs0, hs1]; dsimp [S2]; ring
   have hμ_norm : vecNormSqQ μ = 1 / (q : ℝ) + vecNormSqQ (fun x y => μ x y - Uq x y) := by
     have horth : vecInnerQ Uq (fun x y => μ x y - Uq x y) = 0 := by
       unfold vecInnerQ
@@ -1211,8 +1217,22 @@ private lemma eta_ge_mu_and_e0 {q d : ℕ} (hq : 32 ≤ q) {Ξ : Type*} [Fintype
       field [hq_posR.ne', hqm1]
     have hlam3_seed : 0 ≤ lam ^ 3 * e_seed := mul_nonneg (pow_nonneg hlam_pos.le 3) he_seed_nn
     have he0_def : e_0 = res + e_seed := rfl
-    rw [hsplit_eta]
-    linarith [hμ_norm, hW_eq, hres_pow, hid, hlam3_seed, he0_def]
+    have hlam3_eq : -lam ^ 3 * e_0 ≤ -lam ^ 3 * res := by rw [he0_def]; linarith [hlam3_seed]
+    have hlhs_rw : (1 + lam) * vecNormSqQ (fun x y => μ x y - Uq x y) + (lam - lam ^ 3) * e_0 =
+        1 / (q : ℝ) + vecNormSqQ (fun x y => μ x y - Uq x y) -
+          lam * (1 - 1 / (q : ℝ) - vecNormSqQ (fun x y => μ x y - Uq x y) - e_0) -
+          lam ^ 3 * e_0 := by
+      calc
+        (1 + lam) * vecNormSqQ (fun x y => μ x y - Uq x y) + (lam - lam ^ 3) * e_0 =
+            1 / (q : ℝ) + vecNormSqQ (fun x y => μ x y - Uq x y) -
+              lam * (1 - 1 / (q : ℝ) - vecNormSqQ (fun x y => μ x y - Uq x y) - e_0) -
+              lam ^ 3 * e_0 - (1 / (q : ℝ) - lam * (1 - 1 / (q : ℝ))) := by ring
+        _ = 1 / (q : ℝ) + vecNormSqQ (fun x y => μ x y - Uq x y) -
+              lam * (1 - 1 / (q : ℝ) - vecNormSqQ (fun x y => μ x y - Uq x y) - e_0) -
+              lam ^ 3 * e_0 - 0 := by rw [hid]
+        _ = _ := by ring
+    rw [hsplit_eta, hμ_norm, hW_eq]
+    linarith [hres_pow, hlam3_eq, hlhs_rw]
   have he0_eta : e_0 ≤ 2 * (q : ℝ) * η := by
     have hq_ge : (32 : ℝ) ≤ (q : ℝ) := by exact_mod_cast hq
     have hlam_diff : 1 / (2 * (q : ℝ)) ≤ lam - lam ^ 3 := by
@@ -1244,7 +1264,7 @@ private lemma eta_ge_mu_and_e0 {q d : ℕ} (hq : 32 ≤ q) {Ξ : Type*} [Fintype
 
 lemma anovaComp_const_outside {q d : ℕ} (hq : 0 < q) :
     ∀ (l : List (Fin d)) (S : Finset (Fin d)) (φ : (Fin d → Fin q) → Fin q → ℝ)
-      (i : Fin d) (hi_l : i ∈ l) (hi_S : i ∉ S) (x : Fin d → Fin q) (a : Fin q) (y : Fin q),
+      (i : Fin d) (_ : i ∈ l) (_ : i ∉ S) (x : Fin d → Fin q) (a : Fin q) (y : Fin q),
       applyCoordList (fun j => if j ∈ S then diffCoordOp j else avgCoordOp j) l φ
         (Function.update x i a) y =
       applyCoordList (fun j => if j ∈ S then diffCoordOp j else avgCoordOp j) l φ x y
@@ -1478,11 +1498,9 @@ private lemma sum_merge_eq_avgComplList {q d : ℕ} (hq : 0 < q) :
   | [], _, S, φ, x, _, y => by
       have hconst : ∀ z : Fin d → Fin q,
           φ (fun j => if j ∈ ([] : List (Fin d)) ∧ j ∈ S then z j else x j) y = φ x y := by
-        intro z; congr 1; ext j
-        have hnot : ¬ (j ∈ ([] : List (Fin d)) ∧ j ∈ S) := fun ⟨h, _⟩ => nomatch h
-        simp only [eq_false hnot, ↓reduceIte]
+        intro z; congr 1
       rw [Finset.sum_congr rfl (fun z _ => hconst z), Finset.sum_const, Finset.card_univ,
-        Fintype.card_fun, Fintype.card_fin, nsmul_eq_mul]
+        Fintype.card_fun, Fintype.card_fin, Fintype.card_fin, nsmul_eq_mul]
       simp [applyCoordList]
   | i :: l, hl, S, φ, x, x', y => by
       have hi_not : i ∉ l := (List.nodup_cons.mp hl).1
@@ -1604,7 +1622,8 @@ private lemma rect_corner_err {q d : ℕ} (hq0 : 0 < q) {Ξ : Type*} [Fintype Ξ
           (ξLaw ss.1 * ξLaw ss.2.1 * ξLaw ss.2.2.1 * ξLaw ss.2.2.2)) *
         ∑ y : Fin q, (Y x1 ss.1 y - L x1 y) ^ 2 := by
     intro x1
-    rw [Finset.sum_const, Finset.card_univ, Fintype.card_fun, Fintype.card_fin, nsmul_eq_mul]
+    simp_rw [Finset.sum_const, Finset.card_univ, Fintype.card_fun, Fintype.card_fin,
+      nsmul_eq_mul]
   simp_rw [hx2, ← Finset.mul_sum]
   have hss_sum : ∀ x1 : Fin d → Fin q, (∑ ss : Ξ × Ξ × Ξ × Ξ,
       ((q : ℝ) ^ (-(d : ℤ) - (d : ℤ)) *
@@ -1618,7 +1637,8 @@ private lemma rect_corner_err {q d : ℕ} (hq0 : 0 < q) {Ξ : Type*} [Fintype Ξ
         (ξLaw s1 * ξLaw s2 * ξLaw s3 * ξLaw s4)) * ∑ y : Fin q, (Y x1 s1 y - L x1 y) ^ 2 =
         ((q : ℝ) ^ (-(d : ℤ) - (d : ℤ)) * (ξLaw s1 * ∑ y : Fin q, (Y x1 s1 y - L x1 y) ^ 2)) *
           (ξLaw s2 * (ξLaw s3 * ξLaw s4)) := fun _ _ _ _ => by ring
-    simp_rw [hpt, ← Finset.mul_sum, hξ.2, mul_one]
+    simp_rw [hpt, ← Finset.mul_sum]
+    simp only [hξ.2, mul_one]
   simp_rw [hss_sum]
   have hq_pow : ((q ^ d : ℕ) : ℝ) * (q : ℝ) ^ (-(d : ℤ) - (d : ℤ)) = (q : ℝ) ^ (-(d : ℤ)) := by
     push_cast; rw [sub_eq_add_neg, zpow_add₀ hq_posR.ne', zpow_neg, zpow_natCast]
@@ -1713,7 +1733,8 @@ private lemma rect_edge_line_bound {q d : ℕ} {Ξ : Type*} [Fintype Ξ]
         have hpt : ∀ s1 s2 s3 s4 : Ξ, wFull (xx, (s1, s2, s3, s4)) =
             (q : ℝ) ^ (-(d : ℤ) - (d : ℤ)) * (ξLaw s1 * (ξLaw s2 * (ξLaw s3 * ξLaw s4))) :=
           fun s1 s2 s3 s4 => by rw [hw]; ring
-        simp_rw [hpt, ← Finset.mul_sum, hξ.2, mul_one]
+        simp_rw [hpt, ← Finset.mul_sum]
+        simp only [hξ.2, mul_one]
       rw [h1]
     exact hss.symm
   have hpt : ∀ p : ((Fin d → Fin q) × (Fin d → Fin q)) × (Ξ × Ξ × Ξ × Ξ),
@@ -1744,8 +1765,13 @@ private lemma rect_edge_line_bound {q d : ℕ} {Ξ : Type*} [Fintype Ξ]
             · simp only [h1, h2, Ne.symm h1, ↓reduceIte, zero_sub, neg_sq, one_pow, zero_add]
             · simp only [h1, h2, Ne.symm h1, Ne.symm h2, ↓reduceIte]
               norm_num
-          rw [Finset.sum_congr rfl (fun y _ => hpt_y y), Finset.sum_add_distrib]
-          simp
+          have ha : ∀ c : Fin q, (∑ y : Fin q, if y = c then (1 : ℝ) else 0) = 1 := fun c => by
+            rw [Finset.sum_eq_single c]
+            · simp only [↓reduceIte]
+            · intro y _ hy; simp only [eq_false hy, ↓reduceIte]
+            · intro hk; exact (hk (Finset.mem_univ _)).elim
+          rw [Finset.sum_congr rfl (fun y _ => hpt_y y), Finset.sum_add_distrib, ha, ha]
+          norm_num
         have hL_gt : 1 / 4 < ∑ y : Fin q, (L (z1 p.1) y - L (z2 p.1) y) ^ 2 := by
           have h2sq : ∑ y : Fin q, (Y (z1 p.1) (s1 p.2) y - Y (z2 p.1) (s2 p.2) y) ^ 2 ≤
               2 * (∑ y, (L (z1 p.1) y - L (z2 p.1) y) ^ 2) +
@@ -1819,9 +1845,7 @@ private lemma rect_indep_L {q d : ℕ} (hq0 : 0 < q) (S : Finset (Fin d))
         · simp only [hi, ↓reduceIte]
           rw [hg_dep i (merge S x2 x1) x1 (by dsimp [merge]; simp only [hi, ↓reduceIte]) y,
             sub_self]
-      rw [show μ x1 y + (∑ i : Fin d, g_coord i x1 y) -
-          (μ x1 y + ∑ i : Fin d, g_coord i (merge S x2 x1) y) =
-          (∑ i : Fin d, g_coord i x1 y) - ∑ i : Fin d, g_coord i (merge S x2 x1) y from by ring,
+      rw [add_sub_add_left_eq_sub,
         heq1, Finset.sum_congr rfl (fun i _ => hpt i), Finset.sum_ite_mem, Finset.univ_inter]
     have hdiff_eq' : L (z00 (x1', x2')) y - L (z10 (x1', x2')) y =
         ∑ i ∈ S, (g_coord i x1' y - g_coord i x2' y) := by
@@ -1838,10 +1862,7 @@ private lemma rect_indep_L {q d : ℕ} (hq0 : 0 < q) (S : Finset (Fin d))
         · simp only [hi, ↓reduceIte]
           rw [hg_dep i (merge S x2' x1') x1' (by dsimp [merge]; simp only [hi, ↓reduceIte]) y,
             sub_self]
-      rw [show μ x1' y + (∑ i : Fin d, g_coord i x1' y) -
-          (μ x1' y + ∑ i : Fin d, g_coord i (merge S x2' x1') y) =
-          (∑ i : Fin d, g_coord i x1' y) -
-            ∑ i : Fin d, g_coord i (merge S x2' x1') y from by ring,
+      rw [add_sub_add_left_eq_sub,
         heq1, Finset.sum_congr rfl (fun i _ => hpt i), Finset.sum_ite_mem, Finset.univ_inter]
     rw [hdiff_eq, hdiff_eq']
     congr 1
@@ -1870,9 +1891,7 @@ private lemma rect_indep_L {q d : ℕ} (hq0 : 0 < q) (S : Finset (Fin d))
         · have hc : i ∈ Sᶜ := Finset.mem_compl.mpr hi
           simp only [hc, ↓reduceIte]
           rw [hg_dep i (merge S x1 x2) x2 (by dsimp [merge]; simp only [hi, ↓reduceIte]) y]
-      rw [show μ x1 y + (∑ i : Fin d, g_coord i x1 y) -
-          (μ x1 y + ∑ i : Fin d, g_coord i (merge S x1 x2) y) =
-          (∑ i : Fin d, g_coord i x1 y) - ∑ i : Fin d, g_coord i (merge S x1 x2) y from by ring,
+      rw [add_sub_add_left_eq_sub,
         heq1, Finset.sum_congr rfl (fun i _ => hpt i), Finset.sum_ite_mem, Finset.univ_inter]
     have hdiff_eq' : L (z00 (x1', x2')) y - L (z01 (x1', x2')) y =
         ∑ j ∈ Sᶜ, (g_coord j x1' y - g_coord j x2' y) := by
@@ -1891,10 +1910,7 @@ private lemma rect_indep_L {q d : ℕ} (hq0 : 0 < q) (S : Finset (Fin d))
         · have hc : i ∈ Sᶜ := Finset.mem_compl.mpr hi
           simp only [hc, ↓reduceIte]
           rw [hg_dep i (merge S x1' x2') x2' (by dsimp [merge]; simp only [hi, ↓reduceIte]) y]
-      rw [show μ x1' y + (∑ i : Fin d, g_coord i x1' y) -
-          (μ x1' y + ∑ i : Fin d, g_coord i (merge S x1' x2') y) =
-          (∑ i : Fin d, g_coord i x1' y) -
-            ∑ i : Fin d, g_coord i (merge S x1' x2') y from by ring,
+      rw [add_sub_add_left_eq_sub,
         heq1, Finset.sum_congr rfl (fun i _ => hpt i), Finset.sum_ite_mem, Finset.univ_inter]
     rw [hdiff_eq, hdiff_eq']
     congr 1
@@ -1976,6 +1992,445 @@ private lemma rect_indep_L {q d : ℕ} (hq0 : 0 < q) (S : Finset (Fin d))
   rw [hpS_fact, hpT_fact, hboth_fact, ← hpow_ST]
   ring
 
+private lemma rect_yl_err_bound {q d : ℕ} (hq0 : 0 < q) {Ξ : Type*} [Fintype Ξ]
+    (ξLaw : Ξ → ℝ) (hξ : IsProbDist ξLaw) (f : (Fin d → Fin q) → Ξ → Fin q) :
+    let Y : (Fin d → Fin q) → Ξ → Fin q → ℝ := fun x s y => if f x s = y then 1 else 0
+    let Ybar : (Fin d → Fin q) → Fin q → ℝ := fun x y => ∑ s : Ξ, ξLaw s * Y x s y
+    let μ : (Fin d → Fin q) → Fin q → ℝ := anovaComp ∅ Ybar
+    let g_coord : Fin d → (Fin d → Fin q) → Fin q → ℝ := fun i => anovaComp {i} Ybar
+    let e_seed : ℝ := 1 - vecNormSqQ Ybar
+    let res : ℝ := ∑ U ∈ Finset.univ.filter (fun U : Finset (Fin d) => 2 ≤ U.card),
+      vecNormSqQ (anovaComp U Ybar)
+    let e_0 : ℝ := res + e_seed
+    let L : (Fin d → Fin q) → Fin q → ℝ := fun x y => μ x y + ∑ i : Fin d, g_coord i x y
+    (q : ℝ) ^ (-(d : ℤ)) * ∑ x : Fin d → Fin q, ∑ s : Ξ,
+      ξLaw s * ∑ y : Fin q, (Y x s y - L x y) ^ 2 = e_0 := by
+  intro Y Ybar μ g_coord e_seed res e_0 L
+  have hq_posR : (0 : ℝ) < (q : ℝ) := Nat.cast_pos.mpr hq0
+  have hL_norm : (q : ℝ) ^ (-(d : ℤ)) * ∑ x : Fin d → Fin q, ∑ y : Fin q,
+      (L x y - Ybar x y) ^ 2 = res := by
+    have hsub_eq : (fun x y => Ybar x y - L x y) = fun x y =>
+        ∑ U ∈ Finset.univ.filter (fun U : Finset (Fin d) => 2 ≤ U.card), anovaComp U Ybar x y := by
+      ext x y
+      have htot := anova_sum_all Ybar x y
+      let U0 : Finset (Finset (Fin d)) := {∅}
+      let U1 : Finset (Finset (Fin d)) :=
+        Finset.univ.image (fun i : Fin d => ({i} : Finset (Fin d)))
+      let U2 : Finset (Finset (Fin d)) := Finset.univ.filter (fun U : Finset (Fin d) => 2 ≤ U.card)
+      have hu_eq : (Finset.univ : Finset (Finset (Fin d))) = U0 ∪ (U1 ∪ U2) := by
+        ext U
+        simp only [U0, U1, U2, Finset.mem_univ, Finset.mem_union, Finset.mem_singleton,
+          Finset.mem_image, Finset.mem_filter, true_and, true_iff]
+        by_cases h0 : U.card = 0
+        · left; exact Finset.card_eq_zero.mp h0
+        · by_cases h1 : U.card = 1
+          · right; left; obtain ⟨i, hi⟩ := Finset.card_eq_one.mp h1; exact ⟨i, hi.symm⟩
+          · right; right; omega
+      have hd0 : Disjoint U0 (U1 ∪ U2) := by
+        rw [Finset.disjoint_left]; intro U h0 h12
+        rw [Finset.mem_singleton.mp h0] at h12
+        simp only [U1, U2, Finset.mem_union, Finset.mem_image, Finset.mem_filter, Finset.mem_univ,
+          true_and] at h12
+        rcases h12 with ⟨i, hi⟩ | hc
+        · exact Finset.singleton_ne_empty i hi
+        · rw [Finset.card_empty] at hc; omega
+      have hd12 : Disjoint U1 U2 := by
+        rw [Finset.disjoint_left]; intro U h1 h2
+        rcases Finset.mem_image.mp h1 with ⟨i, _, rfl⟩
+        have hc := (Finset.mem_filter.mp h2).2
+        rw [Finset.card_singleton] at hc; omega
+      rw [← htot]
+      conv_lhs => rw [hu_eq, Finset.sum_union hd0, Finset.sum_union hd12]
+      have hs0 : ∑ U ∈ U0, anovaComp U Ybar x y = μ x y := by simp [U0, μ]
+      have hs1 : ∑ U ∈ U1, anovaComp U Ybar x y = ∑ i : Fin d, g_coord i x y := by
+        dsimp [U1]; rw [Finset.sum_image (fun i₁ _ i₂ _ h => Finset.singleton_injective h)]
+      rw [hs0, hs1]; dsimp [L, U2]; ring
+    have hnorm : vecNormSqQ (fun x y => L x y - Ybar x y) = res := by
+      have heq_n : vecNormSqQ (fun x y => L x y - Ybar x y) =
+          vecNormSqQ (fun x y => Ybar x y - L x y) := by
+        unfold vecNormSqQ vecInnerQ
+        congr 1; refine Finset.sum_congr rfl (fun x _ => Finset.sum_congr rfl (fun y _ => by ring))
+      rw [heq_n, hsub_eq]
+      exact vecNormSqQ_sum_orthog _ (fun U => anovaComp U Ybar)
+        (fun U₁ _ U₂ _ hne => anovaComp_orthog hq0 hne Ybar Ybar)
+    unfold vecNormSqQ vecInnerQ at hnorm
+    simpa [sq] using hnorm
+  have hsum_y : ∀ x : Fin d → Fin q, ∑ s : Ξ, ξLaw s * ∑ y : Fin q, (Y x s y - L x y) ^ 2 =
+      (∑ s : Ξ, ξLaw s * ∑ y : Fin q, (Y x s y - Ybar x y) ^ 2) +
+      ∑ y : Fin q, (L x y - Ybar x y) ^ 2 := by
+    intro x
+    have hpt : ∀ s : Ξ, ξLaw s * ∑ y : Fin q, (Y x s y - L x y) ^ 2 =
+        ξLaw s * ∑ y : Fin q, (Y x s y - Ybar x y) ^ 2 +
+        2 * ∑ y : Fin q, (ξLaw s * (Y x s y - Ybar x y)) * (Ybar x y - L x y) +
+        ξLaw s * ∑ y : Fin q, (Ybar x y - L x y) ^ 2 := by
+      intro s
+      have hin : ∀ y : Fin q, (Y x s y - L x y) ^ 2 =
+          (Y x s y - Ybar x y) ^ 2 + 2 * ((Y x s y - Ybar x y) * (Ybar x y - L x y)) +
+            (Ybar x y - L x y) ^ 2 := fun y => by ring
+      have hsum1 : ∑ y : Fin q, (Y x s y - L x y) ^ 2 =
+          (∑ y : Fin q, (Y x s y - Ybar x y) ^ 2) +
+          2 * (∑ y : Fin q, (Y x s y - Ybar x y) * (Ybar x y - L x y)) +
+          ∑ y : Fin q, (Ybar x y - L x y) ^ 2 := by
+        simp_rw [hin, Finset.sum_add_distrib, ← Finset.mul_sum]
+      have hmid : ξLaw s * ∑ y : Fin q, (Y x s y - Ybar x y) * (Ybar x y - L x y) =
+          ∑ y : Fin q, (ξLaw s * (Y x s y - Ybar x y)) * (Ybar x y - L x y) := by
+        rw [Finset.mul_sum]
+        exact Finset.sum_congr rfl (fun y _ => by ring)
+      rw [hsum1, mul_add, mul_add, ← mul_assoc, mul_comm (ξLaw s) 2, mul_assoc, hmid]
+    rw [Finset.sum_congr rfl (fun s _ => hpt s), Finset.sum_add_distrib, Finset.sum_add_distrib]
+    have h0 :
+        ∑ s : Ξ, 2 * ∑ y : Fin q, (ξLaw s * (Y x s y - Ybar x y)) * (Ybar x y - L x y) = 0 := by
+      rw [← Finset.mul_sum, Finset.sum_comm]
+      have hin :
+          ∀ y : Fin q, ∑ s : Ξ, (ξLaw s * (Y x s y - Ybar x y)) * (Ybar x y - L x y) = 0 := by
+        intro y
+        rw [← Finset.sum_mul]
+        have hbar0 : ∑ s : Ξ, ξLaw s * (Y x s y - Ybar x y) = 0 := by
+          simp_rw [mul_sub, Finset.sum_sub_distrib, ← Finset.sum_mul, hξ.2, one_mul]
+          change Ybar x y - Ybar x y = 0; ring
+        rw [hbar0, zero_mul]
+      rw [Finset.sum_congr rfl (fun y _ => hin y), Finset.sum_const_zero, mul_zero]
+    have hL2 : ∑ s : Ξ, ξLaw s * ∑ y : Fin q, (Ybar x y - L x y) ^ 2 =
+        ∑ y : Fin q, (L x y - Ybar x y) ^ 2 := by
+      rw [← Finset.sum_mul, hξ.2, one_mul]
+      refine Finset.sum_congr rfl (fun y _ => by ring)
+    rw [h0, add_zero, hL2]
+  simp_rw [hsum_y, Finset.sum_add_distrib, mul_add]
+  have he_seed_eq : (q : ℝ) ^ (-(d : ℤ)) * ∑ x : Fin d → Fin q, ∑ s : Ξ,
+      ξLaw s * ∑ y : Fin q, (Y x s y - Ybar x y) ^ 2 = e_seed := by
+    have hY1 : ∀ x s, ∑ y : Fin q, Y x s y ^ 2 = 1 := fun x s => by
+      dsimp [Y]; rw [Finset.sum_eq_single (f x s)]; · simp
+      · intro y _ hne; simp [Ne.symm hne]
+      · intro hk; exact (hk (Finset.mem_univ _)).elim
+    have hyx : ∀ x : Fin d → Fin q, ∑ s : Ξ, ξLaw s * ∑ y : Fin q, (Y x s y - Ybar x y) ^ 2 =
+        1 - ∑ y : Fin q, Ybar x y ^ 2 := by
+      intro x
+      have hpt : ∀ s : Ξ, ξLaw s * ∑ y : Fin q, (Y x s y - Ybar x y) ^ 2 =
+          ξLaw s * 1 - 2 * ∑ y : Fin q, (ξLaw s * Y x s y) * Ybar x y +
+            ξLaw s * ∑ y : Fin q, Ybar x y ^ 2 := by
+        intro s
+        have h1 : ∑ y : Fin q, (Y x s y - Ybar x y) ^ 2 =
+            ∑ y : Fin q, Y x s y ^ 2 - 2 * ∑ y : Fin q, Y x s y * Ybar x y +
+              ∑ y : Fin q, Ybar x y ^ 2 := by
+          have hqpt : ∀ y, (Y x s y - Ybar x y) ^ 2 =
+              Y x s y ^ 2 - 2 * (Y x s y * Ybar x y) + Ybar x y ^ 2 := fun y => by ring
+          simp_rw [hqpt, Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum]
+        have h2 : ξLaw s * ∑ y : Fin q, Y x s y * Ybar x y =
+            ∑ y : Fin q, (ξLaw s * Y x s y) * Ybar x y := by
+          rw [Finset.mul_sum]
+          exact Finset.sum_congr rfl (fun y _ => by ring)
+        rw [h1, hY1 x s, mul_add, mul_sub, mul_one, ← mul_assoc, mul_comm (ξLaw s) 2,
+          mul_assoc, h2]
+      rw [Finset.sum_congr rfl (fun s _ => hpt s), Finset.sum_add_distrib, Finset.sum_sub_distrib]
+      have h1 : ∑ s : Ξ, ξLaw s * (1 : ℝ) = 1 := by rw [← Finset.sum_mul, hξ.2, one_mul]
+      have h2 : ∑ s : Ξ, 2 * ∑ y : Fin q, (ξLaw s * Y x s y) * Ybar x y =
+          2 * ∑ y : Fin q, Ybar x y ^ 2 := by
+        rw [← Finset.mul_sum, Finset.sum_comm]
+        congr 1
+        refine Finset.sum_congr rfl (fun y _ => ?_)
+        rw [← Finset.sum_mul]
+        change Ybar x y * Ybar x y = Ybar x y ^ 2
+        ring
+      have h3 : ∑ s : Ξ, ξLaw s * ∑ y : Fin q, Ybar x y ^ 2 = ∑ y : Fin q, Ybar x y ^ 2 := by
+        rw [← Finset.sum_mul, hξ.2, one_mul]
+      rw [h1, h2, h3]; ring
+    simp_rw [hyx, Finset.sum_sub_distrib, Finset.sum_const, Finset.card_univ,
+      Fintype.card_fun, Fintype.card_fin, nsmul_eq_mul, mul_one]
+    have hq_pow : (q : ℝ) ^ (-(d : ℤ)) * ((q ^ d : ℕ) : ℝ) = 1 := by
+      push_cast; rw [zpow_neg, zpow_natCast, inv_mul_cancel₀ (pow_pos hq_posR d).ne']
+    unfold e_seed vecNormSqQ vecInnerQ
+    simp_rw [← sq]
+    rw [mul_sub, hq_pow]
+  rw [he_seed_eq, hL_norm]
+  dsimp [e_0]; ring
+
+private lemma sq_sum4_le_4 (a b c d : ℝ) :
+    (a - b - c + d) ^ 2 ≤ 4 * (a ^ 2 + b ^ 2 + c ^ 2 + d ^ 2) := by
+  nlinarith [sq_nonneg (a + b), sq_nonneg (c + d), sq_nonneg (a - b + c - d)]
+
+private lemma rect_h16_bound {q d : ℕ} {Ξ : Type*} [Fintype Ξ]
+    (f : (Fin d → Fin q) → Ξ → Fin q)
+    (Y : (Fin d → Fin q) → Ξ → Fin q → ℝ)
+    (hY : ∀ x s y, Y x s y = if f x s = y then 1 else 0)
+    (L : (Fin d → Fin q) → Fin q → ℝ) (e_0 : ℝ)
+    (wFull : ((Fin d → Fin q) × (Fin d → Fin q)) × (Ξ × Ξ × Ξ × Ξ) → ℝ)
+    (hw_nn : ∀ p, 0 ≤ wFull p)
+    (z00 z10 z01 z11 : ((Fin d → Fin q) × (Fin d → Fin q)) → (Fin d → Fin q))
+    (hL_alt0 : ∀ xx y, L (z00 xx) y - L (z10 xx) y - L (z01 xx) y + L (z11 xx) y = 0)
+    (hc00 : ∑ p, wFull p * ∑ y : Fin q, (Y (z00 p.1) p.2.1 y - L (z00 p.1) y) ^ 2 = e_0)
+    (hc10 : ∑ p, wFull p * ∑ y : Fin q, (Y (z10 p.1) p.2.2.1 y - L (z10 p.1) y) ^ 2 = e_0)
+    (hc01 : ∑ p, wFull p * ∑ y : Fin q, (Y (z01 p.1) p.2.2.2.1 y - L (z01 p.1) y) ^ 2 = e_0)
+    (hc11 : ∑ p, wFull p * ∑ y : Fin q, (Y (z11 p.1) p.2.2.2.2 y - L (z11 p.1) y) ^ 2 = e_0) :
+    ∑ p : ((Fin d → Fin q) × (Fin d → Fin q)) × (Ξ × Ξ × Ξ × Ξ),
+      wFull p * (if f (z00 p.1) p.2.1 ≠ f (z10 p.1) p.2.2.1 ∧
+        f (z00 p.1) p.2.1 ≠ f (z01 p.1) p.2.2.2.1 then (1 : ℝ) else 0) ≤ 16 * e_0 := by
+  have hpt : ∀ p : ((Fin d → Fin q) × (Fin d → Fin q)) × (Ξ × Ξ × Ξ × Ξ),
+      (if f (z00 p.1) p.2.1 ≠ f (z10 p.1) p.2.2.1 ∧
+        f (z00 p.1) p.2.1 ≠ f (z01 p.1) p.2.2.2.1 then (1 : ℝ) else 0) ≤
+      4 * ((∑ y, (Y (z00 p.1) p.2.1 y - L (z00 p.1) y) ^ 2) +
+        (∑ y, (Y (z10 p.1) p.2.2.1 y - L (z10 p.1) y) ^ 2) +
+        (∑ y, (Y (z01 p.1) p.2.2.2.1 y - L (z01 p.1) y) ^ 2) +
+        (∑ y, (Y (z11 p.1) p.2.2.2.2 y - L (z11 p.1) y) ^ 2)) := by
+    intro p
+    by_cases hcond : f (z00 p.1) p.2.1 ≠ f (z10 p.1) p.2.2.1 ∧
+        f (z00 p.1) p.2.1 ≠ f (z01 p.1) p.2.2.2.1
+    · simp only [eq_true hcond, ↓reduceIte]
+      let a := f (z00 p.1) p.2.1
+      have h1 : (1 : ℝ) ≤ (Y (z00 p.1) p.2.1 a - Y (z10 p.1) p.2.2.1 a -
+          Y (z01 p.1) p.2.2.2.1 a + Y (z11 p.1) p.2.2.2.2 a) ^ 2 := by
+        have ha00 : Y (z00 p.1) p.2.1 a = 1 := by simp only [hY, a, ↓reduceIte]
+        have ha10 : Y (z10 p.1) p.2.2.1 a = 0 := by
+          simp only [hY, a, eq_false hcond.1.symm, ↓reduceIte]
+        have ha01 : Y (z01 p.1) p.2.2.2.1 a = 0 := by
+          simp only [hY, a, eq_false hcond.2.symm, ↓reduceIte]
+        have ha11 : 0 ≤ Y (z11 p.1) p.2.2.2.2 a := by
+          rw [hY]; split_ifs <;> norm_num
+        rw [ha00, ha10, ha01]
+        have hlin : (1 : ℝ) ≤ 1 - 0 - 0 + Y (z11 p.1) p.2.2.2.2 a := by linarith
+        exact one_le_pow₀ hlin
+      have h2 : (Y (z00 p.1) p.2.1 a - Y (z10 p.1) p.2.2.1 a -
+          Y (z01 p.1) p.2.2.2.1 a + Y (z11 p.1) p.2.2.2.2 a) ^ 2 ≤
+          4 * ((Y (z00 p.1) p.2.1 a - L (z00 p.1) a) ^ 2 +
+            (Y (z10 p.1) p.2.2.1 a - L (z10 p.1) a) ^ 2 +
+            (Y (z01 p.1) p.2.2.2.1 a - L (z01 p.1) a) ^ 2 +
+            (Y (z11 p.1) p.2.2.2.2 a - L (z11 p.1) a) ^ 2) := by
+        have hL0 := hL_alt0 p.1 a
+        have heq : Y (z00 p.1) p.2.1 a - Y (z10 p.1) p.2.2.1 a -
+            Y (z01 p.1) p.2.2.2.1 a + Y (z11 p.1) p.2.2.2.2 a =
+            (Y (z00 p.1) p.2.1 a - L (z00 p.1) a) -
+            (Y (z10 p.1) p.2.2.1 a - L (z10 p.1) a) -
+            (Y (z01 p.1) p.2.2.2.1 a - L (z01 p.1) a) +
+            (Y (z11 p.1) p.2.2.2.2 a - L (z11 p.1) a) := by linarith
+        rw [heq]
+        exact sq_sum4_le_4 _ _ _ _
+      have h3 : (Y (z00 p.1) p.2.1 a - L (z00 p.1) a) ^ 2 ≤
+          ∑ y, (Y (z00 p.1) p.2.1 y - L (z00 p.1) y) ^ 2 :=
+        Finset.single_le_sum (fun _ _ => sq_nonneg _) (Finset.mem_univ a)
+      have h4 : (Y (z10 p.1) p.2.2.1 a - L (z10 p.1) a) ^ 2 ≤
+          ∑ y, (Y (z10 p.1) p.2.2.1 y - L (z10 p.1) y) ^ 2 :=
+        Finset.single_le_sum (fun _ _ => sq_nonneg _) (Finset.mem_univ a)
+      have h5 : (Y (z01 p.1) p.2.2.2.1 a - L (z01 p.1) a) ^ 2 ≤
+          ∑ y, (Y (z01 p.1) p.2.2.2.1 y - L (z01 p.1) y) ^ 2 :=
+        Finset.single_le_sum (fun _ _ => sq_nonneg _) (Finset.mem_univ a)
+      have h6 : (Y (z11 p.1) p.2.2.2.2 a - L (z11 p.1) a) ^ 2 ≤
+          ∑ y, (Y (z11 p.1) p.2.2.2.2 y - L (z11 p.1) y) ^ 2 :=
+        Finset.single_le_sum (fun _ _ => sq_nonneg _) (Finset.mem_univ a)
+      linarith
+    · simp only [eq_false hcond, ↓reduceIte]
+      exact mul_nonneg (by norm_num) (add_nonneg (add_nonneg (add_nonneg
+        (Finset.sum_nonneg (fun _ _ => sq_nonneg _))
+        (Finset.sum_nonneg (fun _ _ => sq_nonneg _)))
+        (Finset.sum_nonneg (fun _ _ => sq_nonneg _)))
+        (Finset.sum_nonneg (fun _ _ => sq_nonneg _)))
+  have hsum := Finset.sum_le_sum (fun p (_ : p ∈ Finset.univ) =>
+    mul_le_mul_of_nonneg_left (hpt p) (hw_nn p))
+  have hpt4 : ∀ p : ((Fin d → Fin q) × (Fin d → Fin q)) × (Ξ × Ξ × Ξ × Ξ),
+      wFull p * (4 * ((∑ y, (Y (z00 p.1) p.2.1 y - L (z00 p.1) y) ^ 2) +
+        (∑ y, (Y (z10 p.1) p.2.2.1 y - L (z10 p.1) y) ^ 2) +
+        (∑ y, (Y (z01 p.1) p.2.2.2.1 y - L (z01 p.1) y) ^ 2) +
+        (∑ y, (Y (z11 p.1) p.2.2.2.2 y - L (z11 p.1) y) ^ 2))) =
+      4 * ((wFull p * ∑ y, (Y (z00 p.1) p.2.1 y - L (z00 p.1) y) ^ 2) +
+        (wFull p * ∑ y, (Y (z10 p.1) p.2.2.1 y - L (z10 p.1) y) ^ 2) +
+        (wFull p * ∑ y, (Y (z01 p.1) p.2.2.2.1 y - L (z01 p.1) y) ^ 2) +
+        (wFull p * ∑ y, (Y (z11 p.1) p.2.2.2.2 y - L (z11 p.1) y) ^ 2)) :=
+    fun _ => by ring
+  have hrhs : ∑ p : ((Fin d → Fin q) × (Fin d → Fin q)) × (Ξ × Ξ × Ξ × Ξ),
+      wFull p * (4 * ((∑ y, (Y (z00 p.1) p.2.1 y - L (z00 p.1) y) ^ 2) +
+        (∑ y, (Y (z10 p.1) p.2.2.1 y - L (z10 p.1) y) ^ 2) +
+        (∑ y, (Y (z01 p.1) p.2.2.2.1 y - L (z01 p.1) y) ^ 2) +
+        (∑ y, (Y (z11 p.1) p.2.2.2.2 y - L (z11 p.1) y) ^ 2))) = 16 * e_0 := by
+    rw [Finset.sum_congr rfl (fun p _ => hpt4 p), ← Finset.mul_sum,
+      Finset.sum_add_distrib, Finset.sum_add_distrib, Finset.sum_add_distrib,
+      hc00, hc10, hc01, hc11]
+    ring
+  linarith [hsum, hrhs]
+
+private lemma rect_edge_dis_bound {q d : ℕ} (hq0 : 0 < q) {Ξ : Type*} [Fintype Ξ]
+    (ξLaw : Ξ → ℝ) (f : (Fin d → Fin q) → Ξ → Fin q) (U : Finset (Fin d))
+    (Y : (Fin d → Fin q) → Ξ → Fin q → ℝ)
+    (hY : ∀ x s y, Y x s y = if f x s = y then 1 else 0)
+    (Ybar : (Fin d → Fin q) → Fin q → ℝ)
+    (hYbar : ∀ x y, Ybar x y = ∑ s : Ξ, ξLaw s * Y x s y)
+    (hY1 : vecNormSqQ Ybar ≤ 1)
+    (wFull : ((Fin d → Fin q) × (Fin d → Fin q)) × (Ξ × Ξ × Ξ × Ξ) → ℝ)
+    (hw : ∀ p, wFull p = (q : ℝ) ^ (-(d : ℤ) - (d : ℤ)) * ξLaw p.2.1 * ξLaw p.2.2.1 *
+      ξLaw p.2.2.2.1 * ξLaw p.2.2.2.2)
+    (hw_sum : ∑ p, wFull p = 1)
+    (zU : ((Fin d → Fin q) × (Fin d → Fin q)) → (Fin d → Fin q))
+    (hzU : ∀ xx : (Fin d → Fin q) × (Fin d → Fin q),
+      zU xx = (fun i => if i ∈ U then xx.2 i else xx.1 i))
+    (s2fn : (Ξ × Ξ × Ξ × Ξ) → Ξ)
+    (hs_marg : ∀ (φ : Ξ → Ξ → ℝ),
+      (∑ ss : Ξ × Ξ × Ξ × Ξ,
+        (ξLaw ss.1 * ξLaw ss.2.1 * ξLaw ss.2.2.1 * ξLaw ss.2.2.2) * φ ss.1 (s2fn ss)) =
+      ∑ s1 : Ξ, ∑ s2 : Ξ, (ξLaw s1 * ξLaw s2) * φ s1 s2) :
+    ∑ i ∈ U, vecNormSqQ (anovaComp {i} Ybar) ≤
+      ∑ p : ((Fin d → Fin q) × (Fin d → Fin q)) × (Ξ × Ξ × Ξ × Ξ),
+        wFull p * (if f p.1.1 p.2.1 ≠ f (zU p.1) (s2fn p.2) then (1 : ℝ) else 0) := by
+  have hq_posR : (0 : ℝ) < (q : ℝ) := Nat.cast_pos.mpr hq0
+  let mergeU : (Fin d → Fin q) → (Fin d → Fin q) → (Fin d → Fin q) :=
+    fun A B i => if i ∈ U then A i else B i
+  let P_U : (Fin d → Fin q) → Fin q → ℝ :=
+    applyCoordList (fun j => if j ∈ U then avgCoordOp j else id) (List.finRange d) Ybar
+  have hPU_eq : P_U = fun x y => ∑ V ∈ (Uᶜ).powerset, anovaComp V Ybar x y := by
+    ext x y
+    have h1 := coord_proj_eq_anova_sum hq0 (List.finRange d) (List.nodup_finRange d) (Uᶜ) Ybar x y
+    have hinter : (List.finRange d).toFinset ∩ Uᶜ = Uᶜ := by
+      rw [List.toFinset_finRange, Finset.univ_inter]
+    have heq_op : (fun j => if j ∈ Uᶜ then id else avgCoordOp (q := q) (d := d) j) =
+        fun j => if j ∈ U then avgCoordOp j else id := by
+      ext1 j; by_cases hj : j ∈ U <;>
+        simp only [hj, Finset.mem_compl, not_true_eq_false, not_false_eq_true, ↓reduceIte]
+    rw [hinter] at h1
+    dsimp [P_U]
+    rw [← heq_op]
+    exact h1.symm
+  have heq_eq : ∑ p : ((Fin d → Fin q) × (Fin d → Fin q)) × (Ξ × Ξ × Ξ × Ξ),
+      wFull p * (if f p.1.1 p.2.1 = f (zU p.1) (s2fn p.2) then (1 : ℝ) else 0) =
+      vecNormSqQ P_U := by
+    have hss_eval : ∀ x1 x2 : Fin d → Fin q,
+        ∑ ss : Ξ × Ξ × Ξ × Ξ,
+          (ξLaw ss.1 * ξLaw ss.2.1 * ξLaw ss.2.2.1 * ξLaw ss.2.2.2) *
+            (if f x1 ss.1 = f x2 (s2fn ss) then (1 : ℝ) else 0) =
+        ∑ y : Fin q, Ybar x1 y * Ybar x2 y := by
+      intro x1 x2
+      rw [hs_marg (fun s1 s2 => if f x1 s1 = f x2 s2 then (1 : ℝ) else 0)]
+      have hpt : ∀ s1 s2 : Ξ, (ξLaw s1 * ξLaw s2) *
+          (if f x1 s1 = f x2 s2 then (1 : ℝ) else 0) =
+          ∑ y : Fin q, (ξLaw s1 * (if f x1 s1 = y then (1 : ℝ) else 0)) *
+            (ξLaw s2 * (if f x2 s2 = y then (1 : ℝ) else 0)) := by
+        intro s1 s2
+        by_cases h12 : f x1 s1 = f x2 s2
+        · simp only [h12, ↓reduceIte, mul_one]
+          rw [Finset.sum_eq_single (f x2 s2)]
+          · simp
+          · intro y _ hy; simp [Ne.symm hy]
+          · intro hk; exact (hk (Finset.mem_univ _)).elim
+        · simp only [h12, ↓reduceIte, mul_zero]
+          refine Finset.sum_eq_zero (fun y _ => ?_)
+          by_cases hy1 : f x1 s1 = y
+          · have hy2 : f x2 s2 ≠ y := fun h => h12 (hy1.trans h.symm)
+            simp [hy1, hy2]
+          · simp [hy1]
+      rw [Finset.sum_congr rfl (fun s1 _ => Finset.sum_congr rfl (fun s2 _ => hpt s1 s2))]
+      rw [Finset.sum_comm]
+      have hswap : ∀ s2 : Ξ, (∑ s1 : Ξ, ∑ y : Fin q,
+          (ξLaw s1 * (if f x1 s1 = y then (1 : ℝ) else 0)) *
+            (ξLaw s2 * (if f x2 s2 = y then (1 : ℝ) else 0))) =
+          ∑ y : Fin q, (∑ s1 : Ξ, ξLaw s1 * (if f x1 s1 = y then (1 : ℝ) else 0)) *
+            (ξLaw s2 * (if f x2 s2 = y then (1 : ℝ) else 0)) := fun s2 => by
+        rw [Finset.sum_comm]
+        refine Finset.sum_congr rfl (fun y _ => by rw [Finset.sum_mul])
+      simp_rw [hswap]
+      rw [Finset.sum_comm]
+      refine Finset.sum_congr rfl (fun y _ => by
+        rw [← Finset.mul_sum, hYbar x1 y, hYbar x2 y]; simp only [hY])
+    have hlhs : (∑ p : ((Fin d → Fin q) × (Fin d → Fin q)) × (Ξ × Ξ × Ξ × Ξ),
+        wFull p * (if f p.1.1 p.2.1 = f (zU p.1) (s2fn p.2) then (1 : ℝ) else 0)) =
+        (q : ℝ) ^ (-(d : ℤ) - (d : ℤ)) * ∑ x1 : Fin d → Fin q, ∑ x2 : Fin d → Fin q,
+          ∑ y : Fin q, Ybar x1 y * Ybar (mergeU x2 x1) y := by
+      rw [Fintype.sum_prod_type, Fintype.sum_prod_type, Finset.mul_sum]
+      refine Finset.sum_congr rfl (fun x1 _ => ?_)
+      rw [Finset.mul_sum]
+      refine Finset.sum_congr rfl (fun x2 _ => ?_)
+      have hpt : ∀ ss : Ξ × Ξ × Ξ × Ξ,
+          wFull ((x1, x2), ss) *
+            (if f x1 ss.1 = f (zU (x1, x2)) (s2fn ss) then (1 : ℝ) else 0) =
+          (q : ℝ) ^ (-(d : ℤ) - (d : ℤ)) *
+            ((ξLaw ss.1 * ξLaw ss.2.1 * ξLaw ss.2.2.1 * ξLaw ss.2.2.2) *
+              (if f x1 ss.1 = f (mergeU x2 x1) (s2fn ss) then (1 : ℝ) else 0)) := fun ss => by
+        rw [hw ((x1, x2), ss), hzU (x1, x2)]; ring
+      rw [Finset.sum_congr rfl (fun ss _ => hpt ss), ← Finset.mul_sum,
+        hss_eval x1 (mergeU x2 x1)]
+    have hmerge_eq : ∀ x1 x2 : Fin d → Fin q,
+        mergeU x2 x1 = (fun j => if j ∈ List.finRange d ∧ j ∈ U then x2 j else x1 j) := by
+      intro x1 x2; ext j; simp only [mergeU, List.mem_finRange, true_and]
+    have hsum_x2 : ∀ x1 : Fin d → Fin q, ∀ y : Fin q,
+        ∑ x2 : Fin d → Fin q, Ybar x1 y * Ybar (mergeU x2 x1) y =
+        (q : ℝ) ^ d * (Ybar x1 y * P_U x1 y) := by
+      intro x1 y
+      rw [← Finset.mul_sum]
+      have hmg := sum_merge_eq_avgComplList hq0 (List.finRange d) (List.nodup_finRange d) U
+        Ybar x1 x1 y
+      have heq_f : (∑ x2 : Fin d → Fin q, Ybar (mergeU x2 x1) y) =
+          ∑ z : Fin d → Fin q,
+            Ybar (fun j => if j ∈ List.finRange d ∧ j ∈ U then z j else x1 j) y :=
+        Finset.sum_congr rfl (fun z _ => by rw [hmerge_eq x1 z])
+      rw [heq_f, hmg]; ring
+    have hinner_pt : vecInnerQ Ybar P_U = vecNormSqQ P_U := by
+      have hY_eq : Ybar = fun x y => ∑ V : Finset (Fin d), anovaComp V Ybar x y := by
+        ext x y; exact (anova_sum_all Ybar x y).symm
+      conv_lhs => rw [hY_eq, hPU_eq]
+      rw [vecInnerQ_sum_left Finset.univ (fun V => anovaComp V Ybar)]
+      have hsub : ∑ V : Finset (Fin d), vecInnerQ (anovaComp V Ybar)
+          (fun x y => ∑ W ∈ (Uᶜ).powerset, anovaComp W Ybar x y) =
+          ∑ V ∈ (Uᶜ).powerset, vecNormSqQ (anovaComp V Ybar) := by
+        have hpt_u : ∀ V : Finset (Fin d), vecInnerQ (anovaComp V Ybar)
+            (fun x y => ∑ W ∈ (Uᶜ).powerset, anovaComp W Ybar x y) =
+            if V ∈ (Uᶜ).powerset then vecNormSqQ (anovaComp V Ybar) else 0 := by
+          intro V
+          rw [vecInnerQ_sum_right (Uᶜ).powerset (anovaComp V Ybar) (fun W => anovaComp W Ybar)]
+          by_cases hV : V ∈ (Uᶜ).powerset
+          · simp only [hV, ↓reduceIte]
+            rw [Finset.sum_eq_single V]
+            · rfl
+            · intro W _ hne; exact anovaComp_orthog hq0 hne.symm Ybar Ybar
+            · intro hk; exact (hk hV).elim
+          · simp only [hV, ↓reduceIte]
+            refine Finset.sum_eq_zero (fun W hW => ?_)
+            have hne : V ≠ W := fun heq => hV (heq ▸ hW)
+            exact anovaComp_orthog hq0 hne Ybar Ybar
+        rw [Finset.sum_congr rfl (fun V _ => hpt_u V), Finset.sum_ite_mem, Finset.univ_inter]
+      rw [hsub]
+      conv_rhs => rw [hPU_eq]
+      exact (vecNormSqQ_sum_orthog (Uᶜ).powerset (fun W => anovaComp W Ybar)
+        (fun W₁ _ W₂ _ hne => anovaComp_orthog hq0 hne Ybar Ybar)).symm
+    rw [hlhs]
+    have hreord2 : (∑ x1 : Fin d → Fin q, ∑ x2 : Fin d → Fin q, ∑ y : Fin q,
+        Ybar x1 y * Ybar (mergeU x2 x1) y) =
+        (q : ℝ) ^ d * ∑ x1 : Fin d → Fin q, ∑ y : Fin q, Ybar x1 y * P_U x1 y := by
+      have hin : ∀ x1 : Fin d → Fin q, (∑ x2 : Fin d → Fin q, ∑ y : Fin q,
+          Ybar x1 y * Ybar (mergeU x2 x1) y) =
+          (q : ℝ) ^ d * ∑ y : Fin q, Ybar x1 y * P_U x1 y := fun x1 => by
+        rw [Finset.sum_comm]
+        simp_rw [hsum_x2 x1, ← Finset.mul_sum]
+      rw [Finset.sum_congr rfl (fun x1 _ => hin x1), ← Finset.mul_sum]
+    rw [hreord2, ← mul_assoc, ← hinner_pt]
+    unfold vecInnerQ
+    have hq_pow : (q : ℝ) ^ (-(d : ℤ) - (d : ℤ)) * (q : ℝ) ^ d = (q : ℝ) ^ (-(d : ℤ)) := by
+      rw [sub_eq_add_neg, zpow_add₀ hq_posR.ne', zpow_neg, zpow_natCast]
+      field [(pow_pos hq_posR d).ne']
+    rw [hq_pow]
+  have hPU_le : vecNormSqQ P_U ≤ 1 - ∑ i ∈ U, vecNormSqQ (anovaComp {i} Ybar) := by
+    have hPU_norm : vecNormSqQ P_U = ∑ V ∈ (Uᶜ).powerset, vecNormSqQ (anovaComp V Ybar) := by
+      rw [hPU_eq]
+      exact vecNormSqQ_sum_orthog (Uᶜ).powerset (fun V => anovaComp V Ybar)
+        (fun V₁ _ V₂ _ hne => anovaComp_orthog hq0 hne Ybar Ybar)
+    have hdisj : Disjoint (Uᶜ).powerset (U.image (fun i : Fin d => ({i} : Finset (Fin d)))) := by
+      rw [Finset.disjoint_left]
+      intro V hV1 hV2
+      rcases Finset.mem_image.mp hV2 with ⟨i, hiU, rfl⟩
+      have hic := Finset.mem_powerset.mp hV1 (Finset.mem_singleton_self i)
+      exact (Finset.mem_compl.mp hic) hiU
+    have hsum_sub : ∑ V ∈ (Uᶜ).powerset ∪ U.image (fun i : Fin d => ({i} : Finset (Fin d))),
+        vecNormSqQ (anovaComp V Ybar) ≤
+        ∑ V : Finset (Fin d), vecNormSqQ (anovaComp V Ybar) :=
+      Finset.sum_le_univ_sum_of_nonneg (fun _ => vecNormSqQ_nonneg _)
+    rw [Finset.sum_union hdisj,
+      Finset.sum_image (fun i₁ _ i₂ _ h => Finset.singleton_injective h),
+      ← hPU_norm, ← vecNormSqQ_anova_decomp hq0 Ybar] at hsum_sub
+    linarith
+  have hsplit_tot : ∑ p : ((Fin d → Fin q) × (Fin d → Fin q)) × (Ξ × Ξ × Ξ × Ξ),
+      wFull p * (if f p.1.1 p.2.1 ≠ f (zU p.1) (s2fn p.2) then (1 : ℝ) else 0) +
+      ∑ p : ((Fin d → Fin q) × (Fin d → Fin q)) × (Ξ × Ξ × Ξ × Ξ),
+      wFull p * (if f p.1.1 p.2.1 = f (zU p.1) (s2fn p.2) then (1 : ℝ) else 0) = 1 := by
+    rw [← Finset.sum_add_distrib]
+    have hpt : ∀ p, wFull p * (if f p.1.1 p.2.1 ≠ f (zU p.1) (s2fn p.2) then (1 : ℝ) else 0) +
+        wFull p * (if f p.1.1 p.2.1 = f (zU p.1) (s2fn p.2) then (1 : ℝ) else 0) = wFull p :=
+      fun p => by by_cases h : f p.1.1 p.2.1 = f (zU p.1) (s2fn p.2) <;> simp [h]
+    rw [Finset.sum_congr rfl (fun p _ => hpt p), hw_sum]
+  linarith
+
 private lemma rect_WS_WT_le_272 {q d : ℕ} (hq : 32 ≤ q) {Ξ : Type*} [Fintype Ξ]
     (ξLaw : Ξ → ℝ) (hξ : IsProbDist ξLaw) (f : (Fin d → Fin q) → Ξ → Fin q)
     (S : Finset (Fin d)) :
@@ -2045,144 +2500,9 @@ private lemma rect_WS_WT_le_272 {q d : ℕ} (hq : 32 ≤ q) {Ξ : Type*} [Fintyp
     fun U A B i => if i ∈ U then A i else B i
   let μ : (Fin d → Fin q) → Fin q → ℝ := anovaComp ∅ Ybar
   let L : (Fin d → Fin q) → Fin q → ℝ := fun x y => μ x y + ∑ i : Fin d, g_coord i x y
-  have hL_norm : (q : ℝ) ^ (-(d : ℤ)) * ∑ x : Fin d → Fin q, ∑ y : Fin q,
-      (L x y - Ybar x y) ^ 2 = res := by
-    have hsub_eq : (fun x y => Ybar x y - L x y) = fun x y =>
-        ∑ U ∈ Finset.univ.filter (fun U : Finset (Fin d) => 2 ≤ U.card), anovaComp U Ybar x y := by
-      ext x y
-      have htot := anova_sum_all Ybar x y
-      let U0 : Finset (Finset (Fin d)) := {∅}
-      let U1 : Finset (Finset (Fin d)) :=
-        Finset.univ.image (fun i : Fin d => ({i} : Finset (Fin d)))
-      let U2 : Finset (Finset (Fin d)) := Finset.univ.filter (fun U : Finset (Fin d) => 2 ≤ U.card)
-      have hu_eq : (Finset.univ : Finset (Finset (Fin d))) = U0 ∪ (U1 ∪ U2) := by
-        ext U
-        simp only [U0, U1, U2, Finset.mem_univ, Finset.mem_union, Finset.mem_singleton,
-          Finset.mem_image, Finset.mem_filter, true_and, true_iff]
-        by_cases h0 : U.card = 0
-        · left; exact Finset.card_eq_zero.mp h0
-        · by_cases h1 : U.card = 1
-          · right; left; obtain ⟨i, hi⟩ := Finset.card_eq_one.mp h1; exact ⟨i, hi.symm⟩
-          · right; right; omega
-      have hd0 : Disjoint U0 (U1 ∪ U2) := by
-        rw [Finset.disjoint_left]; intro U h0 h12
-        rw [Finset.mem_singleton.mp h0] at h12
-        simp only [U1, U2, Finset.mem_union, Finset.mem_image, Finset.mem_filter, Finset.mem_univ,
-          true_and] at h12
-        rcases h12 with ⟨i, hi⟩ | hc
-        · exact Finset.singleton_ne_empty i hi
-        · rw [Finset.card_empty] at hc; omega
-      have hd12 : Disjoint U1 U2 := by
-        rw [Finset.disjoint_left]; intro U h1 h2
-        rcases Finset.mem_image.mp h1 with ⟨i, _, rfl⟩
-        have hc := (Finset.mem_filter.mp h2).2
-        rw [Finset.card_singleton] at hc; omega
-      rw [← htot, hu_eq, Finset.sum_union hd0, Finset.sum_union hd12]
-      have hs0 : ∑ U ∈ U0, anovaComp U Ybar x y = μ x y := by simp [U0, μ]
-      have hs1 : ∑ U ∈ U1, anovaComp U Ybar x y = ∑ i : Fin d, g_coord i x y := by
-        dsimp [U1]; rw [Finset.sum_image (fun i₁ _ i₂ _ h => Finset.singleton_injective h)]
-      rw [hs0, hs1]; dsimp [L, U2]; ring
-    have hnorm : vecNormSqQ (fun x y => L x y - Ybar x y) = res := by
-      have heq_n : vecNormSqQ (fun x y => L x y - Ybar x y) =
-          vecNormSqQ (fun x y => Ybar x y - L x y) := by
-        unfold vecNormSqQ vecInnerQ
-        congr 1; refine Finset.sum_congr rfl (fun x _ => Finset.sum_congr rfl (fun y _ => by ring))
-      rw [heq_n, hsub_eq]
-      exact vecNormSqQ_sum_orthog _ (fun U => anovaComp U Ybar)
-        (fun U₁ _ U₂ _ hne => anovaComp_orthog hq0 hne Ybar Ybar)
-    unfold vecNormSqQ vecInnerQ at hnorm
-    simpa [sq] using hnorm
   have hYL_err : (q : ℝ) ^ (-(d : ℤ)) * ∑ x : Fin d → Fin q, ∑ s : Ξ,
-      ξLaw s * ∑ y : Fin q, (Y x s y - L x y) ^ 2 = e_0 := by
-    have hsum_y : ∀ x : Fin d → Fin q, ∑ s : Ξ, ξLaw s * ∑ y : Fin q, (Y x s y - L x y) ^ 2 =
-        (∑ s : Ξ, ξLaw s * ∑ y : Fin q, (Y x s y - Ybar x y) ^ 2) +
-        ∑ y : Fin q, (L x y - Ybar x y) ^ 2 := by
-      intro x
-      have hpt : ∀ s : Ξ, ξLaw s * ∑ y : Fin q, (Y x s y - L x y) ^ 2 =
-          ξLaw s * ∑ y : Fin q, (Y x s y - Ybar x y) ^ 2 +
-          2 * ∑ y : Fin q, (ξLaw s * (Y x s y - Ybar x y)) * (Ybar x y - L x y) +
-          ξLaw s * ∑ y : Fin q, (Ybar x y - L x y) ^ 2 := by
-        intro s
-        have hin : ∀ y : Fin q, (Y x s y - L x y) ^ 2 =
-            (Y x s y - Ybar x y) ^ 2 + 2 * ((Y x s y - Ybar x y) * (Ybar x y - L x y)) +
-              (Ybar x y - L x y) ^ 2 := fun y => by ring
-        have hsum1 : ∑ y : Fin q, (Y x s y - L x y) ^ 2 =
-            (∑ y : Fin q, (Y x s y - Ybar x y) ^ 2) +
-            2 * (∑ y : Fin q, (Y x s y - Ybar x y) * (Ybar x y - L x y)) +
-            ∑ y : Fin q, (Ybar x y - L x y) ^ 2 := by
-          simp_rw [hin, Finset.sum_add_distrib, ← Finset.mul_sum]
-        have hmid : ξLaw s * ∑ y : Fin q, (Y x s y - Ybar x y) * (Ybar x y - L x y) =
-            ∑ y : Fin q, (ξLaw s * (Y x s y - Ybar x y)) * (Ybar x y - L x y) := by
-          rw [Finset.mul_sum]
-          exact Finset.sum_congr rfl (fun y _ => by ring)
-        rw [hsum1, mul_add, mul_add, ← mul_assoc, mul_comm (ξLaw s) 2, mul_assoc, hmid]
-      rw [Finset.sum_congr rfl (fun s _ => hpt s), Finset.sum_add_distrib, Finset.sum_add_distrib]
-      have h0 :
-          ∑ s : Ξ, 2 * ∑ y : Fin q, (ξLaw s * (Y x s y - Ybar x y)) * (Ybar x y - L x y) = 0 := by
-        rw [← Finset.mul_sum, Finset.sum_comm]
-        have hin :
-            ∀ y : Fin q, ∑ s : Ξ, (ξLaw s * (Y x s y - Ybar x y)) * (Ybar x y - L x y) = 0 := by
-          intro y
-          rw [← Finset.sum_mul]
-          have hbar0 : ∑ s : Ξ, ξLaw s * (Y x s y - Ybar x y) = 0 := by
-            simp_rw [mul_sub, Finset.sum_sub_distrib, ← Finset.sum_mul, hξ.2, one_mul]
-            change Ybar x y - Ybar x y = 0; ring
-          rw [hbar0, zero_mul]
-        rw [Finset.sum_congr rfl (fun y _ => hin y), Finset.sum_const_zero, mul_zero]
-      have hL2 : ∑ s : Ξ, ξLaw s * ∑ y : Fin q, (Ybar x y - L x y) ^ 2 =
-          ∑ y : Fin q, (L x y - Ybar x y) ^ 2 := by
-        rw [← Finset.sum_mul, hξ.2, one_mul]
-        refine Finset.sum_congr rfl (fun y _ => by ring)
-      rw [h0, add_zero, hL2]
-    simp_rw [hsum_y, Finset.sum_add_distrib, mul_add]
-    have he_seed_eq : (q : ℝ) ^ (-(d : ℤ)) * ∑ x : Fin d → Fin q, ∑ s : Ξ,
-        ξLaw s * ∑ y : Fin q, (Y x s y - Ybar x y) ^ 2 = e_seed := by
-      -- Prove directly via `1 - vecNormSqQ Ybar`
-      have hY1 : ∀ x s, ∑ y : Fin q, Y x s y ^ 2 = 1 := fun x s => by
-        dsimp [Y]; rw [Finset.sum_eq_single (f x s)]; · simp
-        · intro y _ hne; simp [Ne.symm hne]
-        · intro hk; exact (hk (Finset.mem_univ _)).elim
-      have hyx : ∀ x : Fin d → Fin q, ∑ s : Ξ, ξLaw s * ∑ y : Fin q, (Y x s y - Ybar x y) ^ 2 =
-          1 - ∑ y : Fin q, Ybar x y ^ 2 := by
-        intro x
-        have hpt : ∀ s : Ξ, ξLaw s * ∑ y : Fin q, (Y x s y - Ybar x y) ^ 2 =
-            ξLaw s * 1 - 2 * ∑ y : Fin q, (ξLaw s * Y x s y) * Ybar x y +
-              ξLaw s * ∑ y : Fin q, Ybar x y ^ 2 := by
-          intro s
-          have h1 : ∑ y : Fin q, (Y x s y - Ybar x y) ^ 2 =
-              ∑ y : Fin q, Y x s y ^ 2 - 2 * ∑ y : Fin q, Y x s y * Ybar x y +
-                ∑ y : Fin q, Ybar x y ^ 2 := by
-            have hqpt : ∀ y, (Y x s y - Ybar x y) ^ 2 =
-                Y x s y ^ 2 - 2 * (Y x s y * Ybar x y) + Ybar x y ^ 2 := fun y => by ring
-            simp_rw [hqpt, Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum]
-          have h2 : ξLaw s * ∑ y : Fin q, Y x s y * Ybar x y =
-              ∑ y : Fin q, (ξLaw s * Y x s y) * Ybar x y := by
-            rw [Finset.mul_sum]
-            exact Finset.sum_congr rfl (fun y _ => by ring)
-          rw [h1, hY1 x s, mul_add, mul_sub, mul_one, ← mul_assoc, mul_comm (ξLaw s) 2,
-            mul_assoc, h2]
-        rw [Finset.sum_congr rfl (fun s _ => hpt s), Finset.sum_add_distrib, Finset.sum_sub_distrib]
-        have h1 : ∑ s : Ξ, ξLaw s * (1 : ℝ) = 1 := by rw [← Finset.sum_mul, hξ.2, one_mul]
-        have h2 : ∑ s : Ξ, 2 * ∑ y : Fin q, (ξLaw s * Y x s y) * Ybar x y =
-            2 * ∑ y : Fin q, Ybar x y ^ 2 := by
-          rw [← Finset.mul_sum, Finset.sum_comm]
-          congr 1
-          refine Finset.sum_congr rfl (fun y _ => ?_)
-          rw [← Finset.sum_mul]
-          change Ybar x y * Ybar x y = Ybar x y ^ 2
-          ring
-        have h3 : ∑ s : Ξ, ξLaw s * ∑ y : Fin q, Ybar x y ^ 2 = ∑ y : Fin q, Ybar x y ^ 2 := by
-          rw [← Finset.sum_mul, hξ.2, one_mul]
-        rw [h1, h2, h3]; ring
-      simp_rw [hyx, Finset.sum_sub_distrib, Finset.sum_const, Finset.card_univ,
-        Fintype.card_fun, Fintype.card_fin, nsmul_eq_mul, mul_one]
-      have hq_pow : (q : ℝ) ^ (-(d : ℤ)) * ((q ^ d : ℕ) : ℝ) = 1 := by
-        push_cast; rw [zpow_neg, zpow_natCast, inv_mul_cancel₀ (pow_pos hq_posR d).ne']
-      unfold e_seed vecNormSqQ vecInnerQ
-      simp_rw [← sq]
-      rw [mul_sub, hq_pow]
-    rw [he_seed_eq, hL_norm]
-    dsimp [e_0]; ring
+      ξLaw s * ∑ y : Fin q, (Y x s y - L x y) ^ 2 = e_0 :=
+    rect_yl_err_bound hq0 ξLaw hξ f
   -- Measure helper on `Ω := (Fin d → Fin q) × (Fin d → Fin q) × Ξ × Ξ × Ξ × Ξ`
   let wFull : ((Fin d → Fin q) × (Fin d → Fin q)) × (Ξ × Ξ × Ξ × Ξ) → ℝ := fun p =>
     (q : ℝ) ^ (-(d : ℤ) - (d : ℤ)) * ξLaw p.2.1 * ξLaw p.2.2.1 *
@@ -2192,7 +2512,8 @@ private lemma rect_WS_WT_le_272 {q d : ℕ} (hq : 32 ≤ q) {Ξ : Type*} [Fintyp
       (hξ.1 _)) (hξ.1 _)) (hξ.1 _)) (hξ.1 _), ?_⟩
     dsimp [wFull]
     simp_rw [Fintype.sum_prod_type]
-    simp_rw [← Finset.mul_sum, hξ.2, mul_one]
+    simp_rw [← Finset.mul_sum]
+    simp only [hξ.2, mul_one]
     simp_rw [Finset.sum_const, Finset.card_univ, Fintype.card_fun, Fintype.card_fin,
       nsmul_eq_mul]
     have hq_pow : (q : ℝ) ^ (-(d : ℤ) - (d : ℤ)) * (((q ^ d : ℕ) : ℝ) * ((q ^ d : ℕ) : ℝ)) = 1 := by
@@ -2262,7 +2583,7 @@ private lemma rect_WS_WT_le_272 {q d : ℕ} (hq : 32 ≤ q) {Ξ : Type*} [Fintyp
       ⟨{ toFun := fun ss => (ss.2.1, ss.1, ss.2.2.1, ss.2.2.2)
          invFun := fun ss => (ss.2.1, ss.1, ss.2.2.1, ss.2.2.2)
          left_inv := fun _ => rfl
-         right_inv := fun _ => rfl }, fun _ => rfl, fun ss => by ring⟩
+         right_inv := fun _ => rfl }, fun _ => rfl, fun ss => by dsimp; ring⟩
   have heZ01 : ∃ (eZ : ((Fin d → Fin q) × (Fin d → Fin q)) ≃
       ((Fin d → Fin q) × (Fin d → Fin q))), ∀ xx, z01 xx = (eZ xx).1 := by
     refine ⟨{ toFun := fun xx => (merge S xx.1 xx.2, merge S xx.2 xx.1)
@@ -2276,491 +2597,50 @@ private lemma rect_WS_WT_le_272 {q d : ℕ} (hq : 32 ≤ q) {Ξ : Type*} [Fintyp
       ⟨{ toFun := fun ss => (ss.2.2.1, ss.2.1, ss.1, ss.2.2.2)
          invFun := fun ss => (ss.2.2.1, ss.2.1, ss.1, ss.2.2.2)
          left_inv := fun _ => rfl
-         right_inv := fun _ => rfl }, fun _ => rfl, fun ss => by ring⟩
+         right_inv := fun _ => rfl }, fun _ => rfl, fun ss => by dsimp; ring⟩
   have hc11 : ∑ p, wFull p * ∑ y : Fin q, (Y (z11 p.1) p.2.2.2.2 y - L (z11 p.1) y) ^ 2 = e_0 :=
     hcorner_err z11 (fun ss => ss.2.2.2) ⟨Equiv.prodComm _ _, fun _ => rfl⟩
       ⟨{ toFun := fun ss => (ss.2.2.2, ss.2.1, ss.2.2.1, ss.1)
          invFun := fun ss => (ss.2.2.2, ss.2.1, ss.2.2.1, ss.1)
          left_inv := fun _ => rfl
-         right_inv := fun _ => rfl }, fun _ => rfl, fun ss => by ring⟩
+         right_inv := fun _ => rfl }, fun _ => rfl, fun ss => by dsimp; ring⟩
   -- 1) `Pr[f z00 s00 ≠ f z10 s10 ∧ f z00 s00 ≠ f z01 s01] ≤ 16 * e_0`
   have h16 : ∑ p : ((Fin d → Fin q) × (Fin d → Fin q)) × (Ξ × Ξ × Ξ × Ξ),
       wFull p * (if f (z00 p.1) p.2.1 ≠ f (z10 p.1) p.2.2.1 ∧
-        f (z00 p.1) p.2.1 ≠ f (z01 p.1) p.2.2.2.1 then (1 : ℝ) else 0) ≤ 16 * e_0 := by
-    have hpt : ∀ p : ((Fin d → Fin q) × (Fin d → Fin q)) × (Ξ × Ξ × Ξ × Ξ),
-        (if f (z00 p.1) p.2.1 ≠ f (z10 p.1) p.2.2.1 ∧
-          f (z00 p.1) p.2.1 ≠ f (z01 p.1) p.2.2.2.1 then (1 : ℝ) else 0) ≤
-        4 * ((∑ y, (Y (z00 p.1) p.2.1 y - L (z00 p.1) y) ^ 2) +
-          (∑ y, (Y (z10 p.1) p.2.2.1 y - L (z10 p.1) y) ^ 2) +
-          (∑ y, (Y (z01 p.1) p.2.2.2.1 y - L (z01 p.1) y) ^ 2) +
-          (∑ y, (Y (z11 p.1) p.2.2.2.2 y - L (z11 p.1) y) ^ 2)) := by
-      intro p
-      by_cases hcond : f (z00 p.1) p.2.1 ≠ f (z10 p.1) p.2.2.1 ∧
-          f (z00 p.1) p.2.1 ≠ f (z01 p.1) p.2.2.2.1
-      · simp only [eq_true hcond, ↓reduceIte]
-        let a := f (z00 p.1) p.2.1
-        have h1 : (1 : ℝ) ≤ (Y (z00 p.1) p.2.1 a - Y (z10 p.1) p.2.2.1 a -
-            Y (z01 p.1) p.2.2.2.1 a + Y (z11 p.1) p.2.2.2.2 a) ^ 2 := by
-          have ha00 : Y (z00 p.1) p.2.1 a = 1 := by simp [Y, a]
-          have ha10 : Y (z10 p.1) p.2.2.1 a = 0 := by
-            dsimp [Y, a]; simp only [eq_false hcond.1.symm, ↓reduceIte]
-          have ha01 : Y (z01 p.1) p.2.2.2.1 a = 0 := by
-            dsimp [Y, a]; simp only [eq_false hcond.2.symm, ↓reduceIte]
-          have ha11 : 0 ≤ Y (z11 p.1) p.2.2.2.2 a := by dsimp [Y]; split_ifs <;> norm_num
-          rw [ha00, ha10, ha01]
-          have hlin : (1 : ℝ) ≤ 1 - 0 - 0 + Y (z11 p.1) p.2.2.2.2 a := by linarith
-          exact one_le_pow₀ hlin
-        have h2 : (Y (z00 p.1) p.2.1 a - Y (z10 p.1) p.2.2.1 a -
-            Y (z01 p.1) p.2.2.2.1 a + Y (z11 p.1) p.2.2.2.2 a) ^ 2 ≤
-            4 * ((Y (z00 p.1) p.2.1 a - L (z00 p.1) a) ^ 2 +
-              (Y (z10 p.1) p.2.2.1 a - L (z10 p.1) a) ^ 2 +
-              (Y (z01 p.1) p.2.2.2.1 a - L (z01 p.1) a) ^ 2 +
-              (Y (z11 p.1) p.2.2.2.2 a - L (z11 p.1) a) ^ 2) := by
-          have hL0 := hL_alt0 p.1 a
-          have heq : Y (z00 p.1) p.2.1 a - Y (z10 p.1) p.2.2.1 a -
-              Y (z01 p.1) p.2.2.2.1 a + Y (z11 p.1) p.2.2.2.2 a =
-              (Y (z00 p.1) p.2.1 a - L (z00 p.1) a) -
-              (Y (z10 p.1) p.2.2.1 a - L (z10 p.1) a) -
-              (Y (z01 p.1) p.2.2.2.1 a - L (z01 p.1) a) +
-              (Y (z11 p.1) p.2.2.2.2 a - L (z11 p.1) a) := by linarith
-          rw [heq]
-          nlinarith [sq_nonneg ((Y (z00 p.1) p.2.1 a - L (z00 p.1) a) +
-              (Y (z10 p.1) p.2.2.1 a - L (z10 p.1) a)),
-            sq_nonneg ((Y (z01 p.1) p.2.2.2.1 a - L (z01 p.1) a) +
-              (Y (z11 p.1) p.2.2.2.2 a - L (z11 p.1) a)),
-            sq_nonneg ((Y (z00 p.1) p.2.1 a - L (z00 p.1) a) -
-              (Y (z10 p.1) p.2.2.1 a - L (z10 p.1) a) +
-              (Y (z01 p.1) p.2.2.2.1 a - L (z01 p.1) a) -
-              (Y (z11 p.1) p.2.2.2.2 a - L (z11 p.1) a))]
-        have h3 : (Y (z00 p.1) p.2.1 a - L (z00 p.1) a) ^ 2 ≤
-            ∑ y, (Y (z00 p.1) p.2.1 y - L (z00 p.1) y) ^ 2 :=
-          Finset.single_le_sum (fun _ _ => sq_nonneg _) (Finset.mem_univ a)
-        have h4 : (Y (z10 p.1) p.2.2.1 a - L (z10 p.1) a) ^ 2 ≤
-            ∑ y, (Y (z10 p.1) p.2.2.1 y - L (z10 p.1) y) ^ 2 :=
-          Finset.single_le_sum (fun _ _ => sq_nonneg _) (Finset.mem_univ a)
-        have h5 : (Y (z01 p.1) p.2.2.2.1 a - L (z01 p.1) a) ^ 2 ≤
-            ∑ y, (Y (z01 p.1) p.2.2.2.1 y - L (z01 p.1) y) ^ 2 :=
-          Finset.single_le_sum (fun _ _ => sq_nonneg _) (Finset.mem_univ a)
-        have h6 : (Y (z11 p.1) p.2.2.2.2 a - L (z11 p.1) a) ^ 2 ≤
-            ∑ y, (Y (z11 p.1) p.2.2.2.2 y - L (z11 p.1) y) ^ 2 :=
-          Finset.single_le_sum (fun _ _ => sq_nonneg _) (Finset.mem_univ a)
-        linarith
-      · simp only [eq_false hcond, ↓reduceIte]
-        exact mul_nonneg (by norm_num) (add_nonneg (add_nonneg (add_nonneg
-          (Finset.sum_nonneg (fun _ _ => sq_nonneg _))
-          (Finset.sum_nonneg (fun _ _ => sq_nonneg _)))
-          (Finset.sum_nonneg (fun _ _ => sq_nonneg _)))
-          (Finset.sum_nonneg (fun _ _ => sq_nonneg _)))
-    have hsum := Finset.sum_le_sum (fun p (_ : p ∈ Finset.univ) =>
-      mul_le_mul_of_nonneg_left (hpt p) (hwFull_prob.1 p))
-    have hpt4 : ∀ p : ((Fin d → Fin q) × (Fin d → Fin q)) × (Ξ × Ξ × Ξ × Ξ),
-        wFull p * (4 * ((∑ y, (Y (z00 p.1) p.2.1 y - L (z00 p.1) y) ^ 2) +
-          (∑ y, (Y (z10 p.1) p.2.2.1 y - L (z10 p.1) y) ^ 2) +
-          (∑ y, (Y (z01 p.1) p.2.2.2.1 y - L (z01 p.1) y) ^ 2) +
-          (∑ y, (Y (z11 p.1) p.2.2.2.2 y - L (z11 p.1) y) ^ 2))) =
-        4 * ((wFull p * ∑ y, (Y (z00 p.1) p.2.1 y - L (z00 p.1) y) ^ 2) +
-          (wFull p * ∑ y, (Y (z10 p.1) p.2.2.1 y - L (z10 p.1) y) ^ 2) +
-          (wFull p * ∑ y, (Y (z01 p.1) p.2.2.2.1 y - L (z01 p.1) y) ^ 2) +
-          (wFull p * ∑ y, (Y (z11 p.1) p.2.2.2.2 y - L (z11 p.1) y) ^ 2)) :=
-      fun p => by ring
-    have hrhs : ∑ p : ((Fin d → Fin q) × (Fin d → Fin q)) × (Ξ × Ξ × Ξ × Ξ),
-        wFull p * (4 * ((∑ y, (Y (z00 p.1) p.2.1 y - L (z00 p.1) y) ^ 2) +
-          (∑ y, (Y (z10 p.1) p.2.2.1 y - L (z10 p.1) y) ^ 2) +
-          (∑ y, (Y (z01 p.1) p.2.2.2.1 y - L (z01 p.1) y) ^ 2) +
-          (∑ y, (Y (z11 p.1) p.2.2.2.2 y - L (z11 p.1) y) ^ 2))) = 16 * e_0 := by
-      rw [Finset.sum_congr rfl (fun p _ => hpt4 p), ← Finset.mul_sum,
-        Finset.sum_add_distrib, Finset.sum_add_distrib, Finset.sum_add_distrib,
-        hc00, hc10, hc01, hc11]
-      ring
-    linarith [hsum, hrhs]
+        f (z00 p.1) p.2.1 ≠ f (z01 p.1) p.2.2.2.1 then (1 : ℝ) else 0) ≤ 16 * e_0 :=
+    rect_h16_bound f Y (fun _ _ _ => rfl) L e_0 wFull hwFull_prob.1 z00 z10 z01 z11
+      hL_alt0 hc00 hc10 hc01 hc11
   -- 2) Edge disagreement probabilities ≥ `W_S` and `W_T`
+  have hm10 : ∀ (φ : Ξ → Ξ → ℝ), (∑ ss : Ξ × Ξ × Ξ × Ξ,
+      (ξLaw ss.1 * ξLaw ss.2.1 * ξLaw ss.2.2.1 * ξLaw ss.2.2.2) * φ ss.1 ss.2.1) =
+      ∑ s1 : Ξ, ∑ s2 : Ξ, (ξLaw s1 * ξLaw s2) * φ s1 s2 := by
+    intro φ; simp_rw [Fintype.sum_prod_type]
+    refine Finset.sum_congr rfl (fun s1 _ => Finset.sum_congr rfl (fun s2 _ => ?_))
+    have hpt : ∀ s3 s4 : Ξ, (ξLaw s1 * ξLaw s2 * ξLaw s3 * ξLaw s4) * φ s1 s2 =
+        ((ξLaw s1 * ξLaw s2) * φ s1 s2) * (ξLaw s3 * ξLaw s4) := fun _ _ => by ring
+    simp_rw [hpt, ← Finset.mul_sum]; simp only [hξ.2, mul_one]
+  have hm01 : ∀ (φ : Ξ → Ξ → ℝ), (∑ ss : Ξ × Ξ × Ξ × Ξ,
+      (ξLaw ss.1 * ξLaw ss.2.1 * ξLaw ss.2.2.1 * ξLaw ss.2.2.2) * φ ss.1 ss.2.2.1) =
+      ∑ s1 : Ξ, ∑ s3 : Ξ, (ξLaw s1 * ξLaw s3) * φ s1 s3 := by
+    intro φ; simp_rw [Fintype.sum_prod_type]
+    refine Finset.sum_congr rfl (fun s1 _ => ?_)
+    rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl (fun s3 _ => ?_)
+    have hpt : ∀ s2 s4 : Ξ, (ξLaw s1 * ξLaw s2 * ξLaw s3 * ξLaw s4) * φ s1 s3 =
+        ((ξLaw s1 * ξLaw s3) * φ s1 s3) * (ξLaw s2 * ξLaw s4) := fun _ _ => by ring
+    simp_rw [hpt, ← Finset.mul_sum]; simp only [hξ.2, mul_one]
+  have hY1_le : vecNormSqQ Ybar ≤ 1 := by unfold e_seed at he_seed_nn; linarith
   have hedge_S_dis : W_S ≤ ∑ p : ((Fin d → Fin q) × (Fin d → Fin q)) × (Ξ × Ξ × Ξ × Ξ),
-      wFull p * (if f (z00 p.1) p.2.1 ≠ f (z10 p.1) p.2.2.1 then (1 : ℝ) else 0) := by
-    let P_T : (Fin d → Fin q) → Fin q → ℝ :=
-      applyCoordList (fun j => if j ∈ S then avgCoordOp j else id) (List.finRange d) Ybar
-    have heq_eq : ∑ p : ((Fin d → Fin q) × (Fin d → Fin q)) × (Ξ × Ξ × Ξ × Ξ),
-        wFull p * (if f (z00 p.1) p.2.1 = f (z10 p.1) p.2.2.1 then (1 : ℝ) else 0) =
-        vecNormSqQ P_T := by
-      have hss_eval : ∀ x1 x2 : Fin d → Fin q,
-          ∑ ss : Ξ × Ξ × Ξ × Ξ,
-            (ξLaw ss.1 * ξLaw ss.2.1 * ξLaw ss.2.2.1 * ξLaw ss.2.2.2) *
-              (if f x1 ss.1 = f x2 ss.2.1 then (1 : ℝ) else 0) =
-          ∑ y : Fin q, Ybar x1 y * Ybar x2 y := by
-        intro x1 x2
-        simp_rw [Fintype.sum_prod_type]
-        have h34 : ∀ s1 s2 : Ξ, (∑ s3 : Ξ, ∑ s4 : Ξ,
-            (ξLaw s1 * ξLaw s2 * ξLaw s3 * ξLaw s4) *
-              (if f x1 s1 = f x2 s2 then (1 : ℝ) else 0)) =
-            (ξLaw s1 * ξLaw s2) * (if f x1 s1 = f x2 s2 then (1 : ℝ) else 0) := by
-          intro s1 s2
-          have hpt : ∀ s3 s4 : Ξ, (ξLaw s1 * ξLaw s2 * ξLaw s3 * ξLaw s4) *
-              (if f x1 s1 = f x2 s2 then (1 : ℝ) else 0) =
-              ((ξLaw s1 * ξLaw s2) * (if f x1 s1 = f x2 s2 then (1 : ℝ) else 0)) *
-                (ξLaw s3 * ξLaw s4) := fun _ _ => by ring
-          simp_rw [hpt, ← Finset.mul_sum, hξ.2, mul_one]
-        simp_rw [h34]
-        dsimp [Ybar, Y]
-        have hpt : ∀ s1 s2 : Ξ, (ξLaw s1 * ξLaw s2) *
-            (if f x1 s1 = f x2 s2 then (1 : ℝ) else 0) =
-            ∑ y : Fin q, (ξLaw s1 * (if f x1 s1 = y then (1 : ℝ) else 0)) *
-              (ξLaw s2 * (if f x2 s2 = y then (1 : ℝ) else 0)) := by
-          intro s1 s2
-          by_cases h12 : f x1 s1 = f x2 s2
-          · simp only [h12, ↓reduceIte, mul_one]
-            rw [Finset.sum_eq_single (f x2 s2)]
-            · simp
-            · intro y _ hy; simp [Ne.symm hy]
-            · intro hk; exact (hk (Finset.mem_univ _)).elim
-          · simp only [h12, ↓reduceIte, mul_zero]
-            refine Finset.sum_eq_zero (fun y _ => ?_)
-            by_cases hy1 : f x1 s1 = y
-            · have hy2 : f x2 s2 ≠ y := fun h => h12 (hy1.trans h.symm)
-              simp [hy1, hy2]
-            · simp [hy1]
-        rw [Finset.sum_congr rfl (fun s1 _ => Finset.sum_congr rfl (fun s2 _ => hpt s1 s2))]
-        rw [Finset.sum_comm]
-        have hswap : ∀ s2 : Ξ, (∑ s1 : Ξ, ∑ y : Fin q,
-            (ξLaw s1 * (if f x1 s1 = y then (1 : ℝ) else 0)) *
-              (ξLaw s2 * (if f x2 s2 = y then (1 : ℝ) else 0))) =
-            ∑ y : Fin q, (∑ s1 : Ξ, ξLaw s1 * (if f x1 s1 = y then (1 : ℝ) else 0)) *
-              (ξLaw s2 * (if f x2 s2 = y then (1 : ℝ) else 0)) := fun s2 => by
-          rw [Finset.sum_comm]
-          refine Finset.sum_congr rfl (fun y _ => by rw [Finset.sum_mul])
-        simp_rw [hswap]
-        rw [Finset.sum_comm]
-        refine Finset.sum_congr rfl (fun y _ => by rw [← Finset.mul_sum])
-      have hlhs : (∑ p : ((Fin d → Fin q) × (Fin d → Fin q)) × (Ξ × Ξ × Ξ × Ξ),
-          wFull p * (if f (z00 p.1) p.2.1 = f (z10 p.1) p.2.2.1 then (1 : ℝ) else 0)) =
-          (q : ℝ) ^ (-(d : ℤ) - (d : ℤ)) * ∑ x1 : Fin d → Fin q, ∑ x2 : Fin d → Fin q,
-            ∑ y : Fin q, Ybar x1 y * Ybar (merge S x2 x1) y := by
-        rw [Fintype.sum_prod_type, Fintype.sum_prod_type, Finset.mul_sum]
-        refine Finset.sum_congr rfl (fun x1 _ => ?_)
-        rw [Finset.mul_sum]
-        refine Finset.sum_congr rfl (fun x2 _ => ?_)
-        have hpt : ∀ ss : Ξ × Ξ × Ξ × Ξ,
-            wFull ((x1, x2), ss) *
-              (if f (z00 (x1, x2)) ss.1 = f (z10 (x1, x2)) ss.2.1 then (1 : ℝ) else 0) =
-            (q : ℝ) ^ (-(d : ℤ) - (d : ℤ)) *
-              ((ξLaw ss.1 * ξLaw ss.2.1 * ξLaw ss.2.2.1 * ξLaw ss.2.2.2) *
-                (if f x1 ss.1 = f (merge S x2 x1) ss.2.1 then (1 : ℝ) else 0)) := fun ss => by
-          dsimp [wFull, z00, z10]; ring
-        rw [Finset.sum_congr rfl (fun ss _ => hpt ss), ← Finset.mul_sum,
-          hss_eval x1 (merge S x2 x1)]
-      have hmerge_eq : ∀ x1 x2 : Fin d → Fin q,
-          merge S x2 x1 = (fun j => if j ∈ List.finRange d ∧ j ∈ S then x2 j else x1 j) := by
-        intro x1 x2; ext j; simp only [merge, List.mem_finRange, true_and]
-      have hsum_x2 : ∀ x1 : Fin d → Fin q, ∀ y : Fin q,
-          ∑ x2 : Fin d → Fin q, Ybar x1 y * Ybar (merge S x2 x1) y =
-          (q : ℝ) ^ d * (Ybar x1 y * P_T x1 y) := by
-        intro x1 y
-        rw [← Finset.mul_sum]
-        have hmg := sum_merge_eq_avgComplList hq0 (List.finRange d) (List.nodup_finRange d) S
-          Ybar x1 x1 y
-        have heq_f : (∑ x2 : Fin d → Fin q, Ybar (merge S x2 x1) y) =
-            ∑ z : Fin d → Fin q,
-              Ybar (fun j => if j ∈ List.finRange d ∧ j ∈ S then z j else x1 j) y :=
-          Finset.sum_congr rfl (fun z _ => by rw [hmerge_eq x1 z])
-        rw [heq_f, hmg]; ring
-      have hPT_eq : P_T = fun x y => ∑ U ∈ (Sᶜ).powerset, anovaComp U Ybar x y := by
-        ext x y
-        have h1 := coord_proj_eq_anova_sum hq0 (List.finRange d) (List.nodup_finRange d) (Sᶜ)
-          Ybar x y
-        have hinter : (List.finRange d).toFinset ∩ Sᶜ = Sᶜ := by
-          rw [List.toFinset_finRange, Finset.univ_inter]
-        have heq_op : (fun j => if j ∈ Sᶜ then id else avgCoordOp (q := q) (d := d) j) =
-            fun j => if j ∈ S then avgCoordOp j else id := by
-          ext1 j; by_cases hj : j ∈ S <;>
-            simp only [hj, Finset.mem_compl, not_true_eq_false, not_false_eq_true, ↓reduceIte]
-        rw [hinter] at h1
-        dsimp [P_T]
-        rw [← heq_op]
-        exact h1.symm
-      have hinner_pt : vecInnerQ Ybar P_T = vecNormSqQ P_T := by
-        have hY_eq : Ybar = fun x y => ∑ U : Finset (Fin d), anovaComp U Ybar x y := by
-          ext x y; exact (anova_sum_all Ybar x y).symm
-        conv_lhs => rw [hY_eq, hPT_eq]
-        rw [vecInnerQ_sum_left Finset.univ (fun U => anovaComp U Ybar)]
-        have hsub : ∑ U : Finset (Fin d), vecInnerQ (anovaComp U Ybar)
-            (fun x y => ∑ V ∈ (Sᶜ).powerset, anovaComp V Ybar x y) =
-            ∑ U ∈ (Sᶜ).powerset, vecNormSqQ (anovaComp U Ybar) := by
-          have hpt_u : ∀ U : Finset (Fin d), vecInnerQ (anovaComp U Ybar)
-              (fun x y => ∑ V ∈ (Sᶜ).powerset, anovaComp V Ybar x y) =
-              if U ∈ (Sᶜ).powerset then vecNormSqQ (anovaComp U Ybar) else 0 := by
-            intro U
-            rw [vecInnerQ_sum_right (Sᶜ).powerset (anovaComp U Ybar) (fun V => anovaComp V Ybar)]
-            by_cases hU : U ∈ (Sᶜ).powerset
-            · simp only [hU, ↓reduceIte]
-              rw [Finset.sum_eq_single U]
-              · rfl
-              · intro V hV hne; exact anovaComp_orthog hq0 hne.symm Ybar Ybar
-              · intro hk; exact (hk hU).elim
-            · simp only [hU, ↓reduceIte]
-              refine Finset.sum_eq_zero (fun V hV => ?_)
-              have hne : U ≠ V := fun heq => hU (heq ▸ hV)
-              exact anovaComp_orthog hq0 hne Ybar Ybar
-          rw [Finset.sum_congr rfl (fun U _ => hpt_u U), Finset.sum_ite_mem, Finset.univ_inter]
-        rw [hsub]
-        conv_rhs => rw [hPT_eq]
-        exact (vecNormSqQ_sum_orthog (Sᶜ).powerset (fun V => anovaComp V Ybar)
-          (fun V₁ _ V₂ _ hne => anovaComp_orthog hq0 hne Ybar Ybar)).symm
-      rw [hlhs]
-      have hreord2 : (∑ x1 : Fin d → Fin q, ∑ x2 : Fin d → Fin q, ∑ y : Fin q,
-          Ybar x1 y * Ybar (merge S x2 x1) y) =
-          (q : ℝ) ^ d * ∑ x1 : Fin d → Fin q, ∑ y : Fin q, Ybar x1 y * P_T x1 y := by
-        have hin : ∀ x1 : Fin d → Fin q, (∑ x2 : Fin d → Fin q, ∑ y : Fin q,
-            Ybar x1 y * Ybar (merge S x2 x1) y) =
-            (q : ℝ) ^ d * ∑ y : Fin q, Ybar x1 y * P_T x1 y := fun x1 => by
-          rw [Finset.sum_comm]
-          simp_rw [hsum_x2 x1, ← Finset.mul_sum]
-        rw [Finset.sum_congr rfl (fun x1 _ => hin x1), ← Finset.mul_sum]
-      rw [hreord2, ← mul_assoc, ← hinner_pt]
-      unfold vecInnerQ
-      have hq_pow : (q : ℝ) ^ (-(d : ℤ) - (d : ℤ)) * (q : ℝ) ^ d = (q : ℝ) ^ (-(d : ℤ)) := by
-        rw [sub_eq_add_neg, zpow_add₀ hq_posR.ne', zpow_neg, zpow_natCast]
-        field [(pow_pos hq_posR d).ne']
-      rw [hq_pow]
-    have hPT_le : vecNormSqQ P_T ≤ 1 - W_S := by
-      have hPT_eq : P_T = fun x y => ∑ U ∈ (Sᶜ).powerset, anovaComp U Ybar x y := by
-        ext x y
-        have h1 := coord_proj_eq_anova_sum hq0 (List.finRange d) (List.nodup_finRange d) (Sᶜ)
-          Ybar x y
-        have hinter : (List.finRange d).toFinset ∩ Sᶜ = Sᶜ := by
-          rw [List.toFinset_finRange, Finset.univ_inter]
-        have heq_op : (fun j => if j ∈ Sᶜ then id else avgCoordOp (q := q) (d := d) j) =
-            fun j => if j ∈ S then avgCoordOp j else id := by
-          ext1 j; by_cases hj : j ∈ S <;>
-            simp only [hj, Finset.mem_compl, not_true_eq_false, not_false_eq_true, ↓reduceIte]
-        rw [hinter] at h1
-        dsimp [P_T]
-        rw [← heq_op]
-        exact h1.symm
-      have hPT_norm : vecNormSqQ P_T = ∑ U ∈ (Sᶜ).powerset, vecNormSqQ (anovaComp U Ybar) := by
-        rw [hPT_eq]
-        exact vecNormSqQ_sum_orthog (Sᶜ).powerset (fun V => anovaComp V Ybar)
-          (fun V₁ _ V₂ _ hne => anovaComp_orthog hq0 hne Ybar Ybar)
-      have hsub1 : (Sᶜ).powerset ⊆ Finset.univ := Finset.subset_univ _
-      have hdisj : Disjoint (Sᶜ).powerset (S.image (fun i : Fin d => ({i} : Finset (Fin d)))) := by
-        rw [Finset.disjoint_left]
-        intro U hU1 hU2
-        rcases Finset.mem_image.mp hU2 with ⟨i, hiS, rfl⟩
-        have hic := Finset.mem_powerset.mp hU1 (Finset.mem_singleton_self i)
-        exact (Finset.mem_compl.mp hic) hiS
-      have hsum_sub : ∑ U ∈ (Sᶜ).powerset ∪ S.image (fun i : Fin d => ({i} : Finset (Fin d))),
-          vecNormSqQ (anovaComp U Ybar) ≤
-          ∑ U : Finset (Fin d), vecNormSqQ (anovaComp U Ybar) :=
-        Finset.sum_le_univ_sum_of_nonneg (fun _ => vecNormSqQ_nonneg _)
-      rw [Finset.sum_union hdisj,
-        Finset.sum_image (fun i₁ _ i₂ _ h => Finset.singleton_injective h),
-        ← hPT_norm, ← vecNormSqQ_anova_decomp hq0 Ybar] at hsum_sub
-      have hY1 : vecNormSqQ Ybar ≤ 1 := by unfold e_seed at he_seed_nn; linarith
-      linarith
-    have hsplit_tot : ∑ p : ((Fin d → Fin q) × (Fin d → Fin q)) × (Ξ × Ξ × Ξ × Ξ),
-        wFull p * (if f (z00 p.1) p.2.1 ≠ f (z10 p.1) p.2.2.1 then (1 : ℝ) else 0) +
-        ∑ p : ((Fin d → Fin q) × (Fin d → Fin q)) × (Ξ × Ξ × Ξ × Ξ),
-        wFull p * (if f (z00 p.1) p.2.1 = f (z10 p.1) p.2.2.1 then (1 : ℝ) else 0) = 1 := by
-      rw [← Finset.sum_add_distrib]
-      have hpt : ∀ p, wFull p * (if f (z00 p.1) p.2.1 ≠ f (z10 p.1) p.2.2.1 then (1 : ℝ) else 0) +
-          wFull p * (if f (z00 p.1) p.2.1 = f (z10 p.1) p.2.2.1 then (1 : ℝ) else 0) = wFull p :=
-        fun p => by by_cases h : f (z00 p.1) p.2.1 = f (z10 p.1) p.2.2.1 <;> simp [h]
-      rw [Finset.sum_congr rfl (fun p _ => hpt p), hwFull_prob.2]
-    linarith
-  -- Similarly `W_T ≤ Pr[f z00 s00 ≠ f z01 s01]` by replacing `S` with `Sᶜ`
+      wFull p * (if f (z00 p.1) p.2.1 ≠ f (z10 p.1) p.2.2.1 then (1 : ℝ) else 0) :=
+    rect_edge_dis_bound hq0 ξLaw f S Y (fun _ _ _ => rfl) Ybar (fun _ _ => rfl) hY1_le
+      wFull (fun _ => rfl) hwFull_prob.2 z10 (fun _ => rfl) (fun ss => ss.2.1) hm10
   have hedge_T_dis : W_T ≤ ∑ p : ((Fin d → Fin q) × (Fin d → Fin q)) × (Ξ × Ξ × Ξ × Ξ),
       wFull p * (if f (z00 p.1) p.2.1 ≠ f (z01 p.1) p.2.2.2.1 then (1 : ℝ) else 0) := by
-    let P_S : (Fin d → Fin q) → Fin q → ℝ :=
-      applyCoordList (fun j => if j ∈ Sᶜ then avgCoordOp j else id) (List.finRange d) Ybar
-    have hmerge_compl : ∀ xx, z01 xx = merge Sᶜ xx.2 xx.1 := by
-      intro xx; ext i; by_cases hi : i ∈ S <;> simp [z01, merge, hi]
-    have heq_eq : ∑ p : ((Fin d → Fin q) × (Fin d → Fin q)) × (Ξ × Ξ × Ξ × Ξ),
-        wFull p * (if f (z00 p.1) p.2.1 = f (z01 p.1) p.2.2.2.1 then (1 : ℝ) else 0) =
-        vecNormSqQ P_S := by
-      have hss_eval : ∀ x1 x2 : Fin d → Fin q,
-          ∑ ss : Ξ × Ξ × Ξ × Ξ,
-            (ξLaw ss.1 * ξLaw ss.2.1 * ξLaw ss.2.2.1 * ξLaw ss.2.2.2) *
-              (if f x1 ss.1 = f x2 ss.2.2.1 then (1 : ℝ) else 0) =
-          ∑ y : Fin q, Ybar x1 y * Ybar x2 y := by
-        intro x1 x2
-        simp_rw [Fintype.sum_prod_type]
-        have hperm : ∀ s1 s3 : Ξ, (∑ s2 : Ξ, ∑ s4 : Ξ,
-            (ξLaw s1 * ξLaw s2 * ξLaw s3 * ξLaw s4) *
-              (if f x1 s1 = f x2 s3 then (1 : ℝ) else 0)) =
-            (ξLaw s1 * ξLaw s3) * (if f x1 s1 = f x2 s3 then (1 : ℝ) else 0) := by
-          intro s1 s3
-          have hpt : ∀ s2 s4 : Ξ, (ξLaw s1 * ξLaw s2 * ξLaw s3 * ξLaw s4) *
-              (if f x1 s1 = f x2 s3 then (1 : ℝ) else 0) =
-              ((ξLaw s1 * ξLaw s3) * (if f x1 s1 = f x2 s3 then (1 : ℝ) else 0)) *
-                (ξLaw s2 * ξLaw s4) := fun _ _ => by ring
-          simp_rw [hpt, ← Finset.mul_sum, hξ.2, mul_one]
-        have hswap23 : ∀ s1 : Ξ, (∑ s2 : Ξ, ∑ s3 : Ξ, ∑ s4 : Ξ,
-            (ξLaw s1 * ξLaw s2 * ξLaw s3 * ξLaw s4) *
-              (if f x1 s1 = f x2 s3 then (1 : ℝ) else 0)) =
-            ∑ s3 : Ξ, (ξLaw s1 * ξLaw s3) * (if f x1 s1 = f x2 s3 then (1 : ℝ) else 0) := by
-          intro s1; rw [Finset.sum_comm]
-          refine Finset.sum_congr rfl (fun s3 _ => hperm s1 s3)
-        simp_rw [hswap23]
-        dsimp [Ybar, Y]
-        have hpt : ∀ s1 s3 : Ξ, (ξLaw s1 * ξLaw s3) *
-            (if f x1 s1 = f x2 s3 then (1 : ℝ) else 0) =
-            ∑ y : Fin q, (ξLaw s1 * (if f x1 s1 = y then (1 : ℝ) else 0)) *
-              (ξLaw s3 * (if f x2 s3 = y then (1 : ℝ) else 0)) := by
-          intro s1 s3
-          by_cases h13 : f x1 s1 = f x2 s3
-          · simp only [h13, ↓reduceIte, mul_one]
-            rw [Finset.sum_eq_single (f x2 s3)]
-            · simp
-            · intro y _ hy; simp [Ne.symm hy]
-            · intro hk; exact (hk (Finset.mem_univ _)).elim
-          · simp only [h13, ↓reduceIte, mul_zero]
-            refine Finset.sum_eq_zero (fun y _ => ?_)
-            by_cases hy1 : f x1 s1 = y
-            · have hy3 : f x2 s3 ≠ y := fun h => h13 (hy1.trans h.symm)
-              simp [hy1, hy3]
-            · simp [hy1]
-        rw [Finset.sum_congr rfl (fun s1 _ => Finset.sum_congr rfl (fun s3 _ => hpt s1 s3))]
-        rw [Finset.sum_comm]
-        have hswap : ∀ s3 : Ξ, (∑ s1 : Ξ, ∑ y : Fin q,
-            (ξLaw s1 * (if f x1 s1 = y then (1 : ℝ) else 0)) *
-              (ξLaw s3 * (if f x2 s3 = y then (1 : ℝ) else 0))) =
-            ∑ y : Fin q, (∑ s1 : Ξ, ξLaw s1 * (if f x1 s1 = y then (1 : ℝ) else 0)) *
-              (ξLaw s3 * (if f x2 s3 = y then (1 : ℝ) else 0)) := fun s3 => by
-          rw [Finset.sum_comm]
-          refine Finset.sum_congr rfl (fun y _ => by rw [Finset.sum_mul])
-        simp_rw [hswap]
-        rw [Finset.sum_comm]
-        refine Finset.sum_congr rfl (fun y _ => by rw [← Finset.mul_sum])
-      have hlhs : (∑ p : ((Fin d → Fin q) × (Fin d → Fin q)) × (Ξ × Ξ × Ξ × Ξ),
-          wFull p * (if f (z00 p.1) p.2.1 = f (z01 p.1) p.2.2.2.1 then (1 : ℝ) else 0)) =
-          (q : ℝ) ^ (-(d : ℤ) - (d : ℤ)) * ∑ x1 : Fin d → Fin q, ∑ x2 : Fin d → Fin q,
-            ∑ y : Fin q, Ybar x1 y * Ybar (merge Sᶜ x2 x1) y := by
-        rw [Fintype.sum_prod_type, Fintype.sum_prod_type, Finset.mul_sum]
-        refine Finset.sum_congr rfl (fun x1 _ => ?_)
-        rw [Finset.mul_sum]
-        refine Finset.sum_congr rfl (fun x2 _ => ?_)
-        have hpt : ∀ ss : Ξ × Ξ × Ξ × Ξ,
-            wFull ((x1, x2), ss) *
-              (if f (z00 (x1, x2)) ss.1 = f (z01 (x1, x2)) ss.2.2.1 then (1 : ℝ) else 0) =
-            (q : ℝ) ^ (-(d : ℤ) - (d : ℤ)) *
-              ((ξLaw ss.1 * ξLaw ss.2.1 * ξLaw ss.2.2.1 * ξLaw ss.2.2.2) *
-                (if f x1 ss.1 = f (merge Sᶜ x2 x1) ss.2.2.1 then (1 : ℝ) else 0)) := fun ss => by
-          rw [hmerge_compl (x1, x2)]; dsimp [wFull, z00]; ring
-        rw [Finset.sum_congr rfl (fun ss _ => hpt ss), ← Finset.mul_sum,
-          hss_eval x1 (merge Sᶜ x2 x1)]
-      have hmerge_eq : ∀ x1 x2 : Fin d → Fin q,
-          merge Sᶜ x2 x1 = (fun j => if j ∈ List.finRange d ∧ j ∈ Sᶜ then x2 j else x1 j) := by
-        intro x1 x2; ext j; simp only [merge, List.mem_finRange, true_and]
-      have hsum_x2 : ∀ x1 : Fin d → Fin q, ∀ y : Fin q,
-          ∑ x2 : Fin d → Fin q, Ybar x1 y * Ybar (merge Sᶜ x2 x1) y =
-          (q : ℝ) ^ d * (Ybar x1 y * P_S x1 y) := by
-        intro x1 y
-        rw [← Finset.mul_sum]
-        have hmg := sum_merge_eq_avgComplList hq0 (List.finRange d) (List.nodup_finRange d) (Sᶜ)
-          Ybar x1 x1 y
-        have heq_f : (∑ x2 : Fin d → Fin q, Ybar (merge Sᶜ x2 x1) y) =
-            ∑ z : Fin d → Fin q,
-              Ybar (fun j => if j ∈ List.finRange d ∧ j ∈ Sᶜ then z j else x1 j) y :=
-          Finset.sum_congr rfl (fun z _ => by rw [hmerge_eq x1 z])
-        rw [heq_f, hmg]; ring
-      have hinner_pt : vecInnerQ Ybar P_S = vecNormSqQ P_S := by
-        have hPS_eq : P_S = fun x y => ∑ U ∈ S.powerset, anovaComp U Ybar x y := by
-          ext x y
-          have h1 := coord_proj_eq_anova_sum hq0 (List.finRange d) (List.nodup_finRange d) S
-            Ybar x y
-          have hinter : (List.finRange d).toFinset ∩ S = S := by
-            rw [List.toFinset_finRange, Finset.univ_inter]
-          have heq_op : (fun j => if j ∈ S then id else avgCoordOp (q := q) (d := d) j) =
-              fun j => if j ∈ Sᶜ then avgCoordOp j else id := by
-            ext1 j; by_cases hj : j ∈ S <;>
-              simp only [hj, Finset.mem_compl, not_true_eq_false, not_false_eq_true, ↓reduceIte]
-          rw [hinter] at h1
-          dsimp [P_S]
-          rw [← heq_op]
-          exact h1.symm
-        have hY_eq : Ybar = fun x y => ∑ U : Finset (Fin d), anovaComp U Ybar x y := by
-          ext x y; exact (anova_sum_all Ybar x y).symm
-        conv_lhs => rw [hY_eq, hPS_eq]
-        rw [vecInnerQ_sum_left Finset.univ (fun U => anovaComp U Ybar)]
-        have hsub : ∑ U : Finset (Fin d), vecInnerQ (anovaComp U Ybar)
-            (fun x y => ∑ V ∈ S.powerset, anovaComp V Ybar x y) =
-            ∑ U ∈ S.powerset, vecNormSqQ (anovaComp U Ybar) := by
-          have hpt_u : ∀ U : Finset (Fin d), vecInnerQ (anovaComp U Ybar)
-              (fun x y => ∑ V ∈ S.powerset, anovaComp V Ybar x y) =
-              if U ∈ S.powerset then vecNormSqQ (anovaComp U Ybar) else 0 := by
-            intro U
-            rw [vecInnerQ_sum_right S.powerset (anovaComp U Ybar) (fun V => anovaComp V Ybar)]
-            by_cases hU : U ∈ S.powerset
-            · simp only [hU, ↓reduceIte]
-              rw [Finset.sum_eq_single U]
-              · rfl
-              · intro V hV hne; exact anovaComp_orthog hq0 hne.symm Ybar Ybar
-              · intro hk; exact (hk hU).elim
-            · simp only [hU, ↓reduceIte]
-              refine Finset.sum_eq_zero (fun V hV => ?_)
-              have hne : U ≠ V := fun heq => hU (heq ▸ hV)
-              exact anovaComp_orthog hq0 hne Ybar Ybar
-          rw [Finset.sum_congr rfl (fun U _ => hpt_u U), Finset.sum_ite_mem, Finset.univ_inter]
-        rw [hsub]
-        conv_rhs => rw [hPS_eq]
-        exact (vecNormSqQ_sum_orthog S.powerset (fun V => anovaComp V Ybar)
-          (fun V₁ _ V₂ _ hne => anovaComp_orthog hq0 hne Ybar Ybar)).symm
-      rw [hlhs]
-      have hreord2 : (∑ x1 : Fin d → Fin q, ∑ x2 : Fin d → Fin q, ∑ y : Fin q,
-          Ybar x1 y * Ybar (merge Sᶜ x2 x1) y) =
-          (q : ℝ) ^ d * ∑ x1 : Fin d → Fin q, ∑ y : Fin q, Ybar x1 y * P_S x1 y := by
-        have hin : ∀ x1 : Fin d → Fin q, (∑ x2 : Fin d → Fin q, ∑ y : Fin q,
-            Ybar x1 y * Ybar (merge Sᶜ x2 x1) y) =
-            (q : ℝ) ^ d * ∑ y : Fin q, Ybar x1 y * P_S x1 y := fun x1 => by
-          rw [Finset.sum_comm]
-          simp_rw [hsum_x2 x1, ← Finset.mul_sum]
-        rw [Finset.sum_congr rfl (fun x1 _ => hin x1), ← Finset.mul_sum]
-      rw [hreord2, ← mul_assoc, ← hinner_pt]
-      unfold vecInnerQ
-      have hq_pow : (q : ℝ) ^ (-(d : ℤ) - (d : ℤ)) * (q : ℝ) ^ d = (q : ℝ) ^ (-(d : ℤ)) := by
-        rw [sub_eq_add_neg, zpow_add₀ hq_posR.ne', zpow_neg, zpow_natCast]
-        field [(pow_pos hq_posR d).ne']
-      rw [hq_pow]
-    have hPS_le : vecNormSqQ P_S ≤ 1 - W_T := by
-      have hPS_eq : P_S = fun x y => ∑ U ∈ S.powerset, anovaComp U Ybar x y := by
-        ext x y
-        have h1 := coord_proj_eq_anova_sum hq0 (List.finRange d) (List.nodup_finRange d) S
-          Ybar x y
-        have hinter : (List.finRange d).toFinset ∩ S = S := by
-          rw [List.toFinset_finRange, Finset.univ_inter]
-        have heq_op : (fun j => if j ∈ S then id else avgCoordOp (q := q) (d := d) j) =
-            fun j => if j ∈ Sᶜ then avgCoordOp j else id := by
-          ext1 j; by_cases hj : j ∈ S <;>
-            simp only [hj, Finset.mem_compl, not_true_eq_false, not_false_eq_true, ↓reduceIte]
-        rw [hinter] at h1
-        dsimp [P_S]
-        rw [← heq_op]
-        exact h1.symm
-      have hPS_norm : vecNormSqQ P_S = ∑ U ∈ S.powerset, vecNormSqQ (anovaComp U Ybar) := by
-        rw [hPS_eq]
-        exact vecNormSqQ_sum_orthog S.powerset (fun V => anovaComp V Ybar)
-          (fun V₁ _ V₂ _ hne => anovaComp_orthog hq0 hne Ybar Ybar)
-      have hdisj : Disjoint S.powerset (Sᶜ.image (fun i : Fin d => ({i} : Finset (Fin d)))) := by
-        rw [Finset.disjoint_left]
-        intro U hU1 hU2
-        rcases Finset.mem_image.mp hU2 with ⟨i, hic, rfl⟩
-        exact (Finset.mem_compl.mp hic) (Finset.mem_powerset.mp hU1 (Finset.mem_singleton_self i))
-      have hsum_sub : ∑ U ∈ S.powerset ∪ Sᶜ.image (fun i : Fin d => ({i} : Finset (Fin d))),
-          vecNormSqQ (anovaComp U Ybar) ≤
-          ∑ U : Finset (Fin d), vecNormSqQ (anovaComp U Ybar) :=
-        Finset.sum_le_univ_sum_of_nonneg (fun _ => vecNormSqQ_nonneg _)
-      rw [Finset.sum_union hdisj,
-        Finset.sum_image (fun i₁ _ i₂ _ h => Finset.singleton_injective h),
-        ← hPS_norm, ← vecNormSqQ_anova_decomp hq0 Ybar] at hsum_sub
-      have hY1 : vecNormSqQ Ybar ≤ 1 := by unfold e_seed at he_seed_nn; linarith
-      linarith
-    have hsplit_tot : ∑ p : ((Fin d → Fin q) × (Fin d → Fin q)) × (Ξ × Ξ × Ξ × Ξ),
-        wFull p * (if f (z00 p.1) p.2.1 ≠ f (z01 p.1) p.2.2.2.1 then (1 : ℝ) else 0) +
-        ∑ p : ((Fin d → Fin q) × (Fin d → Fin q)) × (Ξ × Ξ × Ξ × Ξ),
-        wFull p * (if f (z00 p.1) p.2.1 = f (z01 p.1) p.2.2.2.1 then (1 : ℝ) else 0) = 1 := by
-      rw [← Finset.sum_add_distrib]
-      have hpt : ∀ p, wFull p * (if f (z00 p.1) p.2.1 ≠ f (z01 p.1) p.2.2.2.1 then (1 : ℝ) else 0) +
-          wFull p * (if f (z00 p.1) p.2.1 = f (z01 p.1) p.2.2.2.1 then (1 : ℝ) else 0) = wFull p :=
-        fun p => by by_cases h : f (z00 p.1) p.2.1 = f (z01 p.1) p.2.2.2.1 <;> simp [h]
-      rw [Finset.sum_congr rfl (fun p _ => hpt p), hwFull_prob.2]
-    linarith
+    have hmc : ∀ xx : (Fin d → Fin q) × (Fin d → Fin q),
+        z01 xx = (fun i => if i ∈ Sᶜ then xx.2 i else xx.1 i) := fun xx => by
+      ext i; by_cases hi : i ∈ S <;> simp [z01, merge, hi]
+    exact rect_edge_dis_bound hq0 ξLaw f (Sᶜ) Y (fun _ _ _ => rfl) Ybar (fun _ _ => rfl) hY1_le
+      wFull (fun _ => rfl) hwFull_prob.2 z01 hmc (fun ss => ss.2.2.1) hm01
   -- 3) Edge approximation failures `≤ 64 * e_0`
   have herr_edge_S : ∑ p : ((Fin d → Fin q) × (Fin d → Fin q)) × (Ξ × Ξ × Ξ × Ξ),
       wFull p * (if 1 / 16 ≤ ∑ y : Fin q, ((L (z00 p.1) y - L (z10 p.1) y) -
@@ -2826,7 +2706,8 @@ private lemma rect_WS_WT_le_272 {q d : ℕ} (hq : 32 ≤ q) {Ξ : Type*} [Fintyp
             have hpt : ∀ s1 s2 s3 s4 : Ξ, wFull (xx, (s1, s2, s3, s4)) =
                 (q : ℝ) ^ (-(d : ℤ) - (d : ℤ)) * (ξLaw s1 * (ξLaw s2 * (ξLaw s3 * ξLaw s4))) :=
               fun _ _ _ _ => by dsimp [wFull]; ring
-            simp_rw [hpt, ← Finset.mul_sum, hξ.2, mul_one]
+            simp_rw [hpt, ← Finset.mul_sum]
+            simp only [hξ.2, mul_one]
           rw [h1]
         exact hss.symm
       rw [hlhs_full, ← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
@@ -2985,7 +2866,9 @@ private lemma subset_split_pair_count {d : ℕ} (i j : Fin d) (hne : i ≠ j) :
     rw [Finset.card_univ, Fintype.card_finset, Fintype.card_fin]
   rw [hu, Finset.card_union_of_disjoint hdL, Finset.card_union_of_disjoint hd01,
     Finset.card_union_of_disjoint hd23, h10_00, h10_01, h10_11] at hcard_u
-  omega
+  have h4 : (A10.card + A10.card) + (A10.card + A10.card) = 4 * A10.card := by ring
+  rw [h4] at hcard_u
+  exact hcard_u
 
 /-- Dimension-free §5.1 ANOVA Coloring Lemma (`C_d = 10^5 q^2`). -/
 theorem coloring_lemma_5_1 {q d : ℕ} (hq : 32 ≤ q) (hd : 1 ≤ d)
@@ -3017,7 +2900,8 @@ theorem coloring_lemma_5_1 {q d : ℕ} (hq : 32 ≤ q) (hd : 1 ≤ d)
         (q : ℝ) ^ (-(d : ℤ)) * ξLaw s *
           (if f x s ≠ (Equiv.refl (Fin q)) (x i0) then (1 : ℝ) else 0) ≤
         (q : ℝ) ^ (-(d : ℤ)) * ξLaw s := fun x s => by
-      refine mul_le_mul_of_nonneg_left ?_ (mul_nonneg (by positivity) (hξ.1 s))
+      conv_rhs => rw [← mul_one ((q : ℝ) ^ (-(d : ℤ)) * ξLaw s)]
+      refine mul_le_mul_of_nonneg_left ?_ (mul_nonneg (zpow_nonneg hq_posR.le _) (hξ.1 s))
       split_ifs <;> norm_num
     calc
       ∑ x : Fin d → Fin q, ∑ s : Ξ,
@@ -3026,8 +2910,10 @@ theorem coloring_lemma_5_1 {q d : ℕ} (hq : 32 ≤ q) (hd : 1 ≤ d)
           ∑ x : Fin d → Fin q, ∑ s : Ξ, (q : ℝ) ^ (-(d : ℤ)) * ξLaw s :=
         Finset.sum_le_sum (fun x _ => Finset.sum_le_sum (fun s _ => hpt x s))
       _ = 1 := by
-        simp_rw [← Finset.mul_sum, hξ.2, mul_one, Finset.sum_const, Finset.card_univ,
-          Fintype.card_fun, Fintype.card_fin, nsmul_eq_mul]
+        have hin : ∀ _ : Fin d → Fin q, ∑ s : Ξ, (q : ℝ) ^ (-(d : ℤ)) * ξLaw s =
+            (q : ℝ) ^ (-(d : ℤ)) := fun _ => by rw [← Finset.mul_sum, hξ.2, mul_one]
+        rw [Finset.sum_congr rfl (fun x _ => hin x), Finset.sum_const, Finset.card_univ,
+          Fintype.card_fun, Fintype.card_fin, Fintype.card_fin, nsmul_eq_mul]
         push_cast; rw [zpow_neg, zpow_natCast, mul_inv_cancel₀ (pow_pos hq_posR d).ne']
   · have hη_lt : (100000 * (q : ℝ) ^ 2) * η < 1 := lt_of_not_ge hbig
     have hη_props := eta_ge_mu_and_e0 hq ξLaw hξ f
@@ -3043,6 +2929,9 @@ theorem coloring_lemma_5_1 {q d : ℕ} (hq : 32 ≤ q) (hd : 1 ≤ d)
     let Uq : (Fin d → Fin q) → Fin q → ℝ := fun _ _ => 1 / (q : ℝ)
     let W : Fin d → ℝ := fun i => vecNormSqQ (g_coord i)
     let Wtot : ℝ := ∑ i : Fin d, W i
+    have hμ_sum1_loc : ∀ x : Fin d → Fin q, ∑ y : Fin q, μ x y = 1 := hη_props.2.2.2.2.1
+    have hμ_const_loc : ∀ x₁ x₂ : Fin d → Fin q, ∀ y : Fin q, μ x₁ y = μ x₂ y :=
+      hη_props.2.2.2.2.2.1
     have he0_nn : 0 ≤ e_0 := hη_props.2.2.1
     have he0_le : e_0 ≤ 2 * (q : ℝ) * η := hη_props.2.2.2.2.2.2.2
     have he0_small : e_0 < 1 / (50000 * (q : ℝ)) := by
@@ -3059,7 +2948,8 @@ theorem coloring_lemma_5_1 {q d : ℕ} (hq : 32 ≤ q) (hd : 1 ≤ d)
       have hlam_diff_nn : 0 ≤ lam - lam ^ 3 := by
         have hlam_lt1 : lam < 1 := by
           dsimp [lam]; rw [div_lt_one (by linarith)]
-          exact_mod_cast (by omega : 2 < q)
+          have h2q : (2 : ℝ) < (q : ℝ) := by exact_mod_cast (by omega : 2 < q)
+          linarith
         have hsq_le1 : lam ^ 2 ≤ 1 := by nlinarith
         have hsq : lam ^ 3 ≤ lam := by nlinarith [hsq_le1]
         linarith
@@ -3117,7 +3007,7 @@ theorem coloring_lemma_5_1 {q d : ℕ} (hq : 32 ≤ q) (hd : 1 ≤ d)
           unfold vecInnerQ
           have hpt : ∀ x : Fin d → Fin q, ∑ y : Fin q, Uq x y * (μ x y - Uq x y) = 0 := fun x => by
             dsimp [Uq]
-            simp_rw [mul_sub, Finset.sum_sub_distrib, ← Finset.mul_sum, hη_props.2.2.2.2.1 x,
+            simp_rw [mul_sub, Finset.sum_sub_distrib, ← Finset.mul_sum, hμ_sum1_loc x,
               Finset.sum_const, Finset.card_fin, nsmul_eq_mul]
             field [hq_posR.ne']
           simp_rw [hpt, Finset.sum_const_zero, mul_zero]
@@ -3153,7 +3043,7 @@ theorem coloring_lemma_5_1 {q d : ℕ} (hq : 32 ≤ q) (hd : 1 ≤ d)
     -- Random subset split: `Wtot - W iStar ≤ 1500 * e_0`
     obtain ⟨iStar, _, hiStar⟩ := Finset.exists_mem_eq_sup' (fin_univ_nonempty hd) W
     have hW_max : ∀ i : Fin d, W i ≤ W iStar := fun i => by
-      rw [hiStar]; exact Finset.le_sup' W (Finset.mem_univ i)
+      rw [← hiStar]; exact Finset.le_sup' W (Finset.mem_univ i)
     have hsplit_var : Wtot - W iStar ≤ 1500 * e_0 := by
       have hsum_subsets : ∑ S : Finset (Fin d), (∑ i ∈ S, W i) * (∑ j ∈ Sᶜ, W j) =
           ((2 ^ d : ℕ) : ℝ) / 4 * (Wtot ^ 2 - ∑ i : Fin d, W i ^ 2) := by
@@ -3173,7 +3063,7 @@ theorem coloring_lemma_5_1 {q d : ℕ} (hq : 32 ≤ q) (hd : 1 ≤ d)
               rw [Finset.mul_sum]
               refine Finset.sum_congr rfl (fun j _ => by
                 by_cases h1 : i ∈ S <;> by_cases h2 : j ∉ S <;>
-                  simp only [h1, h2, and_self, and_true, and_false, not_true_eq_false,
+                  simp only [h1, h2, and_self, and_true, and_false,
                     not_false_eq_true, ↓reduceIte, mul_zero, zero_mul]))
           rw [Finset.sum_congr rfl (fun S _ => hpt S), Finset.sum_comm]
           refine Finset.sum_congr rfl (fun i _ => ?_)
@@ -3199,7 +3089,7 @@ theorem coloring_lemma_5_1 {q d : ℕ} (hq : 32 ≤ q) (hd : 1 ≤ d)
               rw [Finset.card_eq_zero, Finset.filter_eq_empty_iff]
               intro S _ hc
               exact hc.2 hc.1
-            simp [h0]
+            rw [h0]; simp only [Nat.cast_zero, mul_zero, ↓reduceIte]
           · simp only [heq, ↓reduceIte]
             have hc : (4 : ℝ) * ((Finset.univ.filter (fun S : Finset (Fin d) =>
                 i ∈ S ∧ j ∉ S)).card : ℝ) = ((2 ^ d : ℕ) : ℝ) := by
@@ -3244,8 +3134,8 @@ theorem coloring_lemma_5_1 {q d : ℕ} (hq : 32 ≤ q) (hd : 1 ≤ d)
       have hsum_sq_le : ∑ i : Fin d, W i ^ 2 ≤ Wtot * W iStar := by
         calc
           ∑ i : Fin d, W i ^ 2 ≤ ∑ i : Fin d, W i * W iStar :=
-            Finset.sum_le_sum (fun i _ => mul_le_mul_of_nonneg_left (hW_max i)
-              (vecNormSqQ_nonneg _))
+            Finset.sum_le_sum (fun i _ => by
+              rw [sq]; exact mul_le_mul_of_nonneg_left (hW_max i) (vecNormSqQ_nonneg _))
           _ = Wtot * W iStar := by rw [← Finset.sum_mul]
       have hexp : Wtot * (Wtot - W iStar) = Wtot ^ 2 - Wtot * W iStar := by ring
       have hmul_le : Wtot * (Wtot - W iStar) ≤ 1088 * e_0 := by linarith
@@ -3314,7 +3204,10 @@ theorem coloring_lemma_5_1 {q d : ℕ} (hq : 32 ≤ q) (hd : 1 ≤ d)
             dsimp only [applyCoordList]
             by_cases hj : j ∈ ({iStar} : Finset (Fin d))
             · simp only [hj, ↓reduceIte, id_eq]; exact ih φ h x'
-            · simp only [hj, ↓reduceIte]; unfold avgCoordOp
+            · simp only [hj, ↓reduceIte]
+              change ∑ y : Fin q, (1 / (q : ℝ)) * ∑ a : Fin q,
+                  applyCoordList (fun k => if k ∈ ({iStar} : Finset (Fin d)) then id
+                    else avgCoordOp k) l φ (Function.update x' j a) y = 1
               rw [← Finset.mul_sum, Finset.sum_comm]
               have hpt : ∀ a : Fin q, ∑ y : Fin q,
                   applyCoordList (fun k => if k ∈ ({iStar} : Finset (Fin d)) then id
@@ -3326,7 +3219,7 @@ theorem coloring_lemma_5_1 {q d : ℕ} (hq : 32 ≤ q) (hd : 1 ≤ d)
     let v : Fin q → Fin q → ℝ := fun a y => P_iStar (fun _ => a) y
     have hv_dep : ∀ x y, P_iStar x y = v (x iStar) y := fun x y => by
       dsimp [v, P_iStar]
-      rw [hη_props.2.2.2.2.2.1 x (fun _ => x iStar) y,
+      rw [hμ_const_loc x (fun _ => x iStar) y,
         g_coord_depends_only_on_i hq0 iStar Ybar rfl y]
     let τ : Fin q → Fin q := fun a =>
       (Finset.exists_mem_eq_sup' (fin_univ_nonempty hq0) (v a)).choose
@@ -3350,10 +3243,9 @@ theorem coloring_lemma_5_1 {q d : ℕ} (hq : 32 ≤ q) (hd : 1 ≤ d)
             intro s; dsimp [Y]; by_cases h : f x s = τ (x iStar) <;> simp [h]
           rw [Finset.sum_congr rfl (fun s _ => hpt s), ← Finset.mul_sum, Finset.sum_sub_distrib,
             hξ.2]
-          rfl
         rw [Finset.sum_congr rfl (fun x _ => htot x), ← Finset.mul_sum, Finset.sum_sub_distrib,
           Finset.sum_const, Finset.card_univ, Fintype.card_fun, Fintype.card_fin,
-          nsmul_eq_mul, mul_one, mul_sub]
+          Fintype.card_fin, nsmul_eq_mul, mul_one, mul_sub]
         have hq_pow : (q : ℝ) ^ (-(d : ℤ)) * ((q ^ d : ℕ) : ℝ) = 1 := by
           push_cast; rw [zpow_neg, zpow_natCast, inv_mul_cancel₀ (pow_pos hq_posR d).ne']
         rw [hq_pow]
@@ -3378,7 +3270,7 @@ theorem coloring_lemma_5_1 {q d : ℕ} (hq : 32 ≤ q) (hd : 1 ≤ d)
             simp only [Finset.mem_univ, Finset.mem_union, Finset.mem_insert, Finset.mem_singleton,
               Finset.mem_filter, true_and, true_iff]
             tauto
-          rw [hu, Finset.sum_union hdisj,
+          conv_lhs => rw [hu, Finset.sum_union hdisj,
             Finset.sum_pair (Finset.singleton_ne_empty iStar).symm]
           dsimp [P_iStar, μ, g_coord]; ring
         rw [hsub, vecInnerQ_sum_left]
@@ -3448,8 +3340,7 @@ theorem coloring_lemma_5_1 {q d : ℕ} (hq : 32 ≤ q) (hd : 1 ≤ d)
           have h1xy := h1 x y
           rw [hinter, hpow_1, Finset.sum_pair (Finset.singleton_ne_empty iStar).symm] at h1xy
           have h2xy := congrFun (congrFun hind_proj x) y
-          rw [← h1xy, h2xy]
-          rfl
+          rw [← h2xy, ← h1xy]
         have hdiff_orth : vecInnerQ (fun x y => Ybar x y - P_iStar x y) indτ = 0 := by
           have hsub : (fun x y => Ybar x y - P_iStar x y) = fun x y =>
               ∑ S ∈ Finset.univ.filter (fun S : Finset (Fin d) =>
@@ -3471,7 +3362,7 @@ theorem coloring_lemma_5_1 {q d : ℕ} (hq : 32 ≤ q) (hd : 1 ≤ d)
               simp only [Finset.mem_univ, Finset.mem_union, Finset.mem_insert, Finset.mem_singleton,
                 Finset.mem_filter, true_and, true_iff]
               tauto
-            rw [hu, Finset.sum_union hdisj,
+            conv_lhs => rw [hu, Finset.sum_union hdisj,
               Finset.sum_pair (Finset.singleton_ne_empty iStar).symm]
             dsimp [P_iStar, μ, g_coord]; ring
           rw [hsub, vecInnerQ_sum_left]
@@ -3560,9 +3451,9 @@ theorem coloring_lemma_5_1 {q d : ℕ} (hq : 32 ≤ q) (hd : 1 ≤ d)
               ∑ y : Fin q, (μ x y - 1 / (q : ℝ)) * (μ x y - 1 / (q : ℝ)) =
               ∑ y : Fin q, (μ (fun _ => ⟨0, hq0⟩) y - 1 / (q : ℝ)) ^ 2 := fun x => by
             refine Finset.sum_congr rfl (fun y _ => ?_)
-            rw [hη_props.2.2.2.2.2.1 x (fun _ => ⟨0, hq0⟩) y]; ring
+            rw [hμ_const_loc x (fun _ => ⟨0, hq0⟩) y]; ring
           rw [Finset.sum_congr rfl (fun x _ => hconst x), Finset.sum_const, Finset.card_univ,
-            Fintype.card_fun, Fintype.card_fin, nsmul_eq_mul]
+            Fintype.card_fun, Fintype.card_fin, Fintype.card_fin, nsmul_eq_mul]
           have hq_pow : (q : ℝ) ^ (-(d : ℤ)) * ((q ^ d : ℕ) : ℝ) = 1 := by
             push_cast; rw [zpow_neg, zpow_natCast, inv_mul_cancel₀ (pow_pos hq_posR d).ne']
           rw [← mul_assoc, hq_pow, one_mul]
@@ -3590,9 +3481,9 @@ theorem coloring_lemma_5_1 {q d : ℕ} (hq : 32 ≤ q) (hd : 1 ≤ d)
           have hconst_x : μ (fun _ => ⟨0, hq0⟩) b =
               (q : ℝ) ^ (-(d : ℤ)) * ∑ x : Fin d → Fin q, μ x b := by
             have hpt : ∀ x : Fin d → Fin q, μ x b = μ (fun _ => ⟨0, hq0⟩) b :=
-              fun x => hη_props.2.2.2.2.2.1 x (fun _ => ⟨0, hq0⟩) b
+              fun x => hμ_const_loc x (fun _ => ⟨0, hq0⟩) b
             rw [Finset.sum_congr rfl (fun x _ => hpt x), Finset.sum_const, Finset.card_univ,
-              Fintype.card_fun, Fintype.card_fin, nsmul_eq_mul, ← mul_assoc]
+              Fintype.card_fun, Fintype.card_fin, Fintype.card_fin, nsmul_eq_mul, ← mul_assoc]
             have hq_pow : (q : ℝ) ^ (-(d : ℤ)) * ((q ^ d : ℕ) : ℝ) = 1 := by
               push_cast; rw [zpow_neg, zpow_natCast, inv_mul_cancel₀ (pow_pos hq_posR d).ne']
             rw [hq_pow, one_mul]
@@ -3628,7 +3519,7 @@ theorem coloring_lemma_5_1 {q d : ℕ} (hq : 32 ≤ q) (hd : 1 ≤ d)
                 · intro hk; exact (hk (Finset.mem_univ _)).elim)
             unfold vecInnerQ at hYbar_ind
             rw [hsum_y Ybar, hsum_y μ] at hYbar_ind
-            exact hYbar_ind.symm
+            exact hYbar_ind
           rw [hconst_x, ← h1, Finset.mul_sum]
           refine Finset.sum_congr rfl (fun x _ => ?_)
           dsimp [Ybar, Y]
