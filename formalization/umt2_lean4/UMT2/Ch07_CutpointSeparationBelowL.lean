@@ -587,7 +587,7 @@ lemma mem_natListFilterRange (n : ℕ) (p : ℕ → Bool) (m : ℕ) :
     intro L m
     induction L with
     | nil => simp
-    | cons a L ih =>
+    | cons _ L ih =>
       simp only [List.foldr_cons]
       split_ifs with ha
       · simp only [List.mem_cons, ih]
@@ -653,7 +653,7 @@ private lemma sumRange_two_pow_bit (n : ℕ) (p : ℕ → Bool) {i : ℕ} (hi : 
       ∑ j : Fin n, (if p j.1 then 2 ^ j.1 else 0) := by
     induction n with
     | zero => simp [sumRange]
-    | succ m ih =>
+    | succ _ ih =>
       unfold sumRange at ih ⊢
       rw [List.range_succ, List.map_append, List.sum_append, List.map_singleton, List.sum_singleton,
         Fin.sum_univ_castSucc]
@@ -750,7 +750,7 @@ private lemma qMaskOf_lt_pow (Hrep : RatRep) (d : LossTableData) (q : ℕ) :
     intro m
     induction m with
     | zero => simp [sumRange]
-    | succ m ih =>
+    | succ _ ih =>
       unfold sumRange at ih ⊢
       rw [List.range_succ, List.map_append, List.sum_append, List.map_singleton, List.sum_singleton]
       rw [pow_succ']
@@ -892,7 +892,7 @@ private lemma finite_sublists_ch07 (L0 : List ℕ) : { l : List ℕ | l.Sublist 
   | cons a L0 ih =>
     have hsub : { l : List ℕ | l.Sublist (a :: L0) } ⊆
         { l | l.Sublist L0 } ∪ (fun l => a :: l) '' { l | l.Sublist L0 } := by
-      intro l hl
+      intro _ hl
       cases hl with
       | cons _ h => exact Or.inl h
       | cons₂ _ h => exact Or.inr ⟨_, h, rfl⟩
@@ -905,13 +905,13 @@ def natMemList (s : ℕ) : List ℕ → Bool
 lemma natMemList_iff (s : ℕ) (l : List ℕ) : natMemList s l = true ↔ s ∈ l := by
   induction l with
   | nil => simp [natMemList]
-  | cons a l ih =>
+  | cons _ _ ih =>
     simp only [natMemList, Bool.or_eq_true, decide_eq_true_eq, List.mem_cons, ih]
 
 lemma primrec_natMemList (l : List ℕ) : Primrec (fun s => natMemList s l) := by
   induction l with
   | nil => exact Primrec.const false
-  | cons a l ih =>
+  | cons a _ ih =>
     exact Primrec.or.comp ((PrimrecRel.decide Primrec.eq).comp
       Primrec.id (Primrec.const a)) ih
 
@@ -947,7 +947,7 @@ private lemma nonuniform_metric_below_Mstar_decidable (r D L H : ℚ) (hr : 0 < 
       let d : LossTableData := (T.X, T.Q, T.A, rs)
       have hsub_range : (canonQList (ratToRatRep H) d).Sublist B_list := by
         have hrange_sub : ∀ a b : ℕ, a ≤ b → (List.range a).Sublist (List.range b) := by
-          intro a b hab
+          intro _ _ hab
           induction hab with
           | refl => exact List.Sublist.refl _
           | step _ ih =>
@@ -965,7 +965,7 @@ private lemma nonuniform_metric_below_Mstar_decidable (r D L H : ℚ) (hr : 0 < 
   let L_const : List ℕ := hS_finite.toFinset.toList
   have hL_const : ∀ s, s ∈ L_const ↔ s ∈ S_fin := fun s => by
     dsimp [L_const]
-    rw [Finset.mem_toList, Set.mem_toFinset]
+    rw [Finset.mem_toList, hS_finite.mem_toFinset]
   obtain ⟨b_high, hb_high⟩ := hP_large
   let dec : ℕ → Bool := fun x =>
     match decodeLossTableData x with
@@ -982,7 +982,7 @@ private lemma nonuniform_metric_below_Mstar_decidable (r D L H : ℚ) (hr : 0 < 
       ((primrec_metricCanonSig (ratToRatRep H)).comp Primrec.fst)
     exact Primrec.ite hlt hmem (Primrec.const b_high)
   refine ⟨dec, primrec_to_compPred1 hdec_prim, fun T hT => ?_⟩
-  obtain ⟨rs, hdec_T, _⟩ := decodeLossTableData_encodeLossTable T.toLossTable
+  obtain ⟨_, hdec_T, _⟩ := decodeLossTableData_encodeLossTable T.toLossTable
   change dec (encodeLossTable T.toLossTable) = true ↔ P T
   dsimp [dec]
   rw [hdec_T]
@@ -1253,7 +1253,7 @@ theorem d_zero_input_cutpoint_decidable :
       rw [Nat.cast_pow]
       exact (div_lt_div_iff_of_pos_right log_two_pos).mpr hlog'
   refine ⟨hRJ0, hiff_ab, fun r => ?_⟩
-  obtain ⟨rs, hdec, _⟩ := decodeLossTableData_encodeLossTable T.toLossTable
+  obtain ⟨_, hdec, _⟩ := decodeLossTableData_encodeLossTable T.toLossTable
   change dZeroMetricLtDecider (Nat.pair (encodeLossTable T.toLossTable) (encodeRat r)) = true ↔
     R_J T.toLossTable 0 (le_refl 0) < (r : ℝ)
   unfold dZeroMetricLtDecider
@@ -1321,7 +1321,7 @@ lemma twoScalePairDist_bounds (ρ : LossTable) (L H : ℚ) (K M1 : ℕ) (q : Fin
     L ≤ twoScalePairDist ρ L H K M1 q a b ∧ twoScalePairDist ρ L H K M1 q a b ≤ H := by
   unfold twoScalePairDist
   simp only [hab, ↓reduceIte]
-  rcases a with ⟨⟨x, u⟩, v⟩ | ⟨act, u'⟩ <;> rcases b with ⟨⟨x', u''⟩, v'⟩ | ⟨act', u'''⟩
+  rcases a with ⟨⟨_, _⟩, _⟩ | ⟨_, _⟩ <;> rcases b with ⟨⟨_, _⟩, _⟩ | ⟨_, _⟩
   · exact ⟨hLH.le, le_rfl⟩
   · split_ifs
     · exact ⟨le_rfl, hLH.le⟩
@@ -1373,8 +1373,8 @@ def buildTwoScaleMetric (ρ : LossTable)
     · have hji : (twoScaleEquiv ρ.X K M1 ρ.A).symm j ≠
           (twoScaleEquiv ρ.X K M1 ρ.A).symm i := fun h => hij h.symm
       simp only [hij, hji, ↓reduceIte]
-      rcases (twoScaleEquiv ρ.X K M1 ρ.A).symm i with ⟨⟨x, u⟩, v⟩ | ⟨act, u'⟩ <;>
-        rcases (twoScaleEquiv ρ.X K M1 ρ.A).symm j with ⟨⟨x', u''⟩, v'⟩ | ⟨act', u'''⟩ <;> rfl
+      rcases (twoScaleEquiv ρ.X K M1 ρ.A).symm i with ⟨⟨_, _⟩, _⟩ | ⟨_, _⟩ <;>
+        rcases (twoScaleEquiv ρ.X K M1 ρ.A).symm j with ⟨⟨_, _⟩, _⟩ | ⟨_, _⟩ <;> rfl
   tri := fun i j k q => by
     let a := (twoScaleEquiv ρ.X K M1 ρ.A).symm i
     let b := (twoScaleEquiv ρ.X K M1 ρ.A).symm j
@@ -1415,8 +1415,8 @@ theorem two_scale_metric_is_InMetricClassLH (ρ : LossTable)
     fun h => hij' ((twoScaleEquiv ρ.X K M1 ρ.A).symm.injective h)
   dsimp [Tplus, buildTwoScaleMetric, twoScalePairDist]
   simp only [hne, ↓reduceIte]
-  rcases (twoScaleEquiv ρ.X K M1 ρ.A).symm i with ⟨⟨x, u⟩, v⟩ | ⟨act, u'⟩ <;>
-    rcases (twoScaleEquiv ρ.X K M1 ρ.A).symm j with ⟨⟨x', u''⟩, v'⟩ | ⟨act', u'''⟩
+  rcases (twoScaleEquiv ρ.X K M1 ρ.A).symm i with ⟨⟨_, _⟩, _⟩ | ⟨_, _⟩ <;>
+    rcases (twoScaleEquiv ρ.X K M1 ρ.A).symm j with ⟨⟨_, _⟩, _⟩ | ⟨_, _⟩
   · exact Or.inr rfl
   · split_ifs
     · exact Or.inl rfl
@@ -2618,7 +2618,9 @@ lemma gibbs_live_subset_rate_lower (T : LossTable) (Live : Finset (Fin T.X))
         simp only [hu₀_in, ↓reduceIte]
         exact mul_pos (inv_pos.mpr (pow_pos hN_posR b.1)) (Real.rpow_pos_of_pos (by norm_num) _)
       have hle := Finset.single_le_sum
-        (fun u _ => mul_nonneg (hπ₀.1 u) (Real.rpow_nonneg (by norm_num) _)) (Finset.mem_univ u₀)
+        (f := fun u : Word T.X b.1 => π₀ u * (2 : ℝ) ^ (-s_raw * l u))
+        (fun u _ => mul_nonneg (hπ₀.1 u) (Real.rpow_nonneg (by norm_num) _))
+        (Finset.mem_univ u₀)
       linarith
     let μ : Word T.X b.1 → ℝ := fun u => (π₀ u * (2 : ℝ) ^ (-s_raw * l u)) / Z
     have hμ : IsProbDist μ := by
@@ -3051,8 +3053,7 @@ theorem step5_phi_positivity_and_ceiling_slack (ρ : LossTable)
       have hν_tilde : IsProbDist ν_tilde := by
         refine ⟨fun x => Finset.sum_nonneg (fun v _ => hcond_u0.1 _), ?_⟩
         dsimp [ν_tilde]
-        rw [← Fintype.sum_prod_type]
-        exact hcond_u0.2
+        exact (Fintype.sum_prod_type cond_u0).symm.trans hcond_u0.2
       let tg : ℝ := g ρ ν_tilde
       have htg0 : 0 ≤ tg := g_nonneg ρ hν_tilde.1
       have htg1 : tg ≤ 1 := g_le_one ρ hν_tilde
@@ -3186,7 +3187,6 @@ theorem step5_phi_positivity_and_ceiling_slack (ρ : LossTable)
               (mul_nonneg hbU_pos.le hqp_nn)
             linarith
           · have hpu_le : p_u u' ≤ 1 - b_U := by
-              have hadd := Finset.single_le_sum (fun u _ => hp_u.1 u) (Finset.mem_univ u₀)
               have hpair : p_u u₀ + p_u u' ≤ ∑ u : Fin K, p_u u := by
                 have hsub : ({u₀, u'} : Finset (Fin K)) ⊆ Finset.univ := Finset.subset_univ _
                 have hle := Finset.sum_le_sum_of_subset_of_nonneg hsub (fun u _ _ => hp_u.1 u)
@@ -3306,14 +3306,14 @@ theorem step5_phi_positivity_and_ceiling_slack (ρ : LossTable)
             simp_rw [div_eq_mul_inv]
             rw [← Finset.sum_mul, ← div_eq_mul_inv,
               Finset.sum_subtype OutSet (fun _ => Iff.rfl), hOut_sum, div_self h1mbU_pos.ne']
-          obtain ⟨wMax, _, hwMax⟩ := Finset.exists_mem_eq_sup' hOut_ne νL
+          obtain ⟨wMax, hwMax_mem, hwMax⟩ := Finset.exists_mem_eq_sup' hOut_ne νL
           have hne_sub : Nonempty { w : (Fin ρ.X × Fin K) × Fin M1 // w ∈ OutSet } :=
-            ⟨⟨wMax, ‹_›⟩⟩
+            ⟨⟨wMax, hwMax_mem⟩⟩
           have haout_eq : a_out = νL wMax := by
             dsimp [a_out]
             simp only [hOut_ne, ↓reduceDIte]
             exact hwMax.symm
-          have hle_ent := shannonEntropy_le_one_add_one_sub_max houtDist ⟨wMax, ‹_›⟩
+          have hle_ent := shannonEntropy_le_one_add_one_sub_max houtDist ⟨wMax, hwMax_mem⟩
           have hcard_le : (Fintype.card { w : (Fin ρ.X × Fin K) × Fin M1 // w ∈ OutSet } : ℝ) ≤
               (LiveSet.card : ℝ) := by
             have h1 : Fintype.card { w : (Fin ρ.X × Fin K) × Fin M1 // w ∈ OutSet } = OutSet.card :=
@@ -3323,18 +3323,18 @@ theorem step5_phi_positivity_and_ceiling_slack (ρ : LossTable)
             have h3 : Fintype.card ((Fin ρ.X × Fin K) × Fin M1) = LiveSet.card := by
               rw [hLive_card, Fintype.card_prod, Fintype.card_prod, Fintype.card_fin,
                 Fintype.card_fin, Fintype.card_fin]
-            exact_mod_cast (h1 ▸ le_trans h2 h3.le)
+            exact_mod_cast (le_trans h1.le (le_trans h2 h3.le))
           have hsub_pos : (0 : ℝ) <
               (Fintype.card { w : (Fin ρ.X × Fin K) × Fin M1 // w ∈ OutSet } : ℝ) :=
             Nat.cast_pos.mpr Fintype.card_pos
           have hlog_le : log2 (Fintype.card { w // w ∈ OutSet } : ℝ) ≤ logMt + logK + logM1 := by
             rw [← hlogLive]
             exact log2_le_log2 hsub_pos hcard_le
-          have h1m_out_nn : 0 ≤ 1 - outDist ⟨wMax, ‹_›⟩ :=
+          have h1m_out_nn : 0 ≤ 1 - outDist ⟨wMax, hwMax_mem⟩ :=
             sub_nonneg.mpr (isProbDist_le_one houtDist _)
           have hmul_ent : shannonEntropy outDist ≤
               1 + (1 - a_out / (1 - b_U)) * (logMt + logK + logM1) := by
-            have h1 : outDist ⟨wMax, ‹_›⟩ = a_out / (1 - b_U) := by rw [haout_eq]; rfl
+            have h1 : outDist ⟨wMax, hwMax_mem⟩ = a_out / (1 - b_U) := by rw [haout_eq]; rfl
             rw [h1] at hle_ent h1m_out_nn
             exact le_trans hle_ent
               (add_le_add_left (mul_le_mul_of_nonneg_left hlog_le h1m_out_nn) 1)
@@ -3739,7 +3739,7 @@ theorem metric_rat_lt_in_Sigma01 (L H D : ℚ)
   refine ⟨R_m, primrec_to_compPred2 hR_prim, fun x => ?_⟩
   constructor
   · rintro ⟨T, r, hT, rfl, hlt⟩
-    obtain ⟨rs, hdec, _⟩ := decodeLossTableData_encodeLossTable T.toLossTable
+    obtain ⟨_, hdec, _⟩ := decodeLossTableData_encodeLossTable T.toLossTable
     have hchk := checkMetricDataLH_encodeMetricTable L H T hT hdec
     obtain ⟨w, hw⟩ := (R_J_lt_iff_exists_ratJCover T.toLossTable D hD0 hD1 r _ hdec).mp hlt
     refine ⟨w, ?_⟩
@@ -3794,7 +3794,7 @@ theorem metric_rat_ge_in_Pi01 (L H D : ℚ)
   refine ⟨R_ge, hR_ge_comp, fun x => ?_⟩
   constructor
   · rintro ⟨T, r, hT, rfl, hge⟩ w
-    obtain ⟨rs, hdec, _⟩ := decodeLossTableData_encodeLossTable T.toLossTable
+    obtain ⟨_, hdec, _⟩ := decodeLossTableData_encodeLossTable T.toLossTable
     have hchk := checkMetricDataLH_encodeMetricTable L H T hT hdec
     have hv : validMetricPair (Nat.pair (encodeMetricTable T) (encodeRat r)) = true := by
       dsimp [validMetricPair]; rw [Nat.unpair_pair, hdec, decodeRatRep_encodeRat]; exact hchk
@@ -3880,9 +3880,9 @@ lemma minNatBelow_spec (N : ℕ) (p : ℕ → Bool) (hex : ∃ m < N, p m = true
   have hpw : List.Pairwise (· < ·) (List.range N) := by
     induction N with
     | zero => simp
-    | succ n ih =>
+    | succ _ ih =>
       rw [List.range_succ, List.pairwise_append]
-      exact ⟨ih, List.pairwise_singleton _ _, fun a ha b hb => by
+      exact ⟨ih, by simp, fun a ha b hb => by
         rw [List.mem_singleton.mp hb]; exact List.mem_range.mp ha⟩
   have h := foldr_min_aux N p (List.range N) hpw ⟨m, List.mem_range.mpr hm, hpm⟩
   dsimp at h
@@ -3909,9 +3909,8 @@ lemma primrec_ceilPow2Root :
           (Primrec.snd.comp Primrec.fst)))
       (primrec_nat_pow.comp Primrec.snd (Primrec.snd.comp (Primrec.fst.comp Primrec.fst)))
     exact (Primrec.and.comp h1 h2).of_eq (fun z => by
-      cases z.2 with
-      | zero => simp
-      | succ _ => simp [Nat.succ_le_succ_iff])
+      by_cases h1b : 1 ≤ z.2 <;> by_cases h2b : 2 ^ (z.1.1.1 * z.1.2) ≤ z.2 ^ z.1.1.2 <;>
+        simp [h1b, h2b])
   exact primrec_minNatBelow hN hp
 
 lemma ceilPow2Root_bounds (a b m : ℕ) (hb : 0 < b) :
@@ -4923,7 +4922,7 @@ theorem step6_yes_no_gap_and_input_completeness_cond (C : ComputableModel)
       dsimp [n_bd, y_bd]; dsimp [d0] at hmul; push_cast; linarith [hmul]
     refine ⟨hLnat_pos, ht_pos, hK_bd.1, hM1_bd.1, y_bd, n_bd, hcut_eq, hdiff_eq.ge,
       by rw [hdiff_eq]; exact ht_gapR, fun hK hM1 => ?_⟩
-    intro Tpe
+    intro _Tpe
     refine ⟨(two_scale_metric_is_InMetricClassLH _ _ L H hL0 hLH hH2L.le hH1 _ _ hK hM1).1,
       ?_, ?_⟩
     · intro hHalts
@@ -5303,7 +5302,7 @@ lemma scaleLossTable_R_J (L D : ℚ) (hL0 : 0 < L) (hL1 : L ≤ 1) (hD0 : 0 ≤ 
   have hL0R : (0 : ℝ) < (L : ℝ) := Rat.cast_pos.mpr hL0
   have hfeas : ∀ (b : ℕ+) (B : Finset (Word T.X b.1)) (dec : JDecoder T b.1),
       IsJFeasible Ts b (L * D) B dec ↔ IsJFeasible T b D B dec := by
-    intro b B dec
+    intro b _B dec
     have hsum_eq : ∀ (x : Word T.X b.1) (q : Fin b.1 → Fin T.Q),
         (∑ i : Fin b.1, ∑ a : Fin T.A, (dec q i).probs a * (Ts.c (x i) (q i) a : ℝ)) =
         (L : ℝ) * ∑ i : Fin b.1, ∑ a : Fin T.A,
@@ -5540,15 +5539,15 @@ theorem witness_check_cutpoint_separation :
   · have h := two_scale_metric_is_InMetricClassLH witnessK2 (fun x q a => by
       dsimp [witnessK2]; split_ifs <;> simp) (1 / 3) (1 / 2)
       (by norm_num) (by norm_num) (by norm_num) (by norm_num) 2 2 (by norm_num) (by norm_num)
-    exact ⟨h.1, by simp [Tk2, buildTwoScaleMetric, witnessK2]⟩
+    exact ⟨h.1, by dsimp [Tk2, buildTwoScaleMetric, witnessK2]; rfl⟩
   · have h := two_scale_metric_is_InMetricClassLH witnessK3 (fun x q a => by
       dsimp [witnessK3]; split_ifs <;> simp) (1 / 3) (1 / 2)
       (by norm_num) (by norm_num) (by norm_num) (by norm_num) 2 2 (by norm_num) (by norm_num)
-    exact ⟨h.1, by simp [Tk3, buildTwoScaleMetric, witnessK3]⟩
+    exact ⟨h.1, by dsimp [Tk3, buildTwoScaleMetric, witnessK3]; rfl⟩
   · have h := two_scale_metric_is_InMetricClassLH witnessC4TwoQ (fun x q a => by
       dsimp [witnessC4TwoQ]; split_ifs <;> simp) (1 / 3) (1 / 2)
       (by norm_num) (by norm_num) (by norm_num) (by norm_num) 2 2 (by norm_num) (by norm_num)
-    exact ⟨h.1, by simp [Tc4, buildTwoScaleMetric, witnessC4TwoQ]⟩
+    exact ⟨h.1, by dsimp [Tc4, buildTwoScaleMetric, witnessC4TwoQ]; rfl⟩
   · constructor
     · rw [(step2_exact_quadratic_identity_21_5 10 (1 / 10) (1 / 4) (19 / 180) (by norm_num)).1]
       unfold step2Deficit; norm_num

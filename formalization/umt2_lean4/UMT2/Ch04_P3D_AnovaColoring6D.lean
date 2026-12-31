@@ -2737,7 +2737,7 @@ private lemma rect_WS_WT_le_272 {q d : ℕ} (hq : 32 ≤ q) {Ξ : Type*} [Fintyp
                 split_ifs <;> norm_num
               have hnn2 : 0 ≤ (if 1 / 16 ≤ ∑ y, ((L (z00 p.1) y - L (z10 p.1) y) -
                   (Y (z00 p.1) p.2.1 y - Y (z10 p.1) p.2.2.1 y)) ^ 2 then (1 : ℝ) else 0) := by
-                split_ifs <;> norm_num
+                split_ifs; norm_num
               linarith
             · have hne_S : f (z00 p.1) p.2.1 ≠ f (z10 p.1) p.2.2.1 := by
                 intro heq
@@ -2758,10 +2758,10 @@ private lemma rect_WS_WT_le_272 {q d : ℕ} (hq : 32 ≤ q) {Ξ : Type*} [Fintyp
               simp only [eq_true hne_S, eq_true hne_T, and_self, ↓reduceIte]
               have hnn1 : 0 ≤ (if 1 / 16 ≤ ∑ y, ((L (z00 p.1) y - L (z10 p.1) y) -
                   (Y (z00 p.1) p.2.1 y - Y (z10 p.1) p.2.2.1 y)) ^ 2 then (1 : ℝ) else 0) := by
-                split_ifs <;> norm_num
+                split_ifs; norm_num
               have hnn2 : 0 ≤ (if 1 / 16 ≤ ∑ y, ((L (z00 p.1) y - L (z01 p.1) y) -
                   (Y (z00 p.1) p.2.1 y - Y (z01 p.1) p.2.2.2.1 y)) ^ 2 then (1 : ℝ) else 0) := by
-                split_ifs <;> norm_num
+                split_ifs; norm_num
               linarith
         · simp only [eq_false hT_big, ↓reduceIte, mul_zero]
           exact add_nonneg (add_nonneg (by split_ifs <;> norm_num) (by split_ifs <;> norm_num))

@@ -257,10 +257,8 @@ theorem strict_cut_Sigma01_hard_mathlib_cond (hS : BCVIIPromise mathlibComputabl
     (D r0 : ℚ) (hD0 : 0 < D) (hD1 : D < 1) (hr0 : 0 < r0) :
     ManyOneReducible mathlibComputableModel mathlibComputableModel.Halts
       (LossTableFixedLt D r0 hD0.le) := by
-  have hred := strict_cut_Sigma01_hard_cond mathlibComputableModel hS D r0 hD0 hD1 hr0
   refine ⟨fun e => encodeLossTable (permTestToLossTable (hS.compile e) D r0
       (condStrictRt hS D r0 e)), condStrictTable_computable hS D r0, fun e => ?_⟩
-  obtain ⟨_, _, hspec⟩ := hred
   have hd := condStrictDelta_bounds hS D r0 hr0 e
   have hrt1 : r0 / 2 ≤ condStrictRt hS D r0 e := by unfold condStrictRt; linarith [hd.2]
   have hrt2 : condStrictRt hS D r0 e ≤ r0 := by unfold condStrictRt; linarith [hd.1]
@@ -1083,7 +1081,7 @@ theorem strict_advantage_Sigma01_cond (C : ComputableModel) (hS : BCVIIPromise C
         change ((r0 - Δ : ℚ) : ℝ) = (r0 : ℝ) - (Δ : ℝ); push_cast; rfl
       have hΔR : (0 : ℝ) < (Δ : ℝ) := by exact_mod_cast hΔ_pos
       linarith
-  · intro L hL
+  · intro _L hL
     refine ⟨id, C.comp_id, fun e => ?_⟩
     constructor
     · intro he; exact (hL e).1 he
@@ -1309,7 +1307,7 @@ theorem fixed_dim_transfer_cond (C : ComputableModel) (hS : BCVIIPromise C)
   refine ⟨fun T kX kQ kA => R_J_repeatTable T kX kQ kA D hD0.le, ?_, ?_, ?_⟩
   · intro m hm r e he
     exact bounded_alphabet_nonuniform_decidability m hm D r e hD0 hD1.le he
-  · intro N hN
+  · intro N _hN
     let fam := fun i : Fin N => permTestToLossTable (hS.compile i.1) D r0
       (condStrictRt hS D r0 i.1)
     let mX := ∏ i : Fin N, (fam i).X
@@ -1330,9 +1328,9 @@ theorem fixed_dim_transfer_cond (C : ComputableModel) (hS : BCVIIPromise C)
       · exact Nat.div_mul_cancel (Finset.dvd_prod_of_mem _ (Finset.mem_univ i))
       · exact Nat.div_mul_cancel (Finset.dvd_prod_of_mem _ (Finset.mem_univ i))
     · rw [R_J_repeatTable]
-      obtain ⟨f, _, hf_spec⟩ := strict_cut_Sigma01_hard_cond C hS D r0 hD0 hD1 hr0
+      obtain ⟨_, _, hf_spec⟩ := strict_cut_Sigma01_hard_cond C hS D r0 hD0 hD1 hr0
       exact hf_spec i.1
-  · intro mX mQ mA emb _ hspec
+  · intro _mX _mQ _mA _emb _ hspec
     refine ⟨id, C.comp_id, fun x => ⟨(hspec x).1, fun hlt => ?_⟩⟩
     by_contra hnh
     exact absurd hlt (not_lt.mpr ((hspec x).2 hnh))
@@ -1510,20 +1508,20 @@ theorem attaining_block_Sigma02_direct (D : ℚ) (hD0 : 0 < D) (hD1 : D < 1) :
       intro L p d i₀ hi₀ hp0
       induction L with
       | nil => simp at hi₀
-      | cons a tl ih =>
+      | cons _ _ ih =>
         simp only [List.foldr_cons]
         rcases List.mem_cons.mp hi₀ with rfl | hi_tl
         · simp only [hp0, ↓reduceIte]
-          split_ifs with hlt <;> omega
+          split_ifs <;> omega
         · have htl := ih hi_tl
-          split_ifs with hp <;> omega
+          split_ifs <;> omega
     have hfold_ge : ∀ (L : List ℕ) (p : ℕ → Bool) (d B : ℕ),
         (∀ i ∈ L, i < B → p i = false) → B ≤ d →
         B ≤ L.foldr (fun i acc => if p i then (if i < acc then i else acc) else acc) d := by
       intro L p d B hp hBd
       induction L with
       | nil => exact hBd
-      | cons a tl ih =>
+      | cons a _ ih =>
         simp only [List.foldr_cons]
         have htl := ih (fun i hi => hp i (List.mem_cons_of_mem a hi))
         split_ifs with hpa hlt
@@ -1546,7 +1544,7 @@ theorem attaining_block_Sigma02_direct (D : ℚ) (hD0 : 0 < D) (hD1 : D < 1) :
           clear hi₀ hi₀' hv heval_lg
           induction List.range (s + 1) with
           | nil => exact le_rfl
-          | cons a tl ih =>
+          | cons _ _ ih =>
             simp only [List.foldr_cons]
             split_ifs <;> omega
         omega
@@ -1714,7 +1712,7 @@ theorem attaining_block_Sigma02_direct (D : ℚ) (hD0 : 0 < D) (hD1 : D < 1) :
             · let n := m - 1
               have hn2 : n + 2 = m + 1 := by omega
               have hlt2 : y < (((n + 2 : ℕ) : ℚ) * δ : ℝ) := by
-                rw [hn2]; push_cast; exact hy_lt
+                rw [hn2]; push_cast; linarith [hy_lt]
               obtain ⟨wLt, hwLt⟩ := (R_b_div_lt_iff_exists_checkRbDivLt T hdec b hD0).mp
                 (by simpa [y] using hlt2)
               by_cases hn0 : n = 0
@@ -1765,7 +1763,7 @@ theorem attaining_block_Sigma02_direct (D : ℚ) (hD0 : 0 < D) (hD1 : D < 1) :
     refine ⟨q, ?_, ?_⟩
     · dsimp [outFn, x]; rw [hmul_can (n + 1), encodeRat_eq_encodeRatRep]
     · have hspec := Nat.find_spec (htot x)
-      obtain ⟨rs, hdec, _⟩ := decodeLossTableData_encodeLossTable T
+      obtain ⟨_, hdec, _⟩ := decodeLossTableData_encodeLossTable T
       dsimp [pred] at hspec
       rw [show x = encodeLossTable T from rfl, hdec, hmul_can n, hmul_can (n + 2)] at hspec
       simp only [Bool.and_eq_true, Bool.or_eq_true, decide_eq_true_eq] at hspec
