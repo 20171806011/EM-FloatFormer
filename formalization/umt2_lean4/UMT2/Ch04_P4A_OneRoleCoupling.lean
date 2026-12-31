@@ -4603,7 +4603,8 @@ lemma oneRole_fib_coupling_and_H_bound (P : CompilerParams) (b : ℕ+)
               refine Finset.sum_congr rfl (fun i _ => by rw [mul_pow, Real.sq_sqrt (hpRaw.1 R)])
             have h2 : ∑ i : Fin b.1, (ordTerm R (idx i)) ^ 2 ≤
                 ∑ k : Fin (b.1 * (P.lSig + 1)), stepSlack R k := by
-              have h3 := Finset.sum_le_sum (fun i _ => (hordSq_le R (idx i)).2)
+              have h3 := Finset.sum_le_sum (s := (Finset.univ : Finset (Fin b.1)))
+                (fun i _ => (hordSq_le R (idx i)).2)
               have h4 : ∑ i : Fin b.1, stepSlack R (idx i) ≤
                   ∑ k : Fin (b.1 * (P.lSig + 1)), stepSlack R k := by
                 rw [← Equiv.sum_comp (prodStepEquiv P b.1), Fintype.sum_prod_type, Finset.sum_comm]
@@ -4636,8 +4637,10 @@ lemma oneRole_fib_coupling_and_H_bound (P : CompilerParams) (b : ℕ+)
               (Nat.cast_nonneg _))
           _ = (P.Sa : ℝ) * ((b.1 : ℝ) * u) := by rw [← Finset.sum_mul, hSa_eq]
       have hexc_tot : (∑ R, pRaw R * ∑ k, excTerm R k) ≤ (b.1 : ℝ) * u := by
-        have h1 := Finset.sum_le_sum (fun R _ => mul_le_mul_of_nonneg_left
-          (Finset.sum_le_sum (fun k _ => (hexc_le R k).2)) (hpRaw.1 R))
+        have h1 : (∑ R : Fin b.1 → Fin 4 → Fin P.q, pRaw R * ∑ k, excTerm R k) ≤
+            ∑ R : Fin b.1 → Fin 4 → Fin P.q, pRaw R * ∑ k, stepSlack R k :=
+          Finset.sum_le_sum (fun R _ => mul_le_mul_of_nonneg_left
+            (Finset.sum_le_sum (fun k _ => (hexc_le R k).2)) (hpRaw.1 R))
         have hu_sq : u ^ 2 ≤ u := calc
           u ^ 2 = u * u := sq u
           _ ≤ 1 * u := mul_le_mul_of_nonneg_right hu1 hu0.le
