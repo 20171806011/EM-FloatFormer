@@ -692,7 +692,7 @@ lemma offDiagCoordOp_anovaComp {q d : ℕ} (hq : 2 ≤ q) (S : Finset (Fin d))
   exact h1
 
 private lemma offDiagList_kernel {q d : ℕ} (hq : 2 ≤ q) :
-    ∀ (l : List (Fin d)) (hl : l.Nodup) (ψ : (Fin d → Fin q) → Fin q → ℝ)
+    ∀ (l : List (Fin d)) (_hl : l.Nodup) (ψ : (Fin d → Fin q) → Fin q → ℝ)
       (x : Fin d → Fin q) (y : Fin q),
       applyCoordList offDiagCoordOp l ψ x y =
         ∑ x' : Fin d → Fin q,
@@ -1798,7 +1798,7 @@ private lemma rect_indep_L {q d : ℕ} (hq0 : 0 < q) (S : Finset (Fin d))
     (hg_dep : ∀ i x₁ x₂, x₁ i = x₂ i → ∀ y, g_coord i x₁ y = g_coord i x₂ y) :
     let merge : Finset (Fin d) → (Fin d → Fin q) → (Fin d → Fin q) → (Fin d → Fin q) :=
       fun U A B i => if i ∈ U then A i else B i
-    let _L : (Fin d → Fin q) → Fin q → ℝ := fun x y => μ x y + ∑ i : Fin d, g_coord i x y
+    let L : (Fin d → Fin q) → Fin q → ℝ := fun x y => μ x y + ∑ i : Fin d, g_coord i x y
     let z00 : ((Fin d → Fin q) × (Fin d → Fin q)) → (Fin d → Fin q) := fun xx => xx.1
     let z10 : ((Fin d → Fin q) × (Fin d → Fin q)) → (Fin d → Fin q) :=
       fun xx => merge S xx.2 xx.1
@@ -2003,7 +2003,7 @@ private lemma rect_yl_err_bound {q d : ℕ} (hq0 : 0 < q) {Ξ : Type*} [Fintype 
     let res : ℝ := ∑ U ∈ Finset.univ.filter (fun U : Finset (Fin d) => 2 ≤ U.card),
       vecNormSqQ (anovaComp U Ybar)
     let e_0 : ℝ := res + e_seed
-    let _L : (Fin d → Fin q) → Fin q → ℝ := fun x y => μ x y + ∑ i : Fin d, g_coord i x y
+    let L : (Fin d → Fin q) → Fin q → ℝ := fun x y => μ x y + ∑ i : Fin d, g_coord i x y
     (q : ℝ) ^ (-(d : ℤ)) * ∑ x : Fin d → Fin q, ∑ s : Ξ,
       ξLaw s * ∑ y : Fin q, (Y x s y - L x y) ^ 2 = e_0 := by
   intro Y Ybar μ g_coord e_seed res e_0 L
@@ -2524,10 +2524,8 @@ private lemma rect_WS_WT_le_272 {q d : ℕ} (hq : 32 ≤ q) {Ξ : Type*} [Fintyp
     have hq_pow : (q : ℝ) ^ (-(d : ℤ) - (d : ℤ)) * (((q ^ d : ℕ) : ℝ) * ((q ^ d : ℕ) : ℝ)) = 1 := by
       push_cast; rw [sub_eq_add_neg, zpow_add₀ hq_posR.ne', zpow_neg, zpow_natCast]
       field [(pow_pos hq_posR d).ne']
-    calc
-      ((q ^ d : ℕ) : ℝ) * (((q ^ d : ℕ) : ℝ) * (q : ℝ) ^ (-(d : ℤ) - (d : ℤ))) =
-          (q : ℝ) ^ (-(d : ℤ) - (d : ℤ)) * (((q ^ d : ℕ) : ℝ) * ((q ^ d : ℕ) : ℝ)) := by ring
-      _ = 1 := hq_pow
+    rw [mul_one]
+    exact hq_pow
   -- Corner points for `p : ((Fin d → Fin q) × (Fin d → Fin q)) × (Ξ × Ξ × Ξ × Ξ)`
   let z00 : ((Fin d → Fin q) × (Fin d → Fin q)) → (Fin d → Fin q) := fun xx => xx.1
   let z10 : ((Fin d → Fin q) × (Fin d → Fin q)) → (Fin d → Fin q) := fun xx => merge S xx.2 xx.1
@@ -3224,8 +3222,8 @@ theorem coloring_lemma_5_1 {q d : ℕ} (hq : 32 ≤ q) (hd : 1 ≤ d)
     let v : Fin q → Fin q → ℝ := fun a y => P_iStar (fun _ => a) y
     have hv_dep : ∀ x y, P_iStar x y = v (x iStar) y := fun x y => by
       dsimp [v, P_iStar, g_coord]
-      rw [hμ_const_loc x (fun _ => x iStar) y,
-        g_coord_depends_only_on_i hq0 iStar Ybar rfl y]
+      exact congrArg₂ (· + ·) (hμ_const_loc x (fun _ => x iStar) y)
+        (g_coord_depends_only_on_i hq0 iStar Ybar (x₁ := x) (x₂ := fun _ => x iStar) rfl y)
     let τ : Fin q → Fin q := fun a =>
       (Finset.exists_mem_eq_sup' (fin_univ_nonempty hq0) (v a)).choose
     have hτ_max : ∀ a y, v a y ≤ v a (τ a) := fun a y => by
