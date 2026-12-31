@@ -3660,8 +3660,17 @@ lemma oneRole_fib_coupling_and_H_bound (P : CompilerParams) (b : ℕ+)
             rw [← Finset.sum_mul, hm1]
             split_ifs <;> ring
           rw [Finset.sum_congr rfl (fun y₁ _ => hsub y₁)]
-          rw [Finset.sum_congr rfl (fun y₁ _ => by rw [mul_sub, mul_one])]
-          rw [Finset.sum_sub_distrib, (hpFib R).2]
+          have hsub2 : (∑ y₁, pFib R y₁ * (1 - if (3 / 4 : ℝ) ≤ stepCondAt (b.1 * (P.lSig + 1))
+              (stepAlpha P b.1) (stepAlphaInhab P b.1) (pFib R) k y₁
+              ((stepAlphaEquivSig P b.1 hs).symm (stepDetCenter P b.1 (S_mask R) (pFib R) k))
+              then 1 else 0)) =
+              1 - ∑ y₁, pFib R y₁ * if (3 / 4 : ℝ) ≤ stepCondAt (b.1 * (P.lSig + 1))
+                (stepAlpha P b.1) (stepAlphaInhab P b.1) (pFib R) k y₁
+                ((stepAlphaEquivSig P b.1 hs).symm (stepDetCenter P b.1 (S_mask R) (pFib R) k))
+                then 1 else 0 := by
+            rw [Finset.sum_congr rfl (fun y₁ _ => by rw [mul_sub, mul_one]),
+              Finset.sum_sub_distrib, (hpFib R).2]
+          exact hsub2.symm
         · dsimp [modeTerm]; simp [hm', hs]
       · have hmf : S_mask R i = false := Bool.eq_false_iff.mpr hm
         have hmf' : S_mask R ⟨k.1 / (P.lSig + 1),
@@ -3737,12 +3746,10 @@ lemma oneRole_fib_coupling_and_H_bound (P : CompilerParams) (b : ℕ+)
       · simp only [hm', ↓reduceDIte, hs]
         by_cases htag : (∀ t, p0 ((stepAlphaEquivTag P b.1 hs).symm t) ≤ 1 / 4) ∧
             (∀ t, q0 ((stepAlphaEquivTag P b.1 hs).symm t) ≤ 1 / 4)
-        · dsimp only
-          rw [eq_true htag]
+        · rw [eq_true htag]
           simp only [not_true_eq_false, ↓reduceIte, add_zero]
           exact le_rfl
-        · dsimp only
-          rw [eq_false htag]
+        · rw [eq_false htag]
           simp only [not_false_eq_true, ↓reduceIte, zero_add]
           exact htv_le1
     · have hmf : S_mask R i = false := Bool.eq_false_iff.mpr hm
@@ -4410,7 +4417,6 @@ lemma oneRole_fib_coupling_and_H_bound (P : CompilerParams) (b : ℕ+)
       rw [Finset.sum_congr rfl (fun i _ => hrow_eq i), Finset.sum_add_distrib,
           Finset.sum_sub_distrib,
         Finset.sum_const, Finset.card_fin, nsmul_eq_mul, hsum_ra, hcomm]
-      exact le_rfl
     have hsum_R := Finset.sum_le_sum (fun R _ => mul_le_mul_of_nonneg_left (hH_R_bound R) (hpRaw.1
         R))
     have hconst_R : ∑ R : Fin b.1 → Fin 4 → Fin P.q,
