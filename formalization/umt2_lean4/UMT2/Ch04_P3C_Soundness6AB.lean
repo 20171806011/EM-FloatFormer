@@ -2873,12 +2873,13 @@ lemma history_coupling_corr_bound :
             have hle1 : ∑ b' : α (Fin.last n), γ (e (a, x), e (b', x')) ≤ γ_init (x, x') := by
               dsimp only [γ_init]
               exact Finset.single_le_sum
-                (fun a' (_ : a' ∈ Finset.univ) => Finset.sum_nonneg (fun _ _ => hγ_prob.1 _))
+                (f := fun a' => ∑ b' : α (Fin.last n), γ (e (a', x), e (b', x')))
+                (fun a' _ => Finset.sum_nonneg (fun _ _ => hγ_prob.1 _))
                 (Finset.mem_univ a)
             have hle2 : γ (e (a, x), e (b, x')) ≤
                 ∑ b' : α (Fin.last n), γ (e (a, x), e (b', x')) :=
-              Finset.single_le_sum (fun _ (_ : _ ∈ Finset.univ) => hγ_prob.1 _)
-                (Finset.mem_univ b)
+              Finset.single_le_sum (f := fun b' => γ (e (a, x), e (b', x')))
+                (fun _ _ => hγ_prob.1 _) (Finset.mem_univ b)
             linarith [hγ_prob.1 (e (a, x), e (b, x'))]
           simp [h0, hγ0]
         · simp only [h0, ↓reduceIte]
@@ -5151,40 +5152,31 @@ def eq62WitnessPFibProbProp (P : CompilerParams) (b : ℕ+) {ι : Type*}
       (∀ k : Fin (b.1 * (P.lSig + 1)), stepAlpha P b.1 k) → ℝ) : Prop :=
   ∀ z R, IsProbDist (pFib z R)
 
-structure Eq62WitnessBase (b : ℕ+) (ι : Type*) [Fintype ι] where
-  P : CompilerParams
+structure Eq62WitnessData (b : ℕ+) (ι : Type*) (P : CompilerParams) where
   w : ι → ℝ
-  hw : eq62WitnessWProbProp w
   px : ι → Word P.M0 b.1 → ℝ
-  hpx : eq62WitnessPxProbProp P b px
-
-structure Eq62WitnessFibers (b : ℕ+) (ι : Type*) [Fintype ι]
-    extends Eq62WitnessBase b ι where
   pRaw : ι → (Fin b.1 → Fin 4 → Fin P.q) → ℝ
-  hpRaw : eq62WitnessPRawProbProp P b pRaw
   pFib : ι → (Fin b.1 → Fin 4 → Fin P.q) →
     (∀ k : Fin (b.1 * (P.lSig + 1)), stepAlpha P b.1 k) → ℝ
-  hpFib : eq62WitnessPFibProbProp P b pFib
-
-structure Eq62WitnessScalars (b : ℕ+) (ι : Type*) [Fintype ι]
-    extends Eq62WitnessFibers b ι where
   S_mask : ι → (Fin b.1 → Fin 4 → Fin P.q) → Fin b.1 → Bool
   gammaCorr : ι → ℝ
-  hgammaCorr : ∀ z, 0 ≤ gammaCorr z
   gammaBuf : ι → ℝ
-  hgammaBuf : ∀ z, 0 ≤ gammaBuf z
-
-structure Eq62WitnessTerms (b : ℕ+) (ι : Type*) [Fintype ι]
-    extends Eq62WitnessScalars b ι where
   thetaDiffExp : ι → (Fin b.1 → Fin 4 → Fin P.q) → ℝ
-  hthetaDiffExp : ∀ z R, 0 ≤ thetaDiffExp z R
   thetaModeDist : ι → (Fin b.1 → Fin 4 → Fin P.q) → ℝ
-  hthetaMode_le : ∀ z R, thetaModeDist z R ≤ 4 * thetaDiffExp z R
   s_tot : ℝ
-  hs_nn : 0 ≤ s_tot
 
 structure Eq62Witness (T : PermTest) (D r0 rt : ℚ) (b : ℕ+) (ι : Type*) [Fintype ι]
-    extends Eq62WitnessTerms b ι where
+    (P : CompilerParams := compilerParamsOf T D r0 rt)
+    extends Eq62WitnessData b ι P where
+  hw : eq62WitnessWProbProp w
+  hpx : eq62WitnessPxProbProp P b px
+  hpRaw : eq62WitnessPRawProbProp P b pRaw
+  hpFib : eq62WitnessPFibProbProp P b pFib
+  hgammaCorr : ∀ z, 0 ≤ gammaCorr z
+  hgammaBuf : ∀ z, 0 ≤ gammaBuf z
+  hthetaDiffExp : ∀ z R, 0 ≤ thetaDiffExp z R
+  hthetaMode_le : ∀ z R, thetaModeDist z R ≤ 4 * thetaDiffExp z R
+  hs_nn : 0 ≤ s_tot
   h_main_eq62 : eq62WitnessMainProp P b w pRaw pFib S_mask gammaCorr gammaBuf thetaDiffExp s_tot
   h_rawDeficit_nn : eq62WitnessRawDeficitProp P b pRaw
   h_stepSlack_nn : eq62WitnessStepSlackProp P b pFib S_mask
