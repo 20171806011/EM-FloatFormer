@@ -358,8 +358,8 @@ private lemma permTestJMask_slot_nz (P : CompilerParams) {n_len : ℕ}
   exact Finset.prod_eq_zero (Finset.mem_univ i) hprod_i
 
 private lemma permTest_step4_psi_eq (T : PermTest) (P : CompilerParams)
-    (hm : P.mWords = T.words.length) (hn : P.nOps = totalOps T)
-    (hr : P.numRels = (opRelList T).length) (hq : 0 < P.q) (hq32 : 32 ≤ P.q)
+    (_hm : P.mWords = T.words.length) (hn : P.nOps = totalOps T)
+    (_hr : P.numRels = (opRelList T).length) (hq : 0 < P.q) (hq32 : 32 ≤ P.q)
     (n_len : ℕ) (π_op3 : Fin P.lSig → Equiv.Perm (Fin n_len))
     (σ4 : Fin n_len → Fin P.lSig → Equiv.Perm (Fin P.q))
     (mIdx : Fin P.lSig) (hmIdx_slot : sigRawSlot P mIdx = 3) (hπ3_mIdx : π_op3 mIdx = 1)
