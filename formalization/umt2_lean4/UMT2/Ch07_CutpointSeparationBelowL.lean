@@ -887,13 +887,13 @@ private lemma step6_per_e_spec (C : ComputableModel)
       hP0_ge2 hLnat_pos ht_pos hK hM1
       (by dsimp [S_yesQ, r_yesQ, step6GapDen]; push_cast; rfl)
       (by rw [← hmscale_N]; exact hK_bd.2.2) (by rw [← hmscale_N]; exact hM1_bd.2.2)
-    dsimp [y_bd]; rw [hmscale_N]; exact hy
+    dsimp [y_bd]; rw [hmscale_N]; push_cast at hy ⊢; exact hy
   · have hn := step6_per_e_no_case C hS hSrc L D H hD0 hDL hLH hH2L hH1 p q d Δ0
       hp_pos hpq hΔ0 hL_eq hH_eq hD_eq hq19_gt e P0 L_nat t K M1
       r_effQ s_bitQ S_starQ c_MQ c_KQ hP0_ge2 hLnat_pos ht_pos hK hM1 hLnat_eq hLnat_ge_P0
       rfl rfl rfl rfl hcMQ_pos hcKQ_pos hmid_gtR hq_gtR
       (by rw [← hmscale_N]; exact hK_bd.2.1) (by rw [← hmscale_N]; exact hM1_bd.2.1)
-    dsimp [n_bd]; rw [hmscale_N]; exact hn
+    dsimp [n_bd]; rw [hmscale_N]; push_cast at hn ⊢; exact hn
 
 theorem step6_yes_no_gap_and_input_completeness_cond (C : ComputableModel)
     (hS : BCVIIPromise C) (hSrc : Step2ConvexSource C hS)
@@ -1435,7 +1435,6 @@ lemma scaleLossTableCode_eq (L : ℚ) (hL0 : 0 ≤ L) (hL1 : L ≤ 1) (T : LossT
     have hget := encodeLossTable_entries_get Ts ⟨x, show x < Ts.X from hx⟩
       ⟨q, show q < Ts.Q from hq⟩ ⟨a, show a < Ts.A from ha⟩
     dsimp only [Ts] at hget
-    dsimp only at hget
     rw [hidx, ← List.getElem?_eq_getElem h2] at hget
     rw [Option.some.inj hget.symm]
     simp only [List.getElem_map, List.getElem_range]
@@ -1471,7 +1470,7 @@ theorem nonmetric_zero_offdiag_fixed_cut_hard_note (C : ComputableModel) (hS : B
     constructor
     · rintro ⟨T, hT, hlt⟩
       refine ⟨scaleLossTable L hL0.le hL1 T, ?_, ?_⟩
-      · dsimp only; rw [hT]; exact (scaleLossTableCode_eq L hL0.le hL1 T).symm
+      · dsimp only; rw [hT]; exact scaleLossTableCode_eq L hL0.le hL1 T
       · rwa [scaleLossTable_R_J L D hL0 hL1 hD0.le]
     · rintro ⟨Ts, hTs, hlt⟩
       dsimp only at hTs
@@ -1692,7 +1691,8 @@ theorem witness_check_cutpoint_separation :
             have hp0 : (diracSimplex witnessRhoEasy.hA ⟨0, witnessRhoEasy.hA⟩).probs a = 0 := by
               dsimp [diracSimplex]; exact ite_eq_right_iff.mpr (fun h => absurd h hne)
             rw [hp0, zero_mul]
-        simp only [hterm, Finset.sum_const_zero, Nat.cast_zero, mul_zero]; exact le_rfl
+        simp only [hterm, Finset.sum_const_zero]
+        exact le_of_eq (by rw [Rat.cast_zero, mul_zero])
       have hKJ1 : K_J witnessRhoEasy 1 0 (by norm_num) = 1 := by
         classical
         exact le_antisymm (Nat.find_min' (exists_exact_J_cover witnessRhoEasy 1 0 (by norm_num))
