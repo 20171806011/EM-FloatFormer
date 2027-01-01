@@ -488,8 +488,20 @@ private lemma primrec_ppBody_of {α : Type*} [Primcodable α]
   have hQm := primrec_nat_pow.comp hdQ hm
   have hAm := primrec_nat_pow.comp hdA hm
   have hlen := Primrec.nat_mul.comp (Primrec.nat_mul.comp hXm hQm) hAm
-  have hentries := Primrec.list_map (Primrec.list_range.comp hlen)
-    (Primrec₂.mk (ch04_primrec_ppEntry_of (hd.comp Primrec.fst) (hm.comp Primrec.fst) Primrec.snd))
+  have hentry : Primrec₂ (fun (a : α) (idx : ℕ) =>
+      let d := fd a
+      let m := fm a
+      let Qm := d.2.1 ^ m
+      let Am := d.2.2.1 ^ m
+      let x := idx / (Qm * Am)
+      let rem := idx % (Qm * Am)
+      let q := rem / Am
+      let a' := rem % Am
+      let s := ratSumRange m (fun j =>
+        tableDataCost d (digitAt d.1 x j) (digitAt d.2.1 q j) (digitAt d.2.2.1 a' j))
+      encodeRatRep (ratRepDiv s (false, m, 1))) :=
+    Primrec₂.mk (ch04_primrec_ppEntry_of (hd.comp Primrec.fst) (hm.comp Primrec.fst) Primrec.snd)
+  have hentries := Primrec.list_map (Primrec.list_range.comp hlen) hentry
   exact Primrec₂.natPair.comp hXm (Primrec₂.natPair.comp hQm
     (Primrec₂.natPair.comp hAm (primrec_encodeNatList.comp hentries)))
 
@@ -760,20 +772,42 @@ private lemma condAmpTable_computable (hS : BCVIIPromise mathlibComputableModel)
   dsimp only [condAmpTable]
   exact hpp
 
+private lemma computable_ratRepMul_of {α : Type*} [Primcodable α]
+    {fa fb : α → RatRep} (ha : Computable fa) (hb : Computable fb) :
+    Computable (fun a => ratRepMul (fa a) (fb a)) :=
+  Computable.comp
+    (primrec_ratRepMul.to_comp : Computable (fun p : RatRep × RatRep => ratRepMul p.1 p.2))
+    (ha.pair hb)
+
+private lemma computable_ratRepAdd_of {α : Type*} [Primcodable α]
+    {fa fb : α → RatRep} (ha : Computable fa) (hb : Computable fb) :
+    Computable (fun a => ratRepAdd (fa a) (fb a)) :=
+  Computable.comp
+    (primrec_ratRepAdd.to_comp : Computable (fun p : RatRep × RatRep => ratRepAdd p.1 p.2))
+    (ha.pair hb)
+
+private lemma computable_ratRepLe_of {α : Type*} [Primcodable α]
+    {fa fb : α → RatRep} (ha : Computable fa) (hb : Computable fb) :
+    Computable (fun a => ratRepLe (fa a) (fb a)) :=
+  Computable.comp
+    (primrec_ratRepLe.to_comp : Computable (fun p : RatRep × RatRep => ratRepLe p.1 p.2))
+    (ha.pair hb)
+
 private lemma computable_ratLeAffine {α : Type*} [Primcodable α] {fb : α → ℕ}
     (hb : Computable fb) (r0Rep eRep : RatRep) :
     Computable (fun p : α × RatRep =>
       ratRepLe p.2 (ratRepAdd (ratRepMul (false, fb p.1, 1) r0Rep) eRep)) := by
-  have hstep : Primrec (fun p : ℕ × RatRep =>
-      ratRepLe p.2 (ratRepAdd (ratRepMul (false, p.1, 1) r0Rep) eRep)) := by
-    have pb : Primrec (fun p : ℕ × RatRep => p.1) := Primrec.fst
-    have pq : Primrec (fun p : ℕ × RatRep => p.2) := Primrec.snd
-    have hrhs := primrec_ratRepAdd.comp (primrec_ratRepMul.comp
-      (Primrec.pair (Primrec.const false) (Primrec.pair pb (Primrec.const 1)))
-      (Primrec.const r0Rep)) (Primrec.const eRep)
-    exact primrec_ratRepLe.comp pq hrhs
-  exact Computable.comp hstep.to_comp
-    (Computable.pair (Computable.comp hb Primrec.fst.to_comp) Computable.snd)
+  have hb1 : Computable (fun p : α × RatRep => fb p.1) := hb.comp Computable.fst
+  have hpair1 : Computable (fun p : α × RatRep => (fb p.1, 1)) :=
+    hb1.pair (Computable.const 1)
+  have hrep : Computable (fun p : α × RatRep => (false, fb p.1, 1)) :=
+    (Computable.const false).pair hpair1
+  have hmul : Computable (fun p : α × RatRep => ratRepMul (false, fb p.1, 1) r0Rep) :=
+    computable_ratRepMul_of hrep (Computable.const r0Rep)
+  have hadd : Computable (fun p : α × RatRep =>
+      ratRepAdd (ratRepMul (false, fb p.1, 1) r0Rep) eRep) :=
+    computable_ratRepAdd_of hmul (Computable.const eRep)
+  exact computable_ratRepLe_of Computable.snd hadd
 
 /-- §7.2 `Mathlib` impossibility: no total computable `e`-accurate rational approximator. -/
 theorem approx_degree_0prime_mathlib_cond (hS : BCVIIPromise mathlibComputableModel)
@@ -1641,7 +1675,7 @@ private lemma sigma02_reduces_to_finiteEnumSet (L : ℕ → Prop)
     dsimp only at hmem
     rw [Nat.unpair_pair] at hmem
     dsimp only at hmem
-    exact (Part.mem_some_iff.mp hmem).symm
+    exact Part.mem_some_iff.mp hmem
   have hex_step : ∀ x s, ∃ t, evalStep (f x) s t = some (leastGood x s) := by
     intro x s
     have hmem : leastGood x s ∈
@@ -1894,14 +1928,13 @@ private lemma computable_blockSel_to_approx (D : ℚ) (hD0 : 0 < D) (hD1 : D < 1
     change Nat.rfind ↑(pred x) = Part.some (Nat.find (htot x))
     rw [Part.eq_some_iff, Nat.mem_rfind]
     refine ⟨?_, fun {m} hm => ?_⟩
-    · rw [← Nat.find_spec (htot x)]
-      exact Part.mem_some _
-    · have hfm : pred x m = false := by
-        cases hp : pred x m
-        · rfl
-        · exact False.elim (Nat.find_min (htot x) hm hp)
-      rw [← hfm]
-      exact Part.mem_some _
+    · change true ∈ Part.some (pred x (Nat.find (htot x)))
+      exact Part.mem_some_iff.mpr (Nat.find_spec (htot x)).symm
+    · change false ∈ Part.some (pred x m)
+      rw [Part.mem_some_iff]
+      cases hp : pred x m
+      · rfl
+      · exact False.elim (Nat.find_min (htot x) hm hp)
   let outFn : ℕ → ℕ := fun x =>
     let n := (Nat.unpair (Nat.find (htot x))).1
     encodeRatRep (ratRepMul (false, n + 1, 1) (ratToRatRep δ))
