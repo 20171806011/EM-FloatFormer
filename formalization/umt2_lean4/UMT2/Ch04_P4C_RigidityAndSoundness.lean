@@ -1348,9 +1348,8 @@ private lemma permTest_aux_Pplus_bnd (T : PermTest) (P : CompilerParams)
         (32 : ℝ) * ((∑ j : Fin n_len, (T_target r0 - L_load r0 j) : ℕ) : ℝ) := by
       have h1 : (P.eps : ℝ) * (P.K : ℝ) * (Bad_i.card : ℝ) ≤
           (P.eps : ℝ) * (P.K : ℝ) * ((P.lSig : ℝ) * (P.Gprod : ℝ) *
-            ((∑ j : Fin n_len, (T_target r0 - L_load r0 j) : ℕ) : ℝ)) := by
-        rw [mul_assoc (P.eps : ℝ) (P.K : ℝ), mul_assoc (P.eps : ℝ) (P.K : ℝ)]
-        exact mul_le_mul_of_nonneg_left hbadR (mul_nonneg heps_pos.le (Nat.cast_nonneg P.K))
+            ((∑ j : Fin n_len, (T_target r0 - L_load r0 j) : ℕ) : ℝ)) :=
+        mul_le_mul_of_nonneg_left hbadR (mul_nonneg heps_pos.le (Nat.cast_nonneg P.K))
       have h2 := mul_le_mul_of_nonneg_right heps_prod (Nat.cast_nonneg
         (∑ j : Fin n_len, (T_target r0 - L_load r0 j)))
       calc (P.eps : ℝ) * (P.K : ℝ) * (Bad_i.card : ℝ)
@@ -2051,6 +2050,7 @@ private lemma permTest_aux_LF_ge_L (T : PermTest) {D r0 : ℚ} (rt : ℚ)
   dsimp only [m4, m3, m2, m1, mCoeff]
   rw [hSa, hlSig, hB, hq, hGprod, hepsInv, hD1_eq, hE2_eq]
   unfold permTestLF permTestD1 permTestE2 permTestE0
+  dsimp only
   rw [hP0_exact.2.1, ← mul_assoc]
   exact le_max_iff.mpr (Or.inr (le_max_right _ _))
 
