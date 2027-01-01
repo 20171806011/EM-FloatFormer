@@ -459,7 +459,7 @@ def dedupQuestions (T : LossTable) : LossTable where
   hA := T.hA
   c := fun x q a => T.c x ((dedupQuestionIdxs T)[q.1]'q.2) a
   h_bounds := fun x q a => T.h_bounds x _ a
-  h_row_min := fun x q => T.h_row_min x _
+  h_row_min := fun x _ => T.h_row_min x _
 
 /-- Deduplicating identical question rows preserves `g`, `K_J`, and `R_J`. -/
 theorem dedup_questions_preserves_R_J (T : LossTable) :
@@ -1363,7 +1363,7 @@ def buildTwoScaleMetric (ρ : LossTable)
   h_row_min := fun i q => ⟨i, by simp [twoScalePairDist]⟩
   eq_dim := rfl
   diag_zero := fun i q => by simp [twoScalePairDist]
-  symm := fun i j q => by
+  symm := fun i j _ => by
     dsimp [twoScalePairDist]
     by_cases hij : (twoScaleEquiv ρ.X K M1 ρ.A).symm i =
         (twoScaleEquiv ρ.X K M1 ρ.A).symm j
@@ -1383,7 +1383,7 @@ def buildTwoScaleMetric (ρ : LossTable)
       twoScalePairDist ρ L H K M1 q a b + twoScalePairDist ρ L H K M1 q b c
     by_cases hac : a = c
     · subst hac
-      simp only [twoScalePairDist, ↓reduceIte]
+      simp only [twoScalePairDist, eq_self_iff_true, ↓reduceIte]
       exact add_nonneg (twoScalePairDist_nonneg ρ L H K M1 q hL hLH a b)
         (twoScalePairDist_nonneg ρ L H K M1 q hL hLH b a)
     · by_cases hab : a = b
@@ -1408,7 +1408,7 @@ theorem two_scale_metric_is_InMetricClassLH (ρ : LossTable)
     Tplus.Q = ρ.Q ∧
     Tplus.A = ρ.X * K * M1 + ρ.A * K := by
   intro Tplus
-  refine ⟨⟨hL, hLH, hH2L, fun i j q hij => ?_⟩, rfl, rfl, rfl⟩
+  refine ⟨⟨hL, hLH, hH2L, fun i j _ hij => ?_⟩, rfl, rfl, rfl⟩
   have hij' : i ≠ j := fun h => hij (congrArg Fin.val h)
   have hne : (twoScaleEquiv ρ.X K M1 ρ.A).symm i ≠
       (twoScaleEquiv ρ.X K M1 ρ.A).symm j :=
@@ -1909,7 +1909,6 @@ lemma two_scale_mode2_K_J_le (ρ : LossTable)
           change ∑ z : Fin Tplus.X, _ = 1
           rw [← Equiv.sum_comp eSum]
           rw [Fintype.sum_sum_type]
-          have hl : ∑ _xu : (Fin ρ.X × Fin K) × Fin M1, (0 : ℝ) = 0 := by simp
           have hr_eq : ∀ au : Fin ρ.A × Fin K,
               (match eSum.symm (eSum (Sum.inr au)) with
                | Sum.inl _ => (0 : ℝ)
@@ -1921,8 +1920,8 @@ lemma two_scale_mode2_K_J_le (ρ : LossTable)
                | Sum.inl _ => (0 : ℝ)
                | Sum.inr (act, u') => if u' = uVec i then s.probs act else 0) = 0 := fun xuv => by
             rw [eSum.symm_apply_apply]
-          simp_rw [hl_eq, hr_eq, Fintype.sum_prod_type]
-          rw [Finset.sum_const_zero, zero_add]
+          simp_rw [hl_eq, hr_eq]
+          rw [Finset.sum_const_zero, zero_add, Fintype.sum_prod_type]
           have hinner : ∀ act : Fin ρ.A,
               (∑ u' : Fin K, if u' = uVec i then s.probs act else 0) = s.probs act := fun act => by
             simp
@@ -2993,8 +2992,6 @@ private lemma step5_out_entropy_ub {ρ : LossTable} {K M1 : ℕ}
       rw [← Finset.sum_mul, ← div_eq_mul_inv,
         Finset.sum_subtype OutSet (fun _ => Iff.rfl), hOut_sum, div_self h1mbU_pos.ne']
     obtain ⟨wMax, hwMax_mem, hwMax⟩ := Finset.exists_mem_eq_sup' hOut_ne νL
-    have hne_sub : Nonempty { w : (Fin ρ.X × Fin K) × Fin M1 // w ∈ OutSet } :=
-      ⟨⟨wMax, hwMax_mem⟩⟩
     have haout_eq : a_out = νL wMax := (haout_def hOut_ne).trans hwMax.symm
     have hle_ent := shannonEntropy_le_one_add_one_sub_max houtDist ⟨wMax, hwMax_mem⟩
     have hcard_le : (Fintype.card { w : (Fin ρ.X × Fin K) × Fin M1 // w ∈ OutSet } : ℝ) ≤
@@ -3006,7 +3003,7 @@ private lemma step5_out_entropy_ub {ρ : LossTable} {K M1 : ℕ}
       exact_mod_cast (le_trans h1.le h2)
     have hsub_pos : (0 : ℝ) <
         (Fintype.card { w : (Fin ρ.X × Fin K) × Fin M1 // w ∈ OutSet } : ℝ) :=
-      Nat.cast_pos.mpr Fintype.card_pos
+      Nat.cast_pos.mpr (Fintype.card_pos_iff.mpr ⟨⟨wMax, hwMax_mem⟩⟩)
     have hlog_le : log2 (Fintype.card { w // w ∈ OutSet } : ℝ) ≤ logMt + logK + logM1 := by
       rw [← hlog_card]
       exact log2_le_log2 hsub_pos hcard_le
@@ -3103,7 +3100,7 @@ private lemma step5_u0_entropy_ub2 (ρ : LossTable) {M1 : ℕ} (hM1 : 0 < M1)
       simp [hx0, hsup0, condV]
     · have hx_pos : 0 < ν_tilde x := lt_of_le_of_ne (hν_tilde.1 x) (Ne.symm hx0)
       have hcv_prob : IsProbDist (condV x) :=
-        ⟨fun v => by
+        ⟨fun _ => by
           dsimp [condV]; simp only [hx0, ↓reduceIte]
           exact div_nonneg (hcond_u0.1 _) hx_pos.le, hcondV_sum x hx0⟩
       obtain ⟨vMax, _, hvMax⟩ :=
@@ -3225,12 +3222,14 @@ private lemma step5_caseB_live_lb (ρ : LossTable)
     dsimp [b_U]; exact (congrFun hp_u_def u₀).symm
   let cond_u0 : Fin ρ.X × Fin M1 → ℝ := fun xv => νL ((xv.1, u₀), xv.2) / b_U
   have hcond_u0 : IsProbDist cond_u0 := by
-    refine ⟨fun xv => div_nonneg (hνL.1 _) hbU_pos.le, ?_⟩
+    refine ⟨fun _ => div_nonneg (hνL.1 _) hbU_pos.le, ?_⟩
     dsimp [cond_u0]
     simp_rw [div_eq_mul_inv]
     rw [← Finset.sum_mul, ← div_eq_mul_inv, Fintype.sum_prod_type, hsum_u0,
       div_self hbU_pos.ne']
-  obtain ⟨xv_max, _, hxv_max⟩ := Finset.exists_mem_eq_sup' Finset.univ_nonempty cond_u0
+  obtain ⟨xv_max, _, hxv_max⟩ := Finset.exists_mem_eq_sup'
+    (⟨⟨⟨0, ρ.hX⟩, ⟨0, hM1⟩⟩, Finset.mem_univ _⟩ :
+      (Finset.univ : Finset (Fin ρ.X × Fin M1)).Nonempty) cond_u0
   let a0 : ℝ := cond_u0 xv_max
   have ha0_0 : 0 ≤ a0 := hcond_u0.1 xv_max
   have ha0_1 : a0 ≤ 1 := isProbDist_le_one hcond_u0 xv_max
@@ -3292,7 +3291,7 @@ private lemma step5_caseB_live_lb (ρ : LossTable)
     exact Finset.le_sup' νL hmem
   let ν_tilde : Fin ρ.X → ℝ := fun x => ∑ v : Fin M1, cond_u0 (x, v)
   have hν_tilde : IsProbDist ν_tilde := by
-    refine ⟨fun x => Finset.sum_nonneg (fun v _ => hcond_u0.1 _), ?_⟩
+    refine ⟨fun _ => Finset.sum_nonneg (fun _ _ => hcond_u0.1 _), ?_⟩
     dsimp [ν_tilde]
     exact (Fintype.sum_prod_type cond_u0).symm.trans hcond_u0.2
   let tg : ℝ := g ρ ν_tilde
@@ -3605,7 +3604,9 @@ theorem step5_phi_positivity_and_ceiling_slack (ρ : LossTable)
       push_cast
       ring
     by_cases hbU_case : b_U ≤ 1 / 2
-    · obtain ⟨xuv_max, _, hxuv_max⟩ := Finset.exists_mem_eq_sup' Finset.univ_nonempty νL
+    · obtain ⟨xuv_max, _, hxuv_max⟩ := Finset.exists_mem_eq_sup'
+        (⟨⟨⟨⟨0, ρ.hX⟩, ⟨0, hK⟩⟩, ⟨0, hM1⟩⟩, Finset.mem_univ _⟩ :
+          (Finset.univ : Finset ((Fin ρ.X × Fin K) × Fin M1)).Nonempty) νL
       let a_max : ℝ := νL xuv_max
       have ham0 : 0 ≤ a_max := hνL.1 xuv_max
       have ham1 : a_max ≤ 1 := isProbDist_le_one hνL xuv_max
@@ -4988,7 +4989,7 @@ private lemma step6_per_e_yes_case (C : ComputableModel)
     C.Halts e →
     R_J Tpe.toLossTable D hD0.le ≤
       (((c_KQ + c_MQ + 1) - (d : ℚ) * S_yesQ) * ((t * L_nat : ℕ) : ℚ) + 3 : ℝ) := by
-  intro Tpe hHalts
+  intro _Tpe hHalts
   let m_scale := t * L_nat
   have hLnat_posR : (0 : ℝ) < (L_nat : ℝ) := Nat.cast_pos.mpr hLnat_pos
   have hmscale_posR : (0 : ℝ) < (m_scale : ℝ) :=
@@ -5045,7 +5046,7 @@ private lemma step6_per_e_no_case (C : ComputableModel)
     ¬ C.Halts e →
     (((c_KQ + c_MQ + 1) - (d : ℚ) * S_starQ) * ((t * L_nat : ℕ) : ℚ) - 2 : ℝ) ≤
       R_J Tpe.toLossTable D hD0.le := by
-  intro Tpe hNoHalts
+  intro _Tpe hNoHalts
   let m_scale := t * L_nat
   have hc0_b := hSrc.hc0_bounds e
   have hovh_nn := hSrc.hovh_nn e
@@ -5260,7 +5261,7 @@ private lemma step6_per_e_spec (C : ComputableModel)
     dsimp [n_bd, y_bd]; push_cast at *; linarith [hmul]
   refine ⟨hLnat_pos, ht_pos, hK_bd.1, hM1_bd.1, y_bd, n_bd, hcut_eq, hdiff_eq.ge,
     by rw [hdiff_eq]; exact ht_gapR, fun hK hM1 => ?_⟩
-  intro Tpe
+  intro _Tpe
   refine ⟨(two_scale_metric_is_InMetricClassLH _ _ L H hL0 hLH hH2L.le hH1 _ _ hK hM1).1, ?_, ?_⟩
   · exact step6_per_e_yes_case C hS hSrc L D H hD0 hDL hLH hH2L hH1 p q d Δ0
       hp_pos hpq hΔ0 hL_eq hH_eq hD_eq e P0 L_nat t K M1 c_KQ c_MQ S_yesQ
@@ -5820,13 +5821,13 @@ def witnessRhoHard : LossTable where
     `(21.5)` midpoint identities, Gate-2 ceiling-slack regression at
     `L_scale = 20, K = 2, M1 = 2, b_U = 979/1000`, and 8-letter separation witness. -/
 theorem witness_check_cutpoint_separation :
-    let Tk2 := buildTwoScaleMetric witnessK2 (fun x q a => by
+    let Tk2 := buildTwoScaleMetric witnessK2 (fun _ _ _ => by
       dsimp [witnessK2]; split_ifs <;> simp) (1 / 3) (1 / 2)
       (by norm_num) (by norm_num) (by norm_num) (by norm_num) 2 2 (by norm_num) (by norm_num)
-    let Tk3 := buildTwoScaleMetric witnessK3 (fun x q a => by
+    let Tk3 := buildTwoScaleMetric witnessK3 (fun _ _ _ => by
       dsimp [witnessK3]; split_ifs <;> simp) (1 / 3) (1 / 2)
       (by norm_num) (by norm_num) (by norm_num) (by norm_num) 2 2 (by norm_num) (by norm_num)
-    let Tc4 := buildTwoScaleMetric witnessC4TwoQ (fun x q a => by
+    let Tc4 := buildTwoScaleMetric witnessC4TwoQ (fun _ _ _ => by
       dsimp [witnessC4TwoQ]; split_ifs <;> simp) (1 / 3) (1 / 2)
       (by norm_num) (by norm_num) (by norm_num) (by norm_num) 2 2 (by norm_num) (by norm_num)
     (InMetricClassLH (1 / 3) (1 / 2) Tk2 ∧ Tk2.X = 12) ∧
@@ -5840,10 +5841,10 @@ theorem witness_check_cutpoint_separation :
         92969 / 200000 ∧
       (0 : ℝ) ≤ (979 / 1000 : ℝ) + (1 / 100 : ℝ) ∧
       (0 : ℝ) ≤ (979 / 1000 : ℝ) * (1 / 10 : ℝ) + (1 / 100 : ℝ)) ∧
-    (let Te := buildTwoScaleMetric witnessRhoEasy (fun x q a => by
+    (let Te := buildTwoScaleMetric witnessRhoEasy (fun _ _ _ => by
         dsimp [witnessRhoEasy]; split_ifs <;> simp) (2 / 5) (3 / 5)
         (by norm_num) (by norm_num) (by norm_num) (by norm_num) 2 2 (by norm_num) (by norm_num)
-      let Th := buildTwoScaleMetric witnessRhoHard (fun x q a => by
+      let Th := buildTwoScaleMetric witnessRhoHard (fun _ _ _ => by
         dsimp [witnessRhoHard]; split_ifs <;> simp) (2 / 5) (3 / 5)
         (by norm_num) (by norm_num) (by norm_num) (by norm_num) 2 2 (by norm_num) (by norm_num)
       InMetricClassLH (2 / 5) (3 / 5) Te ∧ InMetricClassLH (2 / 5) (3 / 5) Th ∧
@@ -5852,15 +5853,15 @@ theorem witness_check_cutpoint_separation :
         R_J Th.toLossTable (1 / 4) (by norm_num)) := by
   intro Tk2 Tk3 Tc4
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
-  · have h := two_scale_metric_is_InMetricClassLH witnessK2 (fun x q a => by
+  · have h := two_scale_metric_is_InMetricClassLH witnessK2 (fun _ _ _ => by
       dsimp [witnessK2]; split_ifs <;> simp) (1 / 3) (1 / 2)
       (by norm_num) (by norm_num) (by norm_num) (by norm_num) 2 2 (by norm_num) (by norm_num)
     exact ⟨h.1, by dsimp [Tk2, buildTwoScaleMetric, witnessK2]; rfl⟩
-  · have h := two_scale_metric_is_InMetricClassLH witnessK3 (fun x q a => by
+  · have h := two_scale_metric_is_InMetricClassLH witnessK3 (fun _ _ _ => by
       dsimp [witnessK3]; split_ifs <;> simp) (1 / 3) (1 / 2)
       (by norm_num) (by norm_num) (by norm_num) (by norm_num) 2 2 (by norm_num) (by norm_num)
     exact ⟨h.1, by dsimp [Tk3, buildTwoScaleMetric, witnessK3]; rfl⟩
-  · have h := two_scale_metric_is_InMetricClassLH witnessC4TwoQ (fun x q a => by
+  · have h := two_scale_metric_is_InMetricClassLH witnessC4TwoQ (fun _ _ _ => by
       dsimp [witnessC4TwoQ]; split_ifs <;> simp) (1 / 3) (1 / 2)
       (by norm_num) (by norm_num) (by norm_num) (by norm_num) 2 2 (by norm_num) (by norm_num)
     exact ⟨h.1, by dsimp [Tc4, buildTwoScaleMetric, witnessC4TwoQ]; rfl⟩
@@ -5879,13 +5880,13 @@ theorem witness_check_cutpoint_separation :
       unfold phiExpr; norm_num
     exact ⟨hphi, heval, by norm_num, by norm_num⟩
   · intro Te Th
-    have he := two_scale_metric_is_InMetricClassLH witnessRhoEasy (fun x q a => by
+    have he := two_scale_metric_is_InMetricClassLH witnessRhoEasy (fun _ _ _ => by
       dsimp [witnessRhoEasy]; split_ifs <;> simp) (2 / 5) (3 / 5)
       (by norm_num) (by norm_num) (by norm_num) (by norm_num) 2 2 (by norm_num) (by norm_num)
-    have hh := two_scale_metric_is_InMetricClassLH witnessRhoHard (fun x q a => by
+    have hh := two_scale_metric_is_InMetricClassLH witnessRhoHard (fun _ _ _ => by
       dsimp [witnessRhoHard]; split_ifs <;> simp) (2 / 5) (3 / 5)
       (by norm_num) (by norm_num) (by norm_num) (by norm_num) 2 2 (by norm_num) (by norm_num)
-    have hTe_mode2 := two_scale_mode2_R_J_le witnessRhoEasy (fun x q a => by
+    have hTe_mode2 := two_scale_mode2_R_J_le witnessRhoEasy (fun _ _ _ => by
       dsimp [witnessRhoEasy]; split_ifs <;> simp) (2 / 5) (3 / 5)
       (by norm_num) (by norm_num) (by norm_num) (by norm_num) 2 2 (by norm_num) (by norm_num)
       0 (by norm_num) le_rfl
