@@ -641,14 +641,14 @@ private lemma primrec_canonQList_step (Hrep : RatRep) :
     have hm : Primrec (fun s : (LossTableData × ℕ) × ℕ => s.1.2) :=
       Primrec.snd.comp Primrec.fst
     have hq : Primrec (fun s : (LossTableData × ℕ) × ℕ => s.2) := Primrec.snd
-    exact (PrimrecRel.decide Primrec.eq).comp
-      ((primrec_qMaskOf Hrep).comp (hd.pair hq)) hm
+    have hmask : Primrec (fun s : (LossTableData × ℕ) × ℕ => qMaskOf Hrep s.1.1 s.2) :=
+      (primrec_qMaskOf Hrep).comp (hd.pair hq)
+    exact Primrec₂.comp (PrimrecRel.decide (Primrec.eq (α := ℕ))) hmask hm
   have hQ : Primrec (fun dm : LossTableData × ℕ => dm.1.2.1) :=
     Primrec.fst.comp (Primrec.snd.comp Primrec.fst)
   have hpred_u : Primrec (fun dm : LossTableData × ℕ =>
       anyRange dm.1.2.1 (fun q => decide (qMaskOf Hrep dm.1 q = dm.2))) :=
-    primrec_anyRange hQ (show Primrec₂ (fun (dm : LossTableData × ℕ) (q : ℕ) =>
-      decide (qMaskOf Hrep dm.1 q = dm.2)) from hdec_eq)
+    primrec_anyRange hQ (Primrec.to₂ hdec_eq)
   have hcond : Primrec (fun p : LossTableData × ℕ × List ℕ =>
       anyRange p.1.2.1 (fun q => decide (qMaskOf Hrep p.1 q = p.2.1))) :=
     hpred_u.comp (Primrec.fst.pair (Primrec.fst.comp Primrec.snd))
@@ -662,10 +662,7 @@ private lemma primrec_canonQList (Hrep : RatRep) : Primrec (canonQList Hrep) := 
     Primrec.list_range.comp (primrec_nat_pow.comp (Primrec.const 2)
       (Primrec.nat_mul.comp Primrec.fst Primrec.fst))
   exact Primrec.list_foldr hn (Primrec.const [])
-    (show Primrec₂ (fun (d : LossTableData) (bc : ℕ × List ℕ) =>
-      if anyRange d.2.1 (fun q => decide (qMaskOf Hrep d q = bc.1)) = true then
-        bc.1 :: bc.2
-      else bc.2) from primrec_canonQList_step Hrep)
+    (Primrec.to₂ (primrec_canonQList_step Hrep))
 
 lemma primrec_metricCanonSig (Hrep : RatRep) : Primrec (metricCanonSig Hrep) := by
   have hcanon := primrec_canonQList Hrep
@@ -673,12 +670,8 @@ lemma primrec_metricCanonSig (Hrep : RatRep) : Primrec (metricCanonSig Hrep) := 
       Nat.pair p.2.1 (encodeNatList (canonQList Hrep p.2)) + 1) :=
     Primrec.succ.comp (Primrec₂.natPair.comp (Primrec.fst.comp Primrec.snd)
       (primrec_encodeNatList.comp (hcanon.comp Primrec.snd)))
-  have hcore : Primrec (fun x : ℕ =>
-      Option.casesOn (decodeLossTableData x) 0 (fun d =>
-        Nat.pair d.1 (encodeNatList (canonQList Hrep d)) + 1)) :=
-    Primrec.option_casesOn primrec_decodeLossTableData (Primrec.const 0)
-      (show Primrec₂ (fun (_ : ℕ) (d : LossTableData) =>
-        Nat.pair d.1 (encodeNatList (canonQList Hrep d)) + 1) from hsome)
+  have hcore := Primrec.option_casesOn primrec_decodeLossTableData (Primrec.const 0)
+    (Primrec.to₂ hsome)
   exact hcore.of_eq (fun x => by
     unfold metricCanonSig
     cases decodeLossTableData x <;> rfl)
@@ -713,9 +706,17 @@ private lemma sumRange_two_pow_bit (n : ℕ) (p : ℕ → Bool) {i : ℕ} (hi : 
       · refine Finset.sum_congr ?_ (fun _ _ => rfl)
         ext j
         simp only [Finset.mem_union, Finset.mem_filter, Finset.mem_univ, true_and,
-          Finset.mem_erase, ne_eq, Fin.ext_iff]
-        change (j.1 < i ∨ i < j.1) ↔ j.1 ≠ i ∧ True
-        omega
+          Finset.mem_erase, ne_eq, Fin.ext_iff, and_true]
+        dsimp only [iFin]
+        constructor
+        · rintro (h | h)
+          · exact Nat.ne_of_lt h
+          · exact Nat.ne_of_gt h
+        · intro h
+          rcases Nat.lt_trichotomy j.1 i with h1 | h1 | h1
+          · exact Or.inl h1
+          · exact absurd h1 h
+          · exact Or.inr h1
       · rw [Finset.disjoint_left]
         intro j hj1 hj2
         simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hj1 hj2
@@ -1023,13 +1024,8 @@ private lemma nonuniform_metric_below_Mstar_decidable (r D L H : ℚ) (hr : 0 < 
         (primrec_natMemList L_const).comp
           ((primrec_metricCanonSig (ratToRatRep H)).comp Primrec.fst)
       exact Primrec.ite hlt hmem (Primrec.const b_high)
-    have hdec_core : Primrec (fun x : ℕ =>
-        Option.casesOn (decodeLossTableData x) false (fun d =>
-          if d.1 < M then natMemList (metricCanonSig (ratToRatRep H) x) L_const else b_high)) :=
-      Primrec.option_casesOn primrec_decodeLossTableData (Primrec.const false)
-        (show Primrec₂ (fun (x : ℕ) (d : LossTableData) =>
-          if d.1 < M then natMemList (metricCanonSig (ratToRatRep H) x) L_const else b_high)
-          from hsome)
+    have hdec_core := Primrec.option_casesOn primrec_decodeLossTableData (Primrec.const false)
+      (Primrec.to₂ hsome)
     exact hdec_core.of_eq (fun x => by
       dsimp [dec]; cases decodeLossTableData x <;> rfl)
   refine ⟨dec, primrec_to_compPred1 hdec_prim, fun T hT => ?_⟩
@@ -1273,22 +1269,9 @@ private lemma primrec_dZeroMetricLtDecider : Primrec dZeroMetricLtDecider := by
     primrec_decodeLossTableData.comp (Primrec.fst.comp Primrec.unpair)
   have hr : Primrec (fun x : ℕ => decodeRatRep (Nat.unpair x).2) :=
     primrec_decodeRatRep.comp (Primrec.snd.comp Primrec.unpair)
-  have hsome1 : Primrec (fun p : ℕ × LossTableData =>
-      Option.casesOn (decodeRatRep (Nat.unpair p.1).2) false (fun rRep =>
-        ratRepLt (false, 0, 1) rRep && decide (p.2.1 ^ rRep.2.2 < 2 ^ rRep.2.1))) :=
-    Primrec.option_casesOn (hr.comp Primrec.fst) (Primrec.const false)
-      (show Primrec₂ (fun (p : ℕ × LossTableData) (rRep : RatRep) =>
-        ratRepLt (false, 0, 1) rRep && decide (p.2.1 ^ rRep.2.2 < 2 ^ rRep.2.1))
-        from primrec_dZero_step2)
-  have hcore : Primrec (fun x : ℕ =>
-      Option.casesOn (decodeLossTableData (Nat.unpair x).1) false (fun d =>
-        Option.casesOn (decodeRatRep (Nat.unpair x).2) false (fun rRep =>
-          ratRepLt (false, 0, 1) rRep && decide (d.1 ^ rRep.2.2 < 2 ^ rRep.2.1)))) :=
-    Primrec.option_casesOn hd (Primrec.const false)
-      (show Primrec₂ (fun (x : ℕ) (d : LossTableData) =>
-        Option.casesOn (decodeRatRep (Nat.unpair x).2) false (fun rRep =>
-          ratRepLt (false, 0, 1) rRep && decide (d.1 ^ rRep.2.2 < 2 ^ rRep.2.1)))
-        from hsome1)
+  have hsome1 := Primrec.option_casesOn (hr.comp Primrec.fst) (Primrec.const false)
+    (Primrec.to₂ primrec_dZero_step2)
+  have hcore := Primrec.option_casesOn hd (Primrec.const false) (Primrec.to₂ hsome1)
   exact hcore.of_eq (fun x => by
     unfold dZeroMetricLtDecider
     cases decodeLossTableData (Nat.unpair x).1 with
@@ -1323,7 +1306,7 @@ theorem d_zero_input_cutpoint_decidable :
     · intro hlog
       have hlog' : Real.log ((T.X : ℝ) ^ b) < Real.log ((2 : ℝ) ^ a) := by
         unfold log2 at hlog
-        rw [Nat.cast_pow, Nat.cast_pow, Nat.cast_ofNat] at hlog
+        rw [Nat.cast_ofNat] at hlog
         exact (div_lt_div_iff_of_pos_right log_two_pos).mp hlog
       have hcast : (T.X : ℝ) ^ b < (2 : ℝ) ^ a :=
         (Real.log_lt_log_iff (by positivity) (by positivity)).mp hlog'
@@ -1333,7 +1316,7 @@ theorem d_zero_input_cutpoint_decidable :
       have hlog' : Real.log ((T.X : ℝ) ^ b) < Real.log ((2 : ℝ) ^ a) :=
         Real.log_lt_log (by positivity) hcast
       unfold log2
-      rw [Nat.cast_pow, Nat.cast_pow, Nat.cast_ofNat]
+      rw [Nat.cast_ofNat]
       exact (div_lt_div_iff_of_pos_right log_two_pos).mpr hlog'
   refine ⟨hRJ0, hiff_ab, fun r => ?_⟩
   obtain ⟨_, hdec, _⟩ := decodeLossTableData_encodeLossTable T.toLossTable
@@ -1347,9 +1330,9 @@ theorem d_zero_input_cutpoint_decidable :
   constructor
   · rintro ⟨hr_pos, hpow⟩
     have hrR : (r : ℝ) = (r.num.natAbs : ℝ) / (r.den : ℝ) := by
-      rw [← Rat.num_div_den r]
-      have hnat : (r.num.natAbs : ℤ) = r.num := Int.natAbs_of_nonneg (Rat.num_pos.mpr hr_pos).le
-      push_cast; rw [← hnat]; norm_cast
+      have hnat : (r.num : ℝ) = (r.num.natAbs : ℝ) := by
+        exact_mod_cast (Int.natAbs_of_nonneg (Rat.num_pos.mpr hr_pos).le).symm
+      rw [← Rat.num_div_den r]; push_cast; rw [hnat]
     rw [hrR]
     exact (hiff_ab r.num.natAbs r.den r.den_pos).mpr hpow
   · intro hlt
@@ -1357,9 +1340,9 @@ theorem d_zero_input_cutpoint_decidable :
     have hr_pos : 0 < r := Rat.cast_pos.mp hr_posR
     refine ⟨hr_pos, ?_⟩
     have hrR : (r : ℝ) = (r.num.natAbs : ℝ) / (r.den : ℝ) := by
-      rw [← Rat.num_div_den r]
-      have hnat : (r.num.natAbs : ℤ) = r.num := Int.natAbs_of_nonneg (Rat.num_pos.mpr hr_pos).le
-      push_cast; rw [← hnat]; norm_cast
+      have hnat : (r.num : ℝ) = (r.num.natAbs : ℝ) := by
+        exact_mod_cast (Int.natAbs_of_nonneg (Rat.num_pos.mpr hr_pos).le).symm
+      rw [← Rat.num_div_den r]; push_cast; rw [hnat]
     rw [hrR] at hlt
     exact (hiff_ab r.num.natAbs r.den r.den_pos).mp hlt
 
@@ -2097,7 +2080,8 @@ lemma two_scale_mode2_K_J_le (ρ : LossTable)
             split_ifs
             · simp only [Rat.cast_zero]; exact Rat.cast_nonneg.mpr hL.le
             · exact le_rfl
-          have hρ_nn : 0 ≤ ((H : ℝ) - (L : ℝ)) * (ρ.c _ (q i) act : ℝ) :=
+          have hρ_nn : 0 ≤ ((H : ℝ) - (L : ℝ)) *
+              (ρ.c (projX (twoScaleAux ρ.X K M1 ρ.A act' (uVec i))) (q i) act : ℝ) :=
             mul_nonneg (sub_nonneg.mpr (Rat.cast_le.mpr hLH.le))
               (Rat.cast_nonneg.mpr (ρ.h_bounds _ _ _).1)
           linarith
@@ -2246,9 +2230,10 @@ theorem step4_yes_achievability_21_7 (ρ : LossTable)
           ((2 * (ρ.X * K * M1) : ℕ) : ℝ) from by exact_mod_cast hX_le)
       have hcast2 : ((2 * (ρ.X * K * M1) : ℕ) : ℝ) =
           2 * ((ρ.X : ℝ) * (K : ℝ) * (M1 : ℝ)) := by push_cast; ring
-      rw [hcast2, log2_mul_add (by norm_num) (by positivity), log2_two,
-        log2_mul_add (mul_pos (Nat.cast_pos.mpr ρ.hX) (Nat.cast_pos.mpr hK))
-          (Nat.cast_pos.mpr hM1),
+      have hXK_pos : (0 : ℝ) < (ρ.X : ℝ) * (K : ℝ) :=
+        mul_pos (Nat.cast_pos.mpr ρ.hX) (Nat.cast_pos.mpr hK)
+      rw [hcast2, log2_mul_add (by norm_num) (mul_pos hXK_pos (Nat.cast_pos.mpr hM1)), log2_two,
+        log2_mul_add hXK_pos (Nat.cast_pos.mpr hM1),
         log2_mul_add (Nat.cast_pos.mpr ρ.hX) (Nat.cast_pos.mpr hK)] at h1
       linarith
     linarith [hord.2.1, hord.2.2.1, hord.2.2.2]
