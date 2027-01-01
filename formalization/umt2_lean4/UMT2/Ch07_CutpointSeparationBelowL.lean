@@ -1440,7 +1440,7 @@ lemma scaleLossTableCode_eq (L : ℚ) (hL0 : 0 ≤ L) (hL1 : L ≤ 1) (T : LossT
     simp only [List.getElem_map, List.getElem_range]
     rw [← encodeRat_ratRepToRat_of_canonical (ratRepCanonical_mul _ _)]
     congr 1
-    rw [ratRepToRat_mul, ratRepToRat_ratToRatRep, hcost ⟨x, hx⟩ ⟨q, hq⟩ ⟨a, ha⟩]
+    rw [ratRepToRat_mul, ratRepToRat_ratToRatRep, hcost ⟨x, hx⟩ ⟨q, hq⟩ ⟨a, ha⟩]; rfl
   unfold encodeLossTable; dsimp only; dsimp only [Ts] at hL_eq; rw [hL_eq]; rfl
 
 /-- Boundary note: when off-diagonal zero costs are permitted (stepping outside `M_{L,H}^{metr}`),
