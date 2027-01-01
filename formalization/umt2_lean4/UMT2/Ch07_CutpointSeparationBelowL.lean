@@ -81,38 +81,44 @@ lemma rat_common_denom_3 (L D H : ℚ) (hD0 : 0 < D) (hDL : D < L) (hLH : L < H)
     have hn : (L.num.natAbs : ℚ) = L.num := by
       have hnat : (L.num.natAbs : ℤ) = L.num := Int.natAbs_of_nonneg (Rat.num_nonneg.mpr hL0.le)
       rw [← Int.cast_natCast, hnat]
+    have hLnd : L * (L.den : ℚ) = (L.num : ℚ) := by
+      calc L * (L.den : ℚ)
+          = ((L.num : ℚ) / (L.den : ℚ)) * (L.den : ℚ) := by
+              conv_lhs => arg 1; rw [← Rat.num_div_den L]
+        _ = (L.num : ℚ) := div_mul_cancel₀ _ hLd
     dsimp [p, Δ0, denCom]; push_cast; rw [hn, mul_one_div]
     rw [eq_div_iff (mul_ne_zero (mul_ne_zero hLd hHd) hDd)]
     calc L * ((L.den : ℚ) * (H.den : ℚ) * (D.den : ℚ))
-        = ((L.num : ℚ) / (L.den : ℚ)) * (L.den : ℚ) * ((H.den : ℚ) * (D.den : ℚ)) := by
-            conv_lhs => rw [← Rat.num_div_den L]
-            ring
-      _ = (L.num : ℚ) * (H.den : ℚ) * (D.den : ℚ) := by
-            rw [div_mul_cancel₀ _ hLd]; ring
+        = (L * (L.den : ℚ)) * ((H.den : ℚ) * (D.den : ℚ)) := by ring
+      _ = (L.num : ℚ) * (H.den : ℚ) * (D.den : ℚ) := by rw [hLnd]; ring
   have hH_eq : H = (q : ℚ) * Δ0 := by
     have hn : (H.num.natAbs : ℚ) = H.num := by
       have hnat : (H.num.natAbs : ℤ) = H.num := Int.natAbs_of_nonneg (Rat.num_nonneg.mpr hH0.le)
       rw [← Int.cast_natCast, hnat]
+    have hHnd : H * (H.den : ℚ) = (H.num : ℚ) := by
+      calc H * (H.den : ℚ)
+          = ((H.num : ℚ) / (H.den : ℚ)) * (H.den : ℚ) := by
+              conv_lhs => arg 1; rw [← Rat.num_div_den H]
+        _ = (H.num : ℚ) := div_mul_cancel₀ _ hHd
     dsimp [q, Δ0, denCom]; push_cast; rw [hn, mul_one_div]
     rw [eq_div_iff (mul_ne_zero (mul_ne_zero hLd hHd) hDd)]
     calc H * ((L.den : ℚ) * (H.den : ℚ) * (D.den : ℚ))
-        = ((H.num : ℚ) / (H.den : ℚ)) * (H.den : ℚ) * ((L.den : ℚ) * (D.den : ℚ)) := by
-            conv_lhs => rw [← Rat.num_div_den H]
-            ring
-      _ = (H.num : ℚ) * (L.den : ℚ) * (D.den : ℚ) := by
-            rw [div_mul_cancel₀ _ hHd]; ring
+        = (H * (H.den : ℚ)) * ((L.den : ℚ) * (D.den : ℚ)) := by ring
+      _ = (H.num : ℚ) * (L.den : ℚ) * (D.den : ℚ) := by rw [hHnd]; ring
   have hD_eq : D = (d : ℚ) * Δ0 := by
     have hn : (D.num.natAbs : ℚ) = D.num := by
       have hnat : (D.num.natAbs : ℤ) = D.num := Int.natAbs_of_nonneg (Rat.num_nonneg.mpr hD0.le)
       rw [← Int.cast_natCast, hnat]
+    have hDnd : D * (D.den : ℚ) = (D.num : ℚ) := by
+      calc D * (D.den : ℚ)
+          = ((D.num : ℚ) / (D.den : ℚ)) * (D.den : ℚ) := by
+              conv_lhs => arg 1; rw [← Rat.num_div_den D]
+        _ = (D.num : ℚ) := div_mul_cancel₀ _ hDd
     dsimp [d, Δ0, denCom]; push_cast; rw [hn, mul_one_div]
     rw [eq_div_iff (mul_ne_zero (mul_ne_zero hLd hHd) hDd)]
     calc D * ((L.den : ℚ) * (H.den : ℚ) * (D.den : ℚ))
-        = ((D.num : ℚ) / (D.den : ℚ)) * (D.den : ℚ) * ((L.den : ℚ) * (H.den : ℚ)) := by
-            conv_lhs => rw [← Rat.num_div_den D]
-            ring
-      _ = (D.num : ℚ) * (L.den : ℚ) * (H.den : ℚ) := by
-            rw [div_mul_cancel₀ _ hDd]; ring
+        = (D * (D.den : ℚ)) * ((L.den : ℚ) * (H.den : ℚ)) := by ring
+      _ = (D.num : ℚ) * (L.den : ℚ) * (H.den : ℚ) := by rw [hDnd]; ring
   have hΔ0 : 0 < Δ0 := by positivity
   refine ⟨p, q, d, Δ0, ?_, ?_, ?_, ?_, hΔ0, hL_eq, hH_eq, hD_eq⟩
   · exact_mod_cast (show (0 : ℚ) < (d : ℚ) by nlinarith)
@@ -150,7 +156,8 @@ private lemma step6_global_params (p q : ℕ) (hp_pos : 0 < p) (hpq : p < q) (hq
         calc (2 * (p : ℚ) - (q : ℚ)) / (4 * (p : ℚ)) * (p : ℚ)
             = (2 * (p : ℚ) - (q : ℚ)) / 4 * ((p : ℚ) / (p : ℚ)) := by ring
           _ = (2 * (p : ℚ) - (q : ℚ)) / 4 := by rw [div_self hpQ.ne', mul_one]
-      linarith
+      change η * (p : ℚ) ≤ (2 * (p : ℚ) - (q : ℚ)) / (4 * (p : ℚ)) * (p : ℚ) at h1
+      exact h1.trans_eq heq
     nlinarith
   have hd19_pos : 0 < step6D19 p q := by dsimp [step6D19]; linarith
   have hq19_gt : 11 < step6Q19 p q := by
@@ -216,16 +223,18 @@ private lemma step6_per_e_rat_setup (p q : ℕ) (c0 ovh : ℚ) (e : ℕ)
     have h12 : ratRepToRat m12 = max B1 B2 := by
       dsimp [m12]
       by_cases h : ratRepLe (step6B1Rep p q ovhr) (step6B2Rep p q c0r) = true
-      · rw [ite_eq_left_of_eq_true (eq_true h)]
+      · simp only [h, ↓reduceIte]
         rw [ratRepLe_iff, hB1_eq, hB2_eq] at h
         rw [hB2_eq, max_eq_right h]
       · have hlt : B2 < B1 := lt_of_not_ge (fun hle =>
           h (by rw [ratRepLe_iff, hB1_eq, hB2_eq]; exact hle))
-        rw [ite_eq_right_of_eq_false (eq_false h), hB1_eq, max_eq_left hlt.le]
+        simp only [h, ↓reduceIte]
+        rw [hB1_eq, max_eq_left hlt.le]
     change ratRepToRat (if ratRepLe (false, 2, 1) m12 = true then m12 else (false, 2, 1)) =
       max 2 (max B1 B2)
     by_cases h2 : ratRepLe (false, 2, 1) m12 = true
-    · rw [ite_eq_left_of_eq_true (eq_true h2), h12]
+    · simp only [h2, ↓reduceIte]
+      rw [h12]
       rw [ratRepLe_iff, h12] at h2
       have h2le : (2 : ℚ) ≤ max B1 B2 := by
         have h2' := h2
@@ -238,7 +247,8 @@ private lemma step6_per_e_rat_setup (p q : ℕ) (c0 ovh : ℚ) (e : ℕ)
           rw [ratRepLe_iff, h12]
           have h2' : ratRepToRat (false, 2, 1) = (2 : ℚ) := by norm_num [ratRepToRat]
           rw [h2']; exact hle))
-      rw [ite_eq_right_of_eq_false (eq_false h2), max_eq_left hlt.le]
+      simp only [h2, ↓reduceIte]
+      rw [max_eq_left hlt.le]
       norm_num [ratRepToRat]
   let req : ℚ := P0_min + ovh + (e : ℚ)
   have hreq_pos : 0 < req := by
@@ -264,7 +274,9 @@ private lemma step6_per_e_rat_setup (p q : ℕ) (c0 ovh : ℚ) (e : ℕ)
     have hk1 : (kMul : ℚ) ≤ (kMul : ℚ) * ((step6Q19 p q).den : ℚ) :=
       le_mul_of_one_le_right (Nat.cast_nonneg _)
         (Nat.one_le_cast.mpr (step6Q19 p q).den_pos)
-    linarith [hkMul_gt]
+    have he0 : (0 : ℚ) ≤ (e : ℚ) := Nat.cast_nonneg e
+    dsimp [req] at hkMul_gt
+    linarith [hkMul_gt, he0]
   have hP0_ge2 : 2 ≤ P0 := le_trans (le_max_left _ _) hP0_ge
   have hP0_geB1 : B1 ≤ P0 := le_trans (le_trans (le_max_left _ _) (le_max_right _ _)) hP0_ge
   have hP0_geB2 : B2 ≤ P0 := le_trans (le_trans (le_max_right _ _) (le_max_right _ _)) hP0_ge
@@ -281,13 +293,14 @@ private lemma step6_per_e_rat_setup (p q : ℕ) (c0 ovh : ℚ) (e : ℕ)
       rw [hn, Rat.num_div_den]
     have hden_ne : ((step6Q19 p q).den : ℚ) ≠ 0 := by exact_mod_cast (step6Q19 p q).den_pos.ne'
     have hsum : P0 + ovh = (kMul : ℚ) * ((step6Q19 p q).den : ℚ) := by rw [hP0_eq]; ring
-    rw [hsum, Nat.cast_mul, hq_eq]
-    calc ((step6Q19 p q).num.natAbs : ℚ) / ((step6Q19 p q).den : ℚ) *
-          ((kMul : ℚ) * ((step6Q19 p q).den : ℚ))
+    rw [hsum, Nat.cast_mul]
+    conv_rhs => arg 1; rw [hq_eq]
+    calc (kMul : ℚ) * ((step6Q19 p q).num.natAbs : ℚ)
         = ((step6Q19 p q).num.natAbs : ℚ) * (kMul : ℚ) *
-          (((step6Q19 p q).den : ℚ) / ((step6Q19 p q).den : ℚ)) := by ring
-      _ = (kMul : ℚ) * ((step6Q19 p q).num.natAbs : ℚ) := by
-          rw [div_self hden_ne, mul_one, mul_comm]
+            (((step6Q19 p q).den : ℚ) / ((step6Q19 p q).den : ℚ)) := by
+              rw [div_self hden_ne, mul_one, mul_comm]
+      _ = ((step6Q19 p q).num.natAbs : ℚ) / ((step6Q19 p q).den : ℚ) *
+            ((kMul : ℚ) * ((step6Q19 p q).den : ℚ)) := by ring
   have hLnat_ge_P0 : (P0 : ℝ) + (ovh : ℝ) ≤ (L_nat : ℝ) := by
     have h1 : P0 + ovh ≤ (L_nat : ℚ) := by
       rw [hLnat_eq]; nlinarith [hq19_gt, show 0 ≤ P0 + ovh by linarith [hovh_nn]]
@@ -403,8 +416,9 @@ private lemma step6_per_e_slope_conds (p q : ℕ) (c0 ovh P0 : ℚ) (L_nat : ℕ
     have hclean : ((q : ℝ) - (p : ℝ)) / ((p : ℝ) + ((q : ℝ) - (p : ℝ)) * (d0 : ℝ)) *
         ((P0 : ℝ) + (ovh : ℝ)) < (step6Target p q : ℝ) * ((P0 : ℝ) - 1) := by
       have h1 : (step6Target p q : ℝ) * (1 + (ovh : ℝ)) ≤
-          (step6EpsGap p q : ℝ) * ((P0 : ℝ) - 1) :=
-        (div_le_iff₀ hepsR).mp (by linarith [hB1R])
+          (step6EpsGap p q : ℝ) * ((P0 : ℝ) - 1) := by
+        rw [mul_comm]
+        exact (div_le_iff₀ hepsR).mp (by linarith [hB1R])
       have heq_eps : (step6EpsGap p q : ℝ) = (step6Target p q : ℝ) -
           ((q : ℝ) - (p : ℝ)) / ((p : ℝ) + ((q : ℝ) - (p : ℝ)) * (d0 : ℝ)) := by
         dsimp [step6EpsGap, step6GapDen, d0]; push_cast; rfl
@@ -471,8 +485,9 @@ private lemma step6_per_e_slope_conds (p q : ℕ) (c0 ovh P0 : ℚ) (L_nat : ℕ
       exact h
     have hsdR : (0 : ℝ) < (step6SlopeDen p q : ℝ) := Rat.cast_pos.mpr hslopeden_pos
     have h1 : 1 + (7 / 16 : ℝ) * (c0 : ℝ) ≤
-        (step6SlopeDen p q : ℝ) * ((P0 : ℝ) - 1) :=
-      (div_le_iff₀ hsdR).mp (by linarith [hB2R])
+        (step6SlopeDen p q : ℝ) * ((P0 : ℝ) - 1) := by
+      rw [mul_comm]
+      exact (div_le_iff₀ hsdR).mp (by linarith [hB2R])
     have hratio_lt : ((q : ℝ) - (p : ℝ)) / ((p : ℝ) + ((q : ℝ) - (p : ℝ)) * (d0 : ℝ)) <
         1 / (d0 : ℝ) := by
       have hpR : (0 : ℝ) < (p : ℝ) := Nat.cast_pos.mpr hp_pos
@@ -534,8 +549,8 @@ private lemma step6_per_e_yes_case (C : ComputableModel)
     (hP0_ge2 : 2 ≤ P0) (hLnat_pos : 0 < L_nat) (ht_pos : 0 < t) (hK : 0 < K) (hM1 : 0 < M1)
     (hSyes_def : (S_yesQ : ℝ) = ((c_MQ : ℝ) + 1 - 1 / (L_nat : ℝ)) /
       ((p : ℝ) + ((q : ℝ) - (p : ℝ)) * (1 / 10 : ℝ)))
-    (hK_le : (K : ℝ) ≤ 2 ^ ((c_KQ : ℝ) * ((t * L_nat : ℕ) : ℝ)) * 2)
-    (hM1_le : (M1 : ℝ) ≤ 2 ^ ((c_MQ : ℝ) * ((t * L_nat : ℕ) : ℝ)) * 2) :
+    (hlog_K : log2 (K : ℝ) ≤ (c_KQ : ℝ) * ((t * L_nat : ℕ) : ℝ) + 1)
+    (hlog_M1 : log2 (M1 : ℝ) ≤ (c_MQ : ℝ) * ((t * L_nat : ℕ) : ℝ) + 1) :
     let Tpe := buildTwoScaleMetric
       (hSrc.srcTable P0 L_nat t e) (hSrc.srcTable_bin P0 L_nat t e)
       L H (lt_trans hD0 hDL) hLH hH2L.le hH1 K M1 hK hM1
@@ -562,42 +577,33 @@ private lemma step6_per_e_yes_case (C : ComputableModel)
         _ = (t : ℝ) := by rw [div_self hLnat_posR.ne', mul_one]
     rw [hry_mul]
     exact hSrc.yes_rate P0 L_nat t e hP0_ge2 hLnat_pos ht_pos hHalts
-  have hlog_K' : log2 (K : ℝ) ≤ (c_KQ : ℝ) * (m_scale : ℝ) + 1 := by
-    have h1 := log2_le_log2 (Nat.cast_pos.mpr hK) hK_le
-    rw [log2_mul_add (Real.rpow_pos_of_pos (by norm_num) _) (by norm_num),
-      log2_two_rpow, log2_two] at h1
-    exact h1
-  have hlog_M1' : log2 (M1 : ℝ) ≤ (c_MQ : ℝ) * (m_scale : ℝ) + 1 := by
-    have h1 := log2_le_log2 (Nat.cast_pos.mpr hM1) hM1_le
-    rw [log2_mul_add (Real.rpow_pos_of_pos (by norm_num) _) (by norm_num),
-      log2_two_rpow, log2_two] at h1
-    exact h1
   have hs4 := step4_yes_achievability_21_7 ρ (hSrc.srcTable_bin P0 L_nat t e)
     p q hp_pos hpq Δ0 D L H hΔ0 hL_eq hH_eq hD0 hDL hH2L.le hH1 d (1 / 10 : ℚ) hD_eq
     (by norm_num) (by norm_num) K M1 hK hM1 (m_scale : ℝ) (c_KQ : ℝ) (c_MQ : ℝ)
     (1 / (L_nat : ℝ)) hmscale_posR
     (le_trans (hSrc.srcTable_A_le P0 L_nat t e) (Nat.le_mul_of_pos_right ρ.X hM1))
-    hlog_m.le hlog_K' hlog_M1' hR_yes
+    hlog_m.le hlog_K hlog_M1 hR_yes
   dsimp at hs4
   have hmul := (div_le_iff₀ hmscale_posR).mp hs4
   have hrhs_eq : (((c_KQ : ℝ) + (c_MQ : ℝ) + 1) - ((d : ℚ) : ℝ) *
       (((c_MQ : ℝ) + 1 - 1 / (L_nat : ℝ)) /
         ((p : ℝ) + ((q : ℝ) - (p : ℝ)) * ((1 / 10 : ℚ) : ℝ))) +
       3 / (m_scale : ℝ)) * (m_scale : ℝ) =
-      (((c_KQ + c_MQ + 1) - (d : ℚ) * S_yesQ : ℚ) : ℝ) *
+      ((c_KQ : ℝ) + (c_MQ : ℝ) + 1 - ((d : ℚ) : ℝ) * (S_yesQ : ℝ)) *
         (((t * L_nat : ℕ) : ℚ) : ℝ) + 3 := by
     have hm_eq : (m_scale : ℝ) = (((t * L_nat : ℕ) : ℚ) : ℝ) := by
       dsimp [m_scale]; push_cast; rfl
+    have h10 : ((1 / 10 : ℚ) : ℝ) = (1 / 10 : ℝ) := by norm_num
     have hdiv : (3 / (m_scale : ℝ)) * (m_scale : ℝ) = 3 := div_mul_cancel₀ 3 hmscale_posR.ne'
     calc (((c_KQ : ℝ) + (c_MQ : ℝ) + 1) - ((d : ℚ) : ℝ) *
             (((c_MQ : ℝ) + 1 - 1 / (L_nat : ℝ)) /
               ((p : ℝ) + ((q : ℝ) - (p : ℝ)) * ((1 / 10 : ℚ) : ℝ))) +
             3 / (m_scale : ℝ)) * (m_scale : ℝ)
-        = (((c_KQ : ℝ) + (c_MQ : ℝ) + 1) - ((d : ℚ) : ℝ) * (S_yesQ : ℝ)) * (m_scale : ℝ) +
-            (3 / (m_scale : ℝ)) * (m_scale : ℝ) := by rw [← hSyes_def]; ring
-      _ = (((c_KQ + c_MQ + 1) - (d : ℚ) * S_yesQ : ℚ) : ℝ) *
-            (((t * L_nat : ℕ) : ℚ) : ℝ) + 3 := by rw [hdiv, ← hm_eq]; push_cast; rfl
-  rw [hrhs_eq] at hmul; exact hmul
+        = ((c_KQ : ℝ) + (c_MQ : ℝ) + 1 - ((d : ℚ) : ℝ) * (S_yesQ : ℝ)) * (m_scale : ℝ) +
+            (3 / (m_scale : ℝ)) * (m_scale : ℝ) := by rw [h10, ← hSyes_def]; ring
+      _ = ((c_KQ : ℝ) + (c_MQ : ℝ) + 1 - ((d : ℚ) : ℝ) * (S_yesQ : ℝ)) *
+            (((t * L_nat : ℕ) : ℚ) : ℝ) + 3 := by rw [hdiv, ← hm_eq]
+  rw [hrhs_eq] at hmul; push_cast; exact hmul
 
 private lemma step6_per_e_no_case (C : ComputableModel)
     (hS : BCVIIPromise C) (hSrc : Step2ConvexSource C hS)
@@ -616,8 +622,8 @@ private lemma step6_per_e_no_case (C : ComputableModel)
     (hcMQ_pos : 0 < c_MQ) (hcKQ_pos : 0 < c_KQ)
     (hmid_gtR : (c_KQ : ℝ) + (c_MQ : ℝ) + 1 < (S_starQ : ℝ) * (((p : ℝ) + (q : ℝ)) / 2))
     (hq_gtR : (c_KQ : ℝ) + (c_MQ : ℝ) + 1 < (S_starQ : ℝ) * (q : ℝ))
-    (hK_ge : 2 ^ ((c_KQ : ℝ) * ((t * L_nat : ℕ) : ℝ)) ≤ (K : ℝ))
-    (hM1_ge : 2 ^ ((c_MQ : ℝ) * ((t * L_nat : ℕ) : ℝ)) ≤ (M1 : ℝ)) :
+    (hlog_K : (c_KQ : ℝ) * ((t * L_nat : ℕ) : ℝ) ≤ log2 (K : ℝ))
+    (hlog_M1 : (c_MQ : ℝ) * ((t * L_nat : ℕ) : ℝ) ≤ log2 (M1 : ℝ)) :
     let Tpe := buildTwoScaleMetric
       (hSrc.srcTable P0 L_nat t e) (hSrc.srcTable_bin P0 L_nat t e)
       L H (lt_trans hD0 hDL) hLH hH2L.le hH1 K M1 hK hM1
@@ -681,14 +687,6 @@ private lemma step6_per_e_no_case (C : ComputableModel)
       rw [hr_eff_def, hs_bit_def]; dsimp [step2Linear]; push_cast; field [hLnat_posR.ne']
     exact le_min (by have := hs_posR.le; nlinarith)
       (by rw [hlin_eq]; exact le_trans (le_max_right _ _) (hs2 tg h0 h1))
-  have hlog_K' : (c_KQ : ℝ) * (m_scale : ℝ) ≤ log2 (K : ℝ) := by
-    have h1 := log2_le_log2 (Real.rpow_pos_of_pos (by norm_num) _) hK_ge
-    rw [log2_two_rpow] at h1
-    exact h1
-  have hlog_M1' : (c_MQ : ℝ) * (m_scale : ℝ) ≤ log2 (M1 : ℝ) := by
-    have h1 := log2_le_log2 (Real.rpow_pos_of_pos (by norm_num) _) hM1_ge
-    rw [log2_two_rpow] at h1
-    exact h1
   have hs5 := step5_phi_positivity_and_ceiling_slack ρ (hSrc.srcTable_bin P0 L_nat t e)
     p q hp_pos hpq Δ0 D L H hΔ0 hL_eq hH_eq hD0 hDL hH2L.le hH1 d (1 / 10 : ℚ) hD_eq
     (by norm_num) (by norm_num) K M1 hK hM1 (m_scale : ℝ) (c_KQ : ℝ) (c_MQ : ℝ) (S_starQ : ℝ)
@@ -696,25 +694,25 @@ private lemma step6_per_e_no_case (C : ComputableModel)
     (Rat.cast_nonneg.mpr hcMQ_pos.le)
     (by rw [hS_star_def]; push_cast; field [hqpR.ne'])
     (by rw [hcM_def]; dsimp [step6GapDen]; push_cast; ring)
-    hmid_gtR.le hq_gtR.le hlog_m.ge hlog_K' hlog_M1' r1_tilde
+    hmid_gtR.le hq_gtR.le hlog_m.ge hlog_K hlog_M1 r1_tilde
     (fun tg h0 h1 => ⟨le_min (by norm_num) (hf_nn tg h0 h1), min_le_left _ _⟩)
     hr1_line (fun ν hν => by have := hρ_ent ν hν; rwa [← hmscale_eqR] at this)
   dsimp at hs5
   have hmul := (le_div_iff₀ hmscale_posR).mp hs5
   have hlhs_eq : (((c_KQ : ℝ) + (c_MQ : ℝ) + 1) - ((d : ℚ) : ℝ) * (S_starQ : ℝ) -
       2 / (m_scale : ℝ)) * (m_scale : ℝ) =
-      (((c_KQ + c_MQ + 1) - (d : ℚ) * S_starQ : ℚ) : ℝ) *
+      ((c_KQ : ℝ) + (c_MQ : ℝ) + 1 - ((d : ℚ) : ℝ) * (S_starQ : ℝ)) *
         (((t * L_nat : ℕ) : ℚ) : ℝ) - 2 := by
     have hm_eq : (m_scale : ℝ) = (((t * L_nat : ℕ) : ℚ) : ℝ) := by
       dsimp [m_scale]; push_cast; rfl
     have hdiv : (2 / (m_scale : ℝ)) * (m_scale : ℝ) = 2 := div_mul_cancel₀ 2 hmscale_posR.ne'
     calc (((c_KQ : ℝ) + (c_MQ : ℝ) + 1) - ((d : ℚ) : ℝ) * (S_starQ : ℝ) -
             2 / (m_scale : ℝ)) * (m_scale : ℝ)
-        = (((c_KQ : ℝ) + (c_MQ : ℝ) + 1) - ((d : ℚ) : ℝ) * (S_starQ : ℝ)) * (m_scale : ℝ) -
+        = ((c_KQ : ℝ) + (c_MQ : ℝ) + 1 - ((d : ℚ) : ℝ) * (S_starQ : ℝ)) * (m_scale : ℝ) -
             (2 / (m_scale : ℝ)) * (m_scale : ℝ) := by ring
-      _ = (((c_KQ + c_MQ + 1) - (d : ℚ) * S_starQ : ℚ) : ℝ) *
-            (((t * L_nat : ℕ) : ℚ) : ℝ) - 2 := by rw [hdiv, ← hm_eq]; push_cast; rfl
-  rw [hlhs_eq] at hmul; exact hmul
+      _ = ((c_KQ : ℝ) + (c_MQ : ℝ) + 1 - ((d : ℚ) : ℝ) * (S_starQ : ℝ)) *
+            (((t * L_nat : ℕ) : ℚ) : ℝ) - 2 := by rw [hdiv, ← hm_eq]
+  rw [hlhs_eq] at hmul; push_cast; exact hmul
 
 private lemma step6_per_e_spec (C : ComputableModel)
     (hS : BCVIIPromise C) (hSrc : Step2ConvexSource C hS)
@@ -807,11 +805,15 @@ private lemma step6_per_e_spec (C : ComputableModel)
       dsimp [gapPerT, step6GapDen]; push_cast; rfl
     rw [hgap_eq] at h1; linarith
   let m_scale := step6MScale p q d err c0r ovhr e
+  have hcK_rat : ratRepToRat (step6CKRep p q c0r ovhr e) = c_KQ := by
+    dsimp [c0r, ovhr]; rw [hcK_eq]; rfl
   have hcK_id : step6CKRep p q c0r ovhr e = ratToRatRep c_KQ := by
-    dsimp [c0r, ovhr]; rw [← hcK_eq]
+    rw [← hcK_rat]
     exact (ratToRatRep_ratRepToRat_of_canonical _ (ratRepCanonical_div _ _)).symm
+  have hcM_rat : ratRepToRat (step6CMRep p q c0r ovhr e) = c_MQ := by
+    dsimp [c0r, ovhr]; rw [hcM_eq]; rfl
   have hcM_id : step6CMRep p q c0r ovhr e = ratToRatRep c_MQ := by
-    dsimp [c0r, ovhr]; rw [← hcM_eq]
+    rw [← hcM_rat]
     exact (ratToRatRep_ratRepToRat_of_canonical _ (ratRepCanonical_sub _ _)).symm
   have hK_eq : K = ceilPow2Root c_KQ.num.natAbs c_KQ.den m_scale := by
     dsimp [K, step6KVal]; rw [hcK_id]; rfl
@@ -1033,14 +1035,14 @@ lemma step6_mathlib_pair_computable
 theorem input_cut_lt_Sigma01_complete_below_L
     (L D H : ℚ) (hD0 : 0 < D) (hDL : D < L) (hLH : L < H) (hH2L : H < 2 * L) (hH1 : H ≤ 1) :
     Sigma01 mathlibComputableModel (MetricRatLt L H D hD0.le) ∧
-    (∀ (C : ComputableModel) (hS : BCVIIPromise C) (hSrc : Step2ConvexSource C hS),
+    (∀ (C : ComputableModel) (hS : BCVIIPromise C), Step2ConvexSource C hS →
       ∃ (Tplus : ℕ → MetricLossTable) (cut : ℕ → ℚ),
         (∀ e, InMetricClassLH L H (Tplus e)) ∧
         ManyOneReducible C C.Halts
           (fun e => R_J (Tplus e).toLossTable D hD0.le < (cut e : ℝ))) ∧
     (∀ (hS : BCVIIPromise mathlibComputableModel)
-      (hSrc : Step2ConvexSource mathlibComputableModel hS)
-      (hComp : Step2ConvexSourceComputable hS hSrc),
+      (hSrc : Step2ConvexSource mathlibComputableModel hS),
+      Step2ConvexSourceComputable hS hSrc →
       ManyOneReducible mathlibComputableModel mathlibComputableModel.Halts
         (MetricRatLt L H D hD0.le)) := by
   refine ⟨metric_rat_lt_in_Sigma01 L H D hD0 hDL hLH hH1, ?_, ?_⟩
@@ -1081,14 +1083,14 @@ theorem input_cut_lt_Sigma01_complete_below_L
 theorem input_cut_ge_Pi01_complete_below_L
     (L D H : ℚ) (hD0 : 0 < D) (hDL : D < L) (hLH : L < H) (hH2L : H < 2 * L) (hH1 : H ≤ 1) :
     Pi01 mathlibComputableModel (MetricRatGe L H D hD0.le) ∧
-    (∀ (C : ComputableModel) (hS : BCVIIPromise C) (hSrc : Step2ConvexSource C hS),
+    (∀ (C : ComputableModel) (hS : BCVIIPromise C), Step2ConvexSource C hS →
       ∃ (Tplus : ℕ → MetricLossTable) (cut : ℕ → ℚ),
         (∀ e, InMetricClassLH L H (Tplus e)) ∧
         ManyOneReducible C (fun e => ¬ C.Halts e)
           (fun e => (cut e : ℝ) ≤ R_J (Tplus e).toLossTable D hD0.le)) ∧
     (∀ (hS : BCVIIPromise mathlibComputableModel)
-      (hSrc : Step2ConvexSource mathlibComputableModel hS)
-      (hComp : Step2ConvexSourceComputable hS hSrc),
+      (hSrc : Step2ConvexSource mathlibComputableModel hS),
+      Step2ConvexSourceComputable hS hSrc →
       ManyOneReducible mathlibComputableModel (fun e => ¬ mathlibComputableModel.Halts e)
         (MetricRatGe L H D hD0.le)) := by
   refine ⟨metric_rat_ge_in_Pi01 L H D hD0 hDL hLH hH1, ?_, ?_⟩
@@ -1213,10 +1215,10 @@ theorem boundary_H_eq_2L_forces_neg_cM (p : ℕ) (hp : 0 < p) (d0 : ℝ) (hd0 : 
       dsimp [R]; rw [h0, hq_eq]
       have h2pp : 2 * (p : ℝ) - (p : ℝ) = (p : ℝ) := by ring
       rw [h2pp]
-      have h1d0 : (1 + (1 - 0) * d0) ≠ 0 := by positivity
-      calc (1 - 0) * ((p : ℝ) + (p : ℝ) * d0) / ((1 + (1 - 0) * d0) * (p : ℝ))
-          = ((1 + (1 - 0) * d0) / (1 + (1 - 0) * d0)) * ((p : ℝ) / (p : ℝ)) := by ring
-        _ = 1 := by rw [div_self h1d0, div_self hpR.ne', mul_one]
+      have hsub0 : (1 - (0 : ℝ)) = 1 := by norm_num
+      have hnum : (p : ℝ) + (p : ℝ) * d0 = (1 + d0) * (p : ℝ) := by ring
+      rw [hsub0, one_mul, hnum]
+      exact div_self (mul_ne_zero (by positivity) hpR.ne')
     · intro hpos
       dsimp [R]; rw [div_lt_one hden_pos, hq_eq]
       have hsub : (1 - η) * (1 + d0) < 1 + (1 - η) * d0 := by nlinarith
@@ -1236,27 +1238,26 @@ theorem boundary_H_eq_2L_forces_neg_cM (p : ℕ) (hp : 0 < p) (d0 : ℝ) (hd0 : 
       have hS_term : S_star * ((p : ℝ) + ((q : ℝ) - (p : ℝ)) * d0) =
           ((P0 - 1) * (1 + c0 / 2)) / (P0 + ovh) := by
         dsimp [S_star, s_bit]
-        rw [h2pp]
-        have hdiv1 : ((p : ℝ) + (p : ℝ) * d0) / (p : ℝ) = 1 + d0 := by
-          calc ((p : ℝ) + (p : ℝ) * d0) / (p : ℝ)
-              = (1 + d0) * ((p : ℝ) / (p : ℝ)) := by ring
-            _ = 1 + d0 := by rw [div_self hpR.ne', mul_one]
-        calc (P0 - 1) / (d0 * L_per_t) * (1 + c0 / 2) / (p : ℝ) * ((p : ℝ) + (p : ℝ) * d0)
-            = (P0 - 1) * (1 + c0 / 2) / ((1 + d0) * (P0 + ovh)) *
-                (((p : ℝ) + (p : ℝ) * d0) / (p : ℝ)) := by rw [hd0_Lpt]; ring
-          _ = (P0 - 1) * (1 + c0 / 2) / ((1 + d0) * (P0 + ovh)) * (1 + d0) := by rw [hdiv1]
-          _ = ((P0 - 1) * (1 + c0 / 2)) / (P0 + ovh) * ((1 + d0) / (1 + d0)) := by ring
-          _ = ((P0 - 1) * (1 + c0 / 2)) / (P0 + ovh) := by rw [div_self h1d0.ne', mul_one]
+        rw [h2pp, hd0_Lpt, eq_div_iff hP0ovh.ne']
+        have hpfact : (p : ℝ) + (p : ℝ) * d0 = (p : ℝ) * (1 + d0) := by ring
+        rw [hpfact]
+        calc (P0 - 1) / ((1 + d0) * (P0 + ovh)) * (1 + c0 / 2) / (p : ℝ) *
+                ((p : ℝ) * (1 + d0)) * (P0 + ovh)
+            = (P0 - 1) * (1 + c0 / 2) *
+                (((1 + d0) * (P0 + ovh)) / ((1 + d0) * (P0 + ovh))) *
+                ((p : ℝ) / (p : ℝ)) := by ring
+          _ = (P0 - 1) * (1 + c0 / 2) := by
+                rw [div_self (mul_ne_zero h1d0.ne' hP0ovh.ne'), div_self hpR.ne',
+                  mul_one, mul_one]
       have hr_term : r_eff = (1 + (7 / 16 : ℝ) * c0) * (d0 / (1 + d0)) / (P0 + ovh) := by
         dsimp [r_eff]
-        calc (1 + (7 / 16 : ℝ) * c0) / L_per_t
-            = (1 + (7 / 16 : ℝ) * c0) * d0 / (d0 * L_per_t) := by
-                calc (1 + (7 / 16 : ℝ) * c0) / L_per_t
-                    = (1 + (7 / 16 : ℝ) * c0) / L_per_t * (d0 / d0) := by
-                        rw [div_self hd0.ne', mul_one]
-                  _ = (1 + (7 / 16 : ℝ) * c0) * d0 / (d0 * L_per_t) := by ring
-          _ = (1 + (7 / 16 : ℝ) * c0) * (d0 / (1 + d0)) / (P0 + ovh) := by
+        rw [div_eq_div_iff hLpt_pos.ne' hP0ovh.ne']
+        symm
+        calc (1 + (7 / 16 : ℝ) * c0) * (d0 / (1 + d0)) * L_per_t
+            = (1 + (7 / 16 : ℝ) * c0) * (d0 * L_per_t) / (1 + d0) := by ring
+          _ = (1 + (7 / 16 : ℝ) * c0) * (P0 + ovh) * ((1 + d0) / (1 + d0)) := by
                 rw [hd0_Lpt]; ring
+          _ = (1 + (7 / 16 : ℝ) * c0) * (P0 + ovh) := by rw [div_self h1d0.ne', mul_one]
       dsimp [c_M]
       rw [hS_term, hr_term]
       calc ((P0 - 1) * (1 + c0 / 2)) / (P0 + ovh) -
@@ -1330,6 +1331,7 @@ lemma scaleLossTable_R_J (L D : ℚ) (hL0 : 0 < L) (hL1 : L ≤ 1) (hD0 : 0 ≤ 
       exact mul_le_mul_of_nonneg_left (h x hx q) hL0R.le
   have hKJ : ∀ b : ℕ+, K_J Ts b (L * D) (mul_nonneg hL0.le hD0) = K_J T b D hD0 := by
     intro b
+    classical
     refine le_antisymm ?_ ?_
     · have hs := K_J_spec T b D hD0
       refine Nat.find_min' (exists_exact_J_cover Ts b (L * D) (mul_nonneg hL0.le hD0))
@@ -1340,14 +1342,10 @@ lemma scaleLossTable_R_J (L D : ℚ) (hL0 : 0 < L) (hL1 : L ≤ 1) (hD0 : 0 ≤ 
       refine Nat.find_min' (exists_exact_J_cover T b D hD0) ⟨hs.1, hs.2.1, ?_⟩
       obtain ⟨cov, hcov, hdec⟩ := hs.2.2
       exact ⟨cov, hcov, fun k => by obtain ⟨dec, hd⟩ := hdec k; exact ⟨dec, (hfeas _ _ _).mp hd⟩⟩
-  have hVb : ∀ b : ℕ+, V_b Ts b (L * D) (mul_nonneg hL0.le hD0) = V_b T b D hD0 := fun b => by
-    unfold V_b; rw [hKJ b]
-  have hRb : ∀ b : ℕ+, R_b Ts b (L * D) (mul_nonneg hL0.le hD0) = R_b T b D hD0 := fun b => by
-    unfold R_b; rw [hVb b]
   unfold R_J
   congr 1
-  ext v
-  simp [hRb]
+  ext b
+  rw [hKJ b]
 
 /-- Primitive-recursive code transformer scaling every loss entry by `Lrep`. -/
 def scaleLossTableCode (Lrep : RatRep) (dCode : ℕ) : ℕ :=
@@ -1377,8 +1375,12 @@ lemma primrec_scaleLossTableCode (Lrep : RatRep) : Primrec (scaleLossTableCode L
         encodeRatRep (ratRepMul Lrep (tableDataCost d x (rem / d.2.2.1) (rem % d.2.2.1)))) := by
       refine Primrec₂.mk ?_
       dsimp only
-      let dQA := Primrec.nat_mul.comp (hdQ.comp Primrec.fst) (hdA.comp Primrec.fst)
-      let drem := Primrec.nat_mod.comp Primrec.snd dQA
+      have dQA : Primrec (fun p : LossTableData × ℕ => p.1.2.1 * p.1.2.2.1) :=
+        Primrec.nat_mul.comp
+          (hdQ.comp (Primrec.fst : Primrec (fun p : LossTableData × ℕ => p.1)))
+          (hdA.comp (Primrec.fst : Primrec (fun p : LossTableData × ℕ => p.1)))
+      have drem : Primrec (fun p : LossTableData × ℕ => p.2 % (p.1.2.1 * p.1.2.2.1)) :=
+        Primrec.nat_mod.comp Primrec.snd dQA
       exact primrec_encodeRatRep.comp (ch07_primrec_ratRepMul (Primrec.const Lrep)
         (ch07_primrec_tableDataCost Primrec.fst
           (Primrec.nat_div.comp Primrec.snd dQA)
@@ -1404,7 +1406,7 @@ lemma scaleLossTableCode_eq (L : ℚ) (hL0 : 0 ≤ L) (hL1 : L ≤ 1) (T : LossT
       encodeLossTable (scaleLossTable L hL0 hL1 T) := by
   obtain ⟨rs, hdec, _, hcost⟩ := decodeLossTableData_encodeLossTable T
   let Ts := scaleLossTable L hL0 hL1 T
-  dsimp [scaleLossTableCode]; rw [hdec]
+  dsimp [scaleLossTableCode]; rw [hdec]; dsimp only
   have hlen : (((List.finRange Ts.X).map fun x => ((List.finRange Ts.Q).map fun q =>
       (List.finRange Ts.A).map fun a => encodeRat (Ts.c x q a)).foldr (· ++ ·) []).foldr
       (· ++ ·) []).length = Ts.X * Ts.Q * Ts.A := by
@@ -1423,8 +1425,10 @@ lemma scaleLossTableCode_eq (L : ℚ) (hL0 : 0 ≤ L) (hL1 : L ≤ 1) (T : LossT
     have hQA_pos : 0 < T.Q * T.A := Nat.mul_pos T.hQ T.hA
     let x := idx / (T.Q * T.A); let rem := idx % (T.Q * T.A)
     let q := rem / T.A; let a := rem % T.A
-    have hx : x < T.X := Nat.div_lt_of_lt_mul (by rw [← Nat.mul_assoc]; exact h1)
-    have hq : q < T.Q := Nat.div_lt_of_lt_mul (Nat.mod_lt _ hQA_pos)
+    have hx : x < T.X := Nat.div_lt_of_lt_mul
+      (calc idx < T.X * T.Q * T.A := h1
+        _ = T.Q * T.A * T.X := by ring)
+    have hq : q < T.Q := Nat.div_lt_of_lt_mul (by rw [Nat.mul_comm]; exact Nat.mod_lt _ hQA_pos)
     have ha : a < T.A := Nat.mod_lt _ T.hA
     have hidx : (x * Ts.Q + q) * Ts.A + a = idx := by
       have h1' := Nat.div_add_mod idx (T.Q * T.A); have h2' := Nat.div_add_mod rem T.A
@@ -1439,7 +1443,7 @@ lemma scaleLossTableCode_eq (L : ℚ) (hL0 : 0 ≤ L) (hL1 : L ≤ 1) (T : LossT
     rw [← encodeRat_ratRepToRat_of_canonical (ratRepCanonical_mul _ _)]
     congr 1
     rw [ratRepToRat_mul, ratRepToRat_ratToRatRep, hcost ⟨x, hx⟩ ⟨q, hq⟩ ⟨a, ha⟩]
-  unfold encodeLossTable; rw [hL_eq]; rfl
+  unfold encodeLossTable; dsimp only; dsimp only [Ts] at hL_eq; rw [hL_eq]; rfl
 
 /-- Boundary note: when off-diagonal zero costs are permitted (stepping outside `M_{L,H}^{metr}`),
     linearly scaling a general binary table by `L` reduces budget `D ∈ (0, 1)` to `L * D < L` while
@@ -1458,6 +1462,7 @@ theorem nonmetric_zero_offdiag_fixed_cut_hard_note (C : ComputableModel) (hS : B
   refine ⟨hLD_lt, ?_, ?_⟩
   · obtain ⟨f, hf_comp, hf_spec⟩ := strict_cut_Sigma01_hard_cond C hS D r0 hD0 hD1 hr0
     refine ⟨f, hf_comp, fun e => ?_⟩
+    dsimp only
     rw [hf_spec e, scaleLossTable_R_J L D hL0 hL1 hD0.le]
   · intro hSm
     obtain ⟨f, hf_comp, hf_spec⟩ := strict_cut_Sigma01_hard_mathlib_cond hSm D r0 hD0 hD1 hr0
@@ -1467,14 +1472,15 @@ theorem nonmetric_zero_offdiag_fixed_cut_hard_note (C : ComputableModel) (hS : B
     constructor
     · rintro ⟨T, hT, hlt⟩
       refine ⟨scaleLossTable L hL0.le hL1 T, ?_, ?_⟩
-      · rw [← hT]; exact (scaleLossTableCode_eq L hL0.le hL1 T).symm
+      · dsimp only; rw [← hT]; exact (scaleLossTableCode_eq L hL0.le hL1 T).symm
       · rwa [scaleLossTable_R_J L D hL0 hL1 hD0.le]
     · rintro ⟨Ts, hTs, hlt⟩
+      dsimp only at hTs
       have hdec : (decodeLossTableData (f e)).isSome = true := by
         by_cases hnone : decodeLossTableData (f e) = none
         · have h0 : scaleLossTableCode (ratToRatRep L) (f e) = 0 := by
             dsimp [scaleLossTableCode]; rw [hnone]
-          have henc0 : encodeLossTable Ts = 0 := hTs.trans h0
+          have henc0 : encodeLossTable Ts = 0 := hTs.symm.trans h0
           exfalso
           unfold encodeLossTable at henc0
           have hpair0 : Nat.pair 0 0 = 0 := rfl
@@ -1485,9 +1491,9 @@ theorem nonmetric_zero_offdiag_fixed_cut_hard_note (C : ComputableModel) (hS : B
       obtain ⟨T, hTeq, _⟩ := decodeLossTableData_some_imp _ d hd
       have hTs_eq : Ts = scaleLossTable L hL0.le hL1 T := by
         apply encodeLossTable_injective
-        rw [hTs, hTeq, scaleLossTableCode_eq L hL0.le hL1 T]
+        rw [← hTs, hTeq, scaleLossTableCode_eq L hL0.le hL1 T]
       rw [hTs_eq, scaleLossTable_R_J L D hL0 hL1 hD0.le] at hlt
-      exact ⟨T, hTeq.symm, hlt⟩
+      exact ⟨T, hTeq, hlt⟩
 
 def witnessK2 : LossTable where
   X := 2
@@ -1497,18 +1503,18 @@ def witnessK2 : LossTable where
   hQ := by norm_num
   hA := by norm_num
   c := fun x _ a => if x.1 = a.1 then 0 else 1
-  h_bounds := fun x _ a => by
-    by_cases h : x.1 = a.1
-    · rw [ite_eq_left_of_eq_true (eq_true h)]; norm_num
-    · rw [ite_eq_right_of_eq_false (eq_false h)]; norm_num
+  h_bounds := fun _ _ _ => by
+    split_ifs
+    · norm_num
+    · norm_num
   h_row_min := fun x _ => ⟨⟨x.1, x.2⟩, by simp⟩
 
 private lemma witnessK2_bin (x : Fin witnessK2.X) (q : Fin witnessK2.Q) (a : Fin witnessK2.A) :
     witnessK2.c x q a = 0 ∨ witnessK2.c x q a = 1 := by
   dsimp [witnessK2]
-  by_cases h : x.1 = a.1
-  · left; exact ite_eq_left_of_eq_true (eq_true h)
-  · right; exact ite_eq_right_of_eq_false (eq_false h)
+  split_ifs
+  · left; rfl
+  · right; rfl
 
 def witnessK3 : LossTable where
   X := 3
@@ -1518,18 +1524,18 @@ def witnessK3 : LossTable where
   hQ := by norm_num
   hA := by norm_num
   c := fun x _ a => if x.1 = a.1 then 0 else 1
-  h_bounds := fun x _ a => by
-    by_cases h : x.1 = a.1
-    · rw [ite_eq_left_of_eq_true (eq_true h)]; norm_num
-    · rw [ite_eq_right_of_eq_false (eq_false h)]; norm_num
+  h_bounds := fun _ _ _ => by
+    split_ifs
+    · norm_num
+    · norm_num
   h_row_min := fun x _ => ⟨⟨x.1, x.2⟩, by simp⟩
 
 private lemma witnessK3_bin (x : Fin witnessK3.X) (q : Fin witnessK3.Q) (a : Fin witnessK3.A) :
     witnessK3.c x q a = 0 ∨ witnessK3.c x q a = 1 := by
   dsimp [witnessK3]
-  by_cases h : x.1 = a.1
-  · left; exact ite_eq_left_of_eq_true (eq_true h)
-  · right; exact ite_eq_right_of_eq_false (eq_false h)
+  split_ifs
+  · left; rfl
+  · right; rfl
 
 def witnessC4TwoQ : LossTable where
   X := 4
@@ -1539,22 +1545,24 @@ def witnessC4TwoQ : LossTable where
   hQ := by norm_num
   hA := by norm_num
   c := fun x q a => if (if q.1 = 0 then x.1 / 2 else x.1 % 2) = a.1 then 0 else 1
-  h_bounds := fun x q a => by
-    by_cases h : (if q.1 = 0 then x.1 / 2 else x.1 % 2) = a.1
-    · rw [ite_eq_left_of_eq_true (eq_true h)]; norm_num
-    · rw [ite_eq_right_of_eq_false (eq_false h)]; norm_num
+  h_bounds := fun _ _ _ => by
+    split_ifs
+    · norm_num
+    · norm_num
+    · norm_num
+    · norm_num
   h_row_min := fun x q => ⟨⟨if q.1 = 0 then x.1 / 2 else x.1 % 2, by
     have hx := x.2
-    by_cases hq : q.1 = 0
-    · rw [ite_eq_left_of_eq_true (eq_true hq)]; omega
-    · rw [ite_eq_right_of_eq_false (eq_false hq)]; omega⟩, by simp⟩
+    split_ifs
+    · omega
+    · omega⟩, by simp⟩
 
 private lemma witnessC4TwoQ_bin (x : Fin witnessC4TwoQ.X) (q : Fin witnessC4TwoQ.Q)
     (a : Fin witnessC4TwoQ.A) : witnessC4TwoQ.c x q a = 0 ∨ witnessC4TwoQ.c x q a = 1 := by
   dsimp [witnessC4TwoQ]
   by_cases h : (if q.1 = 0 then x.1 / 2 else x.1 % 2) = a.1
-  · left; exact ite_eq_left_of_eq_true (eq_true h)
-  · right; exact ite_eq_right_of_eq_false (eq_false h)
+  · left; simp [h]
+  · right; simp [h]
 
 def witnessRhoEasy : LossTable where
   X := 8
@@ -1564,19 +1572,19 @@ def witnessRhoEasy : LossTable where
   hQ := by norm_num
   hA := by norm_num
   c := fun _ _ a => if a.1 = 0 then 0 else 1
-  h_bounds := fun _ _ a => by
-    by_cases h : a.1 = 0
-    · rw [ite_eq_left_of_eq_true (eq_true h)]; norm_num
-    · rw [ite_eq_right_of_eq_false (eq_false h)]; norm_num
+  h_bounds := fun _ _ _ => by
+    split_ifs
+    · norm_num
+    · norm_num
   h_row_min := fun _ _ => ⟨0, by simp⟩
 
 private lemma witnessRhoEasy_bin (x : Fin witnessRhoEasy.X) (q : Fin witnessRhoEasy.Q)
     (a : Fin witnessRhoEasy.A) :
     witnessRhoEasy.c x q a = 0 ∨ witnessRhoEasy.c x q a = 1 := by
   dsimp [witnessRhoEasy]
-  by_cases h : a.1 = 0
-  · left; exact ite_eq_left_of_eq_true (eq_true h)
-  · right; exact ite_eq_right_of_eq_false (eq_false h)
+  split_ifs
+  · left; rfl
+  · right; rfl
 
 def witnessRhoHard : LossTable where
   X := 8
@@ -1586,19 +1594,19 @@ def witnessRhoHard : LossTable where
   hQ := by norm_num
   hA := by norm_num
   c := fun x _ a => if x.1 = a.1 then 0 else 1
-  h_bounds := fun x _ a => by
-    by_cases h : x.1 = a.1
-    · rw [ite_eq_left_of_eq_true (eq_true h)]; norm_num
-    · rw [ite_eq_right_of_eq_false (eq_false h)]; norm_num
+  h_bounds := fun _ _ _ => by
+    split_ifs
+    · norm_num
+    · norm_num
   h_row_min := fun x _ => ⟨⟨x.1, x.2⟩, by simp⟩
 
 private lemma witnessRhoHard_bin (x : Fin witnessRhoHard.X) (q : Fin witnessRhoHard.Q)
     (a : Fin witnessRhoHard.A) :
     witnessRhoHard.c x q a = 0 ∨ witnessRhoHard.c x q a = 1 := by
   dsimp [witnessRhoHard]
-  by_cases h : x.1 = a.1
-  · left; exact ite_eq_left_of_eq_true (eq_true h)
-  · right; exact ite_eq_right_of_eq_false (eq_false h)
+  split_ifs
+  · left; rfl
+  · right; rfl
 
 /-- Exact rational regression witness suite verifying `k2`, `k3`, `c4_two_q` two-scale metrics,
     `(21.5)` midpoint identities, Gate-2 ceiling-slack regression at
@@ -1638,18 +1646,20 @@ theorem witness_check_cutpoint_separation :
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
   · have h := two_scale_metric_is_InMetricClassLH witnessK2 witnessK2_bin (1 / 3) (1 / 2)
       (by norm_num) (by norm_num) (by norm_num) (by norm_num) 2 2 (by norm_num) (by norm_num)
-    exact ⟨h.1, by dsimp [Tk2, buildTwoScaleMetric, witnessK2]; rfl⟩
+    exact ⟨h.1, rfl⟩
   · have h := two_scale_metric_is_InMetricClassLH witnessK3 witnessK3_bin (1 / 3) (1 / 2)
       (by norm_num) (by norm_num) (by norm_num) (by norm_num) 2 2 (by norm_num) (by norm_num)
-    exact ⟨h.1, by dsimp [Tk3, buildTwoScaleMetric, witnessK3]; rfl⟩
+    exact ⟨h.1, rfl⟩
   · have h := two_scale_metric_is_InMetricClassLH witnessC4TwoQ witnessC4TwoQ_bin (1 / 3) (1 / 2)
       (by norm_num) (by norm_num) (by norm_num) (by norm_num) 2 2 (by norm_num) (by norm_num)
-    exact ⟨h.1, by dsimp [Tc4, buildTwoScaleMetric, witnessC4TwoQ]; rfl⟩
+    exact ⟨h.1, rfl⟩
   · constructor
     · rw [(step2_exact_quadratic_identity_21_5 10 (1 / 10) (1 / 4) (19 / 180) (by norm_num)).1]
       unfold step2Deficit; norm_num
-    · exact (step2_exact_quadratic_identity_21_5 10 (1 / 10) (1 / 4) 0
+    · have h := (step2_exact_quadratic_identity_21_5 10 (1 / 10) (1 / 4) 0
         (by norm_num)).2.2.1 (by norm_num)
+      norm_num at h
+      exact h
   · have hphi := step5_caseB_phi_nonneg_symbolic 2 3 (1 / 2) (1 / 20) (1 / 20)
       (979 / 1000) (1 / 10) (1 / 100) (1 / 5) (2 / 5)
       (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
@@ -1666,31 +1676,29 @@ theorem witness_check_cutpoint_separation :
       (by norm_num) (by norm_num) (by norm_num) (by norm_num) 2 2 (by norm_num) (by norm_num)
     have hTe_mode2 := two_scale_mode2_R_J_le witnessRhoEasy witnessRhoEasy_bin (2 / 5) (3 / 5)
       (by norm_num) (by norm_num) (by norm_num) (by norm_num) 2 2 (by norm_num) (by norm_num)
-      0 (by norm_num) le_rfl
+      0 (by norm_num) zero_le_one
     have hRho0 : R_J witnessRhoEasy 0 (by norm_num) = 0 := by
       have hfeas : HasJCoverSize witnessRhoEasy 1 0 1 := by
         refine ⟨le_rfl, fun _ => Finset.univ, fun _ => ⟨0, Finset.mem_univ _⟩, fun _ =>
           ⟨fun _ _ => diracSimplex witnessRhoEasy.hA 0, fun x _ q => ?_⟩⟩
         simp [witnessRhoEasy, diracSimplex]
-      have hKJ1 : K_J witnessRhoEasy 1 0 (by norm_num) = 1 :=
-        le_antisymm (Nat.find_min' (exists_exact_J_cover witnessRhoEasy 1 0 (by norm_num))
+      have hKJ1 : K_J witnessRhoEasy 1 0 (by norm_num) = 1 := by
+        classical
+        exact le_antisymm (Nat.find_min' (exists_exact_J_cover witnessRhoEasy 1 0 (by norm_num))
           ⟨Nat.one_le_pow 1 witnessRhoEasy.X witnessRhoEasy.hX, hfeas⟩)
           (K_J_ge_one _ _ _ _)
-      have hVb0 : V_b witnessRhoEasy 1 0 (by norm_num) = 0 := by
-        unfold V_b; rw [hKJ1]; simp
-      have hRb0 : R_b witnessRhoEasy 1 0 (by norm_num) = 0 := by
-        unfold R_b; rw [hVb0]; simp
-      have hge0 : 0 ≤ R_J witnessRhoEasy 0 (by norm_num) := by
-        unfold R_J
-        refine le_csInf ⟨0, 1, hRb0⟩ ?_
-        rintro v ⟨b, rfl⟩
-        unfold R_b V_b
-        exact div_nonneg (log2_nonneg (by exact_mod_cast K_J_ge_one _ _ _ _)) (by positivity)
+      have hge0 : 0 ≤ R_J witnessRhoEasy 0 (by norm_num) :=
+        R_J_nonneg witnessRhoEasy 0 (by norm_num)
       have hle0 : R_J witnessRhoEasy 0 (by norm_num) ≤ 0 := by
-        unfold R_J; exact csInf_le ⟨0, by
-          rintro v ⟨b, rfl⟩; unfold R_b V_b
-          exact div_nonneg (log2_nonneg (by exact_mod_cast K_J_ge_one _ _ _ _)) (by positivity)⟩
-          ⟨1, hRb0⟩
+        unfold R_J
+        have hbdd : BddBelow (Set.range (fun b : ℕ+ =>
+            log2 (K_J witnessRhoEasy b 0 (by norm_num) : ℝ) / (b.1 : ℝ))) :=
+          ⟨0, by rintro _ ⟨b, rfl⟩
+                 exact div_nonneg (log2_nonneg (by exact_mod_cast K_J_ge_one _ _ _ _))
+                   (Nat.cast_nonneg _)⟩
+        have h1 := ciInf_le hbdd 1
+        rw [hKJ1, Nat.cast_one, log2_one, zero_div] at h1
+        exact h1
       exact le_antisymm hle0 hge0
     have hTe_ub : R_J Te.toLossTable (2 / 5) (by norm_num) ≤ 2 := by
       have h3 : R_J Te.toLossTable ((2 / 5 : ℚ) + (3 / 5 - 2 / 5) * 0) (by norm_num) ≤
@@ -1698,11 +1706,17 @@ theorem witness_check_cutpoint_separation :
       rw [hRho0, add_zero, Nat.cast_ofNat, log2_two] at h3
       have h3' : R_J Te.toLossTable ((2 / 5 : ℚ) + (3 / 5 - 2 / 5) * 0) (by norm_num) ≤ 2 :=
         le_trans h3 (by norm_num)
-      convert h3' using 2
-      norm_num
+      have hTe_eq : ∀ D' (hD' : 0 ≤ D'), D' = 2 / 5 →
+          R_J Te.toLossTable D' hD' = R_J Te.toLossTable (2 / 5) (by norm_num) := by
+        rintro D' hD' rfl; rfl
+      have hTe_eq' := hTe_eq ((2 / 5 : ℚ) + (3 / 5 - 2 / 5) * 0) (by norm_num) (by norm_num)
+      rw [← hTe_eq']
+      exact h3'
     have hTh_lb := one_price_lower_bound_below_L Th (2 / 5) (3 / 5) hh.1 (1 / 4)
       (by norm_num) (by norm_num)
-    exact ⟨he.1, hh.1, hTe_ub, hTh_lb.1⟩
+    have hTh_lb1 := hTh_lb.1
+    push_cast at hTh_lb1
+    exact ⟨he.1, hh.1, hTe_ub, hTh_lb1⟩
 
 end ExplicitExcludedBoundariesAndWitnesses
 
