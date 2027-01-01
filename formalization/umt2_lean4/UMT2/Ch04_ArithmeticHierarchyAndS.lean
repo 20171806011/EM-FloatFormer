@@ -775,23 +775,17 @@ private lemma condAmpTable_computable (hS : BCVIIPromise mathlibComputableModel)
 private lemma computable_ratRepMul_of {α : Type*} [Primcodable α]
     {fa fb : α → RatRep} (ha : Computable fa) (hb : Computable fb) :
     Computable (fun a => ratRepMul (fa a) (fb a)) :=
-  Computable.comp
-    (primrec_ratRepMul.to_comp : Computable (fun p : RatRep × RatRep => ratRepMul p.1 p.2))
-    (ha.pair hb)
+  Computable₂.comp primrec_ratRepMul.to_comp ha hb
 
 private lemma computable_ratRepAdd_of {α : Type*} [Primcodable α]
     {fa fb : α → RatRep} (ha : Computable fa) (hb : Computable fb) :
     Computable (fun a => ratRepAdd (fa a) (fb a)) :=
-  Computable.comp
-    (primrec_ratRepAdd.to_comp : Computable (fun p : RatRep × RatRep => ratRepAdd p.1 p.2))
-    (ha.pair hb)
+  Computable₂.comp primrec_ratRepAdd.to_comp ha hb
 
 private lemma computable_ratRepLe_of {α : Type*} [Primcodable α]
     {fa fb : α → RatRep} (ha : Computable fa) (hb : Computable fb) :
     Computable (fun a => ratRepLe (fa a) (fb a)) :=
-  Computable.comp
-    (primrec_ratRepLe.to_comp : Computable (fun p : RatRep × RatRep => ratRepLe p.1 p.2))
-    (ha.pair hb)
+  Computable₂.comp primrec_ratRepLe.to_comp ha hb
 
 private lemma computable_ratLeAffine {α : Type*} [Primcodable α] {fb : α → ℕ}
     (hb : Computable fb) (r0Rep eRep : RatRep) :
