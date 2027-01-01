@@ -387,7 +387,11 @@ private lemma primrec_metricRatLtPred_cov (Drep : RatRep) :
   have hr : Primrec (fun p : ((ℕ × ℕ) × LossTableData) × RatRep => p.2) := Primrec.snd
   have hw : Primrec (fun p : ((ℕ × ℕ) × LossTableData) × RatRep => p.1.1.2) :=
     Primrec.snd.comp (Primrec.fst.comp Primrec.fst)
-  exact primrec_checkRatJCover.comp (Primrec.pair (Primrec.pair hd (Primrec.pair hD hr)) hw)
+  have harg : Primrec (fun p : ((ℕ × ℕ) × LossTableData) × RatRep =>
+      ((p.1.2, Drep, p.2), p.1.1.2)) :=
+    Primrec.pair (Primrec.pair hd (Primrec.pair hD hr)) hw
+  have hraw := primrec_checkRatJCover.comp harg
+  exact hraw.of_eq (fun _ => rfl)
 
 private lemma primrec_metricRatLtPred_inner (L H : ℚ) (Drep : RatRep) :
     Primrec (fun p : ((ℕ × ℕ) × LossTableData) × RatRep =>
