@@ -159,12 +159,14 @@ and `UMT2.Ch05_P4_ScaledGuardAndCriticalScale` (scaled guard `T_s`, three-thresh
 
 ### 3.7 `UMT2.Ch07_CutpointSeparationBelowL` — Fixed vs Input Cutpoint Separation Below `L`
 
-`UMT2.Ch07_CutpointSeparationBelowL` aggregates and re-exports two modular sub-files:
+`UMT2.Ch07_CutpointSeparationBelowL` aggregates and re-exports three modular sub-files:
 `UMT2.Ch07_P1_PositiveAndMetric` (Sections 0–3: unconditional below-`L` positive side, two-scale
-metric embedding, `(21.5)` quadratic identity, parameter consistency, and YES achievability) and
+metric embedding, `(21.5)` quadratic identity, parameter consistency, and YES achievability),
 `UMT2.Ch07_P2_GibbsConverse` (Section 4: symbolic `Φ ≥ 0`, ceiling-slack retention, and
-`(21.8)–(21.9)` Gibbs converse), alongside Sections 5–6 (input-cutpoint completeness, `H = 2L`
-boundary exclusion, and concrete regression witnesses).
+`(21.8)–(21.9)` Gibbs converse), and `UMT2.Ch07_P3_InputSetupAndPrimrec` (Section 5 prefix:
+`metric_rat_lt_in_Sigma01`, `metric_rat_ge_in_Pi01`, `Step2ConvexSource`, and `primrec_step6_params`),
+alongside Sections 5–6 tail (`step6_yes_no_gap_and_input_completeness_cond`, `input_cut_*`,
+`H = 2L` boundary exclusion, and concrete regression witnesses).
 
 | Lean Constant | Classification | Summary of Formalized Claim |
 |---|---|---|

@@ -62,6 +62,7 @@ CHAPTER_SUBMODULES: dict[str, list[str]] = {
     "Ch07_CutpointSeparationBelowL": [
         "Ch07_P1_PositiveAndMetric",
         "Ch07_P2_GibbsConverse",
+        "Ch07_P3_InputSetupAndPrimrec",
     ],
 }
 
