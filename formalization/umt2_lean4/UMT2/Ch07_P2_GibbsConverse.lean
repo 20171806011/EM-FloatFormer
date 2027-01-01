@@ -267,6 +267,80 @@ lemma step5_caseB_ceiling_slack_symbolic (p q S_star c_K c_M L_scale logMt logK 
     ring
   linarith
 
+private lemma step5_caseB_ceiling_slack_L_scale (p q S_star c_K c_M L_scale logMt logK logM1 : ℝ)
+    (b_U a0 a_out tg r1_val g_val H_val : ℝ)
+    (hLs : 0 < L_scale) (hS_nn : 0 ≤ S_star)
+    (hlogMt : L_scale ≤ logMt) (hlogK : c_K * L_scale ≤ logK) (hlogM1 : c_M * L_scale ≤ logM1)
+    (hbU0 : 0 ≤ b_U) (ha0_0 : 0 ≤ a0) (haout0 : 0 ≤ a_out) (hr1_1 : r1_val ≤ 1)
+    (hg_lb : min (q * (1 - a0 * b_U))
+      (min (q * (1 - a_out))
+        (min (q - (1 - b_U) * (q - p)) (q - b_U * (q - p) * (1 - tg)))) ≤ g_val)
+    (hH_ub1 : H_val ≤ 2 + b_U * ((1 - a0) * (logMt + logM1)) +
+      (1 - b_U - a_out) * (logMt + logK + logM1))
+    (hH_ub2 : H_val ≤ 2 + b_U * ((1 - a0) * logM1 + (logMt - L_scale * r1_val)) +
+      (1 - b_U - a_out) * (logMt + logK + logM1)) :
+    (c_K + c_M + 1 + phiExpr p q S_star c_K c_M b_U a0 a_out tg r1_val) * L_scale - 2 ≤
+      (logMt + logK + logM1) + (S_star * L_scale) * g_val - H_val := by
+  let logN : ℝ := logMt + logK + logM1
+  have hc_K_coeff : 0 ≤ b_U + a_out := by linarith
+  have hc_M_coeff : 0 ≤ b_U * a0 + a_out := by nlinarith
+  have hbound1 :
+      ((c_K + c_M + 1) - b_U * ((1 - a0) * (c_M + 1)) -
+        (1 - b_U - a_out) * (c_K + c_M + 1)) * L_scale - 2 ≤ logN - H_val := by
+    have heq_lhs : ((c_K + c_M + 1) - b_U * ((1 - a0) * (c_M + 1)) -
+          (1 - b_U - a_out) * (c_K + c_M + 1)) * L_scale =
+        (b_U + a_out) * (c_K * L_scale) + (b_U * a0 + a_out) * (c_M * L_scale) +
+          (b_U * a0 + a_out) * L_scale := by ring
+    have heq_rhs : logN - (2 + b_U * ((1 - a0) * (logMt + logM1)) +
+          (1 - b_U - a_out) * logN) =
+        (b_U + a_out) * logK + (b_U * a0 + a_out) * logM1 +
+          (b_U * a0 + a_out) * logMt - 2 := by
+      dsimp [logN]; ring
+    have h1 := mul_le_mul_of_nonneg_left hlogK hc_K_coeff
+    have h2 := mul_le_mul_of_nonneg_left hlogM1 hc_M_coeff
+    have h3 := mul_le_mul_of_nonneg_left hlogMt hc_M_coeff
+    linarith [hH_ub1, heq_lhs, heq_rhs]
+  have hbound2 :
+      ((c_K + c_M + 1) - b_U * ((1 - a0) * c_M + max 0 (1 - r1_val)) -
+        (1 - b_U - a_out) * (c_K + c_M + 1)) * L_scale - 2 ≤ logN - H_val := by
+    have hmax_eq : max 0 (1 - r1_val) = 1 - r1_val := max_eq_right (sub_nonneg.mpr hr1_1)
+    rw [hmax_eq]
+    have heq_lhs : ((c_K + c_M + 1) - b_U * ((1 - a0) * c_M + (1 - r1_val)) -
+          (1 - b_U - a_out) * (c_K + c_M + 1)) * L_scale =
+        (b_U + a_out) * (c_K * L_scale) + (b_U * a0 + a_out) * (c_M * L_scale) +
+          b_U * r1_val * L_scale + a_out * L_scale := by ring
+    have heq_rhs : logN - (2 + b_U * ((1 - a0) * logM1 + (logMt - L_scale * r1_val)) +
+          (1 - b_U - a_out) * logN) =
+        (b_U + a_out) * logK + (b_U * a0 + a_out) * logM1 +
+          b_U * r1_val * L_scale + a_out * logMt - 2 := by
+      dsimp [logN]; ring
+    have h1 := mul_le_mul_of_nonneg_left hlogK hc_K_coeff
+    have h2 := mul_le_mul_of_nonneg_left hlogM1 hc_M_coeff
+    have h3 := mul_le_mul_of_nonneg_left hlogMt haout0
+    linarith [hH_ub2, heq_lhs, heq_rhs]
+  have hlogN_sub_H :
+      ((c_K + c_M + 1) - b_U * min ((1 - a0) * (c_M + 1)) ((1 - a0) * c_M + max 0 (1 - r1_val)) -
+        (1 - b_U - a_out) * (c_K + c_M + 1)) * L_scale - 2 ≤ logN - H_val := by
+    rcases min_cases ((1 - a0) * (c_M + 1)) ((1 - a0) * c_M + max 0 (1 - r1_val)) with
+      ⟨h, _⟩ | ⟨h, _⟩
+    · rw [h]; exact hbound1
+    · rw [h]; exact hbound2
+  have hg_mul : S_star * min (q * (1 - a0 * b_U))
+      (min (q * (1 - a_out))
+        (min (q - (1 - b_U) * (q - p)) (q - b_U * (q - p) * (1 - tg)))) * L_scale ≤
+      (S_star * L_scale) * g_val := by
+    have h1 := mul_le_mul_of_nonneg_left hg_lb (mul_nonneg hS_nn hLs.le)
+    linarith
+  have heq_phi : (c_K + c_M + 1 + phiExpr p q S_star c_K c_M b_U a0 a_out tg r1_val) * L_scale =
+      ((c_K + c_M + 1) - b_U * min ((1 - a0) * (c_M + 1)) ((1 - a0) * c_M + max 0 (1 - r1_val)) -
+        (1 - b_U - a_out) * (c_K + c_M + 1)) * L_scale +
+      S_star * min (q * (1 - a0 * b_U))
+        (min (q * (1 - a_out))
+          (min (q - (1 - b_U) * (q - p)) (q - b_U * (q - p) * (1 - tg)))) * L_scale := by
+    unfold phiExpr
+    ring
+  linarith
+
 private lemma shannonEntropy_equiv_ch07 {α β : Type*} [Fintype α] [Fintype β]
     (e : α ≃ β) (p : β → ℝ) :
     shannonEntropy (fun a => p (e a)) = shannonEntropy p := by
@@ -324,7 +398,7 @@ private lemma shannonEntropy_chain_rule_ch07 {α β : Type*} [Fintype α] [Finty
       have heq1 : (∑ b : β, -(if p (a, b) = 0 then 0 else p (a, b) * log2 (margA a))) =
           -(∑ b : β, p (a, b) * log2 (margA a)) := by
         rw [← Finset.sum_neg_distrib]
-        refine congrArg Neg.neg (Finset.sum_congr rfl (fun b _ => ?_))
+        refine Finset.sum_congr rfl (fun b _ => ?_)
         by_cases hpb : p (a, b) = 0 <;> simp [hpb]
       rw [heq1, ← Finset.sum_mul]
       simp [ha, margA]
@@ -880,16 +954,14 @@ private lemma step5_out_entropy_ub {ρ : LossTable} {K M1 : ℕ}
 private lemma step5_u0_entropy_ub2 (ρ : LossTable) {M1 : ℕ} (hM1 : 0 < M1)
     (L_scale logMt logM1 a0 r1_val : ℝ)
     (hlogMt_eq : logMt = log2 (ρ.X : ℝ)) (hlogM1_eq : logM1 = log2 (M1 : ℝ))
-    (hlog_m : L_scale ≤ logMt)
     (cond_u0 : Fin ρ.X × Fin M1 → ℝ) (hcond_u0 : IsProbDist cond_u0)
     (xv_max : Fin ρ.X × Fin M1) (ha0_le : a0 ≤ cond_u0 xv_max)
     (ν_tilde : Fin ρ.X → ℝ) (hν_tilde_def : ν_tilde = fun x => ∑ v : Fin M1, cond_u0 (x, v))
     (hν_tilde : IsProbDist ν_tilde)
     (r1_tilde : ℝ → ℝ) (hr1_val_eq : r1_val = r1_tilde (g ρ ν_tilde))
-    (hr1_0 : 0 ≤ r1_val)
     (hρ_ent : ∀ ν : Fin ρ.X → ℝ, IsProbDist ν →
       shannonEntropy ν ≤ log2 (ρ.X : ℝ) - L_scale * r1_tilde (g ρ ν)) :
-    shannonEntropy cond_u0 ≤ 1 + (1 - a0) * logM1 + (1 - r1_val) * logMt := by
+    shannonEntropy cond_u0 ≤ 1 + (1 - a0) * logM1 + (logMt - L_scale * r1_val) := by
   have hch := shannonEntropy_chain_rule_ch07 hcond_u0
   dsimp only at hch
   have hmarg_pt : ∀ a : Fin ρ.X, (∑ v : Fin M1, cond_u0 (a, v)) = ν_tilde a :=
@@ -977,12 +1049,6 @@ private lemma step5_u0_entropy_ub2 (ρ : LossTable) {M1 : ℕ} (hM1 : 0 < M1)
     linarith
   have hX_ent := hρ_ent ν_tilde hν_tilde
   rw [← hlogMt_eq, ← hr1_val_eq] at hX_ent
-  have hX_ub : shannonEntropy ν_tilde ≤ (1 - r1_val) * logMt := by
-    have heq : logMt - L_scale * r1_val ≤ (1 - r1_val) * logMt := by
-      have hmul := mul_le_mul_of_nonneg_right hlog_m hr1_0
-      have hring : (1 - r1_val) * logMt = logMt - logMt * r1_val := by ring
-      linarith [hmul, hring]
-    exact le_trans hX_ent heq
   change shannonEntropy cond_u0 =
     shannonEntropy ν_tilde + ∑ x : Fin ρ.X, ν_tilde x * shannonEntropy (condV x) at hch
   linarith
@@ -1190,16 +1256,16 @@ private lemma step5_caseB_live_lb (ρ : LossTable)
     rw [hcard] at h1
     exact h1
   have hH_u0_ub2 : shannonEntropy cond_u0 ≤
-      1 + (1 - a0) * logM1 + (1 - r1_val) * logMt :=
-    step5_u0_entropy_ub2 ρ hM1 L_scale logMt logM1 a0 r1_val rfl rfl hlog_m
-      cond_u0 hcond_u0 xv_max le_rfl ν_tilde rfl hν_tilde r1_tilde rfl hr1_b.1 hρ_ent
+      1 + (1 - a0) * logM1 + (logMt - L_scale * r1_val) :=
+    step5_u0_entropy_ub2 ρ hM1 L_scale logMt logM1 a0 r1_val rfl rfl
+      cond_u0 hcond_u0 xv_max le_rfl ν_tilde rfl hν_tilde r1_tilde rfl hρ_ent
   have hbin_le1 : binEntropy b_U ≤ 1 := (binEntropy_bounds ⟨hbU_0, hbU_1⟩).2
   have hH_ub1 : shannonEntropy ν ≤ 2 + b_U * ((1 - a0) * (logMt + logM1)) +
       (1 - b_U - a_out) * (logMt + logK + logM1) := by
     rw [hH_eq_nu, hH_split_u]
     have hm := mul_le_mul_of_nonneg_left hH_u0_ub1 hbU_pos.le
     linarith
-  have hH_ub2 : shannonEntropy ν ≤ 2 + b_U * ((1 - a0) * logM1 + (1 - r1_val) * logMt) +
+  have hH_ub2 : shannonEntropy ν ≤ 2 + b_U * ((1 - a0) * logM1 + (logMt - L_scale * r1_val)) +
       (1 - b_U - a_out) * (logMt + logK + logM1) := by
     rw [hH_eq_nu, hH_split_u]
     have hm := mul_le_mul_of_nonneg_left hH_u0_ub2 hbU_pos.le
@@ -1211,14 +1277,14 @@ private lemma step5_caseB_live_lb (ρ : LossTable)
   have hPhi_nn := step5_caseB_phi_nonneg_symbolic (p : ℝ) (q : ℝ) S_star c_K c_M
     b_U a0 a_out tg r1_val hpR hpqR hcK0 hcM0 hbU_gt.le hbU_1 ha0_0 ha0_1
     haout_0 haout_ub htg0 htg1 hr1_b.2 hS_q hS_mid_strong hr1_line_S
-  have hslack := step5_caseB_ceiling_slack_symbolic (p : ℝ) (q : ℝ) S_star c_K c_M
+  have hslack := step5_caseB_ceiling_slack_L_scale (p : ℝ) (q : ℝ) S_star c_K c_M
     L_scale logMt logK logM1 b_U a0 a_out tg r1_val
     (min ((q : ℝ) * (1 - a0 * b_U))
       (min ((q : ℝ) * (1 - a_out))
         (min ((q : ℝ) - (1 - b_U) * ((q : ℝ) - (p : ℝ)))
           ((q : ℝ) - b_U * ((q : ℝ) - (p : ℝ)) * (1 - tg)))))
     (shannonEntropy ν) hLs hS_nn hlog_m hlog_K hlog_M1 hbU_pos.le ha0_0 haout_0
-    hr1_b.1 hr1_b.2 le_rfl hH_ub1 hH_ub2
+    hr1_b.2 le_rfl hH_ub1 hH_ub2
   have hPhi_mul : (c_K + c_M + 1) * L_scale ≤
       (c_K + c_M + 1 + phiExpr (p : ℝ) (q : ℝ) S_star c_K c_M b_U a0 a_out tg r1_val) *
         L_scale := by
@@ -1413,7 +1479,9 @@ theorem step5_phi_positivity_and_ceiling_slack (ρ : LossTable)
         · have heq2 : ((x, u), v) ≠ ((x', u'), v') := fun h => heq (by
             have h1 := congrArg Prod.fst h
             have h2 := congrArg Prod.snd h
-            exact Prod.ext (congrArg Prod.fst h1) (Prod.ext (congrArg Prod.snd h1) h2))
+            have hx : x = x' := congrArg Prod.fst h1
+            have hu : u = u' := congrArg Prod.snd h1
+            exact Prod.ext hx (Prod.ext hu h2))
           simp [heq, heq2, mul_comm]
       rw [Finset.sum_congr rfl (fun xuv _ => hterm xuv)]
       have hadd : ∑ xuv : (Fin ρ.X × Fin K) × Fin M1,
