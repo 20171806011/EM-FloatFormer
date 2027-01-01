@@ -7,13 +7,15 @@ module
 
 public import UMT2.Ch07_P1_PositiveAndMetric
 
+/-! Section 4 of Chapter 7: Symbolic potential positivity and Gibbs converse. -/
+
 @[expose] public section
 
 namespace UMT2
 
 open scoped BigOperators
 
-/-! ## Section 4: Symbolic `Φ ≥ 0`, Ceiling-Slack Retention, and `(21.8)–(21.9)` Converse -/
+/- ## Section 4: Symbolic `Φ ≥ 0`, Ceiling-Slack Retention, and `(21.8)–(21.9)` Converse -/
 
 section Step5GibbsConverse
 
@@ -319,15 +321,13 @@ private lemma shannonEntropy_chain_rule_ch07 {α β : Type*} [Fintype α] [Finty
         Finset.sum_congr rfl (fun b _ => hsub b)
       rw [← Finset.sum_neg_distrib, hsum_neg, Finset.sum_add_distrib]
       congr 1
-      · have heq1 : (∑ b : β, -(if p (a, b) = 0 then 0 else p (a, b) * log2 (margA a))) =
-            -(∑ b : β, p (a, b) * log2 (margA a)) := by
-          rw [← Finset.sum_neg_distrib]
-          congr 1
-          refine Finset.sum_congr rfl (fun b _ => ?_)
-          by_cases hpb : p (a, b) = 0 <;> simp [hpb]
-        rw [heq1, ← Finset.sum_mul]
-        simp [ha, margA]
-      · refine Finset.sum_congr rfl (fun b _ => by ring)
+      have heq1 : (∑ b : β, -(if p (a, b) = 0 then 0 else p (a, b) * log2 (margA a))) =
+          -(∑ b : β, p (a, b) * log2 (margA a)) := by
+        rw [← Finset.sum_neg_distrib]
+        refine congrArg Neg.neg (Finset.sum_congr rfl (fun b _ => ?_))
+        by_cases hpb : p (a, b) = 0 <;> simp [hpb]
+      rw [heq1, ← Finset.sum_mul]
+      simp [ha, margA]
   unfold shannonEntropy
   rw [Fintype.sum_prod_type]
   have h1 : -(∑ a : α, ∑ b : β, if p (a, b) = 0 then 0 else p (a, b) * log2 (p (a, b))) =
@@ -749,13 +749,13 @@ private lemma step5_entropy_split_u {ρ : LossTable} {K M1 : ℕ}
         simp only [h0, hc_ne, ↓reduceIte]
         rw [hc_eq, log2_div_sub hpos hbU_pos]
         field [hbU_pos.ne']
+    conv_lhs => rw [← Finset.sum_neg_distrib]
     rw [Finset.sum_congr rfl (fun xv _ => hpt xv), Finset.sum_sub_distrib, ← Finset.sum_mul]
     have hsum_in_bU : ∑ xv : Fin ρ.X × Fin M1, νL (f xv) = b_U := by
       rw [Fintype.sum_prod_type]; exact hbU_eq.symm
-    rw [hsum_in_bU, ← Finset.sum_neg_distrib]
+    rw [hsum_in_bU]
     congr 1
-    rw [← Finset.mul_sum]
-    ring
+    exact Finset.sum_congr rfl (fun i _ => by ring)
   have hsplit_tot := fin_pred_sum_split
     (fun xuv => if νL xuv = 0 then (0 : ℝ) else νL xuv * log2 (νL xuv)) OutSet
   have hsum : binEntropy b_U =
@@ -864,7 +864,10 @@ private lemma step5_out_entropy_ub {ρ : LossTable} {K M1 : ℕ}
           (fun xuv => if νL xuv = 0 then 0 else νL xuv * log2 (νL xuv))).symm
       have hsum_w : (∑ w : { w : (Fin ρ.X × Fin K) × Fin M1 // w ∈ OutSet },
           νL w.1 * log2 (1 - b_U)) = (1 - b_U) * log2 (1 - b_U) := by
-        rw [← Finset.sum_mul, Finset.sum_attach OutSet νL, hOut_sum]
+        have hattach : (∑ w : { w : (Fin ρ.X × Fin K) × Fin M1 // w ∈ OutSet }, νL w.1) =
+            ∑ xuv ∈ OutSet, νL xuv :=
+          (Finset.sum_subtype OutSet (fun _ => Iff.rfl) νL).symm
+        rw [← Finset.sum_mul, hattach, hOut_sum]
       rw [hsum_out, Finset.sum_congr rfl (fun w _ => hpt w), Finset.sum_add_distrib,
         Finset.sum_neg_distrib, hs1_sub, hsum_w]
     rw [hrel_ent]
@@ -889,14 +892,15 @@ private lemma step5_u0_entropy_ub2 (ρ : LossTable) {M1 : ℕ} (hM1 : 0 < M1)
     shannonEntropy cond_u0 ≤ 1 + (1 - a0) * logM1 + (1 - r1_val) * logMt := by
   have hch := shannonEntropy_chain_rule_ch07 hcond_u0
   dsimp only at hch
-  have hmarg_eq : (fun x : Fin ρ.X => ∑ v : Fin M1, cond_u0 (x, v)) = ν_tilde := hν_tilde_def.symm
-  simp only [hmarg_eq] at hch
+  have hmarg_pt : ∀ a : Fin ρ.X, (∑ v : Fin M1, cond_u0 (a, v)) = ν_tilde a :=
+    fun a => congrFun hν_tilde_def.symm a
+  simp only [hmarg_pt] at hch
   let condV : Fin ρ.X → Fin M1 → ℝ := fun x v =>
     if ν_tilde x = 0 then 0 else cond_u0 (x, v) / ν_tilde x
   have hcondV_sum : ∀ x, ν_tilde x ≠ 0 → ∑ v : Fin M1, condV x v = 1 := fun x hx => by
     dsimp [condV]; simp only [hx, ↓reduceIte]
     simp_rw [div_eq_mul_inv]
-    rw [← Finset.sum_mul, ← div_eq_mul_inv]
+    rw [← Finset.sum_mul, ← div_eq_mul_inv, congrFun hν_tilde_def.symm x]
     exact div_self hx
   have hV_ub : ∀ x : Fin ρ.X,
       ν_tilde x * shannonEntropy (condV x) ≤
@@ -921,7 +925,8 @@ private lemma step5_u0_entropy_ub2 (ρ : LossTable) {M1 : ℕ} (hM1 : 0 < M1)
           exact div_nonneg (hcond_u0.1 _) hx_pos.le, hcondV_sum x hx0⟩
       obtain ⟨vMax, _, hvMax⟩ :=
         Finset.exists_mem_eq_sup' (fin_univ_nonempty hM1) (condV x)
-      have hle := @shannonEntropy_le_one_add_one_sub_max _ inferInstance ⟨vMax⟩ hcv_prob vMax
+      have hle := @shannonEntropy_le_one_add_one_sub_max _ inferInstance ⟨vMax⟩ (condV x)
+        hcv_prob vMax
       rw [Fintype.card_fin, ← hlogM1_eq] at hle
       have hmul := mul_le_mul_of_nonneg_left hle hx_pos.le
       have hsup_eq : ν_tilde x * (1 - condV x vMax) =
@@ -975,9 +980,11 @@ private lemma step5_u0_entropy_ub2 (ρ : LossTable) {M1 : ℕ} (hM1 : 0 < M1)
   have hX_ub : shannonEntropy ν_tilde ≤ (1 - r1_val) * logMt := by
     have heq : logMt - L_scale * r1_val ≤ (1 - r1_val) * logMt := by
       have hmul := mul_le_mul_of_nonneg_right hlog_m hr1_0
-      linarith
+      have hring : (1 - r1_val) * logMt = logMt - logMt * r1_val := by ring
+      linarith [hmul, hring]
     exact le_trans hX_ent heq
-  rw [hch]
+  change shannonEntropy cond_u0 =
+    shannonEntropy ν_tilde + ∑ x : Fin ρ.X, ν_tilde x * shannonEntropy (condV x) at hch
   linarith
 
 private lemma step5_caseB_live_lb (ρ : LossTable)
@@ -1406,7 +1413,7 @@ theorem step5_phi_positivity_and_ceiling_slack (ρ : LossTable)
         · have heq2 : ((x, u), v) ≠ ((x', u'), v') := fun h => heq (by
             have h1 := congrArg Prod.fst h
             have h2 := congrArg Prod.snd h
-            rw [congrArg Prod.fst h1, congrArg Prod.snd h1, h2])
+            exact Prod.ext (congrArg Prod.fst h1) (Prod.ext (congrArg Prod.snd h1) h2))
           simp [heq, heq2, mul_comm]
       rw [Finset.sum_congr rfl (fun xuv _ => hterm xuv)]
       have hadd : ∑ xuv : (Fin ρ.X × Fin K) × Fin M1,
@@ -1432,7 +1439,8 @@ theorem step5_phi_positivity_and_ceiling_slack (ρ : LossTable)
         dsimp [a_max]; rw [← hxuv_max]; exact Finset.le_sup' νL (Finset.mem_univ xuv)
       have hH_ub : shannonEntropy ν ≤ 1 + (1 - a_max) * (logMt + logK + logM1) := by
         rw [hH_nu_eq]
-        have hle := @shannonEntropy_le_one_add_one_sub_max _ inferInstance ⟨xuv_max⟩ hνL xuv_max
+        have hle := @shannonEntropy_le_one_add_one_sub_max _ inferInstance ⟨xuv_max⟩
+          νL hνL xuv_max
         have hcard_eq : (Fintype.card ((Fin ρ.X × Fin K) × Fin M1) : ℝ) =
             (LiveSet.card : ℝ) := by
           rw [hLive_card, Fintype.card_prod, Fintype.card_prod, Fintype.card_fin,
