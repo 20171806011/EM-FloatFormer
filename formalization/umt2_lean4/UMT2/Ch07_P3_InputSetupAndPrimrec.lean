@@ -370,20 +370,16 @@ private def metricRatLtPred (L H D : ℚ) (x w : ℕ) : Bool :=
   | some d, some r => checkMetricDataLH L H d && checkRatJCover d (ratToRatRep D) r w
   | _, _ => false
 
-private lemma ch07_primrec_checkRatJCover {α : Type*} [Primcodable α]
-    {fd : α → LossTableData} {fD fr : α → RatRep} {fw : α → ℕ}
-    (hd : Primrec fd) (hD : Primrec fD) (hr : Primrec fr) (hw : Primrec fw) :
-    Primrec (fun a => checkRatJCover (fd a) (fD a) (fr a) (fw a)) :=
-  primrec_checkRatJCover.comp (Primrec.pair (Primrec.pair hd (Primrec.pair hD hr)) hw)
-
 private lemma primrec_metricRatLtPred_inner (L H D : ℚ) :
     Primrec (fun p : ((ℕ × ℕ) × LossTableData) × RatRep =>
-      checkMetricDataLH L H p.1.2 && checkRatJCover p.1.2 (ratToRatRep D) p.2 p.1.1.2) :=
-  Primrec.and.comp
-    ((primrec_checkMetricDataLH L H).comp (Primrec.snd.comp Primrec.fst))
-    (ch07_primrec_checkRatJCover (Primrec.snd.comp Primrec.fst)
-      (Primrec.const (ratToRatRep D)) Primrec.snd
-      (Primrec.snd.comp (Primrec.fst.comp Primrec.fst)))
+      checkMetricDataLH L H p.1.2 && checkRatJCover p.1.2 (ratToRatRep D) p.2 p.1.1.2) := by
+  let P := ((ℕ × ℕ) × LossTableData) × RatRep
+  have hd : Primrec (fun p : P => p.1.2) := Primrec.snd.comp Primrec.fst
+  have hr : Primrec (fun p : P => p.2) := Primrec.snd
+  have hw : Primrec (fun p : P => p.1.1.2) := Primrec.snd.comp (Primrec.fst.comp Primrec.fst)
+  exact Primrec.and.comp ((primrec_checkMetricDataLH L H).comp hd)
+    (primrec_checkRatJCover.comp (Primrec.pair (Primrec.pair hd
+      (Primrec.pair (Primrec.const (ratToRatRep D)) hr)) hw))
 
 private lemma primrec_metricRatLtPred (L H D : ℚ) :
     Primrec₂ (metricRatLtPred L H D) := by
@@ -479,7 +475,7 @@ theorem metric_rat_ge_in_Pi01 (L H D : ℚ)
       have h' : R_lt (Nat.pair (encodeMetricTable T) (encodeRat r)) w = true :=
         Bool.eq_true_of_not_eq_false h
       obtain ⟨T', r', _, heq, hlt⟩ :=
-        (hR_lt_spec (Nat.pair (encodeMetricTable T) (encodeRat r))).mp ⟨w, h'⟩
+        (hR_lt_spec (Nat.pair (encodeMetricTable T) (encodeRat r))).mpr ⟨w, h'⟩
       have hp := Nat.pair_eq_pair.mp heq
       have hTeq : T'.toLossTable = T.toLossTable := encodeLossTable_injective hp.1
       have hreq := encodeRat_injective hp.2
@@ -805,7 +801,7 @@ lemma twoScaleEquiv_symm_coord (Xbin K M1 Abin : ℕ) (hK : 0 < K) (hM1 : 0 < M1
     (∀ hge : Xbin * K * M1 ≤ i.1,
       (twoScaleEquiv Xbin K M1 Abin).symm i =
         Sum.inr (⟨(i.1 - Xbin * K * M1) / K, by
-            have hi_lt := i.2
+            have _hi_lt := i.2
             have h1 : i.1 - Xbin * K * M1 < Abin * K := by omega
             rw [Nat.div_lt_iff_lt_mul hK]; exact h1⟩,
           ⟨(i.1 - Xbin * K * M1) % K, Nat.mod_lt _ hK⟩)) := by
@@ -903,7 +899,7 @@ lemma twoScaleMetricCode_eq (ρ : LossTable)
       ⟨i, hi_lt⟩ ⟨q, hq_lt⟩ ⟨j, Nat.lt_of_lt_of_eq hj_lt Tp.eq_dim.symm⟩
     dsimp only at hget_rhs
     rw [hidx_eq, List.getElem?_eq_getElem h2] at hget_rhs
-    rw [← Option.some.inj hget_rhs]
+    rw [Option.some.inj hget_rhs]
     simp only [List.getElem_map, List.getElem_range]
     let rep := twoScaleEntryRatRep (ρ.X, ρ.Q, ρ.A, rs)
       (ratToRatRep L) (ratToRatRep H) K M1 i q j
