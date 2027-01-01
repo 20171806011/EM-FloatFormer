@@ -370,16 +370,16 @@ private def metricRatLtPred (L H D : ℚ) (x w : ℕ) : Bool :=
   | some d, some r => checkMetricDataLH L H d && checkRatJCover d (ratToRatRep D) r w
   | _, _ => false
 
-private lemma primrec_metricRatLtPred_inner (L H D : ℚ) :
+private lemma primrec_metricRatLtPred_inner (L H : ℚ) (Drep : RatRep) :
     Primrec (fun p : ((ℕ × ℕ) × LossTableData) × RatRep =>
-      checkMetricDataLH L H p.1.2 && checkRatJCover p.1.2 (ratToRatRep D) p.2 p.1.1.2) := by
+      checkMetricDataLH L H p.1.2 && checkRatJCover p.1.2 Drep p.2 p.1.1.2) := by
   let P := ((ℕ × ℕ) × LossTableData) × RatRep
   have hd : Primrec (fun p : P => p.1.2) := Primrec.snd.comp Primrec.fst
+  have hD : Primrec (fun _ : P => Drep) := Primrec.const Drep
   have hr : Primrec (fun p : P => p.2) := Primrec.snd
   have hw : Primrec (fun p : P => p.1.1.2) := Primrec.snd.comp (Primrec.fst.comp Primrec.fst)
   exact Primrec.and.comp ((primrec_checkMetricDataLH L H).comp hd)
-    (primrec_checkRatJCover.comp (Primrec.pair (Primrec.pair hd
-      (Primrec.pair (Primrec.const (ratToRatRep D)) hr)) hw))
+    (primrec_checkRatJCover.comp (Primrec.pair (Primrec.pair hd (Primrec.pair hD hr)) hw))
 
 private lemma primrec_metricRatLtPred (L H D : ℚ) :
     Primrec₂ (metricRatLtPred L H D) := by
@@ -390,7 +390,7 @@ private lemma primrec_metricRatLtPred (L H D : ℚ) :
     primrec_decodeRatRep.comp
       (Primrec.snd.comp (Primrec.unpair.comp (Primrec.fst.comp Primrec.fst)))
   have houter := Primrec.to₂ (Primrec.option_casesOn h2 (Primrec.const false)
-    (Primrec.to₂ (primrec_metricRatLtPred_inner L H D)))
+    (Primrec.to₂ (primrec_metricRatLtPred_inner L H (ratToRatRep D))))
   have hcore := Primrec.option_casesOn h1 (Primrec.const false) houter
   refine Primrec₂.mk (hcore.of_eq (fun pw => ?_))
   dsimp [metricRatLtPred]
@@ -477,9 +477,10 @@ theorem metric_rat_ge_in_Pi01 (L H D : ℚ)
       obtain ⟨T', r', _, heq, hlt⟩ :=
         (hR_lt_spec (Nat.pair (encodeMetricTable T) (encodeRat r))).mpr ⟨w, h'⟩
       have hp := Nat.pair_eq_pair.mp heq
-      have hTeq : T'.toLossTable = T.toLossTable := encodeLossTable_injective hp.1
+      have hTeq : T'.toLossTable = T.toLossTable :=
+        encodeLossTable_injective (by simpa only [encodeMetricTable] using hp.1.symm)
       have hreq := encodeRat_injective hp.2
-      rw [hTeq, hreq] at hlt
+      rw [hTeq, ← hreq] at hlt
       linarith
     simp [R_ge, hv, hn]
   · intro hw
@@ -911,9 +912,7 @@ lemma twoScaleMetricCode_eq (ρ : LossTable)
     have hcj := twoScaleEquiv_symm_coord ρ.X K M1 ρ.A hK hM1 ⟨j, hj_lt⟩
     dsimp [Tp, buildTwoScaleMetric, twoScalePairDist, rep, twoScaleEntryRatRep]
     by_cases hij : i = j
-    · have hij_fin : (twoScaleEquiv ρ.X K M1 ρ.A).symm ⟨i, hi_lt⟩ =
-          (twoScaleEquiv ρ.X K M1 ρ.A).symm ⟨j, hj_lt⟩ := by congr 1; exact Fin.ext hij
-      simp [hij, hij_fin, ratRepToRat]
+    · simp [hij, ratRepToRat]
     · have hij_fin : (twoScaleEquiv ρ.X K M1 ρ.A).symm ⟨i, hi_lt⟩ ≠
           (twoScaleEquiv ρ.X K M1 ρ.A).symm ⟨j, hj_lt⟩ :=
         fun h => hij (congrArg Fin.val ((twoScaleEquiv ρ.X K M1 ρ.A).symm.injective h))
@@ -923,12 +922,14 @@ lemma twoScaleMetricCode_eq (ρ : LossTable)
         by_cases hjL : j < ρ.X * K * M1
         · obtain ⟨_, hsj⟩ := hcj.1 hjL; rw [hsi, hsj]; simp [hiL, hjL, ratRepToRat_ratToRatRep]
         · have hj_ge : ρ.X * K * M1 ≤ j := not_lt.mp hjL
-          have hjR : j - ρ.X * K * M1 < ρ.A * K := by have := hj_lt; dsimp [Tp] at this; omega
+          have hjR : j - ρ.X * K * M1 < ρ.A * K := by
+            have := hj_lt; dsimp [Tp, buildTwoScaleMetric] at this; omega
           rw [hsi, hcj.2 hj_ge]; simp only [hiL, hjL, ↓reduceIte]
           exact twoScaleEntry_cross_eq ρ L H K M1 rs hcost hK hM1 i q (j - ρ.X * K * M1)
             hiL hq_lt hjR
       · have hi_ge : ρ.X * K * M1 ≤ i := not_lt.mp hiL
-        have hiR : i - ρ.X * K * M1 < ρ.A * K := by have := hi_lt; dsimp [Tp] at this; omega
+        have hiR : i - ρ.X * K * M1 < ρ.A * K := by
+          have := hi_lt; dsimp [Tp, buildTwoScaleMetric] at this; omega
         by_cases hjL : j < ρ.X * K * M1
         · obtain ⟨_, hsj⟩ := hcj.1 hjL
           rw [hci.2 hi_ge, hsj]; simp only [hiL, hjL, ↓reduceIte]
