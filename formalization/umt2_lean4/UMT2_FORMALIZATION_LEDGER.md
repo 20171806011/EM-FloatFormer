@@ -159,6 +159,13 @@ and `UMT2.Ch05_P4_ScaledGuardAndCriticalScale` (scaled guard `T_s`, three-thresh
 
 ### 3.7 `UMT2.Ch07_CutpointSeparationBelowL` — Fixed vs Input Cutpoint Separation Below `L`
 
+`UMT2.Ch07_CutpointSeparationBelowL` aggregates and re-exports two modular sub-files:
+`UMT2.Ch07_P1_PositiveAndMetric` (Sections 0–3: unconditional below-`L` positive side, two-scale
+metric embedding, `(21.5)` quadratic identity, parameter consistency, and YES achievability) and
+`UMT2.Ch07_P2_GibbsConverse` (Section 4: symbolic `Φ ≥ 0`, ceiling-slack retention, and
+`(21.8)–(21.9)` Gibbs converse), alongside Sections 5–6 (input-cutpoint completeness, `H = 2L`
+boundary exclusion, and concrete regression witnesses).
+
 | Lean Constant | Classification | Summary of Formalized Claim |
 |---|---|---|
 | `UMT2.one_price_lower_bound_below_L`, `UMT2.uniform_cloning_slope_divergence`, `UMT2.dedup_questions_preserves_R_J` | `[Full General]` | Lower bound below `L`, cloning slope divergence, and question deduplication invariance for `R_J`. |
