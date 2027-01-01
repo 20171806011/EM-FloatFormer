@@ -1,0 +1,111 @@
+{
+  "runs": [
+    {
+      "bundle": "M",
+      "program": "verify_bounds.py",
+      "calls": 781,
+      "result": "bounds_checks.json",
+      "sha256": "9cc81f2c11752b98c74eafa71408e72cfd273ecc7ba9490cdd383360f432ea3c"
+    },
+    {
+      "bundle": "M",
+      "program": "verify_structure.py",
+      "calls": 78329,
+      "result": "structure_checks.json",
+      "sha256": "d02e8e51cf1086e028b94cef19ff1e39c7494aa1c56188a83d0a983bb5f83379"
+    },
+    {
+      "bundle": "M",
+      "program": "verify_reductions.py",
+      "calls": 194782,
+      "result": "reductions_checks.json",
+      "sha256": "d89bb04c6fa3e1c2dd603f82748f3399a95a9827d120701d709c3d413280e08d"
+    },
+    {
+      "bundle": "M",
+      "program": "verify_graph.py",
+      "calls": 342518,
+      "result": "graph_checks.json",
+      "sha256": "a41e81b21c739a96feaa4af8d70b3506a2f6696dd0d02f84547ea3041457a061"
+    },
+    {
+      "bundle": "M",
+      "program": "verify_sparse.py",
+      "calls": 32863,
+      "result": "sparse_checks.json",
+      "sha256": "667bc2a0f56b2039a1f007a775c5001ccd2f904079cff28f5a6614cbfdd0c10b"
+    },
+    {
+      "bundle": "M",
+      "program": "verify_action.py",
+      "calls": 637602,
+      "result": "action_checks.json",
+      "sha256": "9e9e91632bde6040109bb451eeb3a0e8ad743ac326f6f59996bff2f9cbf85939"
+    },
+    {
+      "bundle": "M",
+      "program": "verify_strength.py",
+      "calls": 510021,
+      "result": "strength_checks.json",
+      "sha256": "86b317503cff1568742d52813aab0a1292b456f548e92de9dae2d63f71dfaa80"
+    },
+    {
+      "bundle": "M",
+      "program": "verify_metric.py",
+      "calls": 235726,
+      "result": "metric_checks.json",
+      "sha256": "5703f644b708202da6522adbfb5dfa77996fd83caa7dd9b339e5293a7283c51a"
+    },
+    {
+      "bundle": "M",
+      "program": "verify_scale.py",
+      "calls": 592628,
+      "result": "scale_checks.json",
+      "sha256": "5a48db77c6a4a96e3fa790e7e7e174ce5c741b46a5c29c7c9567478f553d7260"
+    },
+    {
+      "bundle": "J",
+      "program": "verify_J.py",
+      "calls": 314453,
+      "result": "verification.json",
+      "sha256": "a613a3ba1feca5bdf27e9bc3f6ee0a540032e17c9d4ec02eea1f617b908117df"
+    },
+    {
+      "bundle": "J",
+      "program": "verify_full_curves.py",
+      "calls": 270,
+      "result": "full_curve_checks.json",
+      "sha256": "0836801f8984e1aecfb58991b5a8827a261d1dfb09d640162448731c36df0641"
+    },
+    {
+      "bundle": "J",
+      "program": "verify_fixed_budget.py",
+      "calls": 281,
+      "result": "fixed_budget_checks.json",
+      "sha256": "e38c0dd375815dc67d7aa45aa0c3ef4bd4f332e82c0f5d472d0129b980288f56"
+    },
+    {
+      "bundle": "J",
+      "program": "verify_adaptive.py",
+      "calls": 222,
+      "result": "adaptive_checks.json",
+      "sha256": "5ff3317184c826b16e3ae4aa8717724a65069538ae705cd66c2f54aaba1186f7"
+    },
+    {
+      "bundle": "J",
+      "program": "verify_eight_queries.py",
+      "calls": 338,
+      "result": "eight_query_checks.json",
+      "sha256": "e4b5f7a7587379e257cdef695fd61053538b8cdb093d2fdfacab19fe1ef0b5f5"
+    },
+    {
+      "bundle": "J",
+      "program": "verify_operational.py",
+      "calls": 997524,
+      "result": "operational_checks.json",
+      "sha256": "a478aa0352fa511af8e95c046f907a5fc6c549247d2563e068d78f983e7b8c01"
+    }
+  ],
+  "total_calls": 3938338,
+  "scope": "15 mathematical programs; unmodified source; LF/UTF-8 I/O; exclude timing"
+}

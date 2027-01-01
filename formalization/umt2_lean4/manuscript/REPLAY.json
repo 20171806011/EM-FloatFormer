@@ -1,0 +1,173 @@
+{
+  "mission": "UMT-2 (Theory A Undecidability & Sharp Decidability Boundary)",
+  "review_target_sha256": "d5637ade466b844a16c22eac4cd0642687f57f3063330339b461c8757d9315ff",
+  "monograph_sha256": "d198ad3806c9dbd57fbd6c008664f59ffe51e55e34a3dd1e2424ca94f42afdc4",
+  "monograph_html_sha256": "fbfcca6d88e48c1cd41f73bc1282bc9e90eb07fad5ef2b18849d3610aa2bf30b",
+  "source_manifest_sha256": "afa1fab37ef65ca1567f5373a8d40047ce98f45d7b857049474fc90a214821b9",
+  "dependency_graph_json_sha256": "1e3e60fc8257075e61a249a889752776885580dbfe5a0dad455862aa21fe6423",
+  "dependency_graph_md_sha256": "1654acebe685eb99a5957c45b732dd8851f05947ad6374a85386022bb1bae8e1",
+  "upstream_replay": {
+    "mathematical_results_byte_exact": 15,
+    "native_wrappers_pass": false,
+    "total_calls": 3938338,
+    "scope": "15 mathematical programs; unmodified source; LF/UTF-8 I/O; exclude timing",
+    "runs": [
+      {
+        "bundle": "M",
+        "program": "verify_bounds.py",
+        "calls": 781,
+        "result": "bounds_checks.json",
+        "sha256": "9cc81f2c11752b98c74eafa71408e72cfd273ecc7ba9490cdd383360f432ea3c"
+      },
+      {
+        "bundle": "M",
+        "program": "verify_structure.py",
+        "calls": 78329,
+        "result": "structure_checks.json",
+        "sha256": "d02e8e51cf1086e028b94cef19ff1e39c7494aa1c56188a83d0a983bb5f83379"
+      },
+      {
+        "bundle": "M",
+        "program": "verify_reductions.py",
+        "calls": 194782,
+        "result": "reductions_checks.json",
+        "sha256": "d89bb04c6fa3e1c2dd603f82748f3399a95a9827d120701d709c3d413280e08d"
+      },
+      {
+        "bundle": "M",
+        "program": "verify_graph.py",
+        "calls": 342518,
+        "result": "graph_checks.json",
+        "sha256": "a41e81b21c739a96feaa4af8d70b3506a2f6696dd0d02f84547ea3041457a061"
+      },
+      {
+        "bundle": "M",
+        "program": "verify_sparse.py",
+        "calls": 32863,
+        "result": "sparse_checks.json",
+        "sha256": "667bc2a0f56b2039a1f007a775c5001ccd2f904079cff28f5a6614cbfdd0c10b"
+      },
+      {
+        "bundle": "M",
+        "program": "verify_action.py",
+        "calls": 637602,
+        "result": "action_checks.json",
+        "sha256": "9e9e91632bde6040109bb451eeb3a0e8ad743ac326f6f59996bff2f9cbf85939"
+      },
+      {
+        "bundle": "M",
+        "program": "verify_strength.py",
+        "calls": 510021,
+        "result": "strength_checks.json",
+        "sha256": "86b317503cff1568742d52813aab0a1292b456f548e92de9dae2d63f71dfaa80"
+      },
+      {
+        "bundle": "M",
+        "program": "verify_metric.py",
+        "calls": 235726,
+        "result": "metric_checks.json",
+        "sha256": "5703f644b708202da6522adbfb5dfa77996fd83caa7dd9b339e5293a7283c51a"
+      },
+      {
+        "bundle": "M",
+        "program": "verify_scale.py",
+        "calls": 592628,
+        "result": "scale_checks.json",
+        "sha256": "5a48db77c6a4a96e3fa790e7e7e174ce5c741b46a5c29c7c9567478f553d7260"
+      },
+      {
+        "bundle": "J",
+        "program": "verify_J.py",
+        "calls": 314453,
+        "result": "verification.json",
+        "sha256": "a613a3ba1feca5bdf27e9bc3f6ee0a540032e17c9d4ec02eea1f617b908117df"
+      },
+      {
+        "bundle": "J",
+        "program": "verify_full_curves.py",
+        "calls": 270,
+        "result": "full_curve_checks.json",
+        "sha256": "0836801f8984e1aecfb58991b5a8827a261d1dfb09d640162448731c36df0641"
+      },
+      {
+        "bundle": "J",
+        "program": "verify_fixed_budget.py",
+        "calls": 281,
+        "result": "fixed_budget_checks.json",
+        "sha256": "e38c0dd375815dc67d7aa45aa0c3ef4bd4f332e82c0f5d472d0129b980288f56"
+      },
+      {
+        "bundle": "J",
+        "program": "verify_adaptive.py",
+        "calls": 222,
+        "result": "adaptive_checks.json",
+        "sha256": "5ff3317184c826b16e3ae4aa8717724a65069538ae705cd66c2f54aaba1186f7"
+      },
+      {
+        "bundle": "J",
+        "program": "verify_eight_queries.py",
+        "calls": 338,
+        "result": "eight_query_checks.json",
+        "sha256": "e4b5f7a7587379e257cdef695fd61053538b8cdb093d2fdfacab19fe1ef0b5f5"
+      },
+      {
+        "bundle": "J",
+        "program": "verify_operational.py",
+        "calls": 997524,
+        "result": "operational_checks.json",
+        "sha256": "a478aa0352fa511af8e95c046f907a5fc6c549247d2563e068d78f983e7b8c01"
+      }
+    ]
+  },
+  "local_suite": {
+    "verifier": "python -IB -X utf8 repro/run_all_umt2.py",
+    "python_flags": "-IB -X utf8",
+    "assertions_required": true,
+    "negative_guard_o_rejected": true,
+    "total_stages": 40,
+    "passed_stages": 40,
+    "skipped_stages": 0,
+    "stages": [
+      {"index": 1, "script": "check_release.py", "args": [], "status": "PASS"},
+      {"index": 2, "script": "build_umt2_monograph.py", "args": ["--check"], "status": "PASS"},
+      {"index": 3, "script": "build_umt2_html.py", "args": ["--check"], "status": "PASS"},
+      {"index": 4, "script": "check_dependency_graph.py", "args": [], "status": "PASS"},
+      {"index": 5, "script": "check_referee_copies.py", "args": [], "status": "PASS"},
+      {"index": 6, "script": "check_audit_repairs.py", "args": [], "status": "PASS"},
+      {"index": 7, "script": "check_inherited_cover.py", "args": [], "status": "PASS"},
+      {"index": 8, "script": "check_game_bridge.py", "args": [], "status": "PASS"},
+      {"index": 9, "script": "check_reduction_compiler.py", "args": [], "status": "PASS"},
+      {"index": 10, "script": "check_counter.py", "args": [], "status": "PASS"},
+      {"index": 11, "script": "check_factored.py", "args": [], "status": "PASS"},
+      {"index": 12, "script": "check_value_embedding.py", "args": [], "status": "PASS"},
+      {"index": 13, "script": "check_dimensions.py", "args": [], "status": "PASS"},
+      {"index": 14, "script": "check_binary_lift.py", "args": [], "status": "PASS"},
+      {"index": 15, "script": "check_binary_direct.py", "args": [], "status": "PASS"},
+      {"index": 16, "script": "check_two_prices.py", "args": [], "status": "PASS"},
+      {"index": 17, "script": "check_recognition.py", "args": [], "status": "PASS"},
+      {"index": 18, "script": "check_guard.py", "args": [], "status": "PASS"},
+      {"index": 19, "script": "check_metrics.py", "args": [], "status": "PASS"},
+      {"index": 20, "script": "check_cutpoint_separation.py", "args": [], "status": "PASS"},
+      {"index": 21, "script": "check_rigidity.py", "args": [], "status": "PASS"},
+      {"index": 22, "script": "check_exact_lp.py", "args": [], "status": "PASS"},
+      {"index": 23, "script": "check_graph.py", "args": [], "status": "PASS"},
+      {"index": 24, "script": "check_boundary.py", "args": [], "status": "PASS"},
+      {"index": 25, "script": "check_two_questions.py", "args": [], "status": "PASS"},
+      {"index": 26, "script": "check_referee_H.py", "args": [], "status": "PASS"},
+      {"index": 27, "script": "check_referee_P.py", "args": [], "status": "PASS"},
+      {"index": 28, "script": "check_referee_F.py", "args": [], "status": "PASS"},
+      {"index": 29, "script": "check_referee_N.py", "args": [], "status": "PASS"},
+      {"index": 30, "script": "check_referee_boundary.py", "args": [], "status": "PASS"},
+      {"index": 31, "script": "check_referee_E.py", "args": [], "status": "PASS"},
+      {"index": 32, "script": "check_referee_J.py", "args": [], "status": "PASS"},
+      {"index": 33, "script": "check_referee_sparse.py", "args": [], "status": "PASS"},
+      {"index": 34, "script": "check_referee_V.py", "args": [], "status": "PASS"},
+      {"index": 35, "script": "check_referee_W.py", "args": [], "status": "PASS"},
+      {"index": 36, "script": "check_referee_X.py", "args": [], "status": "PASS"},
+      {"index": 37, "script": "check_referee_Y.py", "args": [], "status": "PASS"},
+      {"index": 38, "script": "check_referee_Z.py", "args": [], "status": "PASS"},
+      {"index": 39, "script": "check_referee_R.py", "args": [], "status": "PASS"},
+      {"index": 40, "script": "check_sources.py", "args": [], "status": "PASS"}
+    ]
+  }
+}

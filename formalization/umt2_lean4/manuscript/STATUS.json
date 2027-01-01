@@ -1,0 +1,40 @@
+{
+  "mission": "UMT-2 (Theory A Undecidability & Sharp Decidability Boundary)",
+  "verdict": "Outcome A, with local repairs and §19.6 / §20.8 / §21 extensions (21 chapters + 3 appendices, 40/40 stages verified)",
+  "review_target_sha256": "d5637ade466b844a16c22eac4cd0642687f57f3063330339b461c8757d9315ff",
+  "monograph": "UMT2_DECIDABILITY_MONOGRAPH.md",
+  "monograph_sha256": "d198ad3806c9dbd57fbd6c008664f59ffe51e55e34a3dd1e2424ca94f42afdc4",
+  "monograph_bytes": 438312,
+  "monograph_html": "UMT2_DECIDABILITY_MONOGRAPH.html",
+  "monograph_html_sha256": "fbfcca6d88e48c1cd41f73bc1282bc9e90eb07fad5ef2b18849d3610aa2bf30b",
+  "monograph_html_bytes": 973658,
+  "source_manifest_sha256": "afa1fab37ef65ca1567f5373a8d40047ce98f45d7b857049474fc90a214821b9",
+  "upstream": {
+    "mathematical_results_byte_exact": 15,
+    "native_wrappers_pass": false,
+    "check_calls": 3938338
+  },
+  "proof_assistant_formalized": false,
+  "outside_game_theorem_reproved": false,
+  "external_premise": "Bowen-Chapman-Vidick, The Aldous-Lyons Conjecture II, Theorem 2.31 (S, §2.1)",
+  "audits": [
+    "stages/M4_audit_pass1.md",
+    "stages/M4_audit_pass2.md"
+  ],
+  "assertions_required": true,
+  "verifier": "python -IB -X utf8 repro/run_all_umt2.py",
+  "stages_total": 40,
+  "stages_passed": 40,
+  "stages_skipped": 0,
+  "dag_v2": {
+    "units": 222,
+    "nonblank_lines": 4138,
+    "printed_anchors": 123,
+    "nodes": 729,
+    "edges": 1601,
+    "slices": 27,
+    "side_sinks": 21,
+    "citations": 1090,
+    "citation_targets": 1729
+  }
+}
