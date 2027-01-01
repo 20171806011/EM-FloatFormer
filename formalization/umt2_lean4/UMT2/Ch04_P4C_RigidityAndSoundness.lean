@@ -875,7 +875,9 @@ private lemma permTest_aux_Bad_i_card (P : CompilerParams) {n_len : ℕ}
       calc (∑ ℓ : Fin P.lSig, if sigRawSlot P ℓ = r then CompilerParams.wSig ℓ.1 else 0)
           ≤ ∑ ℓ : Fin P.lSig, (2 ^ ℓ.1 : ℕ) :=
               Finset.sum_le_sum (fun ℓ _ => by
-                unfold CompilerParams.wSig; split_ifs; exact Nat.zero_le _)
+                unfold CompilerParams.wSig; by_cases h : sigRawSlot P ℓ = r
+                · rw [p4c_ite_true_eq _ _ h]
+                · rw [p4c_ite_false_eq _ _ h]; exact Nat.zero_le _)
         _ = ∑ ℓ ∈ Finset.range P.lSig, 2 ^ ℓ :=
               Fin.sum_univ_eq_sum_range (fun k : ℕ => 2 ^ k) P.lSig
     have hgeom : ∑ ℓ ∈ Finset.range P.lSig, 2 ^ ℓ = 2 ^ P.lSig - 1 := by
@@ -1344,7 +1346,11 @@ private lemma permTest_aux_Pplus_bnd (T : PermTest) (P : CompilerParams)
         ((∑ j : Fin n_len, (T_target r0 - L_load r0 j) : ℕ) : ℝ) := by exact_mod_cast hBad_card
     have hpen_le : (P.eps : ℝ) * (P.K : ℝ) * (Bad_i.card : ℝ) ≤
         (32 : ℝ) * ((∑ j : Fin n_len, (T_target r0 - L_load r0 j) : ℕ) : ℝ) := by
-      have h1 := mul_le_mul_of_nonneg_left hbadR (mul_nonneg heps_pos.le (Nat.cast_nonneg _))
+      have h1 : (P.eps : ℝ) * (P.K : ℝ) * (Bad_i.card : ℝ) ≤
+          (P.eps : ℝ) * (P.K : ℝ) * ((P.lSig : ℝ) * (P.Gprod : ℝ) *
+            ((∑ j : Fin n_len, (T_target r0 - L_load r0 j) : ℕ) : ℝ)) := by
+        rw [mul_assoc (P.eps : ℝ) (P.K : ℝ), mul_assoc (P.eps : ℝ) (P.K : ℝ)]
+        exact mul_le_mul_of_nonneg_left hbadR (mul_nonneg heps_pos.le (Nat.cast_nonneg P.K))
       have h2 := mul_le_mul_of_nonneg_right heps_prod (Nat.cast_nonneg
         (∑ j : Fin n_len, (T_target r0 - L_load r0 j)))
       calc (P.eps : ℝ) * (P.K : ℝ) * (Bad_i.card : ℝ)
@@ -2017,6 +2023,37 @@ private lemma permTest_aux_M4_probe (T : PermTest) (P : CompilerParams)
     rw [hm4_eq]; ring
   linarith [hM3_probe J hJ, hsw, hmul, hmul_eq, hm4_rhs]
 
+private lemma permTest_aux_LF_ge_L (T : PermTest) {D r0 : ℚ} (rt : ℚ)
+    (hD0 : 0 < D) (hD1 : D < 1) (hr0 : 0 < r0) :
+    let P := compilerParamsOf T D r0 rt
+    let mCoeff : ℕ := 1 + P.Sa * (P.lSig + 3) + 2 * P.B * P.q * (P.lSig + 7)
+    let m1 : ℕ := mCoeff + 2 * P.B * P.q * (100000 * P.q ^ 2) * 4 * P.q * mCoeff
+    let m2 : ℕ := m1 + 2 * P.B * P.q * P.lSig * P.Gprod * 8 * P.q * m1
+    let m3 : ℕ := m2 + 2 * P.B * P.q * 2 * m2 * P.epsInv
+    let m4 : ℕ := m3 + 2 * P.B * P.q * 2 * m3 * P.epsInv
+    max (1 : ℚ) ((2 + ((∑ r : Fin T.words.length,
+        (14 + 16 * T.words[r].length) : ℕ) : ℚ)) * ((m4 : ℚ) * (P.epsInv : ℚ))) *
+      ((permTestE2 P : ℚ) * (8 * (permTestD1 P : ℚ) / r0)) ≤
+      permTestLF T D r0 := by
+  intro P mCoeff m1 m2 m3 m4
+  let P0 := compilerParamsOf T D r0 (effR0 r0)
+  have hP0_exact := @compilerParamsOf_exact T D r0 (effR0 r0) hD0 hD1 hr0
+    (show r0 / 2 ≤ effR0 r0 by unfold effR0; simp only [hr0, ↓reduceIte]; linarith)
+    (show effR0 r0 ≤ r0 by unfold effR0; simp [hr0])
+  have hSa : P.Sa = P0.Sa := rfl
+  have hlSig : P.lSig = P0.lSig := rfl
+  have hB : P.B = P0.B := rfl
+  have hq : P.q = P0.q := rfl
+  have hGprod : P.Gprod = P0.Gprod := rfl
+  have hepsInv : P.epsInv = P0.epsInv := rfl
+  have hD1_eq : permTestD1 P = permTestD1 P0 := rfl
+  have hE2_eq : permTestE2 P = permTestE2 P0 := rfl
+  dsimp only [m4, m3, m2, m1, mCoeff]
+  rw [hSa, hlSig, hB, hq, hGprod, hepsInv, hD1_eq, hE2_eq]
+  unfold permTestLF permTestD1 permTestE2 permTestE0
+  rw [hP0_exact.2.1, ← mul_assoc]
+  exact le_max_iff.mpr (Or.inr (le_max_right _ _))
+
 private lemma permTest_soundness_aux (T : PermTest) {D r0 rt : ℚ}
     (hD0 : 0 < D) (hD1 : D < 1) (hr0 : 0 < r0) (hrt1 : r0 / 2 ≤ rt) (hrt2 : rt ≤ r0)
     (b : ℕ+) {μ l : Word (permTestToLossTable T D r0 rt).X b.1 → ℝ}
@@ -2201,14 +2238,8 @@ private lemma permTest_soundness_aux (T : PermTest) {D r0 rt : ℚ}
               (14 + 16 * T.words[r].length) : ℕ) : ℚ)) *
               ((m4 : ℚ) * (P.epsInv : ℚ))) *
               ((permTestE2 P : ℚ) * (8 * (permTestD1 P : ℚ) / r0)) ≤
-              permTestLF T D r0 := by
-            have hD1 : permTestD1 P = permTestD1 P0 := rfl
-            have hE2 : permTestE2 P = permTestE2 P0 := rfl
-            rw [hD1, hE2]
-            unfold permTestLF permTestD1 permTestE2 permTestE0
-            dsimp only [m4, m3, m2, m1, mCoeff]
-            rw [hP0_exact.2.1, ← mul_assoc]
-            exact le_max_iff.mpr (Or.inr (le_max_right _ _))
+              permTestLF T D r0 :=
+            permTest_aux_LF_ge_L T rt hD0 hD1 hr0
           have hLF_r : ((max (1 : ℚ) ((2 + ((∑ r : Fin T.words.length,
               (14 + 16 * T.words[r].length) : ℕ) : ℚ)) *
               ((m4 : ℚ) * (P.epsInv : ℚ))) *
