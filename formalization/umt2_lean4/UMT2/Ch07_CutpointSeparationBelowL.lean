@@ -222,32 +222,25 @@ private lemma step6_per_e_rat_setup (p q : ℕ) (c0 ovh : ℚ) (e : ℕ)
       then step6B2Rep p q c0r else step6B1Rep p q ovhr
     have h12 : ratRepToRat m12 = max B1 B2 := by
       dsimp [m12]
-      by_cases h : ratRepLe (step6B1Rep p q ovhr) (step6B2Rep p q c0r) = true
-      · simp only [h, ↓reduceIte]
-        rw [ratRepLe_iff, hB1_eq, hB2_eq] at h
+      split_ifs with h
+      · rw [ratRepLe_iff, hB1_eq, hB2_eq] at h
         rw [hB2_eq, max_eq_right h]
       · have hlt : B2 < B1 := lt_of_not_ge (fun hle =>
           h (by rw [ratRepLe_iff, hB1_eq, hB2_eq]; exact hle))
-        simp only [h, ↓reduceIte]
         rw [hB1_eq, max_eq_left hlt.le]
     change ratRepToRat (if ratRepLe (false, 2, 1) m12 = true then m12 else (false, 2, 1)) =
       max 2 (max B1 B2)
-    by_cases h2 : ratRepLe (false, 2, 1) m12 = true
-    · simp only [h2, ↓reduceIte]
-      rw [h12]
+    split_ifs with h2
+    · rw [h12]
       rw [ratRepLe_iff, h12] at h2
-      have h2le : (2 : ℚ) ≤ max B1 B2 := by
-        have h2' := h2
-        simp only [ratRepToRat] at h2'
-        norm_num at h2'
-        exact h2'
-      exact (max_eq_right h2le).symm
+      have h2eq : ratRepToRat (false, 2, 1) = (2 : ℚ) := by norm_num [ratRepToRat]
+      rw [h2eq] at h2
+      exact (max_eq_right h2).symm
     · have hlt : max B1 B2 < 2 := lt_of_not_ge (fun hle =>
         h2 (by
           rw [ratRepLe_iff, h12]
           have h2' : ratRepToRat (false, 2, 1) = (2 : ℚ) := by norm_num [ratRepToRat]
           rw [h2']; exact hle))
-      simp only [h2, ↓reduceIte]
       rw [max_eq_left hlt.le]
       norm_num [ratRepToRat]
   let req : ℚ := P0_min + ovh + (e : ℚ)
@@ -417,13 +410,13 @@ private lemma step6_per_e_slope_conds (p q : ℕ) (c0 ovh P0 : ℚ) (L_nat : ℕ
         ((P0 : ℝ) + (ovh : ℝ)) < (step6Target p q : ℝ) * ((P0 : ℝ) - 1) := by
       have h1 : (step6Target p q : ℝ) * (1 + (ovh : ℝ)) ≤
           (step6EpsGap p q : ℝ) * ((P0 : ℝ) - 1) := by
-        rw [mul_comm]
+        rw [mul_comm (step6EpsGap p q : ℝ)]
         exact (div_le_iff₀ hepsR).mp (by linarith [hB1R])
       have heq_eps : (step6EpsGap p q : ℝ) = (step6Target p q : ℝ) -
           ((q : ℝ) - (p : ℝ)) / ((p : ℝ) + ((q : ℝ) - (p : ℝ)) * (d0 : ℝ)) := by
         dsimp [step6EpsGap, step6GapDen, d0]; push_cast; rfl
       have heps_ovh : 0 < (step6EpsGap p q : ℝ) * (1 + (ovh : ℝ)) :=
-        mul_pos hepsR (by linarith [Rat.cast_nonneg.mpr hovh_nn])
+        mul_pos hepsR (by have h := Rat.cast_nonneg (K := ℝ).mpr hovh_nn; linarith)
       have hsub1 : (step6EpsGap p q : ℝ) * ((P0 : ℝ) - 1) =
           (step6Target p q : ℝ) * ((P0 : ℝ) - 1) -
             ((q : ℝ) - (p : ℝ)) / ((p : ℝ) + ((q : ℝ) - (p : ℝ)) * (d0 : ℝ)) *
@@ -486,7 +479,7 @@ private lemma step6_per_e_slope_conds (p q : ℕ) (c0 ovh P0 : ℚ) (L_nat : ℕ
     have hsdR : (0 : ℝ) < (step6SlopeDen p q : ℝ) := Rat.cast_pos.mpr hslopeden_pos
     have h1 : 1 + (7 / 16 : ℝ) * (c0 : ℝ) ≤
         (step6SlopeDen p q : ℝ) * ((P0 : ℝ) - 1) := by
-      rw [mul_comm]
+      rw [mul_comm (step6SlopeDen p q : ℝ)]
       exact (div_le_iff₀ hsdR).mp (by linarith [hB2R])
     have hratio_lt : ((q : ℝ) - (p : ℝ)) / ((p : ℝ) + ((q : ℝ) - (p : ℝ)) * (d0 : ℝ)) <
         1 / (d0 : ℝ) := by
@@ -511,7 +504,8 @@ private lemma step6_per_e_slope_conds (p q : ℕ) (c0 ovh P0 : ℚ) (L_nat : ℕ
       have hle := mul_le_mul_of_nonneg_left (le_mul_of_one_le_right (by positivity :
         0 ≤ ((P0 : ℝ) - 1) / (d0 : ℝ)) hmc) h12d0.le
       linarith
-    dsimp [r_effQ, s_bitQ]; push_cast
+    have hd0_eq : (d0 : ℝ) = 1 / 10 := by dsimp [d0]; push_cast; rfl
+    dsimp [r_effQ, s_bitQ]; push_cast; rw [← hd0_eq]
     calc (1 + (7 / 16 : ℝ) * (c0 : ℝ)) / (L_nat : ℝ)
           < (1 / 2 - (d0 : ℝ)) * (((P0 : ℝ) - 1) / (d0 : ℝ) *
               (1 + (c0 : ℝ) / 2)) / (L_nat : ℝ) :=
@@ -603,7 +597,7 @@ private lemma step6_per_e_yes_case (C : ComputableModel)
             (3 / (m_scale : ℝ)) * (m_scale : ℝ) := by rw [h10, ← hSyes_def]; ring
       _ = ((c_KQ : ℝ) + (c_MQ : ℝ) + 1 - ((d : ℚ) : ℝ) * (S_yesQ : ℝ)) *
             (((t * L_nat : ℕ) : ℚ) : ℝ) + 3 := by rw [hdiv, ← hm_eq]
-  rw [hrhs_eq] at hmul; push_cast; exact hmul
+  rw [hrhs_eq] at hmul; push_cast at hmul ⊢; exact hmul
 
 private lemma step6_per_e_no_case (C : ComputableModel)
     (hS : BCVIIPromise C) (hSrc : Step2ConvexSource C hS)
@@ -712,7 +706,7 @@ private lemma step6_per_e_no_case (C : ComputableModel)
             (2 / (m_scale : ℝ)) * (m_scale : ℝ) := by ring
       _ = ((c_KQ : ℝ) + (c_MQ : ℝ) + 1 - ((d : ℚ) : ℝ) * (S_starQ : ℝ)) *
             (((t * L_nat : ℕ) : ℚ) : ℝ) - 2 := by rw [hdiv, ← hm_eq]
-  rw [hlhs_eq] at hmul; push_cast; exact hmul
+  rw [hlhs_eq] at hmul; push_cast at hmul ⊢; exact hmul
 
 private lemma step6_per_e_spec (C : ComputableModel)
     (hS : BCVIIPromise C) (hSrc : Step2ConvexSource C hS)
@@ -806,12 +800,12 @@ private lemma step6_per_e_spec (C : ComputableModel)
     rw [hgap_eq] at h1; linarith
   let m_scale := step6MScale p q d err c0r ovhr e
   have hcK_rat : ratRepToRat (step6CKRep p q c0r ovhr e) = c_KQ := by
-    dsimp [c0r, ovhr]; rw [hcK_eq]; rfl
+    dsimp [c0r, ovhr]; rw [hcK_eq]
   have hcK_id : step6CKRep p q c0r ovhr e = ratToRatRep c_KQ := by
     rw [← hcK_rat]
     exact (ratToRatRep_ratRepToRat_of_canonical _ (ratRepCanonical_div _ _)).symm
   have hcM_rat : ratRepToRat (step6CMRep p q c0r ovhr e) = c_MQ := by
-    dsimp [c0r, ovhr]; rw [hcM_eq]; rfl
+    dsimp [c0r, ovhr]; rw [hcM_eq]
   have hcM_id : step6CMRep p q c0r ovhr e = ratToRatRep c_MQ := by
     rw [← hcM_rat]
     exact (ratToRatRep_ratRepToRat_of_canonical _ (ratRepCanonical_sub _ _)).symm
@@ -888,16 +882,18 @@ private lemma step6_per_e_spec (C : ComputableModel)
   intro _Tpe
   have hmscale_N : m_scale = t * L_nat := rfl
   refine ⟨(two_scale_metric_is_InMetricClassLH _ _ L H hL0 hLH hH2L.le hH1 _ _ hK hM1).1, ?_, ?_⟩
-  · exact step6_per_e_yes_case C hS hSrc L D H hD0 hDL hLH hH2L hH1 p q d Δ0
+  · have hy := step6_per_e_yes_case C hS hSrc L D H hD0 hDL hLH hH2L hH1 p q d Δ0
       hp_pos hpq hΔ0 hL_eq hH_eq hD_eq e P0 L_nat t K M1 c_KQ c_MQ S_yesQ
       hP0_ge2 hLnat_pos ht_pos hK hM1
       (by dsimp [S_yesQ, r_yesQ, step6GapDen]; push_cast; rfl)
       (by rw [← hmscale_N]; exact hK_bd.2.2) (by rw [← hmscale_N]; exact hM1_bd.2.2)
-  · exact step6_per_e_no_case C hS hSrc L D H hD0 hDL hLH hH2L hH1 p q d Δ0
+    dsimp [y_bd]; rw [hmscale_N]; exact hy
+  · have hn := step6_per_e_no_case C hS hSrc L D H hD0 hDL hLH hH2L hH1 p q d Δ0
       hp_pos hpq hΔ0 hL_eq hH_eq hD_eq hq19_gt e P0 L_nat t K M1
       r_effQ s_bitQ S_starQ c_MQ c_KQ hP0_ge2 hLnat_pos ht_pos hK hM1 hLnat_eq hLnat_ge_P0
       rfl rfl rfl rfl hcMQ_pos hcKQ_pos hmid_gtR hq_gtR
       (by rw [← hmscale_N]; exact hK_bd.2.1) (by rw [← hmscale_N]; exact hM1_bd.2.1)
+    dsimp [n_bd]; rw [hmscale_N]; exact hn
 
 theorem step6_yes_no_gap_and_input_completeness_cond (C : ComputableModel)
     (hS : BCVIIPromise C) (hSrc : Step2ConvexSource C hS)
@@ -1215,9 +1211,9 @@ theorem boundary_H_eq_2L_forces_neg_cM (p : ℕ) (hp : 0 < p) (d0 : ℝ) (hd0 : 
       dsimp [R]; rw [h0, hq_eq]
       have h2pp : 2 * (p : ℝ) - (p : ℝ) = (p : ℝ) := by ring
       rw [h2pp]
-      have hsub0 : (1 - (0 : ℝ)) = 1 := by norm_num
-      have hnum : (p : ℝ) + (p : ℝ) * d0 = (1 + d0) * (p : ℝ) := by ring
-      rw [hsub0, one_mul, hnum]
+      have hnum0 : (1 - (0 : ℝ)) * ((p : ℝ) + (p : ℝ) * d0) = (1 + d0) * (p : ℝ) := by ring
+      have hden0 : (1 + (1 - (0 : ℝ)) * d0) * (p : ℝ) = (1 + d0) * (p : ℝ) := by ring
+      rw [hnum0, hden0]
       exact div_self (mul_ne_zero (by positivity) hpR.ne')
     · intro hpos
       dsimp [R]; rw [div_lt_one hden_pos, hq_eq]
@@ -1433,10 +1429,13 @@ lemma scaleLossTableCode_eq (L : ℚ) (hL0 : 0 ≤ L) (hL1 : L ≤ 1) (T : LossT
     have hidx : (x * Ts.Q + q) * Ts.A + a = idx := by
       have h1' := Nat.div_add_mod idx (T.Q * T.A); have h2' := Nat.div_add_mod rem T.A
       calc (x * Ts.Q + q) * Ts.A + a
-          = x * (T.Q * T.A) + (q * T.A + a) := by dsimp [Ts, scaleLossTable]; ring
-        _ = x * (T.Q * T.A) + rem := by rw [h2']
+          = (T.Q * T.A) * x + (T.A * q + a) := by dsimp [Ts, scaleLossTable]; ring
+        _ = (T.Q * T.A) * x + rem := by rw [h2']
         _ = idx := h1'
-    have hget := encodeLossTable_entries_get Ts ⟨x, hx⟩ ⟨q, hq⟩ ⟨a, ha⟩
+    have hget := encodeLossTable_entries_get Ts ⟨x, show x < Ts.X from hx⟩
+      ⟨q, show q < Ts.Q from hq⟩ ⟨a, show a < Ts.A from ha⟩
+    dsimp only [Ts] at hget
+    dsimp only at hget
     rw [hidx, ← List.getElem?_eq_getElem h2] at hget
     rw [Option.some.inj hget.symm]
     simp only [List.getElem_map, List.getElem_range]
@@ -1472,7 +1471,7 @@ theorem nonmetric_zero_offdiag_fixed_cut_hard_note (C : ComputableModel) (hS : B
     constructor
     · rintro ⟨T, hT, hlt⟩
       refine ⟨scaleLossTable L hL0.le hL1 T, ?_, ?_⟩
-      · dsimp only; rw [← hT]; exact (scaleLossTableCode_eq L hL0.le hL1 T).symm
+      · dsimp only; rw [hT]; exact (scaleLossTableCode_eq L hL0.le hL1 T).symm
       · rwa [scaleLossTable_R_J L D hL0 hL1 hD0.le]
     · rintro ⟨Ts, hTs, hlt⟩
       dsimp only at hTs
@@ -1680,8 +1679,20 @@ theorem witness_check_cutpoint_separation :
     have hRho0 : R_J witnessRhoEasy 0 (by norm_num) = 0 := by
       have hfeas : HasJCoverSize witnessRhoEasy 1 0 1 := by
         refine ⟨le_rfl, fun _ => Finset.univ, fun _ => ⟨0, Finset.mem_univ _⟩, fun _ =>
-          ⟨fun _ _ => diracSimplex witnessRhoEasy.hA 0, fun x _ q => ?_⟩⟩
-        simp [witnessRhoEasy, diracSimplex]
+          ⟨fun _ _ => diracSimplex witnessRhoEasy.hA ⟨0, witnessRhoEasy.hA⟩, fun x _ q => ?_⟩⟩
+        have hterm : ∀ (i : Fin (1 : ℕ+).1) (a : Fin witnessRhoEasy.A),
+            (diracSimplex witnessRhoEasy.hA ⟨0, witnessRhoEasy.hA⟩).probs a *
+              (witnessRhoEasy.c (x i) (q i) a : ℝ) = 0 := by
+          intro i a
+          by_cases ha : a.1 = 0
+          · have hc0 : witnessRhoEasy.c (x i) (q i) a = 0 := by
+              dsimp [witnessRhoEasy]; exact ite_eq_left_iff.mpr (fun h => absurd ha h)
+            rw [hc0, Rat.cast_zero, mul_zero]
+          · have hne : a ≠ ⟨0, witnessRhoEasy.hA⟩ := fun h => ha (congrArg Fin.val h)
+            have hp0 : (diracSimplex witnessRhoEasy.hA ⟨0, witnessRhoEasy.hA⟩).probs a = 0 := by
+              dsimp [diracSimplex]; exact ite_eq_right_iff.mpr (fun h => absurd h hne)
+            rw [hp0, zero_mul]
+        simp only [hterm, Finset.sum_const_zero, Nat.cast_zero, mul_zero]; exact le_rfl
       have hKJ1 : K_J witnessRhoEasy 1 0 (by norm_num) = 1 := by
         classical
         exact le_antisymm (Nat.find_min' (exists_exact_J_cover witnessRhoEasy 1 0 (by norm_num))
