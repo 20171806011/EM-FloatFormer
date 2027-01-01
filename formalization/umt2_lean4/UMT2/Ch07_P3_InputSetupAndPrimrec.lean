@@ -370,16 +370,29 @@ private def metricRatLtPred (L H D : ℚ) (x w : ℕ) : Bool :=
   | some d, some r => checkMetricDataLH L H d && checkRatJCover d (ratToRatRep D) r w
   | _, _ => false
 
+private lemma primrec_and_of {α : Type*} [Primcodable α] {f g : α → Bool}
+    (hf : Primrec f) (hg : Primrec g) : Primrec (fun a => f a && g a) :=
+  Primrec.and.comp hf hg
+
+private lemma primrec_metricRatLtPred_chk (L H : ℚ) :
+    Primrec (fun p : ((ℕ × ℕ) × LossTableData) × RatRep => checkMetricDataLH L H p.1.2) :=
+  (primrec_checkMetricDataLH L H).comp (Primrec.snd.comp Primrec.fst)
+
+private lemma primrec_metricRatLtPred_cov (Drep : RatRep) :
+    Primrec (fun p : ((ℕ × ℕ) × LossTableData) × RatRep =>
+      checkRatJCover p.1.2 Drep p.2 p.1.1.2) := by
+  have hd : Primrec (fun p : ((ℕ × ℕ) × LossTableData) × RatRep => p.1.2) :=
+    Primrec.snd.comp Primrec.fst
+  have hD : Primrec (fun _ : ((ℕ × ℕ) × LossTableData) × RatRep => Drep) := Primrec.const Drep
+  have hr : Primrec (fun p : ((ℕ × ℕ) × LossTableData) × RatRep => p.2) := Primrec.snd
+  have hw : Primrec (fun p : ((ℕ × ℕ) × LossTableData) × RatRep => p.1.1.2) :=
+    Primrec.snd.comp (Primrec.fst.comp Primrec.fst)
+  exact primrec_checkRatJCover.comp (Primrec.pair (Primrec.pair hd (Primrec.pair hD hr)) hw)
+
 private lemma primrec_metricRatLtPred_inner (L H : ℚ) (Drep : RatRep) :
     Primrec (fun p : ((ℕ × ℕ) × LossTableData) × RatRep =>
-      checkMetricDataLH L H p.1.2 && checkRatJCover p.1.2 Drep p.2 p.1.1.2) := by
-  let P := ((ℕ × ℕ) × LossTableData) × RatRep
-  have hd : Primrec (fun p : P => p.1.2) := Primrec.snd.comp Primrec.fst
-  have hD : Primrec (fun _ : P => Drep) := Primrec.const Drep
-  have hr : Primrec (fun p : P => p.2) := Primrec.snd
-  have hw : Primrec (fun p : P => p.1.1.2) := Primrec.snd.comp (Primrec.fst.comp Primrec.fst)
-  exact Primrec.and.comp ((primrec_checkMetricDataLH L H).comp hd)
-    (primrec_checkRatJCover.comp (Primrec.pair (Primrec.pair hd (Primrec.pair hD hr)) hw))
+      checkMetricDataLH L H p.1.2 && checkRatJCover p.1.2 Drep p.2 p.1.1.2) :=
+  primrec_and_of (primrec_metricRatLtPred_chk L H) (primrec_metricRatLtPred_cov Drep)
 
 private lemma primrec_metricRatLtPred (L H D : ℚ) :
     Primrec₂ (metricRatLtPred L H D) := by
