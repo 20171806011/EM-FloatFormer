@@ -13,7 +13,7 @@ source module, and honest scope classification:
 - **`[Core Structural/Conditional Kernel + Exact Witness]`**: Proved completely inside Lean
   from explicit theorem hypotheses (such as `hS : BCVIIPromise C`, `hSrc : Step2ConvexSource`,
   `hComp : Step2ConvexSourceComputable`, `SinglePriceConflictSpec`), finite-domain /
-  nonuniform existence, or exact verified concrete witness tables (`2x1x2`, `3x3x2`, `3x4x2`,
+  nonuniform existence, or exact verified concrete witness tables (`2x1x2`, `6x6x3`, `3x4x2`,
   `3x2x3`, `100x30x3`, `50x18x2`, `54x54`, `witnessK2`).
 
 **Zero Custom Axioms Policy**: Neither `UMT2` nor any imported chapter module introduces
@@ -94,7 +94,7 @@ explicitly as theorem hypotheses.
 | `UMT2.conflict_graph_tensor_ineq`, `UMT2.conflict_graph_tensor_word_ineq`, `UMT2.data_processing_R_b_le_log_K_J` | `[Full General]` | Conflict-graph tensor inequality on arbitrary symmetric graphs and data-processing converse. |
 | `UMT2.theorem_G_full`, `UMT2.theorem_G_exact_formula` | `[Core Structural/Conditional Kernel + Exact Witness]` | Full single-price conflict graph rate formula specialized via `SinglePriceConflictSpec T h t`. |
 | `UMT2.single_action_zero_rate`, `UMT2.single_question_g_concave`, `UMT2.essential_single_question_additive`, `UMT2.single_question_additive` | `[Full General]` | Triviality when `A = 1` and universal additivity whenever `Q = 1` (or at most one essential question). |
-| `UMT2.hamming_2x1x2_witness`, `UMT2.witness_A_L2_separation` | `[Core Structural/Conditional Kernel + Exact Witness]` | Exact `2x1x2` Hamming witness (`L = 1` vs `K_L`) and `3x3x2` (`Witness A`) `L=2` vs `L=1` separation. |
+| `UMT2.hamming_2x1x2_witness`, `UMT2.witness_A_L2_separation` | `[Core Structural/Conditional Kernel + Exact Witness]` | Exact `2x1x2` Hamming witness (`L = 1` vs `K_L`) and `6x6x3` (`Witness A`) `L=2` vs `L=1` separation. |
 | `UMT2.witness_3x4x2_minimal_action`, `UMT2.table342_deletions_additive` | `[Core Structural/Conditional Kernel + Exact Witness]` | Minimal `(X, Q, A) = (3, 4, 2)` non-additive witness and proof that every single-column/row deletion becomes additive. |
 | `UMT2.witness_3x2x3_minimal_question`, `UMT2.table323_minimality_and_control` | `[Core Structural/Conditional Kernel + Exact Witness]` | Minimal `(X, Q, A) = (3, 2, 3)` non-additive witness with deletion control. |
 
@@ -116,7 +116,7 @@ in the `Ch04` chain).
 
 | Lean Constant | Classification | Summary of Formalized Claim |
 |---|---|---|
-| `UMT2.R_J_lt_iff_exists_pow`, `UMT2.R_J_lt_in_Sigma01`, `UMT2.R_J_fixed_lt_in_Sigma01` | `[Full General]` | (`P1`) Exact `Sigma01` upper bounds for rational `< r` and fixed-cut `< r₀` decision sets of `R_J`. |
+| `UMT2.R_J_lt_iff_exists_pow`, `UMT2.R_J_lt_in_Sigma01`, `UMT2.R_J_fixed_lt_in_Sigma01` | `[Full General]` | (`P1`) Exact `Sigma01` upper bounds for rational `< r` and fixed-cut `< r₀` (for arbitrary `r0 : ℚ`) decision sets of `R_J`. |
 | `UMT2.R_J_ge_in_Pi01`, `UMT2.R_J_le_eq_in_Pi02` | `[Full General]` | (`P1`) Exact `Pi01` upper bound for `R_J >= r` and `Pi02` upper bounds for `R_J <= r` and `R_J = r`. |
 | `UMT2.R_b_div_gt_in_Sigma01`, `UMT2.R_b_div_lt_in_Sigma01`, `UMT2.strict_advantage_in_Sigma01`, `UMT2.attaining_block_in_Sigma02`, `UMT2.recognition_in_Sigma03` | `[Full General]` | (`P1`) Exact arithmetic-hierarchy upper bounds (`Sigma01`, `Sigma02`, `Sigma03`) for finite-block advantage, attainment, and computable-rate recognition. |
 | `UMT2.price_perturbation_R_J_lip`, `UMT2.finite_grid_rounding_error`, `UMT2.bounded_alphabet_nonuniform_decidability` | `[Full General]` | (`P2`) Continuity of `R_J` in table prices, grid-rounding bound, and nonuniform decidability on bounded alphabets `X <= m`. |
@@ -126,7 +126,11 @@ in the `Ch04` chain).
 | `UMT2.permTest_completeness`, `UMT2.permTest_soundness`, `UMT2.permTest_soundness_core`, `UMT2.permTest_equality_iff`, `UMT2.permTest_gap_transfer` | `[Full General]` | (`P3`/`P4`/`Ch04`) Unconditional completeness, soundness, equality, and additive-vs-separated gap transfer for compiled `PermTest` instances. |
 | `UMT2.attaining_block_Sigma02_direct` | `[Full General]` | (`Ch04`) `S`-free structural `Sigma02` kernel: `FiniteEnumSet` `Sigma02`-completeness and reduction from `e/2`-block selectors to `e`-approximators. |
 | `UMT2.strict_cut_Sigma01_hard_cond`, `UMT2.strict_cut_Sigma01_hard_mathlib_cond`, `UMT2.complement_cut_Pi01_hard_cond`, `UMT2.complement_cut_Pi01_hard_mathlib_cond` | `[Core Structural/Conditional Kernel + Exact Witness]` | (`Ch04`) Conditional `Sigma01` / `Pi01` completeness for strict and complement rational cuts given `(hS : BCVIIPromise C)`. |
-| `UMT2.approx_degree_0prime_cond`, `UMT2.approx_degree_0prime_mathlib_cond`, `UMT2.equality_Pi02_cond`, `UMT2.strict_advantage_Sigma01_cond`, `UMT2.fixed_dim_transfer_cond`, `UMT2.recognition_Sigma03_cond` | `[Core Structural/Conditional Kernel + Exact Witness]` | (`Ch04`) Conditional `0'` approximation hardness, `Pi02` equality completeness, strict-advantage `Sigma01`, fixed-dimension transfer, and `Sigma03` recognition hardness given `(hS : BCVIIPromise C)`. |
+| `UMT2.approx_degree_0prime_cond`, `UMT2.approx_degree_0prime_mathlib_cond` | `[Core Structural/Conditional Kernel + Exact Witness]` | (`Ch04`) Conditional `0'` approximation hardness given `(hS : BCVIIPromise C)`. |
+| `UMT2.weak_and_equality_upper_and_halting_cond` | `[Core Structural/Conditional Kernel + Exact Witness]` | (`Ch04`) `Pi02`/`Sigma02` upper bounds (`R_J_le_eq_in_Pi02`) plus single-test `hS` halting reduction into `≤ r0`, `= r0`, `r0 <`, `≠ r0` (does NOT claim full `Pi02` hardness via countable-test Theorem H+F or `S_2+X`). |
+| `UMT2.strict_advantage_upper_and_forbidSize1_cond` | `[Core Structural/Conditional Kernel + Exact Witness]` | (`Ch04`) `Sigma01` upper bounds for `R_J < R_C` and `R_J < R_b/b`, `forbidSize1` size-1 rejection (`acceptanceFrac = 0`), and `hS` halting reduction into `R_J < r0` (does NOT claim §10 `R_J < R_C` hardness). |
+| `UMT2.fixed_dim_replication_and_finite_prefix_cond` | `[Core Structural/Conditional Kernel + Exact Witness]` | (`Ch04`) `R_J_repeatTable` coordinate replication, bounded-alphabet nonuniform decidability, and finite-prefix `Fin N` uniform-dimension embedding via `hS` (does NOT claim infinite-family fixed-shape §18 hardness). |
+| `UMT2.recognition_Sigma03_upper_and_liouville_bridge` | `[Full General]` | (`Ch04`) Unconditional (`S`-free) `Sigma03` upper bounds, `CofSet` index reduction, and Diophantine Liouville bridge to `AlgebraicRateSet`/`RationalRateSet` (does NOT claim §§20.3–20.7 `Sigma03` recognition hardness without the explicit Liouville-clock construction). |
 
 ### 3.5 `UMT2.Ch05_BinaryLiftAndTwoPrices` — Binary Lift, Dichotomy & Two-Price Minimality
 

@@ -39,14 +39,20 @@ lower bounds parameterized explicitly by `(hS : BCVIIPromise C)`:
 2. Unconditional bounded-alphabet Lipschitz & nonuniform decidability (§18.6):
    `price_perturbation_R_J_lip`, `finite_grid_rounding_error`,
    `bounded_alphabet_nonuniform_decidability`.
-3. Reusable rate scaling, margin amplification, index reduction (§20.2), & Liouville criterion
-   (§20.5): `parallel_product_rate_scaling`, `margin_amplification`,
-   `cofinite_or_noncomputable_index_reduction`, `Liouville_transcendence_criterion`.
+3. Reusable rate scaling, margin amplification, index reduction (§20.2), & Liouville bridge
+   (§20.5, §20.7): `parallel_product_rate_scaling`, `margin_amplification`,
+   `cofinite_or_noncomputable_index_reduction`, `Liouville_transcendence_criterion`,
+   `recognition_Sigma03_upper_and_liouville_bridge` (unconditional `Σ⁰₃` upper + Diophantine
+   bridge; full §§20.3–20.7 `Σ⁰₃`-hardness via explicit Liouville-clock construction is not
+   claimed).
 4. Explicit `permTestToLossTable` (§3 + §6 + §7.5) construction, algebraic branch estimates,
-   completeness/soundness (`permTest_gap_transfer`), and conditional hardness reductions
+   completeness/soundness (`permTest_gap_transfer`), and conditional reductions
    (`strict_cut_Sigma01_hard_cond`, `complement_cut_Pi01_hard_cond`,
-   `approx_degree_0prime_cond`, `equality_Pi02_cond`, `strict_advantage_Sigma01_cond`,
-   `fixed_dim_transfer_cond`, `attaining_block_Sigma02_direct`, `recognition_Sigma03_cond`).
+   `approx_degree_0prime_cond`, `weak_and_equality_upper_and_halting_cond`,
+   `strict_advantage_upper_and_forbidSize1_cond`,
+   `fixed_dim_replication_and_finite_prefix_cond`, `attaining_block_Sigma02_direct`;
+   full `Π⁰₂` H+F/`S₂+X` hardness, §10 `R_J < R_C` hardness, and infinite §18 hardness are not
+   claimed by these lemmas).
 -/
 
 @[expose] public section
@@ -866,8 +872,11 @@ theorem approx_degree_0prime_mathlib_cond (hS : BCVIIPromise mathlibComputableMo
       push_cast; linarith
     exact_mod_cast hleR
 
-/-- §7.1 Equality and weak comparison hierarchy (`Π⁰₂`/`Σ⁰₂` upper + `hS` hardness). -/
-theorem equality_Pi02_cond (C : ComputableModel) (hS : BCVIIPromise C)
+/-- §7.1 `Π⁰₂`/`Σ⁰₂` arithmetic upper bounds (`R_J_le_eq_in_Pi02`) paired with the
+    single-test `hS : BCVIIPromise C` halting reduction into `≤ r0`, `= r0`, `r0 <`, and `≠ r0`.
+    Full `Π⁰₂`-completeness requires countable-test Theorem H+F or `S₂+X` (not a single halting
+    gap) and is not claimed from `BCVIIPromise` alone. -/
+theorem weak_and_equality_upper_and_halting_cond (C : ComputableModel) (hS : BCVIIPromise C)
     (D r0 : ℚ) (hD0 : 0 < D) (hD1 : D < 1) (hr0 : 0 < r0) :
     (Pi02 mathlibComputableModel (LossTableRatLe D hD0.le) ∧
      Pi02 mathlibComputableModel (LossTableRatEq D hD0.le) ∧
@@ -1176,20 +1185,20 @@ noncomputable def condForbidRt {C : ComputableModel} (hS : BCVIIPromise C)
   let Δ := min (r0 / 2) (((hS.gap / permTestLF (forbidSize1 (hS.compile e)) D r0) ^ 2) / 2)
   r0 - Δ
 
-/-- §8.4 Conditional strict-advantage theorem combining unconditional `Sigma01`,
-    `forbidSize1` gap transfer, and `ManyOneReducible` reduction. -/
-theorem strict_advantage_Sigma01_cond (C : ComputableModel) (hS : BCVIIPromise C)
+/-- §8.4 `Σ⁰₁` upper bounds for `R_J < R_C` and `R_J < R_b/b` (`strict_advantage_in_Sigma01`),
+    `forbidSize1` halting reduction into `R_J < r0`, and explicit size-1 rejection
+    (`acceptanceFrac = 0` when `M.size = 1`). Does not claim §10 `R_J < R_C` hardness. -/
+theorem strict_advantage_upper_and_forbidSize1_cond (C : ComputableModel) (hS : BCVIIPromise C)
     (D r0 : ℚ) (hD0 : 0 < D) (hD1 : D < 1) (hr0 : 0 < r0) :
     (Sigma01 mathlibComputableModel (StrictAdvantageSet D hD0.le) ∧
      Sigma01 mathlibComputableModel (StrictAdvantageBlockSet D hD0.le)) ∧
     ManyOneReducible C C.Halts
       (fun e => R_J (permTestToLossTable (forbidSize1 (hS.compile e)) D r0
         (condForbidRt hS D r0 e)) D hD0.le < (r0 : ℝ)) ∧
-    (∀ (L : ℕ → LossTable),
-      (∀ e, (C.Halts e → R_J (L e) D hD0.le < R_C (L e) D hD0.le) ∧
-        (¬ C.Halts e → R_J (L e) D hD0.le = R_C (L e) D hD0.le)) →
-      ManyOneReducible C C.Halts (fun e => R_J (L e) D hD0.le < R_C (L e) D hD0.le)) := by
-  refine ⟨strict_advantage_in_Sigma01 D hD0 hD1.le, ⟨id, C.comp_id, fun e => ?_⟩, ?_⟩
+    (∀ e (M : FinitePermModel (forbidSize1 (hS.compile e))), M.size = 1 →
+      acceptanceFrac (forbidSize1 (hS.compile e)) M = 0) := by
+  refine ⟨strict_advantage_in_Sigma01 D hD0 hD1.le, ⟨id, C.comp_id, fun e => ?_⟩,
+    fun e => (forbidSize1_props (hS.compile e)).2.2⟩
   · dsimp only [id]
     let T' := forbidSize1 (hS.compile e)
     have hLF : 0 < permTestLF T' D r0 := permTestLF_pos T' D r0
@@ -1226,15 +1235,6 @@ theorem strict_advantage_Sigma01_cond (C : ComputableModel) (hS : BCVIIPromise C
       have hrtR : (condForbidRt hS D r0 e : ℝ) = (r0 : ℝ) - (Δ : ℝ) := by
         change ((r0 - Δ : ℚ) : ℝ) = (r0 : ℝ) - (Δ : ℝ); push_cast; rfl
       have hΔR : (0 : ℝ) < (Δ : ℝ) := by exact_mod_cast hΔ_pos
-      linarith
-  · intro _L hL
-    refine ⟨id, C.comp_id, fun e => ?_⟩
-    dsimp only [id]
-    constructor
-    · intro he; exact (hL e).1 he
-    · intro hlt
-      by_contra hnh
-      have heq := (hL e).2 hnh
       linarith
 
 /-- Uniform coordinate-replication table `(kX * X, kQ * Q, kA * A)` for §18. -/
@@ -1430,8 +1430,10 @@ lemma R_J_repeatTable (T : LossTable) (kX kQ kA : ℕ+) (D : ℚ) (hD0 : 0 ≤ D
   ext b
   rw [K_J_repeatTable]
 
-/-- §18 Fixed-dimension transfer & bounded-alphabet nonuniform vs uniform dichotomy. -/
-theorem fixed_dim_transfer_cond (C : ComputableModel) (hS : BCVIIPromise C)
+/-- §18 Coordinate replication (`R_J_repeatTable`), bounded-alphabet nonuniform decidability,
+    and finite-prefix `Fin N` uniform-dimension embedding via `hS : BCVIIPromise C`.
+    Does not claim full infinite-family fixed-shape §18 undecidability. -/
+theorem fixed_dim_replication_and_finite_prefix_cond (C : ComputableModel) (hS : BCVIIPromise C)
     (D r0 : ℚ) (hD0 : 0 < D) (hD1 : D < 1) (hr0 : 0 < r0) :
     (∀ (T : LossTable) (kX kQ kA : ℕ+),
       R_J (repeatTable T kX kQ kA) D hD0.le = R_J T D hD0.le) ∧
@@ -1449,13 +1451,8 @@ theorem fixed_dim_transfer_cond (C : ComputableModel) (hS : BCVIIPromise C)
       ∃ emb : Fin N → LossTable,
         (∀ i, (emb i).X = mX ∧ (emb i).Q = mQ ∧ (emb i).A = mA ∧
           R_J (emb i) D hD0.le = R_J (fam i) D hD0.le) ∧
-        (∀ i, C.Halts i.1 ↔ R_J (emb i) D hD0.le < (r0 : ℝ))) ∧
-    (∀ (mX mQ mA : ℕ) (emb : ℕ → LossTable),
-      (∀ x, (emb x).X = mX ∧ (emb x).Q = mQ ∧ (emb x).A = mA) →
-      (∀ x, (C.Halts x → R_J (emb x) D hD0.le < (r0 : ℝ)) ∧
-        (¬ C.Halts x → (r0 : ℝ) ≤ R_J (emb x) D hD0.le)) →
-      ManyOneReducible C C.Halts (fun x => R_J (emb x) D hD0.le < (r0 : ℝ))) := by
-  refine ⟨fun T kX kQ kA => R_J_repeatTable T kX kQ kA D hD0.le, ?_, ?_, ?_⟩
+        (∀ i, C.Halts i.1 ↔ R_J (emb i) D hD0.le < (r0 : ℝ))) := by
+  refine ⟨fun T kX kQ kA => R_J_repeatTable T kX kQ kA D hD0.le, ?_, ?_⟩
   · intro m hm r e he
     exact bounded_alphabet_nonuniform_decidability m hm D r e hD0 hD1.le he
   · intro N _hN
@@ -1480,12 +1477,6 @@ theorem fixed_dim_transfer_cond (C : ComputableModel) (hS : BCVIIPromise C)
       · exact Nat.div_mul_cancel (Finset.dvd_prod_of_mem _ (Finset.mem_univ i))
     · rw [R_J_repeatTable]
       exact condStrict_halts_iff C hS D r0 hD0 hD1 hr0 i.1
-  · intro _mX _mQ _mA _emb _ hspec
-    refine ⟨id, C.comp_id, fun x => ?_⟩
-    dsimp only [id]
-    refine ⟨(hspec x).1, fun hlt => ?_⟩
-    by_contra hnh
-    exact absurd hlt (not_lt.mpr ((hspec x).2 hnh))
 
 /-- §20.2 Index set of partial recursive codes with finite range (`FiniteEnumSet`). -/
 def FiniteEnumSet : ℕ → Prop :=
@@ -2023,10 +2014,14 @@ theorem attaining_block_Sigma02_direct (D : ℚ) (hD0 : 0 < D) (hD1 : D < 1) :
     · rw [hbridge]; exact ciInf_le hbdd b
     · rw [hbridge]; exact le_ciInf hb
 
-/-- §20.7 Conditional recognition theorem combining `recognition_in_Sigma03`,
-    `cofinite_or_noncomputable_index_reduction`, `Liouville_transcendence_criterion`, and `hS`. -/
-theorem recognition_Sigma03_cond (C : ComputableModel) (hS : BCVIIPromise C)
-    (D r0 : ℚ) (hD0 : 0 < D) (hD1 : D < 1) (hr0 : 0 < r0) :
+end ConditionalReductions
+
+/-- §20.7 Unconditional (`S`-free) `Σ⁰₃` upper bounds (`recognition_in_Sigma03`), index-set
+    reduction (`cofinite_or_noncomputable_index_reduction`), and Diophantine Liouville bridge
+    (`Liouville_transcendence_criterion`) from any computable rational-vs-Liouville family `L` to
+    `AlgebraicRateSet` and `RationalRateSet`. Full `Σ⁰₃`-hardness requires the explicit
+    Liouville-clock construction of §§20.3–20.7 and is not claimed here. -/
+theorem recognition_Sigma03_upper_and_liouville_bridge (D : ℚ) (hD0 : 0 < D) (hD1 : D < 1) :
     (Sigma03 mathlibComputableModel (ComputableRateSet D hD0.le) ∧
      Sigma03 mathlibComputableModel (RationalRateSet D hD0.le) ∧
      Sigma03 mathlibComputableModel (AlgebraicRateSet D hD0.le)) ∧
@@ -2039,52 +2034,31 @@ theorem recognition_Sigma03_cond (C : ComputableModel) (hS : BCVIIPromise C)
           R_J (L x) D hD0.le ≠ (p : ℝ) / (q : ℝ) ∧
           |R_J (L x) D hD0.le - (p : ℝ) / (q : ℝ)| < 1 / ((q : ℝ) ^ n))) →
       ManyOneReducible mathlibComputableModel S (AlgebraicRateSet D hD0.le) ∧
-      ManyOneReducible mathlibComputableModel S (RationalRateSet D hD0.le)) ∧
-    ManyOneReducible C C.Halts
-      (fun e => R_J (permTestToLossTable (hS.compile e) D r0 (condStrictRt hS D r0 e)) D hD0.le =
-        (condStrictRt hS D r0 e : ℝ)) := by
+      ManyOneReducible mathlibComputableModel S (RationalRateSet D hD0.le)) := by
   refine ⟨recognition_in_Sigma03 D hD0 hD1.le,
     fun S hSig => cofinite_or_noncomputable_index_reduction S hSig,
-    fun S L hL_comp hL_spec => ?_, ⟨id, C.comp_id, fun e => ?_⟩⟩
-  · refine ⟨⟨fun x => encodeLossTable (L x), hL_comp, fun x => ?_⟩,
-      ⟨fun x => encodeLossTable (L x), hL_comp, fun x => ?_⟩⟩
-    · constructor
-      · intro hSx
-        obtain ⟨q, hq⟩ := (hL_spec x).1 hSx
-        refine ⟨L x, rfl, ?_⟩
-        rw [hq]
-        exact isAlgebraic_algebraMap q
-      · rintro ⟨T, hT, halg⟩
-        have hTeq : T = L x := encodeLossTable_injective hT.symm
-        subst hTeq
-        by_contra hnSx
-        exact Liouville_transcendence_criterion (R_J (L x) D hD0.le) ((hL_spec x).2 hnSx) halg
-    · constructor
-      · intro hSx
-        exact ⟨L x, rfl, (hL_spec x).1 hSx⟩
-      · rintro ⟨T, hT, q, hq⟩
-        have hTeq : T = L x := encodeLossTable_injective hT.symm
-        subst hTeq
-        by_contra hnSx
-        have halg : IsAlgebraic ℚ (R_J (L x) D hD0.le) := by rw [hq]; exact isAlgebraic_algebraMap q
-        exact Liouville_transcendence_criterion (R_J (L x) D hD0.le) ((hL_spec x).2 hnSx) halg
-  · dsimp only [id]
-    have hd := condStrictDelta_bounds hS D r0 hr0 e
-    have hrt1 : r0 / 2 ≤ condStrictRt hS D r0 e := by unfold condStrictRt; linarith [hd.2]
-    have hrt2 : condStrictRt hS D r0 e ≤ r0 := by unfold condStrictRt; linarith [hd.1]
-    have hgt := permTest_gap_transfer (hS.compile e) hD0 hD1 hr0 hrt1 hrt2 hS.gap_bounds.1
-    constructor
-    · intro he
-      exact hgt.1 (testValue_eq_one_of_exists_perfect (hS.yes_perfect e he))
-    · intro heq
-      by_contra hnh
-      have hsound := hgt.2 (hS.no_sound e hnh)
-      have hLF : 0 < (permTestLF (hS.compile e) D r0 : ℝ) := by
-        exact_mod_cast permTestLF_pos (hS.compile e) D r0
-      have hgap : 0 < (hS.gap : ℝ) := by exact_mod_cast hS.gap_bounds.1
-      have hsq : 0 < ((hS.gap : ℝ) / (permTestLF (hS.compile e) D r0 : ℝ)) ^ 2 := by positivity
-      linarith
-
-end ConditionalReductions
+    fun S L hL_comp hL_spec => ?_⟩
+  refine ⟨⟨fun x => encodeLossTable (L x), hL_comp, fun x => ?_⟩,
+    ⟨fun x => encodeLossTable (L x), hL_comp, fun x => ?_⟩⟩
+  · constructor
+    · intro hSx
+      obtain ⟨q, hq⟩ := (hL_spec x).1 hSx
+      refine ⟨L x, rfl, ?_⟩
+      rw [hq]
+      exact isAlgebraic_algebraMap q
+    · rintro ⟨T, hT, halg⟩
+      have hTeq : T = L x := encodeLossTable_injective hT.symm
+      subst hTeq
+      by_contra hnSx
+      exact Liouville_transcendence_criterion (R_J (L x) D hD0.le) ((hL_spec x).2 hnSx) halg
+  · constructor
+    · intro hSx
+      exact ⟨L x, rfl, (hL_spec x).1 hSx⟩
+    · rintro ⟨T, hT, q, hq⟩
+      have hTeq : T = L x := encodeLossTable_injective hT.symm
+      subst hTeq
+      by_contra hnSx
+      have halg : IsAlgebraic ℚ (R_J (L x) D hD0.le) := by rw [hq]; exact isAlgebraic_algebraMap q
+      exact Liouville_transcendence_criterion (R_J (L x) D hD0.le) ((hL_spec x).2 hnSx) halg
 
 end UMT2

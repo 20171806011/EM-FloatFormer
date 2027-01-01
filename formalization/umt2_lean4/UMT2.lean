@@ -76,6 +76,7 @@ auditing flagship theorems across every module via `#print axioms`.
 
 -- UMT2.Ch04_ArithmeticHierarchyAndS
 #print axioms UMT2.R_J_lt_in_Sigma01
+#print axioms UMT2.R_J_fixed_lt_in_Sigma01
 #print axioms UMT2.R_J_ge_in_Pi01
 #print axioms UMT2.R_J_le_eq_in_Pi02
 #print axioms UMT2.strict_advantage_in_Sigma01
@@ -88,8 +89,10 @@ auditing flagship theorems across every module via `#print axioms`.
 #print axioms UMT2.strict_cut_Sigma01_hard_mathlib_cond
 #print axioms UMT2.complement_cut_Pi01_hard_mathlib_cond
 #print axioms UMT2.approx_degree_0prime_mathlib_cond
-#print axioms UMT2.equality_Pi02_cond
-#print axioms UMT2.recognition_Sigma03_cond
+#print axioms UMT2.weak_and_equality_upper_and_halting_cond
+#print axioms UMT2.strict_advantage_upper_and_forbidSize1_cond
+#print axioms UMT2.fixed_dim_replication_and_finite_prefix_cond
+#print axioms UMT2.recognition_Sigma03_upper_and_liouville_bridge
 
 -- UMT2.Ch05_BinaryLiftAndTwoPrices
 #print axioms UMT2.sharp_balanced_size_test
