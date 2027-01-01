@@ -1435,8 +1435,8 @@ lemma scaleLossTableCode_eq (L : ℚ) (hL0 : 0 ≤ L) (hL1 : L ≤ 1) (T : LossT
     have hget := encodeLossTable_entries_get Ts ⟨x, show x < Ts.X from hx⟩
       ⟨q, show q < Ts.Q from hq⟩ ⟨a, show a < Ts.A from ha⟩
     dsimp only [Ts] at hget
-    rw [hidx, ← List.getElem?_eq_getElem h2] at hget
-    rw [Option.some.inj hget.symm]
+    rw [hidx, List.getElem?_eq_getElem h2] at hget
+    rw [Option.some.inj hget]
     simp only [List.getElem_map, List.getElem_range]
     rw [← encodeRat_ratRepToRat_of_canonical (ratRepCanonical_mul _ _)]
     congr 1
@@ -1453,7 +1453,7 @@ theorem nonmetric_zero_offdiag_fixed_cut_hard_note (C : ComputableModel) (hS : B
       (fun e => R_J (scaleLossTable L hL0.le hL1
         (permTestToLossTable (hS.compile e) D r0 (condStrictRt hS D r0 e)))
         (L * D) (mul_nonneg hL0.le hD0.le) < (r0 : ℝ)) ∧
-    (∀ hSm : BCVIIPromise mathlibComputableModel,
+    (BCVIIPromise mathlibComputableModel →
       ManyOneReducible mathlibComputableModel mathlibComputableModel.Halts
         (LossTableFixedLt (L * D) r0 (mul_nonneg hL0.le hD0.le))) := by
   have hLD_lt : L * D < L := by nlinarith
