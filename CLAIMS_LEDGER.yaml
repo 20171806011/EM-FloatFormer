@@ -1,0 +1,111 @@
+schema: emff_claims_ledger_v1
+repository: 20171806011/EM-FloatFormer
+title: "Mechanics of Quotient-Bounded Physical Intelligence"
+subtitle: "Statistical Experiments under Symmetry, Memory, Acquisition, and Intervention Constraints"
+
+claims:
+  - id: THM-U
+    pillar: Foundation
+    title: Finite Quotient-Archive-Acquisition-Decision Operational Equivalence
+    status: MANUSCRIPT_PROOF
+    note: Elementary foundational organizer; originality resides in sharp quantitative laws below.
+    doc: foundations/master_object.md
+
+  - id: L1-HAAR
+    pillar: Law I (UMT-3 / Capsule 2)
+    title: Sharp U(1) -> C_M Haar Discretization Bound pi^2/(8 M^2) L_lip
+    status: EXACT_CERTIFICATE_VERIFIED
+    quantifier_order: "forall M >= 1, sup_{f in C^{1,1}_{2pi}(L)} |(Pi_{C_M} - Pi_{U(1)}) f| <= pi^2/(8 M^2) L"
+    certificate: certificates/exact/theorem_xt1_and_museum_cert.json
+    unformalized_components:
+      - Lean 4.36.0 Peano-kernel periodic integral formalization (blueprinted in blitz_02 §43-48)
+
+  - id: L1-UMT3
+    pillar: Law I (UMT-3)
+    title: Continuous Gauge Limits, Streaming GDN Stability & Hardware Deconfounding
+    status: KERNEL_VERIFIED_REDUCTION
+    lean_branch: formalization/umt3-lean4-full
+    cloud_ci_run: "52576948443"
+    axioms: "standard Lean 4 only (0 sorry, 0 custom axioms, 0 warnings)"
+
+  - id: L2-UMT2
+    pillar: Law II (UMT-2 / Theory A)
+    title: Minimum Representation, Cutpoint Decidability Separation & Hypergraph Reductions
+    status: KERNEL_VERIFIED_REDUCTION
+    lean_branch: formalization/umt2-lean4-full
+    cloud_ci_run: "53151825490"
+    axioms: "standard Lean 4 only (94/94 kernel-audited thms, 0 sorry, 0 custom axioms, 0 warnings)"
+
+  - id: L3-R304
+    pillar: Law III (R304-L2)
+    title: Memory Compression vs Active Re-Read Limit Law (Structured Adaptive Trees & Finite-Length Leading Term)
+    status: KERNEL_VERIFIED_REDUCTION
+    lean_branch: formalization/r304-l2-lean4-full
+    cloud_ci_run: "52555646103"
+    open_frontier: open_challenges/OC01/README.md
+
+  - id: L3-TCPEEL
+    pillar: Law III (Capsule 3 Thm 1)
+    title: Exact Adaptive Conditional-TC Peeling Conservation
+    status: EXACT_CERTIFICATE_VERIFIED
+    certificate: certificates/exact/theorem_xt1_and_museum_cert.json
+    max_conservation_error: 1.11e-16
+
+  - id: L4-UMT1
+    pillar: Law IV (UMT-1)
+    title: Quotient-Restricted Learning & Zero-Information Abstention Law
+    status: KERNEL_VERIFIED_REDUCTION
+    lean_branch: formalization/umt1-lean4-full
+    cloud_ci_run: "52704236440"
+
+  - id: L4-THEORYB
+    pillar: Law IV (Theory B-1780)
+    title: Greedy Information Acquisition Perturbation Singularity
+    status: MANUSCRIPT_PROOF
+    open_frontier: open_challenges/OC02/README.md
+
+  - id: L5-M01V2
+    pillar: Law V (M01 v2.0)
+    title: Anisotropic Conic Saddle & Randomized Minimax Foundation (12/12 Theorems)
+    status: KERNEL_VERIFIED_FULL
+    lean_branch: formalization/m01-v2-lean4
+    cloud_ci_run: "52521997695"
+
+  - id: L5-THM1C
+    pillar: Law V (M01 v2.1 Frontier A)
+    title: Theorem 1C Unconditional Deterministic Conic Kink Collapse (v*_det = v*_rand = v*_low = beta)
+    status: EXACT_CERTIFICATE_VERIFIED
+    quantifier_order: "sup_{F in H} inf_{u in B_R} dist_2(F(u), T_K) == beta (NOT swappable with inf_mu sup_F)"
+    certificate: manuscripts/01_M01_v2_Inverse_Editing/m01_v21_verification/m01_v21_cert.json
+    t9_exact_value: 0.41315598325876535
+
+  - id: L5-DEPTH3
+    pillar: Law V (M01 v2.1 Frontier B)
+    title: Theorems 6D-6F Coupled Depth-3 ReLU-LoRA Recovery & Superposition Quotients
+    status: EXACT_CERTIFICATE_VERIFIED
+    certificate: manuscripts/01_M01_v2_Inverse_Editing/m01_v21_verification/m01_v21_cert.json
+    open_frontier: open_challenges/OC05/README.md
+
+  - id: BRIDGE-XT1
+    pillar: Cross-Pillar Bridge
+    title: Theorem XT-1 Four-Pillar Quantitative Transfer & Spectral Zero-Edit Phase Cutoff
+    status: EXACT_CERTIFICATE_VERIFIED
+    certificate: certificates/exact/theorem_xt1_and_museum_cert.json
+    removal_tests_passed: 3
+
+  - id: EMP-QWEN5
+    pillar: Empirical Validation (Qwen3.5-4B-EM v5.0 GA)
+    title: Real-SDR Capture-Disjoint BF16 Validation (5/5 Gates A-E Passed)
+    status: EMPIRICAL_OFFLINE
+    gpu: "NVIDIA L4 (22.5 GB VRAM, BF16, 280 steps, seed=50005)"
+    all_gates_passed: true
+    gate_a_wild_all262: 0.8053
+    gate_a_power68_null68_abstain: 1.0
+    gate_b_deconf_cross_device: 0.9875
+    gate_c_cochannel_sir_gain_db: 9.33
+    gate_d_conformal_fpr: 0.06
+    gate_d_unseen_leaf_leaks: 0
+    gate_e_pure_text_max_abs_diff: 0.0
+    weights_tensor_sha256: "2fa007b2447da41851ddd22fee5e02d28d88de21a1eb6a294e44d1fe702595b7"
+    github_release: "https://github.com/20171806011/Qwen3.5-4B-EM/releases/tag/v5.0"
+    modelscope_mirror: "https://modelscope.cn/models/Z20171806011/Qwen3.5-4B-EM-v5.0"

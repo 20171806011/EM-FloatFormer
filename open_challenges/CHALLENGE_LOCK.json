@@ -1,0 +1,56 @@
+{
+  "schema": "emff_challenge_lock_v1",
+  "frozen_utc": "2027-01-01T21:05:54Z",
+  "lean_toolchain": "leanprover/lean4:v4.36.0",
+  "challenge_count": 5,
+  "files": {
+    "OC01/README.md": {
+      "sha256": "f897654c6f3a08071bd5556294111759f2fa6bc9786780b7897e7a1df2db274e",
+      "bytes": 2063
+    },
+    "OC01/spec.json": {
+      "sha256": "00e151fecfded99911df23eaf46a7c725dd4722dc977a475187bbe004369755e",
+      "bytes": 817
+    },
+    "OC02/README.md": {
+      "sha256": "50a6a29e93047e8cd8506ccc9f3739f0642fde554b64d82d5da1c5d3164b3d7a",
+      "bytes": 1482
+    },
+    "OC02/spec.json": {
+      "sha256": "d74099ff56d4d9f371670e0799419a3c6456661514fab9a020d3f2abe0c9a271",
+      "bytes": 824
+    },
+    "OC03/README.md": {
+      "sha256": "387a603f1531431cc27d0f39ba1d616dc3073baf560d30bd692b4501a7b69be5",
+      "bytes": 1509
+    },
+    "OC03/spec.json": {
+      "sha256": "c0f275f04a1696e3288542c30e58270aaf7fbb3ca551c398a8567ca4a549bc16",
+      "bytes": 831
+    },
+    "OC04/README.md": {
+      "sha256": "76602773f7887fdcce32810f944307ee5d0bd44d2ac5fec5da59c60dc6054d4a",
+      "bytes": 1666
+    },
+    "OC04/spec.json": {
+      "sha256": "63ac2a3a9a2b81b0ec282ff0e556328f121df3e59db22366df2eb32b0435a319",
+      "bytes": 829
+    },
+    "OC05/README.md": {
+      "sha256": "caa24fe31218480774a461652b0033faa153f43ad061aacd89189c33ddb62dc7",
+      "bytes": 1672
+    },
+    "OC05/spec.json": {
+      "sha256": "cb8dd02382fb29db09bcc11dc09155c7c559ac9f229c34ea67cc0e499c25d4e5",
+      "bytes": 961
+    },
+    "PROTOCOL.md": {
+      "sha256": "bb4f6960d3ad307be2af1dee14d2e107f0785ee8c533c5c164410ae279ab27d1",
+      "bytes": 2145
+    },
+    "README.md": {
+      "sha256": "d890ae523433f6317df64c35ed2b51386afe47c3416148cc754531cee8fbaaaf",
+      "bytes": 1735
+    }
+  }
+}

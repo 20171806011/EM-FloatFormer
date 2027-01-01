@@ -1,0 +1,137 @@
+{
+  "schema": "emff_theorem_xt1_cert_v1",
+  "all_passed": true,
+  "haar_sharp_constant": {
+    "constant_formula": "pi^2 / (8 M^2) * L_lip",
+    "exact_extremizer_verified": true,
+    "checks": [
+      {
+        "M": 2,
+        "L_lip": 2.5,
+        "attained_error_at_0": 0.7710628438351061,
+        "attained_error_at_half": 0.7710628438351061,
+        "theoretical_sharp_bound": 0.7710628438351061,
+        "relative_gap": 0.0
+      },
+      {
+        "M": 4,
+        "L_lip": 2.5,
+        "attained_error_at_0": 0.19276571095877654,
+        "attained_error_at_half": 0.19276571095877654,
+        "theoretical_sharp_bound": 0.19276571095877654,
+        "relative_gap": 0.0
+      },
+      {
+        "M": 8,
+        "L_lip": 2.5,
+        "attained_error_at_0": 0.048191427739694134,
+        "attained_error_at_half": 0.048191427739694134,
+        "theoretical_sharp_bound": 0.048191427739694134,
+        "relative_gap": 0.0
+      },
+      {
+        "M": 16,
+        "L_lip": 2.5,
+        "attained_error_at_0": 0.012047856934923534,
+        "attained_error_at_half": 0.012047856934923534,
+        "theoretical_sharp_bound": 0.012047856934923534,
+        "relative_gap": 0.0
+      },
+      {
+        "M": 32,
+        "L_lip": 2.5,
+        "attained_error_at_0": 0.0030119642337308834,
+        "attained_error_at_half": 0.0030119642337308834,
+        "theoretical_sharp_bound": 0.0030119642337308834,
+        "relative_gap": 0.0
+      }
+    ]
+  },
+  "adaptive_tc_peeling": {
+    "TC_Z_given_S_nats": 0.897059375022211,
+    "E_peeled_sum_J_nats": 0.8970593750222111,
+    "E_terminal_C_nats": 6.047195629200137e-18,
+    "conservation_abs_error": 1.1102230246251565e-16,
+    "exact_conservation_verified": true
+  },
+  "theorem_xt1_transfer": {
+    "coupled_tradeoff_curve": [
+      {
+        "M_cyclic": 2,
+        "b_bits": 0.5,
+        "K_reads": 0,
+        "eps_Haar": 0.24674011002723395,
+        "eta_info": 0.5000807379515373,
+        "eta_eff_total": 0.9907229892026019,
+        "eta_eff": 0.9907229892026019,
+        "beta_exact": 0.8449752158488111,
+        "old_v_up_envelope": 0.8449752158488111,
+        "r_star_upper": 0.40516957742944687,
+        "kink_relaxation_artifact": 0.0
+      },
+      {
+        "M_cyclic": 4,
+        "b_bits": 1.0,
+        "K_reads": 1,
+        "eps_Haar": 0.06168502750680849,
+        "eta_info": 0.3804260623830974,
+        "eta_eff_total": 0.6860132311137366,
+        "eta_eff": 0.6860132311137366,
+        "beta_exact": 0.699099983470958,
+        "old_v_up_envelope": 0.6990999834709579,
+        "r_star_upper": 0.550576304763547,
+        "kink_relaxation_artifact": 0.0
+      },
+      {
+        "M_cyclic": 8,
+        "b_bits": 2.0,
+        "K_reads": 2,
+        "eps_Haar": 0.015421256876702122,
+        "eta_info": 0.0,
+        "eta_eff_total": 0.25932339810053284,
+        "eta_eff": 0.25932339810053284,
+        "beta_exact": 0.424487303567899,
+        "old_v_up_envelope": 0.4262754324671215,
+        "r_star_upper": 0.6941091227704688,
+        "kink_relaxation_artifact": 0.0017881288992225297
+      },
+      {
+        "M_cyclic": 32,
+        "b_bits": 3.0,
+        "K_reads": 2,
+        "eps_Haar": 0.0009638285547938826,
+        "eta_info": 0.0,
+        "eta_eff_total": 0.24486596977862457,
+        "eta_eff": 0.24486596977862457,
+        "beta_exact": 0.41386691678322407,
+        "old_v_up_envelope": 0.41624039898941845,
+        "r_star_upper": 0.694109128165671,
+        "kink_relaxation_artifact": 0.0023734822061943772
+      }
+    ],
+    "sigma_max_J": 1.8032312155164176,
+    "zero_edit_cutoff_risk": 1.007089581960793,
+    "cutoff_verified_at_eta_gt_sigma_max": 1.007089581960793,
+    "removal_test_1_drop_law1_underestimation": 0.1698184434637865,
+    "removal_test_2_drop_law23_underestimation": 0.3168793962957561,
+    "removal_test_3_drop_law5_false_kink_gap": 0.0023734822061943772,
+    "all_removal_tests_passed": true
+  },
+  "museum_counterexamples": {
+    "M004_higher_MI_worse_bit_error": {
+      "I_BEC_bits": 0.5,
+      "err_BEC": 0.25,
+      "I_BSC_bits": 0.47063913471263563,
+      "err_BSC": 0.12,
+      "refuted": true
+    },
+    "Capsule1_div_lnG_pinsker_refutation": {
+      "group_size": 1000,
+      "TV_distance": 0.499,
+      "KL_nats": 2.761230709097915,
+      "true_pinsker_bound": 1.174995895545579,
+      "false_div_lnG_bound": 0.447062124732687,
+      "refuted": true
+    }
+  }
+}

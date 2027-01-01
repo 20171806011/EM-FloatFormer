@@ -1,0 +1,33 @@
+{
+  "schema": "emff_theorem_dag_nodes_v1",
+  "nodes": [
+    {"id": "FOUND-E", "title": "Minimal Core Statistical Experiment E", "law": "Foundation", "tier": "MANUSCRIPT_PROOF", "doc": "foundations/master_object.md"},
+    {"id": "THM-U", "title": "Finite Quotient-Archive-Acquisition-Decision Equivalence", "law": "Foundation", "tier": "MANUSCRIPT_PROOF", "doc": "foundations/master_object.md"},
+    {"id": "L1-HAAR", "title": "Sharp U(1) -> C_M Haar Discretization Bound pi^2/(8 M^2) L_lip", "law": "Law I", "tier": "EXACT_CERTIFICATE_VERIFIED", "doc": "laws/01_observable_quotient/README.md"},
+    {"id": "L1-QUANT", "title": "Sharp Circular Voronoi Quantization Floor rho_AWGN (pi^2/6) 2^{-2b}", "law": "Law I", "tier": "MANUSCRIPT_PROOF", "doc": "laws/01_observable_quotient/README.md"},
+    {"id": "L1-UMT3", "title": "UMT-3 Continuous Gauge Limits & Streaming GDN Stability", "law": "Law I", "tier": "KERNEL_VERIFIED_REDUCTION", "doc": "laws/01_observable_quotient/README.md", "ci_run": "52576948443"},
+    {"id": "L2-COVER", "title": "Exact Compatible-Cover Minimum Archive Cardinality K*(D)", "law": "Law II", "tier": "MANUSCRIPT_PROOF", "doc": "laws/02_minimum_representation/README.md"},
+    {"id": "L2-UMT2", "title": "UMT-2 Theory A Fixed vs Input Cutpoint Decidability & Hypergraph Reductions", "law": "Law II", "tier": "KERNEL_VERIFIED_REDUCTION", "doc": "laws/02_minimum_representation/README.md", "ci_run": "53151825490"},
+    {"id": "L3-TCPEEL", "title": "Exact Adaptive Conditional-TC Peeling Conservation", "law": "Law III", "tier": "EXACT_CERTIFICATE_VERIFIED", "doc": "laws/03_adaptive_recovery/README.md"},
+    {"id": "L3-R304", "title": "R304-L2 Memory Compression vs Active Re-Read Limit Law", "law": "Law III", "tier": "KERNEL_VERIFIED_REDUCTION", "doc": "laws/03_adaptive_recovery/README.md", "ci_run": "52555646103"},
+    {"id": "L3-NOGO", "title": "No-Go Obstruction for Unrestricted Additive KL Charging", "law": "Law III", "tier": "MANUSCRIPT_PROOF", "doc": "laws/03_adaptive_recovery/README.md"},
+    {"id": "L4-UMT1", "title": "UMT-1 Quotient-Restricted Information & Zero-Info Abstention", "law": "Law IV", "tier": "KERNEL_VERIFIED_REDUCTION", "doc": "laws/04_information_acquisition/README.md", "ci_run": "52704236440"},
+    {"id": "L4-THEORYB", "title": "Theory B-1780 Greedy Perturbation Singularity", "law": "Law IV", "tier": "MANUSCRIPT_PROOF", "doc": "laws/04_information_acquisition/README.md"},
+    {"id": "L4-CAP1", "title": "Corrected Information-Geometry Pinsker Bridge (nats)", "law": "Law IV", "tier": "MANUSCRIPT_PROOF", "doc": "laws/04_information_acquisition/README.md"},
+    {"id": "L5-M01V2", "title": "M01 v2.0 Anisotropic Conic Saddle & Randomized Minimax", "law": "Law V", "tier": "KERNEL_VERIFIED_FULL", "doc": "laws/05_robust_intervention/README.md", "ci_run": "52521997695"},
+    {"id": "L5-THM1C", "title": "M01 v2.1 Theorem 1C Unconditional Deterministic Kink Collapse", "law": "Law V", "tier": "EXACT_CERTIFICATE_VERIFIED", "doc": "laws/05_robust_intervention/README.md"},
+    {"id": "L5-DEPTH3", "title": "M01 v2.1 Theorems 6D-6F Depth-3 Coupled ReLU-LoRA & Superposition Quotients", "law": "Law V", "tier": "EXACT_CERTIFICATE_VERIFIED", "doc": "laws/05_robust_intervention/README.md"},
+    {"id": "BRIDGE-XT1", "title": "Theorem XT-1 Four-Pillar Quantitative Transfer & Phase Cutoff", "law": "Bridge", "tier": "EXACT_CERTIFICATE_VERIFIED", "doc": "bridges/theorem_xt1_four_pillar_transfer.md"},
+    {"id": "MUS-M004", "title": "Exhibit M-004: BEC vs BSC (Higher MI yet Worse Bit Error)", "law": "Museum", "tier": "REFUTED", "doc": "museum/INDEX.md#m-004"},
+    {"id": "MUS-M017", "title": "Exhibit M-017: Refutation of /ln|G| Finite-Group Pinsker", "law": "Museum", "tier": "REFUTED", "doc": "museum/INDEX.md#m-017"},
+    {"id": "MUS-M018", "title": "Exhibit M-018: Refutation of Deterministic t=9 Kink Gap Conjecture", "law": "Museum", "tier": "REFUTED", "doc": "museum/INDEX.md#m-018"},
+    {"id": "MUS-M020", "title": "Exhibit M-020: Strict CRI=1 Boundary Unique Optimizer", "law": "Museum", "tier": "REFUTED", "doc": "museum/INDEX.md#m-020"},
+    {"id": "MUS-M021", "title": "Exhibit M-021: Non-Existence of Unique Finest Superposition Quotient", "law": "Museum", "tier": "REFUTED", "doc": "museum/INDEX.md#m-021"},
+    {"id": "OC01", "title": "OC01: Archive Recovery Without Column Caps", "law": "Open Challenge", "tier": "OPEN_FRONTIER", "doc": "open_challenges/OC01/README.md"},
+    {"id": "OC02", "title": "OC02: Greedy-Information Critical Constant", "law": "Open Challenge", "tier": "OPEN_FRONTIER", "doc": "open_challenges/OC02/README.md"},
+    {"id": "OC03", "title": "OC03: Convergence vs Oscillation of Finite-Length Residual R_n", "law": "Open Challenge", "tier": "OPEN_FRONTIER", "doc": "open_challenges/OC03/README.md"},
+    {"id": "OC04", "title": "OC04: Archive-to-Information Transfer Under Adaptive Selection", "law": "Open Challenge", "tier": "OPEN_FRONTIER", "doc": "open_challenges/OC04/README.md"},
+    {"id": "OC05", "title": "OC05: Robust Low-Rank LoRA Feasibility vs Convex Relaxation", "law": "Open Challenge", "tier": "OPEN_FRONTIER", "doc": "open_challenges/OC05/README.md"},
+    {"id": "EMP-QWEN5", "title": "Qwen3.5-4B-EM v5.0 GA Real-SDR BF16 Validation", "law": "Empirical", "tier": "EMPIRICAL_OFFLINE", "doc": "pillars/qwen_em/README.md"}
+  ]
+}

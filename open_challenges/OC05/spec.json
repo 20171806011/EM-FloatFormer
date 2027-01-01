@@ -1,0 +1,22 @@
+{
+  "challenge_id": "OC05",
+  "title": "Robust Low-Rank LoRA Intervention vs. Convex Nuclear-Norm Feasibility",
+  "primary_law": "Law V (M01)",
+  "track": "PUBLIC_OPEN",
+  "status": "OPEN_FRONTIER",
+  "outcomes_accepted": [
+    "EXACT_RANK_R_FEASIBILITY_CHARACTERIZATION",
+    "TIGHT_CONVEX_TO_RANK_R_RELAXATION_GAP_FAMILY"
+  ],
+  "known_results": {
+    "full_rank_theorem_1c_cert": "manuscripts/01_M01_v2_Inverse_Editing/m01_v21_verification/m01_v21_cert.json",
+    "depth3_fixed_mask_recovery": "manuscripts/09_Astra63_Blitz_20261231/blitz_04_m01_kink_and_multilayer_cri_part2.md"
+  },
+  "forbidden_shortcuts": [
+    "DE-01: assuming convex feasibility implies rank-r feasibility (Museum M-010)",
+    "DE-02: averaging rank-r matrices preserves rank",
+    "DE-03: importing PSD rank bounds without checking exact lifting",
+    "DE-04: numerical solver stall treated as infeasibility proof (Museum M-015)"
+  ],
+  "lean_toolchain": "leanprover/lean4:v4.36.0"
+}

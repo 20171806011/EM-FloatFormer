@@ -1,0 +1,22 @@
+{
+  "challenge_id": "OC02",
+  "title": "The Greedy-Information Critical Constant",
+  "primary_law": "Law IV (Theory B-1780)",
+  "track": "PUBLIC_OPEN",
+  "status": "OPEN_FRONTIER",
+  "outcomes_accepted": [
+    "EXACT_UNIVERSAL_CONSTANT_WITH_MATCHING_FAMILY",
+    "VERIFIED_NON_UNIVERSALITY_COUNTEREXAMPLE"
+  ],
+  "known_results": {
+    "digest": "manuscripts/08_Unified_Theory_Prep/THEORY_B_1780_DIGEST.md",
+    "tie_obstruction": "manuscripts/09_Astra63_Blitz_20261231/blitz_02_capsule2_u1_discretization_part2.md"
+  },
+  "forbidden_shortcuts": [
+    "DE-01: continuity implies linear stability (Museum M-007)",
+    "DE-02: generic Pinsker bound without greedy tie structure",
+    "DE-03: ignoring adversarial tie-breaking",
+    "DE-04: finite-grid numerical equality"
+  ],
+  "lean_toolchain": "leanprover/lean4:v4.36.0"
+}

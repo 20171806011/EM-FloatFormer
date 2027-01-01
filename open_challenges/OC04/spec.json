@@ -1,0 +1,22 @@
+{
+  "challenge_id": "OC04",
+  "title": "Quantitative Archive-to-Information Transfer Under Adaptive Selection",
+  "primary_law": "Bridge (Law III <-> Law IV)",
+  "track": "PUBLIC_OPEN",
+  "status": "OPEN_FRONTIER",
+  "outcomes_accepted": [
+    "SHARP_CONDITIONAL_TRANSFER_INEQUALITY",
+    "MINIMAL_COUNTEREXAMPLE_TO_CANDIDATE_TRANSFER"
+  ],
+  "known_results": {
+    "exact_tc_peeling_cert": "certificates/exact/theorem_xt1_and_museum_cert.json",
+    "bec_vs_bsc_refutation": "museum/INDEX.md#m-004"
+  },
+  "forbidden_shortcuts": [
+    "DE-01: conflating transcript KL with decision-value discrepancy",
+    "DE-02: arbitrary perturbations violating Markov archive structure",
+    "DE-03: K=1 single-read trivial instances",
+    "DE-04: full acquisition collapsing adaptivity"
+  ],
+  "lean_toolchain": "leanprover/lean4:v4.36.0"
+}

@@ -1,0 +1,21 @@
+{
+  "challenge_id": "OC03",
+  "title": "Convergence vs. Oscillation of the Finite-Length Archive Residual R_n",
+  "primary_law": "Law III (R304-L2)",
+  "track": "PUBLIC_OPEN",
+  "status": "OPEN_FRONTIER",
+  "outcomes_accepted": [
+    "OUTCOME_A_CONVERGENCE_WITH_LIMIT_CHARACTERIZATION",
+    "OUTCOME_B_PERSISTENT_OSCILLATION_PROOF"
+  ],
+  "known_results": {
+    "boundedness_and_phase_analysis": "manuscripts/09_Astra63_Blitz_20261231/blitz_03_capsule3_l2_theory_b_duality_part2.md"
+  },
+  "forbidden_shortcuts": [
+    "DE-01: boundedness implies convergence (Museum M-011)",
+    "DE-02: vanishing one-step increments imply convergence (Museum M-012)",
+    "DE-03: first-order subadditivity settles second-order residual",
+    "DE-04: numerical regression as asymptotic proof"
+  ],
+  "lean_toolchain": "leanprover/lean4:v4.36.0"
+}

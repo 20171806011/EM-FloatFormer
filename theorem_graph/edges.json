@@ -1,0 +1,43 @@
+{
+  "schema": "emff_theorem_dag_edges_v1",
+  "allowed_formal_edge_types": [
+    "PROVES",
+    "SPECIALIZES",
+    "REDUCES_TO",
+    "USES_LEMMA",
+    "QUANTITATIVELY_TRANSFERS"
+  ],
+  "allowed_context_edge_types": [
+    "NUMERICALLY_SUPPORTS",
+    "MOTIVATES",
+    "ANALOGOUS_TO",
+    "REFUTES"
+  ],
+  "edges": [
+    {"from": "FOUND-E", "to": "THM-U", "type": "PROVES", "note": "Finite operational compatibility equivalence"},
+    {"from": "THM-U", "to": "L2-COVER", "type": "SPECIALIZES", "note": "Zero-reread k=0 compatible cover"},
+    {"from": "L1-HAAR", "to": "BRIDGE-XT1", "type": "QUANTITATIVELY_TRANSFERS", "note": "Supplies sharp eps_Haar(M) = pi^2/(8 M^2) L_theta"},
+    {"from": "L3-TCPEEL", "to": "BRIDGE-XT1", "type": "QUANTITATIVELY_TRANSFERS", "note": "Governs conditional TC deficit peeling under adaptive reads"},
+    {"from": "L4-CAP1", "to": "BRIDGE-XT1", "type": "USES_LEMMA", "note": "Converts residual conditional MI (nats) into model drift eta_info"},
+    {"from": "L5-M01V2", "to": "L5-THM1C", "type": "REDUCES_TO", "note": "Whitened conic saddle structure extended by soft-thresholding Brouwer fixed point"},
+    {"from": "L5-THM1C", "to": "BRIDGE-XT1", "type": "PROVES", "note": "Closes deterministic minimax equality beta(eta_eff) and spectral zero-edit cutoff"},
+    {"from": "L5-M01V2", "to": "L5-DEPTH3", "type": "REDUCES_TO", "note": "Extends single-layer Track 6C CRI to coupled Depth-3 ReLU-LoRA"},
+    {"from": "L1-UMT3", "to": "L1-HAAR", "type": "MOTIVATES", "note": "Continuous U(1) gauge discretization for finite streaming hardware"},
+    {"from": "L2-COVER", "to": "L2-UMT2", "type": "MOTIVATES", "note": "Decidability and complexity of computing minimal representations"},
+    {"from": "L3-R304", "to": "OC01", "type": "MOTIVATES", "note": "Removing column-multiplicity cap in unrestricted adaptive trees"},
+    {"from": "L3-NOGO", "to": "OC01", "type": "MOTIVATES", "note": "Shows why naive additive KL charging cannot close OC01"},
+    {"from": "L4-THEORYB", "to": "OC02", "type": "MOTIVATES", "note": "Sharp universal greedy-information critical constant"},
+    {"from": "L3-R304", "to": "OC03", "type": "MOTIVATES", "note": "Convergence vs oscillation of dual-bank residual R_n"},
+    {"from": "L3-TCPEEL", "to": "OC04", "type": "MOTIVATES", "note": "Sharp archive-to-information transfer under adaptive selection"},
+    {"from": "L5-DEPTH3", "to": "OC05", "type": "MOTIVATES", "note": "General rank-r LoRA feasibility gap vs convex nuclear-norm relaxation"},
+    {"from": "L3-R304", "to": "L4-THEORYB", "type": "ANALOGOUS_TO", "note": "Shared variational tools only; NOT a proof dependency"},
+    {"from": "MUS-M004", "to": "OC04", "type": "REFUTES", "note": "Refutes unconditional MI -> bit-error transfer without channel hypotheses"},
+    {"from": "MUS-M017", "to": "L4-CAP1", "type": "REFUTES", "note": "Refuted early /ln|G| finite-group Pinsker normalization"},
+    {"from": "MUS-M018", "to": "L5-THM1C", "type": "REFUTES", "note": "Refuted deterministic t=9 conic kink gap conjecture"},
+    {"from": "MUS-M020", "to": "L5-DEPTH3", "type": "REFUTES", "note": "Refuted necessity of strict CRI < 1 for unique group-l1/l2 recovery"},
+    {"from": "MUS-M021", "to": "L5-DEPTH3", "type": "REFUTES", "note": "Refuted universal existence of a unique finest superposition quotient"},
+    {"from": "EMP-QWEN5", "to": "L1-UMT3", "type": "NUMERICALLY_SUPPORTS", "note": "Gate B hardware-deconfounding empirical validation on impaired RF"},
+    {"from": "EMP-QWEN5", "to": "L4-UMT1", "type": "NUMERICALLY_SUPPORTS", "note": "Gate A phase-stripped power68/null68 abstention validation"},
+    {"from": "EMP-QWEN5", "to": "L5-M01V2", "type": "NUMERICALLY_SUPPORTS", "note": "Gate E zero-leakage hard bypass empirical verification on BF16 weights"}
+  ]
+}

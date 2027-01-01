@@ -1,0 +1,22 @@
+{
+  "challenge_id": "OC01",
+  "title": "Archive Recovery Without Column-Multiplicity Caps",
+  "primary_law": "Law III (R304-L2)",
+  "track": "PUBLIC_OPEN",
+  "status": "OPEN_FRONTIER",
+  "outcomes_accepted": [
+    "PROVED_UNRESTRICTED_LOWER_BOUND",
+    "EXPLICIT_COUNTEREXAMPLE_BEATING_CAPPED_BOUND"
+  ],
+  "known_results": {
+    "lean_reduction_branch": "formalization/r304-l2-lean4-full",
+    "lean_ci_run": "52555646103",
+    "exact_conservation_cert": "certificates/exact/theorem_xt1_and_museum_cert.json"
+  },
+  "forbidden_shortcuts": [
+    "DE-01: marginal averaging without adaptive history control (Museum M-005)",
+    "DE-02: importing column-capped lower bounds into unrestricted policies (Museum M-006)",
+    "DE-03: finite-n regression extrapolation"
+  ],
+  "lean_toolchain": "leanprover/lean4:v4.36.0"
+}
