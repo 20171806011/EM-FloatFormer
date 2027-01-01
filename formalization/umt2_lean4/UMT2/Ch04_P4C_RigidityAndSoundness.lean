@@ -468,7 +468,7 @@ private lemma permTest_aux_Jlat_pair (P : CompilerParams) (hq : 0 < P.q) (hq32 :
           eSlotRaw (fun i s => g i s r1_q) = x' := (hiff g).mpr hg
       rw [p4c_ite_true_eq _ _ hg0, mul_one]
       refine Finset.prod_congr rfl (fun i _ =>
-        Finset.prod_congr rfl (fun s _ => by rw [p4c_ite_true_eq _ _ (hg i s)]))
+        Finset.prod_congr rfl (fun s _ => by rw [p4c_ite_true_eq _ _ (hg i s), mul_one]; rfl))
     · have hg0 : ¬ (eSlotRaw (fun i s => g i s r0_q) = x ∧
           eSlotRaw (fun i s => g i s r1_q) = x') :=
         fun h => hg ((hiff g).mp h)
@@ -513,7 +513,7 @@ private lemma permTest_aux_Jlat_pair (P : CompilerParams) (hq : 0 < P.q) (hq32 :
           · dsimp only [idx4]
             rw [add_comm, mul_comm, Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt s.2]
         right_inv := fun k => by ext; dsimp only [idx4]; have := Nat.div_add_mod k.1 4; omega }
-    rw [← Equiv.prod_comp ePair, Fintype.prod_prod_type]
+    rw [← Equiv.prod_comp ePair, Fintype.prod_prod_type]; rfl
   rw [hpow, hprod_k]
 -- Apply `coloring_lemma_5_1` for every `(i, ℓ)`
 
@@ -586,10 +586,12 @@ private lemma permTest_aux_col_ex (P : CompilerParams) {T : PermTest}
             else M.pSeed (sq r) := fun sq => by
         by_cases h01 : sq r0_q = s1 ∧ sq r1_q = s2
         · rw [p4c_ite_true_eq _ _ h01]; refine Finset.prod_congr rfl (fun r _ => ?_)
-          split_ifs with h0 h1
-          · subst h0; rw [h01.1]
-          · subst h1; rw [h01.2]
-          · rfl
+          by_cases hr0 : r = r0_q
+          · subst hr0; rw [p4c_ite_true_eq _ _ rfl, p4c_ite_true_eq _ _ h01.1]
+          · rw [p4c_ite_false_eq _ _ hr0]
+            by_cases hr1 : r = r1_q
+            · subst hr1; rw [p4c_ite_true_eq _ _ rfl, p4c_ite_true_eq _ _ h01.2]
+            · rw [p4c_ite_false_eq _ _ hr1]
         · rw [p4c_ite_false_eq _ _ h01]; by_cases h0 : sq r0_q = s1
           · have h1 : sq r1_q ≠ s2 := fun h => h01 ⟨h0, h⟩
             symm; exact Finset.prod_eq_zero (Finset.mem_univ r1_q) (by simp [hne01_q.symm, h1])
@@ -607,9 +609,9 @@ private lemma permTest_aux_col_ex (P : CompilerParams) {T : PermTest}
         by_cases h0 : r = r0_q
         · simp [h0]
         · by_cases h1 : r = r1_q
-          · simp [h0, h1]
+          · simp [h1]
           · simp [h0, h1, M.hpSeed.2]
-      simp_rw [hfac]
+      dsimp only [F_seed]; simp_rw [hfac]
       rw [← Finset.mul_prod_erase Finset.univ _ (Finset.mem_univ r0_q)]
       rw [p4c_ite_true_eq _ _ rfl]
       have hm1 : r1_q ∈ Finset.univ.erase r0_q := Finset.mem_erase.mpr
@@ -640,8 +642,9 @@ private lemma permTest_aux_col_ex (P : CompilerParams) {T : PermTest}
         · intro hk; exact (hk (Finset.mem_univ _)).elim
       · intro x _ hne; refine Finset.sum_eq_zero (fun _ _ => by simp [hne.symm])
       · intro hk; exact (hk (Finset.mem_univ _)).elim
-    rw [Finset.sum_congr rfl (fun Rq _ => hpt_Rq Rq), Finset.sum_comm]
-    refine Finset.sum_congr rfl (fun x _ => ?_); rw [Finset.sum_comm]
+    rw [Finset.sum_congr rfl (fun Rq _ => hpt_Rq Rq)]
+    conv_rhs => rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl (fun x _ => ?_); conv_rhs => rw [Finset.sum_comm]
     refine Finset.sum_congr rfl (fun x' _ => ?_)
     rw [← Finset.sum_mul, hJlat_pair x x', Finset.mul_sum]
     refine Finset.sum_congr rfl (fun _ _ => by
@@ -785,7 +788,7 @@ private lemma permTest_aux_M1_probe (T : PermTest) (P : CompilerParams)
               (P.q : ℝ) ^ (-((n_len * 4 : ℕ) : ℤ)) := by
             rw [zpow_neg, zpow_natCast, one_div, Nat.cast_pow]
           dsimp only [C1_M, C1]
-          rw [hpow_eq, ← hk_eq]
+          rw [hpow_eq]; simp only [← hk_eq]
         simp_rw [hswap_Rs]; rw [Finset.sum_comm]
         refine Finset.sum_congr rfl (fun ℓ _ => ?_)
         rw [← Equiv.sum_comp eSlotRaw.symm]
@@ -871,7 +874,8 @@ private lemma permTest_aux_Bad_i_card (P : CompilerParams) {n_len : ℕ}
       dsimp [T_target, ptTTarget]
       calc (∑ ℓ : Fin P.lSig, if sigRawSlot P ℓ = r then CompilerParams.wSig ℓ.1 else 0)
           ≤ ∑ ℓ : Fin P.lSig, (2 ^ ℓ.1 : ℕ) :=
-              Finset.sum_le_sum (fun ℓ _ => by unfold CompilerParams.wSig; split_ifs <;> omega)
+              Finset.sum_le_sum (fun ℓ _ => by
+                unfold CompilerParams.wSig; split_ifs; · exact le_rfl; · exact Nat.zero_le _)
         _ = ∑ ℓ ∈ Finset.range P.lSig, 2 ^ ℓ :=
               Fin.sum_univ_eq_sum_range (fun k : ℕ => 2 ^ k) P.lSig
     have hgeom : ∑ ℓ ∈ Finset.range P.lSig, 2 ^ ℓ = 2 ^ P.lSig - 1 := by
@@ -978,8 +982,8 @@ private lemma permTest_aux_Jmask_slot_nz (P : CompilerParams) {n_len : ℕ}
   exact Finset.prod_eq_zero (Finset.mem_univ i) (Finset.prod_eq_zero (Finset.mem_univ s) h0)
 
 private lemma permTest_aux_Pplus_psi_nonneg (T : PermTest) (P : CompilerParams)
-    (hm : P.mWords = T.words.length) (hn : P.nOps = totalOps T)
-    (hr : P.numRels = (opRelList T).length) (hq : 0 < P.q) (hq32 : 32 ≤ P.q)
+    (_hm : P.mWords = T.words.length) (hn : P.nOps = totalOps T)
+    (_hr : P.numRels = (opRelList T).length) (hq : 0 < P.q) (hq32 : 32 ≤ P.q)
     (n_len : ℕ) (p1 : Fin n_len → Fin P.lSig → Fin n_len × Fin 4)
     (σ1 : Fin n_len → Fin P.lSig → Equiv.Perm (Fin P.q)) (r0 : Fin 4)
     (Rq : Fin P.q → Fin n_len → Fin 4 → Fin P.q)
@@ -1143,7 +1147,7 @@ private lemma permTest_aux_Pplus_pt (T : PermTest) (P : CompilerParams)
           rw [p4c_ite_false_eq _ _ hlt, p4c_ite_false_eq _ _ hz, mul_zero]
       · have hz : decide (sigRawSlot P ℓ = r0 ∧ L_load r0 j < T_target r0) ≠ true :=
           mt of_decide_eq_true (fun h => hs h.1)
-        rw [p4c_ite_false_eq _ _ hs, p4c_ite_false_eq _ _ hz, mul_zero]
+        rw [p4c_ite_false_eq _ _ hs, p4c_ite_false_eq _ _ hz, mul_zero, zero_mul]
     have hB : (∑ i : Fin n_len, ∑ ℓ : Fin P.lSig, (CompilerParams.wSig ℓ.1 : ℝ) *
         (if z_r0 (p1 i ℓ).1 (p1 i ℓ).2 then (1 : ℝ) else 0)) =
         ∑ j : Fin n_len, (L_load r0 j : ℝ) * (if L_load r0 j <
@@ -1319,7 +1323,7 @@ private lemma permTest_aux_Pplus_bnd (T : PermTest) (P : CompilerParams)
       · refine mul_le_mul_of_nonneg_left
           (Finset.sum_le_sum (s := (Finset.univ : Finset (Fin P.q → Unit))) (fun _ _ => ?_))
           (hz_valid.1.1 Rq)
-        rw [Finset.prod_const_one, one_mul]; exact hpt_z Rq hJnz
+        dsimp only [M1, ptUnitDist]; rw [Finset.prod_const_one, one_mul]; exact hpt_z Rq hJnz
     have heps_prod : (P.eps : ℝ) * (P.K : ℝ) * (P.lSig : ℝ) * (P.Gprod : ℝ) ≤ 32 := by
       have hle1 : (P.K : ℝ) * (P.lSig : ℝ) * (P.Gprod : ℝ) ≤ (P.epsInv : ℝ) := by
         have h1 : P.K * P.lSig * P.Gprod ≤ P.epsInv := by
@@ -1981,7 +1985,7 @@ private lemma permTest_aux_M4_probe (T : PermTest) (P : CompilerParams)
         have h0 : ∀ R, (fun ℓ => C3 R Unit.unit i ℓ) =
             (fun ℓ => C4 R Unit.unit i ℓ) := fun R => by
           funext ℓ; dsimp [C3, C4]; by_cases hℓ : ℓ = mIdx
-          · subst hℓ; apply Fin.ext
+          · rw [hℓ]; apply Fin.ext
             rw [hσ4_mIdx i (R (π_op3 mIdx i) (sigRawSlot P mIdx))]
             dsimp [j_i, ptJi, γ_i, ptGammaI]; simp only [hex, ↓reduceDIte]
             exact (Classical.choose_spec (Classical.choose_spec hex).2).2.1 _
@@ -2068,8 +2072,8 @@ private lemma permTest_soundness_aux (T : PermTest) {D r0 rt : ℚ}
     have hu1 : u ≤ 1 := by nlinarith
     have hu_u0_1 : u ≤ (r0 : ℝ) / (4 * (5 + 4 * (permTestD1 P : ℝ))) := by
       have h1 : (4 * (5 + 4 * (permTestD1 P : ℝ))) / (r0 : ℝ) * u ≤ 1 := by
-        have h2 := le_trans (le_max_left _ _) (le_max_right (1 : ℝ) _)
-        have h3 := le_trans h2 hLF_def
+        have h3 : (4 * (5 + 4 * (permTestD1 P : ℝ))) / (r0 : ℝ) ≤ (permTestLF T D r0 : ℝ) :=
+          le_trans (le_trans (le_max_left _ _) (le_max_right (1 : ℝ) _)) hLF_def
         nlinarith [mul_le_mul_of_nonneg_right h3 hu0.le]
       rw [le_div_iff₀ (by positivity)]
       have h4 := mul_le_mul_of_nonneg_right h1 hr0R.le
@@ -2078,8 +2082,9 @@ private lemma permTest_soundness_aux (T : PermTest) {D r0 rt : ℚ}
       linarith
     have hu_u0_2 : u ≤ (r0 : ℝ) / (16 * (permTestD1 P : ℝ) * (permTestE0 P : ℝ)) := by
       have h1 : (16 * (permTestD1 P : ℝ) * (permTestE0 P : ℝ)) / (r0 : ℝ) * u ≤ 1 := by
-        have h2 := le_trans (le_max_right _ _) (le_max_right (1 : ℝ) _)
-        have h3 := le_trans h2 hLF_def
+        have h3 : (16 * (permTestD1 P : ℝ) * (permTestE0 P : ℝ)) / (r0 : ℝ) ≤
+            (permTestLF T D r0 : ℝ) :=
+          le_trans (le_trans (le_max_right _ _) (le_max_right (1 : ℝ) _)) hLF_def
         nlinarith [mul_le_mul_of_nonneg_right h3 hu0.le]
       rw [le_div_iff₀ (by positivity)]
       have h4 := mul_le_mul_of_nonneg_right h1 hr0R.le
@@ -2088,7 +2093,6 @@ private lemma permTest_soundness_aux (T : PermTest) {D r0 rt : ℚ}
       linarith
     obtain ⟨n_len, hn_pos, _hc_le, M, hM_probe⟩ := permTest_extract_forced_model T hD0 hD1 hr0 hrt1
       hrt2 b hμ hl hcost hs_eq hu0 hu1 hsu ⟨hu_u0_1, hu_u0_2⟩
-    dsimp only at hM_probe
     let c : ℝ := (r0 : ℝ) / (8 * (permTestD1 P : ℝ))
     let e0 : ℝ := ((permTestE2 P : ℝ) / c) * u
     have hc_pos : 0 < c := div_pos hr0R (by positivity)
