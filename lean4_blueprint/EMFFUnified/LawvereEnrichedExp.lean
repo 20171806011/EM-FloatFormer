@@ -123,7 +123,9 @@ noncomputable def relaxedExpId {Θ X Q A : Type*} [Fintype X]
   fQ := id
   gA := id
   h_supp := fun _ _ h => h
-  h_loss_relax := fun _ _ _ => by rw [add_zero]
+  h_loss_relax := fun _ _ _ => by
+    rw [add_zero]
+    exact le_refl _
 
 /-- Additive Lawvere composition `ψ ∘ φ : E₁ →_{eps₁ + eps₂} E₃` in `Exp_d`. -/
 noncomputable def relaxedExpComp
@@ -948,8 +950,17 @@ private lemma c5_slice_incidence_two (a : Fin 5) :
   have hset : Finset.univ.filter (fun r : Fin 5 => c5EdgeCovers a r) =
       {a, ⟨(a.1 + 1) % 5, by omega⟩} := by
     ext r
-    simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_insert,
-      Finset.mem_singleton, c5EdgeCovers, Fin.ext_iff]
+    constructor
+    · intro hr
+      have hcov : c5EdgeCovers a r := (Finset.mem_filter.mp hr).2
+      rcases hcov with h1 | h2
+      · exact Finset.mem_insert.mpr (Or.inl (Fin.ext h1))
+      · exact Finset.mem_insert.mpr (Or.inr (Finset.mem_singleton.mpr (Fin.ext h2)))
+    · intro hr
+      refine Finset.mem_filter.mpr ⟨Finset.mem_univ r, ?_⟩
+      rcases Finset.mem_insert.mp hr with h1 | h2
+      · exact Or.inl (congrArg Fin.val h1)
+      · exact Or.inr (congrArg Fin.val (Finset.mem_singleton.mp h2))
   have hne : a ≠ ⟨(a.1 + 1) % 5, by omega⟩ := by
     intro h
     have hv : a.1 = (a.1 + 1) % 5 := congrArg Fin.val h

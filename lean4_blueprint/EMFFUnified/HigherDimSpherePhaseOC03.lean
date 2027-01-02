@@ -342,7 +342,7 @@ private lemma one_add_quad_le_pow {u : ℝ} (hu : 0 ≤ u) (m : ℕ) :
             exact mul_nonneg
               (div_nonneg (mul_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _)) (by norm_num))
               (pow_nonneg hu 3)
-      rw [pow_succ]
+      rw [pow_succ (1 + u) k]
       linarith
 
 /-- **Calculus-Free Logarithmic Trapezoid Inequality**:

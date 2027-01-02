@@ -136,7 +136,10 @@ theorem stoppingOffsetAmp_exact_asymptote_decomp (L : ℝ) (hL : 1 < L) :
   have hasymp : ∀ eps : ℝ, 0 < eps → 1 + 2 / eps < L → stoppingOffsetAmp L < 3 / 2 + eps := by
     intro eps heps hLbig
     have h1 : 2 / eps < L - 1 := by linarith
-    have h2 : 2 < eps * (L - 1) := (div_lt_iff₀ heps).mp h1
+    have h2 : 2 < eps * (L - 1) := by
+      have h2' := (div_lt_iff₀ heps).mp h1
+      rw [mul_comm] at h2'
+      exact h2'
     have h3 : 2 / (L - 1) < eps := (div_lt_iff₀ hLm1).mpr (by linarith)
     linarith
   exact ⟨hdecomp, hgt_three_halves, hupper, hasymp⟩

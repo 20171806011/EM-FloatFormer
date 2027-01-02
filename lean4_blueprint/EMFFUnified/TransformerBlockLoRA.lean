@@ -185,7 +185,7 @@ If `x : Fin d → ℝ` satisfies `(rmsMin)² ≤ (1 / d) ∑ i, (x i)²`, then `
 At `Qwen3.5-4B` (`d = 2560, rmsMin = 1 / 2`), this forces `‖x‖₂² ≥ 640 > 1²`, refuting any
 vacuous `x_norm_bound = 1` assumption. -/
 theorem m061_rmsnorm_sqrt_d_dimensional_contradiction :
-    (∀ {d : ℕ} (hd : 0 < d) (x : Fin d → ℝ) (rmsMin : ℝ),
+    (∀ {d : ℕ} (_hd : 0 < d) (x : Fin d → ℝ) (rmsMin : ℝ),
       rmsMin ^ 2 ≤ (∑ i : Fin d, (x i) ^ 2) / (d : ℝ) →
       (d : ℝ) * rmsMin ^ 2 ≤ ∑ i : Fin d, (x i) ^ 2) ∧
     (∀ (x : Fin 2560 → ℝ),

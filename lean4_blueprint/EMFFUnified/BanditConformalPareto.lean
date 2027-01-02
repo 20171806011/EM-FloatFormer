@@ -152,7 +152,9 @@ theorem bandit_ipw_delayed_finite_horizon_safety (spec : BanditACISpec)
   have hpart1 : ∑ s ∈ Finset.range m, (ipwErr s - spec.base.alphaTgt) ≤
       spec.base.alpha1 / spec.base.gamma +
         ((spec.base.dLag : ℝ) + 1) * (1 / spec.pMin - spec.base.alphaTgt) := by
-    have hdiv := (le_div_iff₀ spec.base.hgamma_pos).mpr (by rw [mul_comm]; exact htele)
+    have hdiv : ∑ s ∈ Finset.range m, (ipwErr s - spec.base.alphaTgt) ≤
+        (spec.base.alpha1 - α T) / spec.base.gamma :=
+      (le_div_iff₀ spec.base.hgamma_pos).mpr (by rw [mul_comm]; exact htele)
     have hsub : (spec.base.alpha1 - α T) / spec.base.gamma ≤
         spec.base.alpha1 / spec.base.gamma +
           ((spec.base.dLag : ℝ) + 1) * (1 / spec.pMin - spec.base.alphaTgt) := by

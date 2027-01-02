@@ -152,7 +152,7 @@ private lemma exp_le_lin_tenth {x : ℝ} (hx0 : 0 ≤ x) (hx1 : x ≤ 1 / 10) :
       (((hasDerivAt_const t (1 : ℝ)).add ((hasDerivAt_id t).const_mul (10 / 9 : ℝ))).sub
         (Real.hasDerivAt_exp t))
       (fun _ => rfl)
-      (by norm_num; ring))
+      (by norm_num))
     (fun t _ ht1 => by linarith only [exp_le_ten_ninths_tenth ht1]) hx0 hx1
   linarith only [h]
 
@@ -381,13 +381,13 @@ theorem thm_xt2_b4621_3col_coupling {Λ : Type*} (C : XT2B4621StoppingConfig)
     0 ≤ deltaIVB4621Stopping C.stop3 ∧
     etaEff C.base ≤ etaEffB4621Stopping C ∧
     betaRisk Lam hLam projTerm dualNormFull C.base.rBall C.base.lLip
-      (deltaF0Eff C.base) (etaEff C.base) ≤
+      (deltaF0 C.base) (etaEff C.base) ≤
       betaRisk Lam hLam projTerm dualNormFull C.base.rBall C.base.lLip
-        (deltaF0Eff C.base) (etaEffB4621Stopping C) ∧
+        (deltaF0 C.base) (etaEffB4621Stopping C) ∧
     betaRisk Lam hLam projTerm dualNormFull C.base.rBall C.base.lLip
-      (deltaF0Eff C.base) (etaEffB4621Stopping C) ≤
+      (deltaF0 C.base) (etaEffB4621Stopping C) ≤
       betaRankRisk Lam hLam projTerm dualNormRankR C.base.rBall C.base.lLip
-        (deltaF0Eff C.base) (etaEffB4621Stopping C) := by
+        (deltaF0 C.base) (etaEffB4621Stopping C) := by
   have hnu_pos : 0 < rowRatioNu C.stop3.lRat := by
     unfold rowRatioNu
     exact div_pos (by linarith [C.stop3.hlRat_gt1]) (by linarith [C.stop3.hlRat_gt1])
@@ -413,8 +413,8 @@ theorem thm_xt2_b4621_3col_coupling {Λ : Type*} (C : XT2B4621StoppingConfig)
     have hsq := mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt hdiv) C.base.haObs_nn
     linarith
   have hmono := xt2_beta_mono Lam hLam projTerm dualNormFull dualNormRankR
-    C.base.rBall C.base.lLip (deltaF0Eff C.base) (deltaF0Eff C.base)
-    (etaEff C.base) (etaEffB4621Stopping C) C.base.hrBall_pos.le C.base.hlLip_pos
+    C.base.rBall C.base.lLip (deltaF0 C.base) (deltaF0 C.base)
+    (etaEff C.base) (etaEffB4621Stopping C) C.base.hrBall_nn C.base.hlLip_pos
     (le_refl _) heta_le hkyfan
   exact ⟨hdIV_nn, heta_le, hmono.1, hmono.2⟩
 
@@ -905,7 +905,8 @@ theorem rt_b4621_2_collinear_vs_avg_ortho_bifurcation
   have hdIV_lt : dIVOrtho < dIVCollin := by
     dsimp only [dIVOrtho, dIVCollin]
     have hmul_r : gammaCollin * rDep < gammaOrtho * rDep := mul_lt_mul_of_pos_right hgam_lt hrDep
-    exact mul_lt_mul_of_pos_left (by linarith) ho
+    exact mul_lt_mul_of_pos_left
+      (sub_lt_sub_left hmul_r (Real.sqrt 3 / 2 * Real.sqrt rDep)) ho
   have h2z : 0 < 2 * zeta := by linarith
   have hdiv_lt : (dBase + dIVOrtho) / (2 * zeta) < (dBase + dIVCollin) / (2 * zeta) :=
     div_lt_div_of_pos_right (by linarith) h2z
