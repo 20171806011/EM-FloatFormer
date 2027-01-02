@@ -61,6 +61,17 @@ EXPECTED_SUBMODULES = [
     "DistributedBellmanDuality",
     "PillarBridges",
     "GrandUnifiedTheorem",
+    # Cycle-3 Wave-2 Expansion (#33-#42)
+    "LawvereEnrichedExp",
+    "CompositeFiveImpairment",
+    "GeneralGraphFederation",
+    "FrustratedIsingOC01",
+    "HigherDimSpherePhaseOC03",
+    "StoppingTransferB4621",
+    "TransformerBlockLoRA",
+    "TransferTrilogyB4621",
+    "BanditConformalPareto",
+    "WidebandMultipathStiefel",
 ]
 ALLOWED_STD_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 VERIFIED_GREEN_MATHLIB_IMPORTS = {
@@ -279,9 +290,107 @@ def scan_lean_file(path: Path, text: str, errors: list[str]) -> dict[str, object
             window = "\n".join(stripped_lines[idx - 1 : min(len(stripped_lines), idx + 4)])
             if "?_" not in window:
                 advisories.append(f"{path.name}:L{idx}: possible zero-hole refine (style.refine)")
+        # Runs #4-#6 Trap A: self-containing numeral rewrite e.g. `have h1 : (1 : ℝ) = 1 / 2 + 1 / 2; rw [h1]`
+        m_num_rw = re.search(
+            r"\bhave\s+([A-Za-z_][A-Za-z0-9_']*)\s*:\s*\(?\s*([0-9]+)\s*(?::\s*[ℝℚℕℤ])?\s*\)?\s*=\s*([^\n:]+)",
+            ln,
+        )
+        if m_num_rw:
+            hname, lhs_num, rhs_expr = m_num_rw.group(1), m_num_rw.group(2), m_num_rw.group(3)
+            win_rw = "\n".join(stripped_lines[idx : min(len(stripped_lines), idx + 5)])
+            if (
+                re.search(rf"\b{re.escape(lhs_num)}\b", rhs_expr)
+                and re.search(rf"\brw\s*\[[^\]]*\b{re.escape(hname)}\b", win_rw)
+            ):
+                advisories.append(
+                    f"{path.name}:L{idx}: self-containing numeral rewrite 'have {hname} : {lhs_num} = ...{lhs_num}...; rw [{hname}]' "
+                    f"(Runs #4-#6 pitfall: clobbers inner numerals e.g. in Real.exp (1/2); use `congr 1; norm_num`)"
+                )
+        # Runs #4-#6 Trap C: compound constant denominator `x / (a * (b / c))` directly in `by linarith`
+        if re.search(r"\bby\s+linarith\b", ln):
+            if re.search(r"/\s*\(\s*\d+\s*\*\s*\(\s*\d+\s*/\s*\d+", ln):
+                advisories.append(
+                    f"{path.name}:L{idx}: compound constant denominator `x / (a * (b / c))` directly in `by linarith` "
+                    f"(Runs #4-#6 pitfall: normalize denominator via `show ... by norm_num` + `div_inv_eq_mul` first)"
+                )
+
+    # Runs #4-#6 Trap B: unused `[DecidableEq T]` in theorem/lemma signatures
+    decl_splits = list(
+        re.finditer(
+            r"(?m)^\s*(?:@\[[^\]]*\]\s*)*(?:(?:public|private|protected|noncomputable|scoped)\s+)*"
+            r"(?:theorem|lemma)\s+([A-Za-z_][A-Za-z0-9_.']*)",
+            stripped,
+        )
+    )
+    dec_need_re = re.compile(
+        r"\b(?:Finset\.(?:image|filter|erase|union|inter|sdiff|insert|mem|card)|toFinset|"
+        r"if|ite|dite|decide|Decidable|Function\.update|count|nodup|dedup|erase|filter|image|"
+        r"Classical\.decEq)\b|[∈∉∪∩]"
+    )
+    for j, dm in enumerate(decl_splits):
+        start = dm.start()
+        end = decl_splits[j + 1].start() if j + 1 < len(decl_splits) else len(stripped)
+        body = stripped[start:end]
+        sig_end = body.find(":= by")
+        if sig_end == -1:
+            sig_end = body.find(":=")
+        sig = body[:sig_end] if sig_end != -1 else body[:300]
+        rest = body[sig_end:] if sig_end != -1 else body
+        for dec_m in re.finditer(r"\[DecidableEq\s+([A-Za-z_][A-Za-z0-9_']*)\]", sig):
+            if not dec_need_re.search(sig[dec_m.end() :] + "\n" + rest):
+                line_no = stripped.count("\n", 0, start) + 1
+                advisories.append(
+                    f"{path.name}:L{line_no}: potentially unused `[DecidableEq {dec_m.group(1)}]` in `{dm.group(1)}` "
+                    f"(Runs #4-#6 pitfall: breaks 0-warning linter.unusedVariables)"
+                )
+
+    # Runs #4-#6 Trap D: missing `noncomputable def` on Real division/transcendental/min/max
+    has_nc_section = bool(re.search(r"(?m)^\s*noncomputable\s+section\b", stripped))
+    if not has_nc_section:
+        def_splits = list(
+            re.finditer(
+                r"(?m)^\s*(?:@\[[^\]]*\]\s*)*(?:(noncomputable)\s+)?(?:(?:public|private|protected|scoped)\s+)*"
+                r"(?:(noncomputable)\s+)?(def|theorem|lemma|structure|inductive|abbrev|end|section)\b"
+                r"(?:\s+([A-Za-z_][A-Za-z0-9_.']*))?",
+                stripped,
+            )
+        )
+        noncomp_op_re = re.compile(
+            r"(?<![/:])/(?![/-])|⁻¹|\b(?:Real\.sqrt|Real\.log|Real\.exp|Real\.sin|Real\.cos|Nat\.find|min|max)\b"
+        )
+        for j, dm in enumerate(def_splits):
+            if dm.group(3) != "def":
+                continue
+            if dm.group(1) or dm.group(2):
+                continue
+            start = dm.start()
+            end = def_splits[j + 1].start() if j + 1 < len(def_splits) else len(stripped)
+            body = stripped[start:end]
+            # Exclude `Prop`-valued defs (`: Prop :=`)
+            sig_end = body.find(":=")
+            sig = body[:sig_end] if sig_end != -1 else body[:200]
+            if re.search(r":\s*Prop\b", sig):
+                continue
+            if ("ℝ" in body or "Real." in body) and noncomp_op_re.search(body):
+                line_no = stripped.count("\n", 0, start) + 1
+                dname = dm.group(4) or "<anon>"
+                advisories.append(
+                    f"{path.name}:L{line_no}: `def {dname}` uses noncomputable Real op (`/`, `⁻¹`, `Real.sqrt/log/exp`, `min`/`max`) without `noncomputable def`"
+                )
+
+    declared_namespaces = re.findall(r"(?m)^\s*namespace\s+([A-Za-z0-9_.]+)", stripped)
+    opened_emff_ns: list[tuple[int, str]] = []
+    for idx, ln in enumerate(stripped_lines, 1):
+        om = re.match(r"^\s*open\s+(.+)$", ln)
+        if om:
+            for tok in om.group(1).split():
+                if tok.startswith("EMFFUnified."):
+                    opened_emff_ns.append((idx, tok))
 
     return {
         "namespace": namespace,
+        "declared_namespaces": declared_namespaces,
+        "opened_emff_ns": opened_emff_ns,
         "theorems": theorems,
         "structures": structs,
         "stripped": stripped,
@@ -372,6 +481,19 @@ def run_audit(blueprint_dir: Path, axiom_log: Path | None = None) -> dict[str, o
         for st in info["structures"]:  # type: ignore[union-attr]
             all_structures[st] = sub
         all_stripped_concat.append(str(info["stripped"]))
+
+    # 2b. Verify every `open EMFFUnified.<Namespace>` refers to a genuinely declared namespace
+    all_declared_ns: set[str] = set()
+    for info in sub_infos.values():
+        for ns in info.get("declared_namespaces", []):  # type: ignore[union-attr]
+            all_declared_ns.add(str(ns))
+    for sub, info in sub_infos.items():
+        for line_no, opened_ns in info.get("opened_emff_ns", []):  # type: ignore[union-attr]
+            if opened_ns not in all_declared_ns:
+                errors.append(
+                    f"{sub}.lean:L{line_no}: `open {opened_ns}` targets unknown namespace "
+                    f"(not declared in any EMFFUnified submodule)"
+                )
 
     # 3. Verify Zero Decorative / Unused Structures (GUT-04 Lean Removal Test)
     combined_code = "\n".join(all_stripped_concat)
