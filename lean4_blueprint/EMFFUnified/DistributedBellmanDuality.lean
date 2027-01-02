@@ -423,7 +423,9 @@ theorem law5_distributed_vs_centralized_phase_unlocking_gap (deltaIDist : ℝ)
   dsimp only
   have hsqrt_gt : (3 / 2 : ℝ) < Real.sqrt (deltaIDist / (2 * (1 / 10))) := by
     have hsq : ((3 / 2 : ℝ) ^ 2) < deltaIDist / (2 * (1 / 10)) := by
-      rw [show ((3 / 2 : ℝ) ^ 2) = 9 / 4 by norm_num]
+      have hmul : deltaIDist / (2 * (1 / 10 : ℝ)) = 5 * deltaIDist := by
+        rw [show (2 * (1 / 10 : ℝ)) = (5 : ℝ)⁻¹ by norm_num, div_inv_eq_mul, mul_comm]
+      rw [hmul, show ((3 / 2 : ℝ) ^ 2) = 9 / 4 by norm_num]
       linarith
     have hle := Real.sqrt_lt_sqrt (by norm_num) hsq
     rwa [Real.sqrt_sq (by norm_num : (0 : ℝ) ≤ 3 / 2)] at hle
@@ -474,13 +476,17 @@ theorem distributed_sdr_mimo_joint_necessity (xiMimo fFh : ℝ)
     ((1 : ℝ) < 1 / 4 + (1 / 2) * Real.sqrt ((xiMimo + fFh) / (2 * (1 / 10)))) ∧
     (betaDiag13Half (1 / 4 + (1 / 2) * Real.sqrt ((xiMimo + fFh) / (2 * (1 / 10)))) = 1) := by
   have hr3_sq : xiMimo / (2 * (1 / 10 : ℝ)) ≤ (1 / 2 : ℝ) ^ 2 := by
-    rw [show ((1 / 2 : ℝ) ^ 2) = 1 / 4 by norm_num]
+    have hmul : xiMimo / (2 * (1 / 10 : ℝ)) = 5 * xiMimo := by
+      rw [show (2 * (1 / 10 : ℝ)) = (5 : ℝ)⁻¹ by norm_num, div_inv_eq_mul, mul_comm]
+    rw [hmul, show ((1 / 2 : ℝ) ^ 2) = 1 / 4 by norm_num]
     linarith
   have hr3_rt : Real.sqrt (xiMimo / (2 * (1 / 10 : ℝ))) ≤ 1 / 2 := by
     have h1 := Real.sqrt_le_sqrt hr3_sq
     rwa [Real.sqrt_sq (by norm_num : (0 : ℝ) ≤ 1 / 2)] at h1
   have hr2_sq : ((3 / 2 : ℝ) ^ 2) < (xiMimo + fFh) / (2 * (1 / 10 : ℝ)) := by
-    rw [show ((3 / 2 : ℝ) ^ 2) = 9 / 4 by norm_num]
+    have hmul : (xiMimo + fFh) / (2 * (1 / 10 : ℝ)) = 5 * (xiMimo + fFh) := by
+      rw [show (2 * (1 / 10 : ℝ)) = (5 : ℝ)⁻¹ by norm_num, div_inv_eq_mul, mul_comm]
+    rw [hmul, show ((3 / 2 : ℝ) ^ 2) = 9 / 4 by norm_num]
     linarith
   have hr2_rt : (3 / 2 : ℝ) < Real.sqrt ((xiMimo + fFh) / (2 * (1 / 10 : ℝ))) := by
     have h1 := Real.sqrt_lt_sqrt (by norm_num) hr2_sq

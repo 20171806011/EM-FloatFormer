@@ -217,7 +217,9 @@ theorem chow_abstention_phase_transition_iff_on_lec (m : ℕ) (c : ℝ) :
   unfold lecChowRisk lecTop1Risk
   constructor
   · intro h
-    exact lt_of_le_of_lt (min_le_left _ _) h
+    rcases min_lt_iff.mp h with hlt | hlt
+    · exact hlt
+    · exact (lt_irrefl _ hlt).elim
   · intro h
     rwa [min_eq_left h.le]
 

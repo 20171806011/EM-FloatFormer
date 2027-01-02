@@ -166,9 +166,10 @@ section BrierSharpKernel
 
 /-- Elementary finite-sum inequality (`sum_sq_le_sq_sum_nonneg`): for any nonnegative real
 function on a `Finset`, the sum of squares is bounded above by the square of the sum. -/
-theorem sum_sq_le_sq_sum_nonneg {ι : Type*} [DecidableEq ι] (s : Finset ι)
+theorem sum_sq_le_sq_sum_nonneg {ι : Type*} (s : Finset ι)
     (f : ι → ℝ) (hf : ∀ i ∈ s, 0 ≤ f i) :
     ∑ i ∈ s, (f i) ^ 2 ≤ (∑ i ∈ s, f i) ^ 2 := by
+  classical
   induction s using Finset.induction_on with
   | empty => simp
   | @insert a t ha ih =>
@@ -182,7 +183,7 @@ theorem sum_sq_le_sq_sum_nonneg {ι : Type*} [DecidableEq ι] (s : Finset ι)
 /-- **Theorem `OC04-T2a` (`oc04_t2_brier_l2_le_half_l1_sq`)**:
 Orthant-splitting sharp norm bound for zero-sum probability differences `v = p - q`:
 whenever `∑ i ∈ s, v i = 0`, we have `∑ i ∈ s, (v i)² ≤ (1 / 2) * (∑ i ∈ s, |v i|)²`. -/
-theorem oc04_t2_brier_l2_le_half_l1_sq {ι : Type*} [DecidableEq ι] (s : Finset ι)
+theorem oc04_t2_brier_l2_le_half_l1_sq {ι : Type*} (s : Finset ι)
     (v : ι → ℝ) (hzero : ∑ i ∈ s, v i = 0) :
     ∑ i ∈ s, (v i) ^ 2 ≤ (1 / 2 : ℝ) * (∑ i ∈ s, |v i|) ^ 2 := by
   let vp : ι → ℝ := fun i => max (v i) 0
@@ -233,7 +234,7 @@ theorem oc04_t2_brier_l2_le_half_l1_sq {ι : Type*} [DecidableEq ι] (s : Finset
 /-- **Theorem `OC04-T2b` (`oc04_t2_brier_le_kl_from_pinsker`)**:
 Combining the sharp orthant-splitting bound with Pinsker's inequality (`(1/2) ‖p - q‖₁² ≤ D_KL`)
 gives the unimprovable multi-class Brier-to-KL transfer constant `C_Br = 1` (in **nats**). -/
-theorem oc04_t2_brier_le_kl_from_pinsker {α : Type*} [Fintype α] [DecidableEq α]
+theorem oc04_t2_brier_le_kl_from_pinsker {α : Type*} [Fintype α]
     (p q : FinDist α) (dKL : ℝ)
     (hpinsker : (1 / 2 : ℝ) * (∑ x : α, |p.prob x - q.prob x|) ^ 2 ≤ dKL) :
     ∑ x : α, (p.prob x - q.prob x) ^ 2 ≤ dKL := by

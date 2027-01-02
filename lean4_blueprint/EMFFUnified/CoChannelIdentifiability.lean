@@ -249,13 +249,17 @@ theorem so2_preserves_isotropic_caf_slices (A : Mat2) (θ r : ℝ) :
     have hsc := Real.sin_sq_add_cos_sq θ
     ext
     · simp only [rotSO2, Mat2.mul, Mat2.transpose, Mat2.scalar]
-      have hrew : Real.cos θ * (r * Real.cos θ) + -Real.sin θ * (r * -Real.sin θ) =
+      have hrew :
+          Real.cos θ * (r * Real.cos θ + 0 * -Real.sin θ) +
+            -Real.sin θ * (0 * Real.cos θ + r * -Real.sin θ) =
           r * (Real.sin θ ^ 2 + Real.cos θ ^ 2) := by ring
       rw [hrew, hsc, mul_one]
     · simp only [rotSO2, Mat2.mul, Mat2.transpose, Mat2.scalar]; ring
     · simp only [rotSO2, Mat2.mul, Mat2.transpose, Mat2.scalar]; ring
     · simp only [rotSO2, Mat2.mul, Mat2.transpose, Mat2.scalar]
-      have hrew : Real.sin θ * (r * Real.sin θ) + Real.cos θ * (r * Real.cos θ) =
+      have hrew :
+          Real.sin θ * (r * Real.sin θ + 0 * Real.cos θ) +
+            Real.cos θ * (0 * Real.sin θ + r * Real.cos θ) =
           r * (Real.sin θ ^ 2 + Real.cos θ ^ 2) := by ring
       rw [hrew, hsc, mul_one]
   calc
@@ -304,8 +308,8 @@ theorem pythagorean_so2_non_monomial_witness (r : ℝ) :
   · ext <;> simp [rotPythagorean, Mat2.mul, Mat2.transpose, Mat2.scalar] <;> ring
   · intro hmon
     rcases hmon with ⟨hb, _, _, _⟩ | ⟨ha, _, _, _⟩
-    · simp [rotPythagorean] at hb; norm_num at hb
-    · simp [rotPythagorean] at ha; norm_num at ha
+    · simp [rotPythagorean] at hb
+    · simp [rotPythagorean] at ha
 
 end GaussianNonIdentifiability
 

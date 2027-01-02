@@ -281,8 +281,9 @@ lemma two_lt_exp_one : (2 : ℝ) < Real.exp 1 := by
     have h := Real.add_one_le_exp (1 / 2 : ℝ)
     linarith
   have hsq : Real.exp 1 = Real.exp (1 / 2) * Real.exp (1 / 2) := by
-    have h1 : (1 : ℝ) = 1 / 2 + 1 / 2 := by norm_num
-    rw [h1, Real.exp_add]
+    rw [← Real.exp_add]
+    congr 1
+    norm_num
   have hge : (9 / 4 : ℝ) ≤ Real.exp 1 := by
     rw [hsq]
     nlinarith
@@ -459,7 +460,7 @@ theorem m055_b4582_b4583_zero_loss_4read_refutation :
     let rCoefB4583Up : ℚ := 1 / 8 + p0B4583Up / 3
     (0 < p0B4582 ∧ p0B4582 < 613 / 10000 ∧ (613 : ℚ) / 10000 < 1 / 16) ∧
     (rCoefB4582 < 7 / 48) ∧
-    (p0B4583Up < 1 / 16 ∧ rCoefB4583Up < 145374 / 10 ^ 6 ∧ (145374 : ℚ) / 10 ^ 6 < 7 / 48) := by
+    (p0B4583Up < 1 / 16 ∧ rCoefB4583Up = 145374 / 10 ^ 6 ∧ (145374 : ℚ) / 10 ^ 6 < 7 / 48) := by
   dsimp only
   norm_num
 
@@ -937,13 +938,15 @@ theorem b4593_b4603_avg_orthogonal_ck_closed_form (k : ℝ) (hk : 3 ≤ k) :
     have h1 : (3 : ℝ) - 1 = 2 := by norm_num
     have h2 : (3 : ℝ) - 2 = 1 := by norm_num
     rw [h1, h2]
-    ring
+    have hden : (2 : ℝ) * 3 ^ 2 * (2 * Real.sqrt 2) * 1 = 36 * Real.sqrt 2 := by ring
+    rw [hden]
   have hC4 : avgOrthoCk 4 = 1 / (192 * Real.sqrt 3) := by
     unfold avgOrthoCk
     have h1 : (4 : ℝ) - 1 = 3 := by norm_num
     have h2 : (4 : ℝ) - 2 = 2 := by norm_num
     rw [h1, h2]
-    ring
+    have hden : (2 : ℝ) * 4 ^ 2 * (3 * Real.sqrt 3) * 2 = 192 * Real.sqrt 3 := by ring
+    rw [hden]
   exact ⟨hid, hpos, hC3, hC4⟩
 
 /-- Second-term fractional-exponent weight `a_{m, beta}` from `B4603`/`B4613`:
