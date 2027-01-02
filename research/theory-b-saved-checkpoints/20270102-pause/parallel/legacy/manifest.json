@@ -1,0 +1,723 @@
+[
+  {
+    "name": "EM-FloatFormer-B-Checkpoint-1000.zip",
+    "size": 9551988,
+    "sha256": "e494713cea8d3f421b7e95596813e685f6dc0f0faf1f8a7c8d7988f26c29bc9f",
+    "git_blob_sha": "0e97ccd5040f7c77e40387143b7dc2934ed0853d",
+    "zip_crc_ok": true,
+    "status": "newly_archived",
+    "prior_paths": null,
+    "parts": [
+      {
+        "name": "EM-FloatFormer-B-Checkpoint-1000.zip.part01",
+        "size": 7864200,
+        "sha": "5fee4dd61257f5759098587f951a3cdd1302fa74"
+      },
+      {
+        "name": "EM-FloatFormer-B-Checkpoint-1000.zip.part02",
+        "size": 1687788,
+        "sha": "c069c179ba74aec504c10cf7005ca60a4f7af5ca"
+      }
+    ]
+  },
+  {
+    "name": "EM-FloatFormer-B-Checkpoint-1050.zip",
+    "size": 9905272,
+    "sha256": "51ab1107ef1910723c9434d9d5c3cd28f63ed374ba7c27262070badd862922fe",
+    "git_blob_sha": "0a0b73149beb0a5a16ccde08977b3730bfed606e",
+    "zip_crc_ok": true,
+    "status": "newly_archived",
+    "prior_paths": null,
+    "parts": [
+      {
+        "name": "EM-FloatFormer-B-Checkpoint-1050.zip.part01",
+        "size": 7864200,
+        "sha": "bd727f9a87d1ae8753c5ed29a7f42958cc800dc7"
+      },
+      {
+        "name": "EM-FloatFormer-B-Checkpoint-1050.zip.part02",
+        "size": 2041072,
+        "sha": "0ac29e0d90251db62ab5e64e5d284534fea8a5b4"
+      }
+    ]
+  },
+  {
+    "name": "EM-FloatFormer-B-Checkpoint-1073.zip",
+    "size": 10059570,
+    "sha256": "68b7fe8f368d99631cd718a37affa023f99c49be43b7d47ca5572362204a7470",
+    "git_blob_sha": "585f7ed265397c2d9dc585795b4d01382e8853ae",
+    "zip_crc_ok": true,
+    "status": "already_present_exact",
+    "prior_paths": "EM-FloatFormer-B-Checkpoint-1073.zip"
+  },
+  {
+    "name": "EM-FloatFormer-B-Checkpoint-1113.zip",
+    "size": 10348956,
+    "sha256": "a856e98f2f9367b0fa450241f900f6efd3b14b0ee3dd8e52b6416cbade9fef12",
+    "git_blob_sha": "51dfbf5d53c24aba05f827553395f64e12c95a8a",
+    "zip_crc_ok": true,
+    "status": "already_present_exact",
+    "prior_paths": "EM-FloatFormer-B-Checkpoint-1113.zip"
+  },
+  {
+    "name": "EM-FloatFormer-B-Checkpoint-1159.zip",
+    "size": 10641058,
+    "sha256": "5bb55ba2b5044f09b129e9167eff1f05127e3e7cc7d09d13e5616f8ccaa85e75",
+    "git_blob_sha": "9f6bc091078cc004a7238b254e74ea65d8e2bf5c",
+    "zip_crc_ok": true,
+    "status": "already_present_exact",
+    "prior_paths": "EM-FloatFormer-B-Checkpoint-1159.zip"
+  },
+  {
+    "name": "EM-FloatFormer-B-Checkpoint-1202.zip",
+    "size": 10926488,
+    "sha256": "69cf9ada014463498c33db28a6cd791035af12fb9b492d64492bf735908b25ef",
+    "git_blob_sha": "467bcfa27c348848e69a60c551e297f356f16fd0",
+    "zip_crc_ok": true,
+    "status": "already_present_exact",
+    "prior_paths": "EM-FloatFormer-B-Checkpoint-1202.zip"
+  },
+  {
+    "name": "EM-FloatFormer-B-Checkpoint-1256.zip",
+    "size": 11316231,
+    "sha256": "b670b998243329b9f411822f00a9e95e44ec55b00010800c88695b47e246817b",
+    "git_blob_sha": "e4de366045df9c1aa59b94e60d107c0a6859e0ed",
+    "zip_crc_ok": true,
+    "status": "already_present_exact",
+    "prior_paths": "EM-FloatFormer-B-Checkpoint-1256.zip"
+  },
+  {
+    "name": "EM-FloatFormer-B-Checkpoint-1295.zip",
+    "size": 11580509,
+    "sha256": "4cde1ef2f0845ffc8df2aefe90efa4c3bb5cf0bf839a6bd0a5870cb1d1a0bf54",
+    "git_blob_sha": "da56279645db256aae0b8e6473b1d34e9f8c464a",
+    "zip_crc_ok": true,
+    "status": "already_present_exact",
+    "prior_paths": "EM-FloatFormer-B-Checkpoint-1295.zip"
+  },
+  {
+    "name": "EM-FloatFormer-B-Checkpoint-1325.zip",
+    "size": 11788468,
+    "sha256": "637431973079e5cb780627bfb58fa72c63874f02c44b438b96b9267bb56340a1",
+    "git_blob_sha": "82a65054f9affd18315536ff2eb3c6fcdf30f22c",
+    "zip_crc_ok": true,
+    "status": "already_present_exact",
+    "prior_paths": "EM-FloatFormer-B-Checkpoint-1325.zip"
+  },
+  {
+    "name": "EM-FloatFormer-B-Checkpoint-1368.zip",
+    "size": 12030113,
+    "sha256": "10cf3c5b9d8a8412f925641870c79c7cd33a1143af4d94c83f05a0876e6d200b",
+    "git_blob_sha": "8224a3c6c060b9b3f32ce04a357d687a9d800b04",
+    "zip_crc_ok": true,
+    "status": "already_present_exact",
+    "prior_paths": [
+      "EM-FloatFormer-B-Checkpoint-1368.zip.part01",
+      "EM-FloatFormer-B-Checkpoint-1368.zip.part02"
+    ]
+  },
+  {
+    "name": "EM-FloatFormer-B-Checkpoint-1412.zip",
+    "size": 12266982,
+    "sha256": "1f4aa9b64573cb4d812b78e8efdc30b167219e6a839d2583051f10bf1c116d9e",
+    "git_blob_sha": "b1fcf1c6cb260f215d8adc6e054566100115bd35",
+    "zip_crc_ok": true,
+    "status": "already_present_exact",
+    "prior_paths": [
+      "EM-FloatFormer-B-Checkpoint-1412.zip.part01",
+      "EM-FloatFormer-B-Checkpoint-1412.zip.part02"
+    ]
+  },
+  {
+    "name": "EM-FloatFormer-B-Checkpoint-1461.zip",
+    "size": 12557130,
+    "sha256": "2dea01f376b8dd9b0e1a7abb9fae6b1d98de043549f91669190dbd85db1f5b8a",
+    "git_blob_sha": "b89ee5bdbfb08e67a1dc3283cf1487482e0ce9e4",
+    "zip_crc_ok": true,
+    "status": "already_present_exact",
+    "prior_paths": [
+      "EM-FloatFormer-B-Checkpoint-1461.zip.part01",
+      "EM-FloatFormer-B-Checkpoint-1461.zip.part02"
+    ]
+  },
+  {
+    "name": "EM-FloatFormer-B-Checkpoint-1511.zip",
+    "size": 12871078,
+    "sha256": "8e395b26dd3559189de17e138afb25b00e08d1fe0e9ba003976d5b92a7a7700d",
+    "git_blob_sha": "cddde1ed06214bd5195dcbba6447c19a44155a9d",
+    "zip_crc_ok": true,
+    "status": "already_present_exact",
+    "prior_paths": [
+      "EM-FloatFormer-B-Checkpoint-1511.zip.part01",
+      "EM-FloatFormer-B-Checkpoint-1511.zip.part02"
+    ]
+  },
+  {
+    "name": "EM-FloatFormer-B-Checkpoint-1539.zip",
+    "size": 13062112,
+    "sha256": "8bf2e9e8d75d2cf20ca9d67bd048e15cabd27ce885b586f79509a41a3b0079e9",
+    "git_blob_sha": "68706f070e45d2af49db92f7c816986976414b58",
+    "zip_crc_ok": true,
+    "status": "already_present_exact",
+    "prior_paths": [
+      "EM-FloatFormer-B-Checkpoint-1539.zip.part01",
+      "EM-FloatFormer-B-Checkpoint-1539.zip.part02"
+    ]
+  },
+  {
+    "name": "EM-FloatFormer-B-Checkpoint-1556.zip",
+    "size": 13179402,
+    "sha256": "57c4fdd497dd2aea81a305714f2f547a4d82d2db527bb9a775e90ef6834b01ad",
+    "git_blob_sha": "4f3bf7a2a9e20869e62d0e49d63e77cee854a439",
+    "zip_crc_ok": true,
+    "status": "already_present_exact",
+    "prior_paths": [
+      "EM-FloatFormer-B-Checkpoint-1556.zip.part01",
+      "EM-FloatFormer-B-Checkpoint-1556.zip.part02"
+    ]
+  },
+  {
+    "name": "EM-FloatFormer-B-Checkpoint-1592.zip",
+    "size": 13451204,
+    "sha256": "32c08aefed5f6eaf0f35ecf1265eefdcedd14feca846e73c2fcb7a7628e7aa8f",
+    "git_blob_sha": "7865e7773656b1dce88b9a85eb51222d55583810",
+    "zip_crc_ok": true,
+    "status": "already_present_exact",
+    "prior_paths": [
+      "EM-FloatFormer-B-Checkpoint-1592.zip.part01",
+      "EM-FloatFormer-B-Checkpoint-1592.zip.part02"
+    ]
+  },
+  {
+    "name": "EM-FloatFormer-B-Checkpoint-1627.zip",
+    "size": 13723460,
+    "sha256": "99d05ef1d160c34aee3505156df92792fb672ddb29b7a078c4f0c98304e430f5",
+    "git_blob_sha": "59643512aac24f249baadd834dd682c87c3fe58b",
+    "zip_crc_ok": true,
+    "status": "already_present_exact",
+    "prior_paths": [
+      "EM-FloatFormer-B-Checkpoint-1627.zip.part01",
+      "EM-FloatFormer-B-Checkpoint-1627.zip.part02"
+    ]
+  },
+  {
+    "name": "EM-FloatFormer-B-Checkpoint-1669.zip",
+    "size": 14059469,
+    "sha256": "f2c1919eb5feb70dfbc66d5fee4e21ce1167b4d6940c50d50cfbcc8a2ff4390a",
+    "git_blob_sha": "17bf5f2eba1edfff176e5b1477f7332147ddee73",
+    "zip_crc_ok": true,
+    "status": "already_present_exact",
+    "prior_paths": [
+      "EM-FloatFormer-B-Checkpoint-1669.zip.part01",
+      "EM-FloatFormer-B-Checkpoint-1669.zip.part02"
+    ]
+  },
+  {
+    "name": "EM-FloatFormer-B-Checkpoint-1698.zip",
+    "size": 14272274,
+    "sha256": "f3d43986025b5195c5ca413ec9cf33f62d4b90fcbaf423ed9d4e13adc45e580f",
+    "git_blob_sha": "54406b8ed75ea3f18aaa168d20bf0a07cf6ba1a6",
+    "zip_crc_ok": true,
+    "status": "already_present_exact",
+    "prior_paths": [
+      "EM-FloatFormer-B-Checkpoint-1698.zip.part01",
+      "EM-FloatFormer-B-Checkpoint-1698.zip.part02"
+    ]
+  },
+  {
+    "name": "EM-FloatFormer-B-Checkpoint-1719.zip",
+    "size": 14420439,
+    "sha256": "46415d7f7f0f303f75617301d48d1864a0c8ed636336b0309f9e4110a6ac1b11",
+    "git_blob_sha": "7690b2ae974d25015bd1cc909c5e62ddbf1c0532",
+    "zip_crc_ok": true,
+    "status": "already_present_exact",
+    "prior_paths": [
+      "EM-FloatFormer-B-Checkpoint-1719.zip.part01",
+      "EM-FloatFormer-B-Checkpoint-1719.zip.part02"
+    ]
+  },
+  {
+    "name": "EM-FloatFormer-B-Checkpoint-1761.zip",
+    "size": 14692817,
+    "sha256": "ca8a37a26d0fbfb40481469adf7b65d05e57382e8027612e11561056c96f7afc",
+    "git_blob_sha": "060aa3f6e73c6e511780368cd740aaf499f9dcb9",
+    "zip_crc_ok": true,
+    "status": "already_present_exact",
+    "prior_paths": [
+      "EM-FloatFormer-B-Checkpoint-1761.zip.part01",
+      "EM-FloatFormer-B-Checkpoint-1761.zip.part02"
+    ]
+  },
+  {
+    "name": "EM-FloatFormer-B-Checkpoint-1780.zip",
+    "size": 14825982,
+    "sha256": "c2cce83921de50a6684e42b22c3534683e5e25e1d547b84614224eefbbc25db6",
+    "git_blob_sha": "7383ee7deab3c2dc6b23f36f795a0fb7024179f0",
+    "zip_crc_ok": true,
+    "status": "already_present_exact",
+    "prior_paths": [
+      "EM-FloatFormer-B-Checkpoint-1780.zip.part01",
+      "EM-FloatFormer-B-Checkpoint-1780.zip.part02"
+    ]
+  },
+  {
+    "name": "EM-FloatFormer-B-Checkpoint-213.zip",
+    "size": 2609229,
+    "sha256": "3baafb3bd6f27fe034afafe4c5e8088de3ed0a4a09cca00da8068ac27f74b845",
+    "git_blob_sha": "9d1c7cdc6d5c94c768f7362da5f8f25accc513f6",
+    "zip_crc_ok": true,
+    "status": "newly_archived",
+    "prior_paths": null,
+    "parts": [
+      {
+        "name": "EM-FloatFormer-B-Checkpoint-213.zip",
+        "size": 2609229,
+        "sha": "9d1c7cdc6d5c94c768f7362da5f8f25accc513f6"
+      }
+    ]
+  },
+  {
+    "name": "EM-FloatFormer-B-Checkpoint-278.zip",
+    "size": 3228427,
+    "sha256": "a20f11056356f70976b5f909b1b390f50ae76f737716b56a64a434f9702ed3c4",
+    "git_blob_sha": "f1126e0b54412730d6f8ef2c6e3a5401107eb362",
+    "zip_crc_ok": true,
+    "status": "newly_archived",
+    "prior_paths": null,
+    "parts": [
+      {
+        "name": "EM-FloatFormer-B-Checkpoint-278.zip",
+        "size": 3228427,
+        "sha": "f1126e0b54412730d6f8ef2c6e3a5401107eb362"
+      }
+    ]
+  },
+  {
+    "name": "EM-FloatFormer-B-Checkpoint-324.zip",
+    "size": 3639553,
+    "sha256": "20581fd668d15bff4b029381ca521ef070d3d343c7e47e190ed8a931e4ead0e3",
+    "git_blob_sha": "9f462563a184257f36325e4efa33848a8f9489c5",
+    "zip_crc_ok": true,
+    "status": "newly_archived",
+    "prior_paths": null,
+    "parts": [
+      {
+        "name": "EM-FloatFormer-B-Checkpoint-324.zip",
+        "size": 3639553,
+        "sha": "9f462563a184257f36325e4efa33848a8f9489c5"
+      }
+    ]
+  },
+  {
+    "name": "EM-FloatFormer-B-Checkpoint-360.zip",
+    "size": 3990279,
+    "sha256": "c4e02a86ca3c0dd8d33256df54b3df8872ac57ac2c3556dd77ec941db4641332",
+    "git_blob_sha": "f5e0862e600244a63b804b5875c51386957466b7",
+    "zip_crc_ok": true,
+    "status": "newly_archived",
+    "prior_paths": null,
+    "parts": [
+      {
+        "name": "EM-FloatFormer-B-Checkpoint-360.zip",
+        "size": 3990279,
+        "sha": "f5e0862e600244a63b804b5875c51386957466b7"
+      }
+    ]
+  },
+  {
+    "name": "EM-FloatFormer-B-Checkpoint-407.zip",
+    "size": 4407939,
+    "sha256": "1f8b62c0caacf8bbaf4169223fc8f1071780227bee78acc0a90c66d4bff6e687",
+    "git_blob_sha": "d74f5f5d7504e51658c981a424065668ceab4d72",
+    "zip_crc_ok": true,
+    "status": "newly_archived",
+    "prior_paths": null,
+    "parts": [
+      {
+        "name": "EM-FloatFormer-B-Checkpoint-407.zip",
+        "size": 4407939,
+        "sha": "d74f5f5d7504e51658c981a424065668ceab4d72"
+      }
+    ]
+  },
+  {
+    "name": "EM-FloatFormer-B-Checkpoint-470.zip",
+    "size": 4943033,
+    "sha256": "5fbab8c98a91bb8b9eb3c3430f194640c1524a898af51db28bc14735fd6d4fb2",
+    "git_blob_sha": "4638963f661906c86463afb37e6c88f8e03cc817",
+    "zip_crc_ok": true,
+    "status": "newly_archived",
+    "prior_paths": null,
+    "parts": [
+      {
+        "name": "EM-FloatFormer-B-Checkpoint-470.zip",
+        "size": 4943033,
+        "sha": "4638963f661906c86463afb37e6c88f8e03cc817"
+      }
+    ]
+  },
+  {
+    "name": "EM-FloatFormer-B-Checkpoint-523.zip",
+    "size": 5367397,
+    "sha256": "b77c27355aa8613b16af4be2a5b5bdde0546ff192c37b884ee83b092460d1cac",
+    "git_blob_sha": "ec978c968cfeb82dd82c47097c93834c5817a082",
+    "zip_crc_ok": true,
+    "status": "newly_archived",
+    "prior_paths": null,
+    "parts": [
+      {
+        "name": "EM-FloatFormer-B-Checkpoint-523.zip",
+        "size": 5367397,
+        "sha": "ec978c968cfeb82dd82c47097c93834c5817a082"
+      }
+    ]
+  },
+  {
+    "name": "EM-FloatFormer-B-Checkpoint-555.zip",
+    "size": 5624111,
+    "sha256": "1e3b81d94f64d70d517cc8892574a923346b877d23f53d228b0962d473c2d9e3",
+    "git_blob_sha": "cb9e1a6af90299d7e051cc0dd5dc0ba2e1169b5e",
+    "zip_crc_ok": true,
+    "status": "newly_archived",
+    "prior_paths": null,
+    "parts": [
+      {
+        "name": "EM-FloatFormer-B-Checkpoint-555.zip",
+        "size": 5624111,
+        "sha": "cb9e1a6af90299d7e051cc0dd5dc0ba2e1169b5e"
+      }
+    ]
+  },
+  {
+    "name": "EM-FloatFormer-B-Checkpoint-584.zip",
+    "size": 5845799,
+    "sha256": "116456f09a18efbf9f3cd33dc5000acd9102f4cfec1747b0f530403084ec1d0c",
+    "git_blob_sha": "e7779cf6c985e92bbf1d66969344800a3c6e1bb2",
+    "zip_crc_ok": true,
+    "status": "newly_archived",
+    "prior_paths": null,
+    "parts": [
+      {
+        "name": "EM-FloatFormer-B-Checkpoint-584.zip",
+        "size": 5845799,
+        "sha": "e7779cf6c985e92bbf1d66969344800a3c6e1bb2"
+      }
+    ]
+  },
+  {
+    "name": "EM-FloatFormer-B-Checkpoint-606.zip",
+    "size": 6053182,
+    "sha256": "e0a83c19025fa9e2153db2771fd4b30a362350c7ea1ba04302ba2b631054aec0",
+    "git_blob_sha": "bdbd4e91a673a9a578f720e8012b10667d4461ca",
+    "zip_crc_ok": true,
+    "status": "newly_archived",
+    "prior_paths": null,
+    "parts": [
+      {
+        "name": "EM-FloatFormer-B-Checkpoint-606.zip",
+        "size": 6053182,
+        "sha": "bdbd4e91a673a9a578f720e8012b10667d4461ca"
+      }
+    ]
+  },
+  {
+    "name": "EM-FloatFormer-B-Checkpoint-637.zip",
+    "size": 6295796,
+    "sha256": "5c5c2b9f9ab2a5207ec61b0f5d9da0346273f87c44ff5be9fb782a3da44660a1",
+    "git_blob_sha": "df8c22031468082c4123866787d5125946d628c7",
+    "zip_crc_ok": true,
+    "status": "newly_archived",
+    "prior_paths": null,
+    "parts": [
+      {
+        "name": "EM-FloatFormer-B-Checkpoint-637.zip",
+        "size": 6295796,
+        "sha": "df8c22031468082c4123866787d5125946d628c7"
+      }
+    ]
+  },
+  {
+    "name": "EM-FloatFormer-B-Checkpoint-667.zip",
+    "size": 6530671,
+    "sha256": "f97e5040cc45bde9c2b03e9dfca1250cbac4424087d1b1124462feee81a07a64",
+    "git_blob_sha": "50999a36a0bac51622298bb32e68b06a99e6dc34",
+    "zip_crc_ok": true,
+    "status": "newly_archived",
+    "prior_paths": null,
+    "parts": [
+      {
+        "name": "EM-FloatFormer-B-Checkpoint-667.zip",
+        "size": 6530671,
+        "sha": "50999a36a0bac51622298bb32e68b06a99e6dc34"
+      }
+    ]
+  },
+  {
+    "name": "EM-FloatFormer-B-Checkpoint-686.zip",
+    "size": 6690758,
+    "sha256": "bec7bf89bb679cfee9cf82273136fe61a7395a8131cbb9164897b71bab9cf7ea",
+    "git_blob_sha": "cc13167d499787ecaab10e6673780c6bf0129cb5",
+    "zip_crc_ok": true,
+    "status": "newly_archived",
+    "prior_paths": null,
+    "parts": [
+      {
+        "name": "EM-FloatFormer-B-Checkpoint-686.zip",
+        "size": 6690758,
+        "sha": "cc13167d499787ecaab10e6673780c6bf0129cb5"
+      }
+    ]
+  },
+  {
+    "name": "EM-FloatFormer-B-Checkpoint-697.zip",
+    "size": 6783387,
+    "sha256": "71fedcd75be7ac08311c69becaba0675b6ef98b11074ad882d9aed96ef065bac",
+    "git_blob_sha": "c719a5523df9efe5795c6086428c5bcd0160be2b",
+    "zip_crc_ok": true,
+    "status": "newly_archived",
+    "prior_paths": null,
+    "parts": [
+      {
+        "name": "EM-FloatFormer-B-Checkpoint-697.zip",
+        "size": 6783387,
+        "sha": "c719a5523df9efe5795c6086428c5bcd0160be2b"
+      }
+    ]
+  },
+  {
+    "name": "EM-FloatFormer-B-Checkpoint-725.zip",
+    "size": 6995592,
+    "sha256": "fd950d294f09473d86cb8f849a960a0b796b1eb21545c19ce974c6696c53e4e8",
+    "git_blob_sha": "971c5ba21f1be2df161b066945a31f459b504ec1",
+    "zip_crc_ok": true,
+    "status": "newly_archived",
+    "prior_paths": null,
+    "parts": [
+      {
+        "name": "EM-FloatFormer-B-Checkpoint-725.zip",
+        "size": 6995592,
+        "sha": "971c5ba21f1be2df161b066945a31f459b504ec1"
+      }
+    ]
+  },
+  {
+    "name": "EM-FloatFormer-B-Checkpoint-742.zip",
+    "size": 7123470,
+    "sha256": "2603f359289e21c2f13732c796c64947c234d085bf8267ddb77e1405615cfd7a",
+    "git_blob_sha": "19bad7f22981b22ba95991712a169838dc5b9b7c",
+    "zip_crc_ok": true,
+    "status": "newly_archived",
+    "prior_paths": null,
+    "parts": [
+      {
+        "name": "EM-FloatFormer-B-Checkpoint-742.zip",
+        "size": 7123470,
+        "sha": "19bad7f22981b22ba95991712a169838dc5b9b7c"
+      }
+    ]
+  },
+  {
+    "name": "EM-FloatFormer-B-Checkpoint-783.zip",
+    "size": 7431292,
+    "sha256": "618a4beb98f0bcd70cedd2a42db68d82e6a4dc5be5f9b4a5e8ea02a2c8cf5c5f",
+    "git_blob_sha": "8eef4987faccb61461351da8f1ae2e9f096b6408",
+    "zip_crc_ok": true,
+    "status": "newly_archived",
+    "prior_paths": null,
+    "parts": [
+      {
+        "name": "EM-FloatFormer-B-Checkpoint-783.zip",
+        "size": 7431292,
+        "sha": "8eef4987faccb61461351da8f1ae2e9f096b6408"
+      }
+    ]
+  },
+  {
+    "name": "EM-FloatFormer-B-Checkpoint-822.zip",
+    "size": 7730730,
+    "sha256": "bf6fd933dbc053ad1b53ebdd4c9d23715a2b50f0c7c306ecd8768659f6da4969",
+    "git_blob_sha": "a4214a35d94f4e0cac5eb1bb05a9f9344becddf2",
+    "zip_crc_ok": true,
+    "status": "newly_archived",
+    "prior_paths": null,
+    "parts": [
+      {
+        "name": "EM-FloatFormer-B-Checkpoint-822.zip",
+        "size": 7730730,
+        "sha": "a4214a35d94f4e0cac5eb1bb05a9f9344becddf2"
+      }
+    ]
+  },
+  {
+    "name": "EM-FloatFormer-B-Checkpoint-854.zip",
+    "size": 7975792,
+    "sha256": "32b9211942260abd7bdedfe74e00d13195b5d87035add1b558390ba935e8b462",
+    "git_blob_sha": "7285370992021150f39018858ca65bcdcc7e9226",
+    "zip_crc_ok": true,
+    "status": "newly_archived",
+    "prior_paths": null,
+    "parts": [
+      {
+        "name": "EM-FloatFormer-B-Checkpoint-854.zip.part01",
+        "size": 7864200,
+        "sha": "723761da4788b92a875929e1b3d575efc8c32999"
+      },
+      {
+        "name": "EM-FloatFormer-B-Checkpoint-854.zip.part02",
+        "size": 111592,
+        "sha": "797558d1cbd42a180f1b694b68fbf28596a07535"
+      }
+    ]
+  },
+  {
+    "name": "EM-FloatFormer-B-Checkpoint-882.zip",
+    "size": 8204648,
+    "sha256": "65cb42a3d0d70c082bab4b7d7ff06d68ab4e272c6a6703979298e6e6e5fa4128",
+    "git_blob_sha": "979708d145186628a68448fd1caf2f7e9f0bfb92",
+    "zip_crc_ok": true,
+    "status": "newly_archived",
+    "prior_paths": null,
+    "parts": [
+      {
+        "name": "EM-FloatFormer-B-Checkpoint-882.zip.part01",
+        "size": 7864200,
+        "sha": "4d4a026a1b391ead8bee7e85110d8e2b7dfb70af"
+      },
+      {
+        "name": "EM-FloatFormer-B-Checkpoint-882.zip.part02",
+        "size": 340448,
+        "sha": "07ba137f473f41abde169bcc9f58cdd29f0e6c31"
+      }
+    ]
+  },
+  {
+    "name": "EM-FloatFormer-B-Checkpoint-905.zip",
+    "size": 8566291,
+    "sha256": "abf94bd5ea644aeb5c1ee91faae4fa80b8e0f94d52df1652dd27a52946f3a52a",
+    "git_blob_sha": "a1d375c15b5bf9e3ba32434ff63a36946fc04a1f",
+    "zip_crc_ok": true,
+    "status": "newly_archived",
+    "prior_paths": null,
+    "parts": [
+      {
+        "name": "EM-FloatFormer-B-Checkpoint-905.zip.part01",
+        "size": 7864200,
+        "sha": "2781f96b6a80a16460a61fd964de5b2c2b3cfeba"
+      },
+      {
+        "name": "EM-FloatFormer-B-Checkpoint-905.zip.part02",
+        "size": 702091,
+        "sha": "31e23f7a5b6c52a0faf64ee6f18f872c4333b9e3"
+      }
+    ]
+  },
+  {
+    "name": "EM-FloatFormer-B-Checkpoint-915.zip",
+    "size": 8791828,
+    "sha256": "1cdd9003f7571d4d958b7e0c129858cd81c0f5a58218773d07739c218c1e52e7",
+    "git_blob_sha": "ccd4a00a1289cf3419498c2d5dc46a1b68b43e56",
+    "zip_crc_ok": true,
+    "status": "newly_archived",
+    "prior_paths": null,
+    "parts": [
+      {
+        "name": "EM-FloatFormer-B-Checkpoint-915.zip.part01",
+        "size": 7864200,
+        "sha": "9226da8aadd617715d10574c3e19349dabbe74a2"
+      },
+      {
+        "name": "EM-FloatFormer-B-Checkpoint-915.zip.part02",
+        "size": 927628,
+        "sha": "317fa0418eac89426e58539206a83c7aa2a9f57a"
+      }
+    ]
+  },
+  {
+    "name": "EM-FloatFormer-B-Checkpoint-935.zip",
+    "size": 8973531,
+    "sha256": "ad354894fdd4cc2152e4794ebcd67285976ad8d4523f6129fb1cd1d916997cca",
+    "git_blob_sha": "eae290b63a7f7e8c6e93cd7b4d2469dc1c1a2110",
+    "zip_crc_ok": true,
+    "status": "newly_archived",
+    "prior_paths": null,
+    "parts": [
+      {
+        "name": "EM-FloatFormer-B-Checkpoint-935.zip.part01",
+        "size": 7864200,
+        "sha": "7b115f581bdd7b99a1671a0c3df37230286487a6"
+      },
+      {
+        "name": "EM-FloatFormer-B-Checkpoint-935.zip.part02",
+        "size": 1109331,
+        "sha": "84df08d46383479277e2cf1e21ab3f406a72e0a1"
+      }
+    ]
+  },
+  {
+    "name": "EM-FloatFormer-B-Checkpoint-947.zip",
+    "size": 9075099,
+    "sha256": "7308011a92638dedeb9111dc54276b97068615cefb01fdf0ca8b6363facb63c4",
+    "git_blob_sha": "62abb8e35118af124e03f2402bf25a15b6692410",
+    "zip_crc_ok": true,
+    "status": "newly_archived",
+    "prior_paths": null,
+    "parts": [
+      {
+        "name": "EM-FloatFormer-B-Checkpoint-947.zip.part01",
+        "size": 7864200,
+        "sha": "9793d1b4acfd13a45a262dca1faccb10c66331ce"
+      },
+      {
+        "name": "EM-FloatFormer-B-Checkpoint-947.zip.part02",
+        "size": 1210899,
+        "sha": "ae4496214a43cfd90a0362acaf37eae474af52e1"
+      }
+    ]
+  },
+  {
+    "name": "EM-FloatFormer-B-Checkpoint-971.zip",
+    "size": 9292699,
+    "sha256": "4e019e3b1ae1649fd8a65ed4e3e473a94387e7b42f9cc59726cc58937a6cbeb0",
+    "git_blob_sha": "091b8c63a3189e382fc149547229a7930dd19437",
+    "zip_crc_ok": true,
+    "status": "newly_archived",
+    "prior_paths": null,
+    "parts": [
+      {
+        "name": "EM-FloatFormer-B-Checkpoint-971.zip.part01",
+        "size": 7864200,
+        "sha": "507edb069c82fd65801913f71d90d8a8dfba5dfd"
+      },
+      {
+        "name": "EM-FloatFormer-B-Checkpoint-971.zip.part02",
+        "size": 1428499,
+        "sha": "642232276ce9d83d41d08c473c9bb5a88d925075"
+      }
+    ]
+  },
+  {
+    "name": "EM-FloatFormer-B-reproduction.zip",
+    "size": 895727,
+    "sha256": "7255afed94ec4eba6f87b815b2afbf3401feb1af72e390dc263199bf67947757",
+    "git_blob_sha": "e409437bdd051093650b0f47f06e4d6c678cfb22",
+    "zip_crc_ok": true,
+    "status": "already_present_exact",
+    "prior_paths": "EM-FloatFormer-B-reproduction.zip"
+  },
+  {
+    "name": "EM-FloatFormer-B.pdf",
+    "size": 1421001,
+    "sha256": "30772929d0e844863a779f4904d36bbfe204856053bea47300ae907b147e168c",
+    "git_blob_sha": "12faff1b2fde755fd93e89ae0d705e3a5b3c7fe4",
+    "zip_crc_ok": null,
+    "status": "newly_archived",
+    "prior_paths": null,
+    "parts": [
+      {
+        "name": "EM-FloatFormer-B.pdf",
+        "size": 1421001,
+        "sha": "12faff1b2fde755fd93e89ae0d705e3a5b3c7fe4"
+      }
+    ]
+  }
+]
