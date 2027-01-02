@@ -1,0 +1,810 @@
+{
+  "range": [
+    3201,
+    3300
+  ],
+  "pages": [
+    {
+      "id": "page_00d76d3c1170819184038c0cb7aac107",
+      "title": "B1495｜精确边缘加一个二值标记仍需超多项式密度",
+      "hash": "67cce8245094be8b60d71a54385e05d5c7df07664926460d56aad9c213b47e7c",
+      "rawHash": "97175bef0447620d1e7324487292f2ca41e74f1befe6e6b65b6080d9fc7322c6",
+      "created": "2026-12-31T02:19:24.922149Z",
+      "updated": "2026-12-31T02:19:25.579544Z"
+    },
+    {
+      "id": "page_00e5655c5a9481918e4640bbe3a014d0",
+      "title": "B1456｜任意先验下信息差的 KL 锐首项与统一非渐近界",
+      "hash": "28cdd7f5b638136382441eec98fd637c0402d6b58be45dfa5ba1368c071ac72e",
+      "rawHash": "d0851454bb51d1adc1fc1aa4346c2c968ddb45f435f643a8ea56d9f7aacb9001",
+      "created": "2026-12-31T01:20:12.118302Z",
+      "updated": "2026-12-31T01:20:12.755198Z"
+    },
+    {
+      "id": "page_04612ff4169481919731fddfee5f309f",
+      "title": "B1520｜跨组流量和对角余量给出非对称联合表的匹配下限",
+      "hash": "9bdcad068987b2e3d905764e5c27def14cc23f0f322c058f291304a221c111a4",
+      "rawHash": "7b420dab0af4181a873c3476a3eb6cc35f53fc12b057954c23964e024f6efae7",
+      "created": "2026-12-31T02:48:22.578534Z",
+      "updated": "2026-12-31T02:48:23.109699Z"
+    },
+    {
+      "id": "page_0add9ac0e2fc8191aa0e456c80fcfdcd",
+      "title": "B1473｜原表附近任意贪心前缀的严格逼近和组内依赖",
+      "hash": "b32addb70405ef2e93fc8971b2ed6477673b7d9d72b5d09ec47fb8ff3790a558",
+      "rawHash": "9a5bc2016f8f15054fd47f4f3a19a4202a0e735059fc6770a52e833a0c8d16b9",
+      "created": "2026-12-31T01:47:04.216405Z",
+      "updated": "2026-12-31T01:47:04.890352Z"
+    },
+    {
+      "id": "page_17d249b64b34819185f2c0b629262f1b",
+      "title": "R1489｜固定原字母全局分类、局部锐系数及其他路线导读",
+      "hash": "2212fb51db61f8ca64ffc9a54b58a80131306e7209eb686e1e7f2cb9ab4e85f7",
+      "rawHash": "1c3e222cc7ce65d60479f0a80303208f7505d3a731949ac291b2973401b4d5c1",
+      "created": "2026-12-31T02:07:11.761401Z",
+      "updated": "2026-12-31T02:07:12.502046Z"
+    },
+    {
+      "id": "page_1fc65b28f62c8191ac3c00734e882166",
+      "title": "B1516｜晚读分数固定时的早读价值对偶和一致界",
+      "hash": "324adc84767be1a851f4e6aaa099b05591fe5cebec39da0a1d66823e76a15595",
+      "rawHash": "9882e5d92d4492232db67411a9ab05404f5774c35d61a5534a0faa6e5b3004ad",
+      "created": "2026-12-31T02:45:19.493669Z",
+      "updated": "2026-12-31T02:45:20.293309Z"
+    },
+    {
+      "id": "page_211d170d65cc8191bfe645bca2bd60f3",
+      "title": "B1519｜所有额外行比帽的精确第二项与达到侧",
+      "hash": "1137b2f02819d10626e39d7c4549f381a76c21664d98cd823080b4f41b9fd325",
+      "rawHash": "9f4fe101be72cc44fb915508846aedf0e7c8d299d11cd60ea44921079a0292fd",
+      "created": "2026-12-31T02:47:41.098186Z",
+      "updated": "2026-12-31T02:47:41.736158Z"
+    },
+    {
+      "id": "page_21a0834fcca881918315d68db30d23a6",
+      "title": "B1455｜锐方差常数前四项的整数区间证书",
+      "hash": "872f4035bb33c0dfc37e3cceb80d909fa9af73d6499e34b0b8c7fea8dba5a672",
+      "rawHash": "dd284cc2f937adcf86873f45d436fca441ac0bd95d22d6f1dfc790bdcfb90b0d",
+      "created": "2026-12-31T01:19:36.866633Z",
+      "updated": "2026-12-31T01:19:37.458969Z"
+    },
+    {
+      "id": "page_21d7a8a578f481919b2f9bda4f43b1e7",
+      "title": "B1529｜给定任意晚读分数的精确最佳合并与有限达到",
+      "hash": "f431b5fe2b11a23b2bc4419a95132c0027891fa1740a838ebae146b7bd6e8dfc",
+      "rawHash": "994fc8b692947ebd91315f08029aae54f6e13949f5f83492d4d091a4837ee4da",
+      "created": "2026-12-31T03:03:52.221742Z",
+      "updated": "2026-12-31T03:03:53.085217Z"
+    },
+    {
+      "id": "page_2a3162d4ce0481918854a7c793037220",
+      "title": "B1468｜全正有理原表任意预算的精度算法，按无序记录计算",
+      "hash": "cdfd7492d29365c63453536002e68bc67a442227c29b716cac9b324c23bf8cfb",
+      "rawHash": "3e810442076725c8501277dedf1abd2dd34cc25413e6c13d2113c3079762aba3",
+      "created": "2026-12-31T01:35:46.668431Z",
+      "updated": "2026-12-31T01:35:47.330193Z"
+    },
+    {
+      "id": "page_2e82b7e025a08191b2a7b89a955f22f0",
+      "title": "B1458｜自适应并列梯度的全部线性依赖，路径恒等与预测独立判据",
+      "hash": "cc945f261940c2df469d600654545fd20d122df5185ae75fb48b48f5f4d4f5cb",
+      "rawHash": "886153072e45ce7ee7525f529c60963ce0e2f1921a8a22566ae049b326f3d40e",
+      "created": "2026-12-31T01:24:59.675041Z",
+      "updated": "2026-12-31T01:25:00.322604Z"
+    },
+    {
+      "id": "page_2f60445614a481919aa061a29e7f18c6",
+      "title": "B1483｜四列三读的镜像并列与四字母数值证书",
+      "hash": "a9559caa4969a8d39dfb26e26b9a2751267c6299c387578af8af365ee927a338",
+      "rawHash": "8d397b0b3206cdb18df3c52106de037252e04867dd521a657d410044368c2ad5",
+      "created": "2026-12-31T01:59:18.893568Z",
+      "updated": "2026-12-31T01:59:19.513122Z"
+    },
+    {
+      "id": "page_305d0a16febc81919529efb8b95919d1",
+      "title": "B1486｜正有理费用与不利并列下的完整计算分类",
+      "hash": "9eda66f34e157185e45fa4b95652f8afa4d223de5c97d6d422c6dafa5f169f9d",
+      "rawHash": "a211fb67f06255d38d7c82e1440b51daefc3014de0f73e5cf86efabee1c27329",
+      "created": "2026-12-31T02:01:56.546502Z",
+      "updated": "2026-12-31T02:01:57.109474Z"
+    },
+    {
+      "id": "page_339023563a588191b46ae9cc7914f146",
+      "title": "B1475｜共同有限跳点、零端点 Puiseux 级数和求值范围",
+      "hash": "7a6a3e4c2bfa76194d6de4a8fcb83cfb0abf3c4eb062a9e1e1e22b5b03b45a12",
+      "rawHash": "c3eee4ade1dad5b071480b97e9938a43126114e3c554f8f44b1ee74983c32e8a",
+      "created": "2026-12-31T01:49:15.508180Z",
+      "updated": "2026-12-31T01:49:16.270996Z"
+    },
+    {
+      "id": "page_3576a1e925348191a590dc0760800725",
+      "title": "B1444｜无行比统一界时的曲线识别与混合次数截断证明",
+      "hash": "e424420113ca0449b92ba0d5e00f6523bea003841da7ff00719e31eb1f13dbcf",
+      "rawHash": "15fa152511895e348ec463a26f60e545c10c21672967d7118d187e4b49512e1b",
+      "created": "2026-12-31T01:03:19.301878Z",
+      "updated": "2026-12-31T01:03:19.940042Z"
+    },
+    {
+      "id": "page_36b807af69e881919a41efa78b95e7c1",
+      "title": "B1470｜二阶方向与费用球的定量内逼近",
+      "hash": "1aa65b9338331066f08e09f1abf6b41cc59cf59c95749393f056fdf0e376fdc3",
+      "rawHash": "af6c2aa6045286185f5ca8f9ffa1c9340557ca188287b217ab0fd25d9be55c24",
+      "created": "2026-12-31T01:43:08.646012Z",
+      "updated": "2026-12-31T01:43:09.265616Z"
+    },
+    {
+      "id": "page_392ff982df3c8191b0d76e10faca29c7",
+      "title": "B1480｜任意固定原字母的全局正则证书和有限根枚举",
+      "hash": "9642e2d6ab07b858605b2702c095f2cd38c39b9e162b396614a65f14de73fadb",
+      "rawHash": "24af560e2ea768826886146607dea4a008b8d93e79993c4a72d9b7c51a98233b",
+      "created": "2026-12-31T01:55:14.940018Z",
+      "updated": "2026-12-31T01:55:15.591216Z"
+    },
+    {
+      "id": "page_39d7817aca4c8191bb9dcbcce3111426",
+      "title": "B1497｜多组精确边缘与联合密度帽下的统一修复定理",
+      "hash": "6e2eb11c3e374770889b3c1ea919a4502a445361a8c829f1ada90358bf39e9a6",
+      "rawHash": "20f630ed35a2b627ecfb0b7cbcc9d3a84f7847e2feaad0dc353a0680ff86da87",
+      "created": "2026-12-31T02:22:24.291519Z",
+      "updated": "2026-12-31T02:22:24.904148Z"
+    },
+    {
+      "id": "page_3fca0d5f88648191ab60dd374daddd9a",
+      "title": "B1469｜固定原字母的正费用求值、并列检查和降费曲线",
+      "hash": "7e6e0903c88dc775a4ece7509710092e238a3142020f580f6481f3136ff5478d",
+      "rawHash": "5687e377ad7cd6b541c6d8de8547fa70da6cc7bfc60a8c16c1057dd838c131f2",
+      "created": "2026-12-31T01:40:40.496184Z",
+      "updated": "2026-12-31T01:40:41.129747Z"
+    },
+    {
+      "id": "page_401b875b8ac08191b03ccfa34a768196",
+      "title": "B1512｜早读和两个晚读方向同时保留时的最佳联合密度",
+      "hash": "fe1f266a781d538bb16d5fc16b9b060f7f50dfc96ac4ee8a91ed287628505cf6",
+      "rawHash": "20a20f580dc167eeae13e8a5f811312ee717f71ee3c92131a09d3212021073a1",
+      "created": "2026-12-31T02:40:02.857026Z",
+      "updated": "2026-12-31T02:40:03.521526Z"
+    },
+    {
+      "id": "page_46cb4421fe348191998db7e6657d4c95",
+      "title": "B1506｜有效字母数、项数与无需另查函数覆盖的情形",
+      "hash": "0dbfd991df3f35ef9fb8fecd432805cf23ca972fa275e9344d5b568df54c467e",
+      "rawHash": "fd03859b6157f1bcd907983d120c849cd1551b85903a5d80db2e517764adebe6",
+      "created": "2026-12-31T02:31:58.608052Z",
+      "updated": "2026-12-31T02:31:59.207735Z"
+    },
+    {
+      "id": "page_470b4022b4a881918c1eb90f14014e8e",
+      "title": "B1517｜第二项变大的充要条件与常数分数处的对偶",
+      "hash": "0f6fccd4bebeaa65d127f908af0d821043d3a511a5840f847074c6e7abf16a0e",
+      "rawHash": "fc255c7189fb0ebf31e63b7793dafe0843069fcd8ec77ca55575ec8b458649e5",
+      "created": "2026-12-31T02:45:56.433775Z",
+      "updated": "2026-12-31T02:45:56.973472Z"
+    },
+    {
+      "id": "page_4aedf197c1d88191ad62b0d432c8e483",
+      "title": "B1434｜四块后验更新和未归一化方差",
+      "hash": "127717ec132d99b87a23c061050fc8c55b1f387adfd6a4cf232151610da82939",
+      "rawHash": "a3e514c51c2c673afa714d0c255c69f4468ee2adc76691396dc74abef99a368c",
+      "created": "2026-12-31T00:37:38.157594Z",
+      "updated": "2026-12-31T00:37:38.748638Z"
+    },
+    {
+      "id": "page_4bca4f2a29e0819192bb907fc2c447e5",
+      "title": "B1449｜任意非均匀先验下两个互信息之差的最佳角距离系数",
+      "hash": "4ade2dc8550c787f8322a513336d4bff241da6e9db8a83f9aa4363ccc4162b38",
+      "rawHash": "49a1ff36d620c3f615494dfab92de5f7afa3b2eb8de2e22ae04a4e3e1cd1078b",
+      "created": "2026-12-31T01:10:59.702473Z",
+      "updated": "2026-12-31T01:11:00.332798Z"
+    },
+    {
+      "id": "page_4c0dcbccaf608191933244faa6893ef0",
+      "title": "B1478｜奇异约束上的局部极值数与有限导数递归",
+      "hash": "1eecb1fb1aeb938c9e5a39caceefe77ebfa45eb409431535548c6bbce490a07e",
+      "rawHash": "a58d1483b8dae05ec40c8dacb1e114fbd91f06609cd2dd895664273049e65e0b",
+      "created": "2026-12-31T01:52:07.067197Z",
+      "updated": "2026-12-31T01:52:07.681148Z"
+    },
+    {
+      "id": "page_512b37c9ee38819199b63b6cd816fa30",
+      "title": "B1462｜三态任意预算、固定原单列的零半径准确平方根系数",
+      "hash": "68afe5f6e5421e960157d2963606fa324aac491be252dcb260f120ff8e1a034a",
+      "rawHash": "86743a37bbbd15e8b90169bf414375b880e1e3b740828ce87e6bd117e7624540",
+      "created": "2026-12-31T01:29:40.088545Z",
+      "updated": "2026-12-31T01:29:40.675315Z"
+    },
+    {
+      "id": "page_5150b524005c8191b7ca5f69e8749724",
+      "title": "B1487｜Schanuel 外部依据与指数正则根等式的局部证书",
+      "hash": "26b4d4b83b8071e1edfd5898567d0302d92c7d22e57f781042d81aebeb5523f0",
+      "rawHash": "4ba1664911f94f7ff2fab57cadae802128d2bd5e7f125a1a3fdb77d8ed3d4ac5",
+      "created": "2026-12-31T02:03:37.466451Z",
+      "updated": "2026-12-31T02:03:38.078216Z"
+    },
+    {
+      "id": "page_515158a4e8388191b895fcfa9a59ae4d",
+      "title": "B1494｜少一点面与无弦圈迫使密度超多项式增长",
+      "hash": "99393c9097ea69d73d961a8e588ba1160873b113372c3fa939aadd22ad490e8d",
+      "rawHash": "ace5ad12059568e423c3df509026e7b7991e5aeb4093e1c72b08f96d3f5010fa",
+      "created": "2026-12-31T02:18:53.766281Z",
+      "updated": "2026-12-31T02:18:54.343885Z"
+    },
+    {
+      "id": "page_54ddd5366f9481919cc8ac3352623aaa",
+      "title": "B1502｜任意预算的可压缩条件与激活后续分数",
+      "hash": "357588114fcf59b4d60da466bf3b43897938682b61f4fbb07051b8daf3b0bf36",
+      "rawHash": "5fc3250e48b73ec79d6c62279bd3adac5b0b5013914d9dc35d7a8c742c95f6a2",
+      "created": "2026-12-31T02:29:21.351614Z",
+      "updated": "2026-12-31T02:29:21.913992Z"
+    },
+    {
+      "id": "page_584854b18a58819181dfc78bb89ea62a",
+      "title": "B1461｜三读方向的双向实现、四分之三次余项与精度算法",
+      "hash": "c484f48a7208efeeb96bd242941057b79f48780aba3f25552c013ced971f46c8",
+      "rawHash": "4525d0dcdb580f92717951b19c3a7aef2aa858f6039f21ebf27dfe310c003d66",
+      "created": "2026-12-31T01:28:04.117242Z",
+      "updated": "2026-12-31T01:28:04.668489Z"
+    },
+    {
+      "id": "page_587e62e938d88191b3ef7fad435cf6fb",
+      "title": "B1530｜任意指定接触分划的唯一交错价格构造",
+      "hash": "329f084adfb9e55d2da49cec3d76d69ea7cc6c732b223b4d1f390d766f602693",
+      "rawHash": "662cccc4f9cfe20467e31703e73527d1ebddccbc421d0e46343e54e319c9372f",
+      "created": "2026-12-31T03:04:53.281848Z",
+      "updated": "2026-12-31T03:04:54.471617Z"
+    },
+    {
+      "id": "page_594a1e3a572c8191a37c6c58f473584e",
+      "title": "B1510｜两端均须三层的非均匀四态例与整数核验",
+      "hash": "992110d5e491bacf5e89f471118532d4f7d04dea2100ad9bea727391e8f1570e",
+      "rawHash": "da70c5aeeef25fab4b0dd38c0390694d0e595a10fe81a6ccf58e8cf60213ac8d",
+      "created": "2026-12-31T02:37:25.920367Z",
+      "updated": "2026-12-31T02:37:26.582891Z"
+    },
+    {
+      "id": "page_5b3de1531c8c8191a4502825aece99b9",
+      "title": "B1481｜原表任意实输入的全局求值只需有限个全零判断",
+      "hash": "70322e5d86ad449906580135597cd0b20a98ef4c973ddad8ad7031f894bc56e9",
+      "rawHash": "ca3812f40ad94d28f14d463b4b1c3e602eff6d2d2ad47dad1c8e42de024d0aea",
+      "created": "2026-12-31T01:57:00.853117Z",
+      "updated": "2026-12-31T01:57:01.476779Z"
+    },
+    {
+      "id": "page_5b9640ae49a48191b04e089a23e27dc7",
+      "title": "B1464｜任意状态数与任意预算、全正固定原表的准确平方根系数",
+      "hash": "20d88693eeb5bca1971284b8553db34a021cbcfdee6549508490e13b5422ba8d",
+      "rawHash": "e8e12319f823093b5aab63b4328a5fcfb03cedc2df29c2d80bcfbe19c76b7d07",
+      "created": "2026-12-31T01:32:25.749162Z",
+      "updated": "2026-12-31T01:32:26.292339Z"
+    },
+    {
+      "id": "page_61a1e17bba588191b0c545840ff17ddd",
+      "title": "B1492｜连接树和同时边缘逼近所需的最佳多项式阶",
+      "hash": "4c3e36b973b094a69a683eef1383f0c574b3744a1300b6c9fb8e3aa358eb678d",
+      "rawHash": "e115dc32828ccf1dcc27aebba0602510bfae7c07e103016fd01c13ce6013f325",
+      "created": "2026-12-31T02:17:35.384869Z",
+      "updated": "2026-12-31T02:17:36.054451Z"
+    },
+    {
+      "id": "page_63b4ff0247188191946d1c89b07e2c11",
+      "title": "B1501｜单个读齐方向可保留整族外部分数的联合替换",
+      "hash": "7efe7d058927dd1ea7bbea7fd069dd04a7837f4b32bfd5a5c07601f6eb6c6d39",
+      "rawHash": "5a8dc826323a30daa0d52c82df1222e9fbda5e0dc135ae49b5c45b5f7dd67818",
+      "created": "2026-12-31T02:28:42.939285Z",
+      "updated": "2026-12-31T02:28:44.002088Z"
+    },
+    {
+      "id": "page_6883780230108191ac170f918b8f6720",
+      "title": "B1453｜可数配对精确达到、有限表不达到及意外度分布唯一性",
+      "hash": "83322d2773551879d178379c04400ae177e48d1d4a49c546ec04ca02a67bfdd8",
+      "rawHash": "e80c078c44da64ca5c780f7ac72d94085457473a904af8563016385fbd607d7b",
+      "created": "2026-12-31T01:17:24.991428Z",
+      "updated": "2026-12-31T01:17:25.646932Z"
+    },
+    {
+      "id": "page_692948c266348191b2930b927cb7411d",
+      "title": "B1459｜任意二态全正原字母与一般可检验类的零半径锐平方根系数",
+      "hash": "01de40484e4877bbb1fd777744a182e1e41614fdf7dab652e8f413fe4aa37edf",
+      "rawHash": "b1c45d5c2ae47044d897ffd4e8ed14a825ac9a083063cef1f7f976b853c7cbc1",
+      "created": "2026-12-31T01:26:05.409915Z",
+      "updated": "2026-12-31T01:26:06.038944Z"
+    },
+    {
+      "id": "page_7098f1086a448191a7b22ad923d20882",
+      "title": "B1500｜有限均匀网格给出最佳帽和最坏误差双向证书",
+      "hash": "b30ecb93f82c23923ff4ee079594189dc0051c991d396ae1b5a6908264ee94d1",
+      "rawHash": "031651c48e78db9d5776f93f9370aa9dce9fcdf8bcf63cd398095fa5091cbbb5",
+      "created": "2026-12-31T02:24:13.891382Z",
+      "updated": "2026-12-31T02:24:14.597550Z"
+    },
+    {
+      "id": "page_70c025419f5c819184ea81705db62185",
+      "title": "B1522｜任意先验下唯一最优价格分布及其两端界",
+      "hash": "615d462c420cd2c38fa9e98e3a1812435a44718236b4115c6b17199d40c075f3",
+      "rawHash": "ed853e25a06b0a3c5ef1cbdfb34163e7a05059d0ba867aeae52e61daa2841f27",
+      "created": "2026-12-31T02:54:02.301435Z",
+      "updated": "2026-12-31T02:54:02.862398Z"
+    },
+    {
+      "id": "page_73465f3305348191865f9246f3a94c88",
+      "title": "B1477｜指数坐标的零点与连通分量递归上界",
+      "hash": "5a007393bb4e152e23143a2ccd9597327b56d8af9a3bdb83b5893864013f4864",
+      "rawHash": "e05f1c44abb2aa198c0ac47519774e921ae4efe8d912668e65bf4ea65e9de7b8",
+      "created": "2026-12-31T01:51:22.325960Z",
+      "updated": "2026-12-31T01:51:22.839326Z"
+    },
+    {
+      "id": "page_75251160ec04819180a44e56c628ff81",
+      "title": "B1465｜每份非负依赖的最深兄弟组与全树线性不变扰动",
+      "hash": "a150a4c4c790f8999cecd472eb27cdb8ae64033f61a174ea115fd1f658952cd5",
+      "rawHash": "b395c22b132decdc47ca92b9d4f9a4167693d2f75156d2453215d0dff804716d",
+      "created": "2026-12-31T01:33:05.443885Z",
+      "updated": "2026-12-31T01:33:06.057304Z"
+    },
+    {
+      "id": "page_7c7a53c4604c81919a6ae2ff6899cef0",
+      "title": "B1443｜一条多项式对数比曲线识别整个后验片的分数",
+      "hash": "27ef052e61a29f4bfce7f9e4739c586d0a3cb6cc3ea838f2813257df9deaa30e",
+      "rawHash": "9cd2030405ff077ccbb69f2c98505d564a8a14cf5e6e07b44e12bda23d01f9f6",
+      "created": "2026-12-31T01:02:06.274918Z",
+      "updated": "2026-12-31T01:02:06.865432Z"
+    },
+    {
+      "id": "page_7ca3e0bf2e208191a39c7cbff13accfd",
+      "title": "B1499｜无预设字母数时最佳密度帽的统一计算",
+      "hash": "e7c89248bcb76cc3bb20a7c3740464d0ffa6e40026e5b8dd2f7c85c2ee5e930c",
+      "rawHash": "38bef048ce263818a27bc84abe6f08718c4ab243a834f63bb9c3bfaa391d570d",
+      "created": "2026-12-31T02:23:40.856489Z",
+      "updated": "2026-12-31T02:23:41.439120Z"
+    },
+    {
+      "id": "page_7eb29a7d6e348191be3fe75247a9a0f3",
+      "title": "B1472｜任意深度的当前点校正与子树维数判据",
+      "hash": "ce4ae90efb2d7fb5b8c2dbad5bd336e17a1465279ec53803608ee7d0a247a607",
+      "rawHash": "b56381d44d67f337927262f3617a79c8f71ec834884ecdb96704af227d27a7bc",
+      "created": "2026-12-31T01:45:05.521452Z",
+      "updated": "2026-12-31T01:45:06.145605Z"
+    },
+    {
+      "id": "page_85a403923ce0819196de89e4f0092dc9",
+      "title": "B1450｜精确保先验的运输线性规划与二阶网格误差证书",
+      "hash": "204e5b1b99de77bb6f48f3dc08ccee3467df3d07c6bb218c1547459870a316fc",
+      "rawHash": "c01ae67972e86e79188a39b8abc9f64cfe2a60452a0e9c81cf549a9c7de9219c",
+      "created": "2026-12-31T01:12:05.150880Z",
+      "updated": "2026-12-31T01:12:05.818769Z"
+    },
+    {
+      "id": "page_88e8dc2ec3fc819192c695bf78a7ee31",
+      "title": "B1446｜奇异参数、多源历史与任意逐列根的有限化判据",
+      "hash": "b6b5f0f4c34123cfbc2015c621f16b1c541d5c1b64209aff50787a825ff92256",
+      "rawHash": "b6ebe450caec2837ccea294fbfe0393c609503861b5e2f0e17a59e830ce5e2ba",
+      "created": "2026-12-31T01:05:19.569712Z",
+      "updated": "2026-12-31T01:05:20.096533Z"
+    },
+    {
+      "id": "page_8973cb1845a4819197f3f054047a60df",
+      "title": "B1489｜可定义输入的精确极值见证、全部跳点与任意阶渐近",
+      "hash": "e29c3bfc188dba442141edb4f9f5b923b8150405c008411cd119600c013629cc",
+      "rawHash": "d03d0360cb4f8c2027c87cb54328d1392eb81e55309ef98b6c8c3c818ac99195",
+      "created": "2026-12-31T02:05:21.948317Z",
+      "updated": "2026-12-31T02:05:22.607171Z"
+    },
+    {
+      "id": "page_8a47d2d374088191a25b73613bfdd6a2",
+      "title": "B1526｜非零次项的严格数值区间与求积误差证明",
+      "hash": "a7afc09f65ac28bfa6556824190de4ef9fe47afa475cfa4decb5ebe5595fa015",
+      "rawHash": "b0aff87d71cd8401b23167f11c2a10b799e1f046329b41cecee5c4bd3c7deda6",
+      "created": "2026-12-31T03:00:47.371424Z",
+      "updated": "2026-12-31T03:00:47.973495Z"
+    },
+    {
+      "id": "page_8d473e29a1cc81919b6e593dd6725756",
+      "title": "B1457｜无帽同表近优保证，两条策略的比较只收一次信息误差",
+      "hash": "7e9d17b257750d9cbfb93ad896ebf0fd12d0c17df0a85afe7612ed74512f471b",
+      "rawHash": "f000aa9869cad44cd103e2a2d21e8e1c4e37549db2f24d47baf27daa606278c7",
+      "created": "2026-12-31T01:21:33.206360Z",
+      "updated": "2026-12-31T01:21:33.977521Z"
+    },
+    {
+      "id": "page_94eb60bcbf608191b3a50f5b2b71127c",
+      "title": "B1466｜按深度安排二次余量，完成任意预算的全正原表局部定理",
+      "hash": "9a952def95faa8087607d8dd4db6addac08777f825b0fc1abd1a08c30d59a436",
+      "rawHash": "7efadf81cc17524765b0f6c499cb7b981016b3c84c6b3e9541b029d5c1e9bd20",
+      "created": "2026-12-31T01:34:03.660926Z",
+      "updated": "2026-12-31T01:34:04.357989Z"
+    },
+    {
+      "id": "page_9559370cce548191866084f1ed2ebc2b",
+      "title": "B1435｜两组支撑比较的全覆盖证书",
+      "hash": "06ca58741238cd568c1df51f83d061d65caac3b1d02c4e3fcc024547253bcd94",
+      "rawHash": "c2c00d478b71d2dc3b7ce69c99806a4ac0c58622d22638c08742ae135a1e2144",
+      "created": "2026-12-31T00:38:06.160722Z",
+      "updated": "2026-12-31T00:38:06.748568Z"
+    },
+    {
+      "id": "page_95e34c05e4c88191a2c423fcb559748d",
+      "title": "B1448｜角距离下无显式预算因子的首次错选界与联合稳定性",
+      "hash": "9b2f968580ca3ac94f5fc091f5f07277f82b3eb668f531bcd148ab5b518668e6",
+      "rawHash": "425249fcd4c2da64c371a07eb7e5d8f2e98f91378ad2ae5c6e16742dcc54fa02",
+      "created": "2026-12-31T01:08:56.605111Z",
+      "updated": "2026-12-31T01:08:57.204802Z"
+    },
+    {
+      "id": "page_9b02d146688c8191832da863b993098d",
+      "title": "B1493｜同一组独立面和给出带标记与无标记下界",
+      "hash": "fe8ae5761aa8d346f6cb5e47d2c91a9c7772b4662c060a915058a405b04c4622",
+      "rawHash": "742d342be1078015b897ee175d846b70eaa9f32448f68ddc019644d136bd08d6",
+      "created": "2026-12-31T02:18:06.388406Z",
+      "updated": "2026-12-31T02:18:07.032306Z"
+    },
+    {
+      "id": "page_9b36441ebd4c81918381bf046c2be3f8",
+      "title": "B1518｜不判定最小原子并列也能计算附加系数",
+      "hash": "ffdcdac62a8f0ca74121664182f57f598a245a9ecfaee8be112c766b11f69a9d",
+      "rawHash": "a7ed0c406d8c15c094be50b089ff50da329e4a26539a70910213dbe4616ef766",
+      "created": "2026-12-31T02:46:53.841179Z",
+      "updated": "2026-12-31T02:46:54.396527Z"
+    },
+    {
+      "id": "page_9b6768bcea348191b7a18aa33676b8d8",
+      "title": "B1511｜任意先验下相对熵的凸重参数化和多行混合等号",
+      "hash": "2c1b6d3442d3544bf7f11458d0be03f4fdfaa5d530c2b0d6783fe4b717361616",
+      "rawHash": "3529905cc5f379e1743c35ac86ee9b15d1be96726a1f1d6219bf0237f3478f24",
+      "created": "2026-12-31T02:38:36.759699Z",
+      "updated": "2026-12-31T02:38:37.350766Z"
+    },
+    {
+      "id": "page_9bfda206622c8191abe226ad246e1246",
+      "title": "B1514｜自由参照下近对角耦合的最佳平方根修正",
+      "hash": "f57d5e064e3d772d9f16d72ef5c89fa7aa5af7870ef83770e4e24980e7d91a97",
+      "rawHash": "c7ade4a1f009702d6d022fab073cd1b316f162b61056e1d3633527aa8566bb91",
+      "created": "2026-12-31T02:42:10.296087Z",
+      "updated": "2026-12-31T02:42:10.922023Z"
+    },
+    {
+      "id": "page_a03c1681d22881918b2eed2f93b32f57",
+      "title": "B1527｜有理例完整 Python 源码与整数外包",
+      "hash": "6f5304b386bb5d2ddbb50cb980fd24399c9f5b19f47e328ad4837be7cd0f0c15",
+      "rawHash": "eba9748a7b8ac1c244c3914f822b7e2124e152569e77dd555b289cb9afe02094",
+      "created": "2026-12-31T03:01:06.830749Z",
+      "updated": "2026-12-31T03:01:07.477032Z"
+    },
+    {
+      "id": "page_a05049a0e80c81919999d3d0b743ab43",
+      "title": "B1509｜同时固定行比帽与相对熵时全部极值的有限分类",
+      "hash": "76f49bca19feaa5834895aabfff043ee82ed7b83f90b7681d6c9a285424c725c",
+      "rawHash": "8807730295469986058075482d2a90d857e822facfeafc8a6897500ca3c9666e",
+      "created": "2026-12-31T02:36:16.088424Z",
+      "updated": "2026-12-31T02:36:16.659949Z"
+    },
+    {
+      "id": "page_a6f2e86404608191922fcd8b3974daf4",
+      "title": "B1437｜逼近全局下确界时 C 的辅助首动唯一",
+      "hash": "f176fd2a51c38b5f5fed6c617728f25e46e4c89fe2407997163189176911cafd",
+      "rawHash": "f780df483d51d41951661869f0d44a0427ed7869bcd3fcfbfbcbcfd7a97d63bd",
+      "created": "2026-12-31T00:44:08.156887Z",
+      "updated": "2026-12-31T00:44:09.005169Z"
+    },
+    {
+      "id": "page_aa74b60beea881918bd94d35aca0fabc",
+      "title": "B1525｜任意维度一块显式参数域的精确最优价格",
+      "hash": "8cdf538f307eda552734d04c49292a6d6a67764be256d235b346f27f0446bb8e",
+      "rawHash": "b14c9c206e5bab8e2535ab2389e629144860e022a1c148af3874eab8f7c16fd3",
+      "created": "2026-12-31T02:56:25.120691Z",
+      "updated": "2026-12-31T02:56:25.721350Z"
+    },
+    {
+      "id": "page_aafd753262fc819186855c3210834626",
+      "title": "B1438｜排除 H=f 的十二系数手算证书",
+      "hash": "dbc3c67b57e6df8ba6067d8a26d3171714fe2207ef42efcd854feb624f2359aa",
+      "rawHash": "19b09a8378a493f45f50d047c4cd2488223d303de3dacf5d397917efaceeede2",
+      "created": "2026-12-31T00:44:36.565848Z",
+      "updated": "2026-12-31T00:44:37.460363Z"
+    },
+    {
+      "id": "page_ab5519a6d228819194b0a1fdd6ec63de",
+      "title": "B1467｜不列出树或取对数行列式的全体线性逆范数界",
+      "hash": "e851e0fca832b791e6152ebd28eb78ea5aec14c12ed2c26e72f6060ec152f66e",
+      "rawHash": "900b870689c55a58f58db16a0a2a9c01e966ac743a9d56b761b4dc6ddb0e9392",
+      "created": "2026-12-31T01:34:54.620218Z",
+      "updated": "2026-12-31T01:34:55.247748Z"
+    },
+    {
+      "id": "page_abe82b1ecfc481918676824b9714310d",
+      "title": "B1454｜最优运输常数的全阶展开及严格正的下一阶修正",
+      "hash": "09c0787abc548b907e7b88214b432c81636e8f7e95776781e37a583e3c0c74f7",
+      "rawHash": "da1defc88a56a47912128d26dbdd2773d8994f9af98334887ea58793d930de20",
+      "created": "2026-12-31T01:18:56.047630Z",
+      "updated": "2026-12-31T01:18:56.654280Z"
+    },
+    {
+      "id": "page_b0018cc86ea481918c9c6aaff79e7435",
+      "title": "B1523｜一整段价格检验同时取等的线性积分方程",
+      "hash": "09b55c936f8fe4579b542c6a66065f32e1781f9cc7eb8bf41faf0f555e113d3f",
+      "rawHash": "2d02c0db27de88416c601457e4a53221343c2ff1c69087bc422797f21bdbd9b2",
+      "created": "2026-12-31T02:54:42.484086Z",
+      "updated": "2026-12-31T02:54:43.223831Z"
+    },
+    {
+      "id": "page_b1d404526e90819182e26c2a38741c49",
+      "title": "B1491｜各面分别受支配就能同时逼近带标记边缘",
+      "hash": "2fb7eb70a950e853f243d6cc4166f42e3ca6acbbcbc6eee78605cf7e6a81cdee",
+      "rawHash": "4890498a3d1548505f8b58d8b5dd9de4d9061629e8827dcce7edec25e1542d9b",
+      "created": "2026-12-31T02:15:51.312134Z",
+      "updated": "2026-12-31T02:15:51.939882Z"
+    },
+    {
+      "id": "page_b58ed6faf95c8191a68f7b135a09aa9b",
+      "title": "B1436｜两组支撑比较的一百一十二次有理核验",
+      "hash": "c8107af2837aebb62161c9ef2bd8d3db527780edc2770906468075984619323b",
+      "rawHash": "6272d472304b3a604bda890cf5e6d8818e6ac1e17cab4d4566ea5e115ca72787",
+      "created": "2026-12-31T00:38:16.595926Z",
+      "updated": "2026-12-31T00:38:17.203303Z"
+    },
+    {
+      "id": "page_b68124c212b08191bfa0f4171e66453b",
+      "title": "B1460｜任意全正有限三读表的准确方向集，含零稳定半径",
+      "hash": "57516832b00f61549ffd1121bdac4a2252c8f849675685a62bad3dd116042323",
+      "rawHash": "e9d22a64b9049f3db214914cef50f260507388af33026958351c33cc037881a3",
+      "created": "2026-12-31T01:27:23.956478Z",
+      "updated": "2026-12-31T01:27:24.515603Z"
+    },
+    {
+      "id": "page_b99c3fb21a9c8191ae6267e17239676e",
+      "title": "B1528｜任意非负价格的完整二元化及全部正等号",
+      "hash": "3b19f0c685e45da1f5a46e28363406c12024dd1d0aa89ea35c8ab31c684b0255",
+      "rawHash": "82207c5b7ca73937a5df0f26d8492f7e910b492018d7dd518143c24278f1cc75",
+      "created": "2026-12-31T03:02:57.113150Z",
+      "updated": "2026-12-31T03:02:57.618640Z"
+    },
+    {
+      "id": "page_bbc564a3d68481918848ee1fa3562bc8",
+      "title": "B1451｜充分大状态数的精确方差常数与收缩方程",
+      "hash": "f26dfbf257ca8d4e6f804dd224e852a9e5da5ee83fd79cee41b30b92391cfd38",
+      "rawHash": "ef3b161259078b3df620071144728640051626420aed7d7d909bea679f72a65c",
+      "created": "2026-12-31T01:15:54.778805Z",
+      "updated": "2026-12-31T01:15:55.809596Z"
+    },
+    {
+      "id": "page_bd79bc8c07308191a5d96a7d1c4e6615",
+      "title": "B1442｜任意预算、任意逐列根、允许零行的整片并列有限化定理",
+      "hash": "39a486dad54902a46220cd124e8e6618ed5d2cb9c3399c466190caa4b12a25b9",
+      "rawHash": "fe5562e2147879eae9d5cca1dc076c0748ee94042ca09d2baced6e2e239a6957",
+      "created": "2026-12-31T01:00:22.730561Z",
+      "updated": "2026-12-31T01:00:23.659350Z"
+    },
+    {
+      "id": "page_c405aac31b988191ae93954ad35317ac",
+      "title": "B1496｜精确均匀边缘下的二值标记反例与整数脚本",
+      "hash": "8596aeab3842927fb26d0e780cb878a3cda6693776ce19acee4eda886d33510d",
+      "rawHash": "b3efc97ac05fad5784fd05f7cc0faed67e4d154c387baeb9ca53ad0d21bfb902",
+      "created": "2026-12-31T02:20:47.394787Z",
+      "updated": "2026-12-31T02:20:47.997201Z"
+    },
+    {
+      "id": "page_c6982e8466288191af826885b2bc8cc5",
+      "title": "B1521｜多原子价格检验的二元化与逐点删减",
+      "hash": "885bbfd972b17f9a21e6bcfbce1d78b89d3cd84e5f41b25761794360583704c4",
+      "rawHash": "a484145478b48e8838325f8db1030cff37adabe4e6059d1043042ffd504f3c9b",
+      "created": "2026-12-31T02:52:40.550846Z",
+      "updated": "2026-12-31T02:52:41.187184Z"
+    },
+    {
+      "id": "page_c69b34068a8c8191841e6be803521146",
+      "title": "B1479｜同一清单上的跳点数与全局同表二次表达",
+      "hash": "8c0177314f7d7a5048529635662343f77310f03a20fcd3ea9804855781e50a30",
+      "rawHash": "9be895ea2dad6a11ca4f598e542334d9fdd070f0938256d09fb65e9ad7dc91d2",
+      "created": "2026-12-31T01:54:31.513910Z",
+      "updated": "2026-12-31T01:54:32.053094Z"
+    },
+    {
+      "id": "page_c7548c0b52bc8191af7990595aa411f4",
+      "title": "B1505｜同一批字母抽样后精确修复根与全体条件信息",
+      "hash": "7b1a3fd1a4840a4939c3e533df185972d66be0a445f6e25a0345a034563cc309",
+      "rawHash": "455cc2c3a6ef60649e3b4282c952dff027e369667b9fe9081a4e90ba5c0c2c1a",
+      "created": "2026-12-31T02:31:18.113230Z",
+      "updated": "2026-12-31T02:31:18.980120Z"
+    },
+    {
+      "id": "page_c77e4dfe95748191bc944ce305dc48fd",
+      "title": "B1440｜多列精确保住整片并列的共同求积与带权森林构造",
+      "hash": "fb0634f82a14bed064100f60f3b3387c00a194cd8e8decc001c2a938689835dc",
+      "rawHash": "f95caa777e2fc57b7af54919907f4eb8daa308af308cb9dfd5cd078126867af4",
+      "created": "2026-12-31T00:59:13.276851Z",
+      "updated": "2026-12-31T00:59:14.040904Z"
+    },
+    {
+      "id": "page_c9412a3cc1808191ad8d4c12e1701af9",
+      "title": "B1498｜完整表距离的修复和保精确普通边缘的密度替换",
+      "hash": "75cbd4308fe123311d29d110c60e1bebd21ee10c61e2e86807af3e98653d8f70",
+      "rawHash": "33e41c49c856d3a28cbf52492268dd9455cee4c4455185eb221dd01fab2d9d47",
+      "created": "2026-12-31T02:22:55.871493Z",
+      "updated": "2026-12-31T02:22:56.446650Z"
+    },
+    {
+      "id": "page_d4cd3ccbeb588191836d2c770a91add3",
+      "title": "B1441｜独立乘积的多重线性零事件与有限求积后的逐历史归属",
+      "hash": "85b8f1ed892f8d02cbed2203d0ad78b581eef35cbdb3c07fb1b09a0affef240e",
+      "rawHash": "cd0aee653d1e21fc5a8894abc6ddd6ed6f78dd97657c0f249629f7b80ba66787",
+      "created": "2026-12-31T00:59:39.070938Z",
+      "updated": "2026-12-31T00:59:39.730648Z"
+    },
+    {
+      "id": "page_d5bd77c46a4c8191bf52eeee0b0d4678",
+      "title": "B1524｜全段取等价格最优的充要条件与严格改善扰动",
+      "hash": "2d77ec542e9ba6a805b5c8618b7acb58823d88dce04706f860431484ff595c61",
+      "rawHash": "1b19aa3ef7bd041c8ee6fc289fa97bc96dcc85aeac0b3761bd65bbaa3eea5bca",
+      "created": "2026-12-31T02:55:44.100225Z",
+      "updated": "2026-12-31T02:55:45.003488Z"
+    },
+    {
+      "id": "page_d725550c83708191b2e86598412a3e33",
+      "title": "T1489｜B1431–1489 的用量、四个复算脚本及失败记录",
+      "hash": "b233a5966012c5ab095a25c757103ef4eaf72bf53ab718cb1fd2862fa65acac1",
+      "rawHash": "05eb2dfae63fce7f6a982c80702f2f339b2293a67ff83338e85a9dd11a9c41d8",
+      "created": "2026-12-31T02:06:17.785170Z",
+      "updated": "2026-12-31T02:06:18.356901Z"
+    },
+    {
+      "id": "page_d73f961c7d7c819192f1f591194e3a26",
+      "title": "B1452｜全单纯形对偶证书与极端后验形状的必要性",
+      "hash": "1cc6dd82bd4525609a8063b11033900d1c72eca0ed8e119ba947996f40c327f8",
+      "rawHash": "7913c4ea40647f2a08004fe9a1a89f0c27d1c6a7a65e0bc758c672e4fc4ed5ba",
+      "created": "2026-12-31T01:16:42.054085Z",
+      "updated": "2026-12-31T01:16:42.607346Z"
+    },
+    {
+      "id": "page_d8418e76ca4881919a0055bb20e5278e",
+      "title": "B1445｜最差贪心可逐步改选，有限化只需保护有损并列",
+      "hash": "f739b624287feaa961d0f0cda049db39b4410501ebcd1d9bb034887027256799",
+      "rawHash": "d5180eedefc02e7cec250ce9e563549659bfe5a13bfeff7e000cb20f6940fa0a",
+      "created": "2026-12-31T01:04:15.784582Z",
+      "updated": "2026-12-31T01:04:16.385682Z"
+    },
+    {
+      "id": "page_d881f104cdd48191ad931ca7842bb1f9",
+      "title": "B1515｜按半数子集逐格配平并匹配自由参照的第二项",
+      "hash": "793ed785e3736ebf264aa22aa967f84bcba1aba34e693e5f541cb8058c926587",
+      "rawHash": "93eedd1bac867d150d4e6f992f0f6dfcf630a3c4213d6778f4cdb930ea54ceef",
+      "created": "2026-12-31T02:43:19.175827Z",
+      "updated": "2026-12-31T02:43:20.009538Z"
+    },
+    {
+      "id": "page_d97d6ef8e8908191a2fe269522c751f0",
+      "title": "B1484｜零费用、四列三读和有理值近似输入的全零判断等价",
+      "hash": "f52f4863856d00f73053bd5132f453c2b7c961860ab2f1f21db9373587e2e4ee",
+      "rawHash": "af995c9c95b5801801c335cd4f431b5181d68a824bcc077e0dde984918294904",
+      "created": "2026-12-31T01:59:50.839198Z",
+      "updated": "2026-12-31T01:59:51.492746Z"
+    },
+    {
+      "id": "page_e0c2c3dda5288191940e0abd46f188ca",
+      "title": "B1485｜单个首列字母的后验变化和严格合格费用",
+      "hash": "5d8c9206f768a17a133c683d3864de92bd03b085c282556a7a101baaa7988253",
+      "rawHash": "78f2df8f17ca0ed9593e9386789f826002be82fee9e0b118bbdf21096bd1a3a1",
+      "created": "2026-12-31T02:00:58.286399Z",
+      "updated": "2026-12-31T02:00:58.889428Z"
+    },
+    {
+      "id": "page_e177efbebd248191a0473fc0b1bd2b45",
+      "title": "B1488｜精确有限输入、任意费用和预算的同表最佳常数",
+      "hash": "5c794cb47a8585ef73b51118a8cc7aa77697a03bcf56bbf7fefb7f22e9ae5ec8",
+      "rawHash": "707317d9a1a78f0be69f2e7632c359c9d041b8d27fd60762eebd2aa19e160b51",
+      "created": "2026-12-31T02:04:22.084669Z",
+      "updated": "2026-12-31T02:04:22.678154Z"
+    },
+    {
+      "id": "page_e4addb0711a88191a53fe23e10c2fcf4",
+      "title": "B1482｜有理镜像单列的精确并列、末步与严格翻转",
+      "hash": "75bb7afd5e8fc2b069b433801b0be7c65fdea12aee48f91f9eb4e1dc7742bf45",
+      "rawHash": "17028fd998e1d0221f5ccda29520ac69afd681372317f63f410eb4cf1367f1b6",
+      "created": "2026-12-31T01:58:01.440693Z",
+      "updated": "2026-12-31T01:58:02.037976Z"
+    },
+    {
+      "id": "page_e8bb10b99a248191b8d00195fdd2dbf3",
+      "title": "B1531｜任意预给字母概率下 N 项必要性与交错质量反求",
+      "hash": "9324be69aced0c357c673d6dc6a52a65ff90796ca4b4bbbb11ba742151700ece",
+      "rawHash": "93c3f7a492c6acf9d3ce51b97fcba80de6af4305e6db54b21535597d7f35db07",
+      "created": "2026-12-31T03:06:03.589424Z",
+      "updated": "2026-12-31T03:06:04.461726Z"
+    },
+    {
+      "id": "page_ecc1471ad8cc81918b61a8f1977dd05e",
+      "title": "B1513｜允许误差和任意乘积参照仍有线性密度下界",
+      "hash": "3320b3867f448b82da0d06006f02e5cc0b20101a62c48ade4af7af00d2495a6d",
+      "rawHash": "fc4a7a3f63742b6615cb0ec6f76317cbb2118ea024808f277b6b0a4f50614527",
+      "created": "2026-12-31T02:41:20.261485Z",
+      "updated": "2026-12-31T02:41:20.839366Z"
+    },
+    {
+      "id": "page_ee27c447c1608191b42c267436bb7b2f",
+      "title": "B1471｜三次读取的全部并列与任意小正费用精确求值",
+      "hash": "152dc840116cf9b065005d78cfbda864e042db0bf2395a861bfac2c6d0b54b7d",
+      "rawHash": "bc7d3a65a18952f72e4878557fe387f235d2cee4e55b40b31da8a999b9e81c5a",
+      "created": "2026-12-31T01:43:52.028439Z",
+      "updated": "2026-12-31T01:43:52.630134Z"
+    },
+    {
+      "id": "page_eecebf2ffbc88191a21fe70df6d3e409",
+      "title": "B1490｜用有限线性规划认证交面事件的正概率",
+      "hash": "2c3f209f1c37b2e59fa5d54e1dc60e4569f9eec7b9652a7652d6d73e83026207",
+      "rawHash": "f517f516d2dda29c3b9ecab3acc18347713a842bad7ae1de4c578fb0d5a30d81",
+      "created": "2026-12-31T02:15:11.838828Z",
+      "updated": "2026-12-31T02:15:12.365511Z"
+    },
+    {
+      "id": "page_ef1552fa1d6881919dd58094ec1b0d50",
+      "title": "B1508｜任意非均匀先验及双向行比帽的两侧锐收缩系数",
+      "hash": "a955f654994de7788f4281748be44dee99ed1ac478a830edc8b1a55055ba3991",
+      "rawHash": "0b077d214f34ee8b388d657063fe772cb295e9b8a1f31216610fb2c6331998b1",
+      "created": "2026-12-31T02:35:30.140452Z",
+      "updated": "2026-12-31T02:35:30.971505Z"
+    },
+    {
+      "id": "page_f2290c0b21888191b1f40c4fcf27c285",
+      "title": "B1439｜仿射后验片上的全体并列恰由投影律和有限矩决定",
+      "hash": "181952fdc5cad262c372415c13cd5a2b2f5a36a9a211fbd838367a1423d15c5c",
+      "rawHash": "c8a0fb3648dd0440b8a7b3524b02ca415a6afc35b41e176eb7c6e542720be528",
+      "created": "2026-12-31T00:58:32.177343Z",
+      "updated": "2026-12-31T00:58:32.951784Z"
+    },
+    {
+      "id": "page_f274007392f88191b6dfa543827312fa",
+      "title": "B1474｜全零分候选的定向二次扰动与同表合并",
+      "hash": "bd6a36ff0eef411ebab5cab18edf9a8442a83a62f27144060cdb8b6607178a1d",
+      "rawHash": "824fe923d1a27031d9c2a8836b9a1f913449dc069e2ca51aaa85423299e9df72",
+      "created": "2026-12-31T01:47:43.900793Z",
+      "updated": "2026-12-31T01:47:44.531687Z"
+    },
+    {
+      "id": "page_f38102f710108191bc8bd015e318ed6d",
+      "title": "B1507｜任意先验固定相对熵时混回先验的精确上界",
+      "hash": "03aaae57f8667da033fcc6db00e4a972f7b23514beef20f888c2297809594080",
+      "rawHash": "1e349cc71aa499510311d8f97d2e46a0b56b99e27bb53cdb92b40035a5b6dce6",
+      "created": "2026-12-31T02:34:18.418735Z",
+      "updated": "2026-12-31T02:34:19.305779Z"
+    },
+    {
+      "id": "page_f5a3dcf48ff48191be9aa8b61076c31f",
+      "title": "B1503｜位置改变后的同表实现与逐种试读核算",
+      "hash": "70643ed46bbbaa3d9725f351a40e99e44d7fe4df290b833d0478956d1cc76103",
+      "rawHash": "dce928dd01221698755f3a730aab228d91ba60e8a36069c31980ce161c3a4a24",
+      "created": "2026-12-31T02:29:59.047154Z",
+      "updated": "2026-12-31T02:29:59.764076Z"
+    },
+    {
+      "id": "page_f6077593d5808191ba37ac0688d6a8b5",
+      "title": "B1504｜逐列随机顶点与一次冻结全部候选积分",
+      "hash": "9ea526715b6f4f4aad93b4795c5c44ec0599cda324ffa7e5ac72fe154aedfa89",
+      "rawHash": "320503d13b453f969e68dd18edd51a6a844d5c84a8f94f32f34ebb9c66b30979",
+      "created": "2026-12-31T02:30:32.560458Z",
+      "updated": "2026-12-31T02:30:33.330336Z"
+    },
+    {
+      "id": "page_f99bebd22a50819195ec68a4e264fea8",
+      "title": "B1476｜跳点处也能求值的整图参数与软费用极值",
+      "hash": "090fc54c03228b44fc654ebb39c71dae379b81c51091ab2008d480b108daa510",
+      "rawHash": "224a4d511d26f28b9de7bf15b1775c16c15e7874df9891f557a6a5ca6051521c",
+      "created": "2026-12-31T01:50:02.013492Z",
+      "updated": "2026-12-31T01:50:02.762136Z"
+    },
+    {
+      "id": "page_fda3e23806a881918b9ce26f026b4ae1",
+      "title": "B1463｜同时消去后续全部并列的一阶变化，完成三态任意预算证明",
+      "hash": "ecf7178e2c2e5a3e31edb1385ff92010475b2085e57e3dac14cdc30bfe8873cd",
+      "rawHash": "0e576ae2bd5abe9b765398075586ba3409022e08f340d79f305192c0a0e7d829",
+      "created": "2026-12-31T01:30:31.894711Z",
+      "updated": "2026-12-31T01:30:32.441101Z"
+    },
+    {
+      "id": "page_fff7bfa97a608191bff7b44f436c6817",
+      "title": "B1447｜固定通道下非均匀先验的例外集恰为可数个解析零集之并",
+      "hash": "b8da43c15a298a9dd5507b5d616f2f050453701524857b884362b583b69b0c9d",
+      "rawHash": "0701239458eede540903b6406ce7edd317cd85a238af387458559daa5ffb3f1d",
+      "created": "2026-12-31T01:06:56.623676Z",
+      "updated": "2026-12-31T01:06:57.241005Z"
+    }
+  ],
+  "skips": [],
+  "review_or_read_exceptions": []
+}
