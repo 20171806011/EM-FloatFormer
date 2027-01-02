@@ -298,20 +298,15 @@ def verify_cloud_axiom_log(log_path: Path, expected_targets: set[str], errors: l
         errors.append(f"Cloud compiler warnings detected ({len(warn_lines)}): {warn_lines[:3]}")
 
     audited: dict[str, list[str]] = {}
-    for line in text.splitlines():
-        s = line.strip()
-        m1 = re.match(r"^'([^']+)' depends on axioms:\s*\[([^\]]*)\]", s)
-        if m1:
-            thm = m1.group(1)
-            axs = [x.strip() for x in m1.group(2).split(",") if x.strip()]
-            bad = [x for x in axs if x not in ALLOWED_STD_AXIOMS]
-            if bad:
-                errors.append(f"Disallowed axioms {bad} on {thm}")
-            audited[thm] = axs
-            continue
-        m0 = re.match(r"^'([^']+)' does not depend on any axioms", s)
-        if m0:
-            audited[m0.group(1)] = []
+    for m1 in re.finditer(r"'([^']+)'\s+depends on axioms:\s*\[([^\]]*)\]", text, re.S):
+        thm = m1.group(1)
+        axs = [x.strip() for x in m1.group(2).split(",") if x.strip()]
+        bad = [x for x in axs if x not in ALLOWED_STD_AXIOMS]
+        if bad:
+            errors.append(f"Disallowed axioms {bad} on {thm}")
+        audited[thm] = axs
+    for m0 in re.finditer(r"'([^']+)'\s+does not depend on any axioms", text):
+        audited[m0.group(1)] = []
 
     missing = sorted(expected_targets - set(audited.keys()))
     if missing:
