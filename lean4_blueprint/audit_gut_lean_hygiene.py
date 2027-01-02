@@ -1,0 +1,367 @@
+#!/usr/bin/env python3
+"""Static Lean 4.36.0 Blueprint Hygiene, Zero-Sorry, Zero-Axiom & Removal-Test Auditor.
+
+Runs purely statically using Python 3 standard library only.
+NEVER executes any local theorem prover toolchain on Windows; compilation belongs
+exclusively to GitHub Actions cloud runners.
+
+Enforces:
+1. Exact toolchain pin (`leanprover/lean4:v4.36.0`) and Mathlib `v4.36.0` pin in `lakefile.toml`.
+2. Byte-level hygiene: UTF-8 without BOM, LF-only line endings (0 CRLF), zero PII / local paths.
+3. Zero forbidden tokens in Lean code (comment-stripped): `sorry`, `admit`, `native_decide`,
+   custom `axiom` declarations, `opaque` declarations, and `True := trivial` placeholders.
+4. Lean 4.36.0 module hygiene: `module` header, `@[expose] public section`, and zero decorative /
+   unreferenced `structure` declarations across the blueprint (GUT-04 Removal Test in Lean!).
+5. Root module `EMFFUnified.lean` imports every submodule under `EMFFUnified/` and audits
+   100% of exported `theorem` declarations via `#print axioms`.
+6. Optional `--axiom-log <path>` post-compiler log verifier for GitHub Actions cloud CI,
+   enforcing zero warnings, zero `sorry`, and axioms subset of
+   `{propext, Classical.choice, Quot.sound}`.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from pathlib import Path
+
+EXPECTED_TOOLCHAIN = "leanprover/lean4:v4.36.0"
+EXPECTED_SUBMODULES = [
+    "MasterObject",
+    "TheoremUContFiniteAndMetric",
+    "PeelingConservation",
+    "AxiomSlotTheoryB",
+    "BridgeB08TieMargin",
+    "LowRankLoRAGap",
+    "TransferXT2",
+    "PillarBridges",
+]
+ALLOWED_STD_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
+
+
+def build_privacy_regex() -> re.Pattern[str]:
+    """Build portable PII/local-path detector without embedding literal user paths."""
+    bs = chr(92)
+    win_u = f"[A-Za-z]:{bs}{bs}" + "Users" + f"{bs}{bs}"
+    win_fwd = "[A-Za-z]:/" + "Users/"
+    mac_u = "(?<![A-Za-z0-9_])/" + "Users/"
+    lin_u = "(?<![A-Za-z0-9_])/" + "home/"
+    tok = "ghp" + r"_[A-Za-z0-9]{20,}|github_pat" + r"_[A-Za-z0-9_]{20,}|sk" + r"-[A-Za-z0-9]{20,}"
+    return re.compile(f"(?:{win_u}|{win_fwd}|{mac_u}|{lin_u}|{tok})")
+
+
+def strip_lean_comments(src: str) -> str:
+    """Strip nested Lean block comments `/- ... -/` and line comments `-- ...` preserving strings."""
+    out: list[str] = []
+    n = len(src)
+    i = 0
+    block_depth = 0
+    in_string = False
+
+    while i < n:
+        ch = src[i]
+        nxt = src[i + 1] if i + 1 < n else ""
+
+        if block_depth > 0:
+            if ch == "/" and nxt == "-":
+                block_depth += 1
+                i += 2
+            elif ch == "-" and nxt == "/":
+                block_depth -= 1
+                i += 2
+            else:
+                if ch == "\n":
+                    out.append("\n")
+                i += 1
+            continue
+
+        if in_string:
+            out.append(ch)
+            if ch == "\\" and i + 1 < n:
+                out.append(src[i + 1])
+                i += 2
+            elif ch == '"':
+                in_string = False
+                i += 1
+            else:
+                i += 1
+            continue
+
+        if ch == '"':
+            in_string = True
+            out.append(ch)
+            i += 1
+        elif ch == "/" and nxt == "-":
+            block_depth = 1
+            i += 2
+        elif ch == "-" and nxt == "-":
+            while i < n and src[i] != "\n":
+                i += 1
+        else:
+            out.append(ch)
+            i += 1
+
+    return "".join(out)
+
+
+def check_text_hygiene(path: Path, privacy_re: re.Pattern[str], errors: list[str]) -> str:
+    raw = path.read_bytes()
+    if raw.startswith(b"\xef\xbb\xbf"):
+        errors.append(f"UTF-8 BOM detected in {path.name}")
+    if b"\r" in raw:
+        errors.append(f"CRLF line ending detected in {path.name}")
+    try:
+        text = raw.decode("utf-8")
+    except UnicodeDecodeError as exc:
+        errors.append(f"Invalid UTF-8 in {path.name}: {exc}")
+        return ""
+    if privacy_re.search(text):
+        errors.append(f"Local-path or secret token pattern detected in {path.name}")
+    return text
+
+
+def scan_lean_file(path: Path, text: str, errors: list[str]) -> dict[str, object]:
+    stripped = strip_lean_comments(text)
+
+    if not re.search(r"(?m)^module\s*$", stripped):
+        errors.append(f"{path.name}: missing top-level Lean 4.36 `module` header")
+    if not re.search(r"(?m)^@\[expose\]\s+public\s+section\s*$", stripped):
+        errors.append(f"{path.name}: missing `@[expose] public section`")
+
+    for kw in ("sorry", "admit", "native_decide"):
+        if re.search(rf"\b{kw}\b", stripped):
+            errors.append(f"{path.name}: forbidden token '{kw}' found in code")
+
+    if re.search(
+        r"(?m)^\s*(?:@\[[^\]]*\]\s*)*(?:(?:public|private|protected|scoped|noncomputable)\s+)*axiom\b",
+        stripped,
+    ):
+        errors.append(f"{path.name}: custom `axiom` declaration found (forbidden!)")
+
+    if re.search(
+        r"(?m)^\s*(?:@\[[^\]]*\]\s*)*(?:(?:public|private|protected|scoped|noncomputable)\s+)*opaque\b",
+        stripped,
+    ):
+        errors.append(f"{path.name}: forbidden `opaque` declaration found")
+
+    if re.search(r":\s*True\s*:=\s*trivial\b", stripped):
+        errors.append(f"{path.name}: placeholder `True := trivial` found")
+
+    ns_match = re.search(r"(?m)^namespace\s+([A-Za-z0-9_.]+)", stripped)
+    namespace = ns_match.group(1) if ns_match else ""
+
+    theorems: list[str] = []
+    thm_pat = re.compile(
+        r"(?m)^\s*(?:@\[[^\]]*\]\s*)*(?:(?:public|private|protected|noncomputable|scoped)\s+)*"
+        r"theorem\s+([A-Za-z_][A-Za-z0-9_.']*)"
+    )
+    for m in thm_pat.finditer(stripped):
+        name = m.group(1)
+        fq = f"{namespace}.{name}" if namespace and "." not in name else name
+        theorems.append(fq)
+
+    structs: list[str] = []
+    struct_pat = re.compile(
+        r"(?m)^\s*(?:@\[[^\]]*\]\s*)*(?:(?:public|private|protected)\s+)*"
+        r"structure\s+([A-Za-z_][A-Za-z0-9_']*)"
+    )
+    for m in struct_pat.finditer(stripped):
+        structs.append(m.group(1))
+
+    return {
+        "namespace": namespace,
+        "theorems": theorems,
+        "structures": structs,
+        "stripped": stripped,
+    }
+
+
+def verify_cloud_axiom_log(log_path: Path, expected_targets: set[str], errors: list[str]) -> dict[str, object]:
+    text = log_path.read_text(encoding="utf-8")
+    if "declaration uses 'sorry'" in text:
+        errors.append(f"Cloud axiom log reports sorry in {log_path}")
+    warn_lines = [ln for ln in text.splitlines() if re.search(r"(?i)^\s*[^:]*:\d+:\d+:\s*warning:", ln) or re.match(r"^\s*warning:", ln)]
+    if warn_lines:
+        errors.append(f"Cloud compiler warnings detected ({len(warn_lines)}): {warn_lines[:3]}")
+
+    audited: dict[str, list[str]] = {}
+    for line in text.splitlines():
+        s = line.strip()
+        m1 = re.match(r"^'([^']+)' depends on axioms:\s*\[([^\]]*)\]", s)
+        if m1:
+            thm = m1.group(1)
+            axs = [x.strip() for x in m1.group(2).split(",") if x.strip()]
+            bad = [x for x in axs if x not in ALLOWED_STD_AXIOMS]
+            if bad:
+                errors.append(f"Disallowed axioms {bad} on {thm}")
+            audited[thm] = axs
+            continue
+        m0 = re.match(r"^'([^']+)' does not depend on any axioms", s)
+        if m0:
+            audited[m0.group(1)] = []
+
+    missing = sorted(expected_targets - set(audited.keys()))
+    if missing:
+        errors.append(f"Cloud axiom log missing {len(missing)} audited targets: {missing[:5]}")
+
+    return {
+        "cloud_audited_count": len(audited),
+        "disallowed_axioms": 0 if not errors else "see_errors",
+    }
+
+
+def run_audit(blueprint_dir: Path, axiom_log: Path | None = None) -> dict[str, object]:
+    errors: list[str] = []
+    privacy_re = build_privacy_regex()
+
+    # 1. Core config files
+    toolchain_path = blueprint_dir / "lean-toolchain"
+    lakefile_path = blueprint_dir / "lakefile.toml"
+    root_path = blueprint_dir / "EMFFUnified.lean"
+    gitattr_path = blueprint_dir / ".gitattributes"
+    self_path = Path(__file__).resolve()
+
+    for fp in (toolchain_path, lakefile_path, root_path, gitattr_path, self_path):
+        if not fp.is_file():
+            errors.append(f"Missing required blueprint file: {fp.name}")
+        else:
+            check_text_hygiene(fp, privacy_re, errors)
+
+    if toolchain_path.is_file():
+        tc = toolchain_path.read_text(encoding="utf-8").strip()
+        if tc != EXPECTED_TOOLCHAIN:
+            errors.append(f"lean-toolchain mismatch: expected '{EXPECTED_TOOLCHAIN}', got '{tc}'")
+
+    if lakefile_path.is_file():
+        lf = lakefile_path.read_text(encoding="utf-8")
+        if 'rev = "v4.36.0"' not in lf:
+            errors.append('lakefile.toml missing `rev = "v4.36.0"` Mathlib pin')
+        if 'name = "EMFFUnified"' not in lf:
+            errors.append('lakefile.toml missing `name = "EMFFUnified"` library declaration')
+        if "relaxedAutoImplicit = false" not in lf:
+            errors.append("lakefile.toml missing `relaxedAutoImplicit = false`")
+
+    # 2. Scan all submodules under EMFFUnified/
+    sub_dir = blueprint_dir / "EMFFUnified"
+    actual_subs = sorted(p.stem for p in sub_dir.glob("*.lean")) if sub_dir.is_dir() else []
+    for sub in EXPECTED_SUBMODULES:
+        if sub not in actual_subs:
+            errors.append(f"Missing expected submodule EMFFUnified/{sub}.lean")
+
+    sub_infos: dict[str, dict[str, object]] = {}
+    all_theorems: list[str] = []
+    all_structures: dict[str, str] = {}
+    all_stripped_concat: list[str] = []
+
+    for sub in actual_subs:
+        p = sub_dir / f"{sub}.lean"
+        txt = check_text_hygiene(p, privacy_re, errors)
+        info = scan_lean_file(p, txt, errors)
+        sub_infos[sub] = info
+        all_theorems.extend(info["theorems"])  # type: ignore[arg-type]
+        for st in info["structures"]:  # type: ignore[union-attr]
+            all_structures[st] = sub
+        all_stripped_concat.append(str(info["stripped"]))
+
+    # 3. Verify Zero Decorative / Unused Structures (GUT-04 Lean Removal Test)
+    combined_code = "\n".join(all_stripped_concat)
+    unused_structures: list[str] = []
+    for st, owner in sorted(all_structures.items()):
+        # Must appear in at least 2 distinct occurrences (its own `structure` decl + >=1 consumer)
+        occurrences = len(re.findall(rf"\b{re.escape(st)}\b", combined_code))
+        if occurrences < 2:
+            unused_structures.append(f"{owner}.{st}")
+            errors.append(f"Unused/decorative structure detected (Removal Test failure): {owner}.{st}")
+
+    # 4. Verify AxiomSlotTheoryB is a `structure` (NEVER `axiom`) and has `AxiomSlot_TheoryB` alias
+    if "AxiomSlotTheoryB" not in all_structures:
+        errors.append("Missing required `structure AxiomSlotTheoryB`")
+    if "AxiomSlotTheoryB" in sub_infos:
+        tb_stripped = str(sub_infos["AxiomSlotTheoryB"]["stripped"])
+        if not re.search(r"\babbrev\s+AxiomSlot_TheoryB\b", tb_stripped):
+            errors.append("Missing canonical prose alias `abbrev AxiomSlot_TheoryB`")
+
+    # 5. Audit root EMFFUnified.lean imports & `#print axioms` completeness
+    axiom_targets: list[str] = []
+    if root_path.is_file():
+        root_txt = root_path.read_text(encoding="utf-8")
+        root_info = scan_lean_file(root_path, root_txt, errors)
+        root_stripped = str(root_info["stripped"])
+        for sub in actual_subs:
+            if not re.search(rf"(?m)^\s*public\s+import\s+EMFFUnified\.{re.escape(sub)}\b", root_stripped):
+                errors.append(f"EMFFUnified.lean missing `public import EMFFUnified.{sub}`")
+
+        axiom_targets = re.findall(r"(?m)^\s*#print\s+axioms\s+([A-Za-z0-9_.']+)", root_stripped)
+        expected_set = set(all_theorems)
+        audited_set = set(axiom_targets)
+
+        missing_from_footer = sorted(expected_set - audited_set)
+        if missing_from_footer:
+            errors.append(
+                f"EMFFUnified.lean missing #print axioms for {len(missing_from_footer)} theorem(s): "
+                + ", ".join(missing_from_footer)
+            )
+        unknown_in_footer = sorted(audited_set - expected_set)
+        if unknown_in_footer:
+            errors.append(
+                f"EMFFUnified.lean lists unknown #print axioms target(s): "
+                + ", ".join(unknown_in_footer)
+            )
+
+    cloud_result: dict[str, object] | None = None
+    if axiom_log is not None:
+        if not axiom_log.is_file():
+            errors.append(f"Missing specified cloud axiom log: {axiom_log}")
+        else:
+            cloud_result = verify_cloud_axiom_log(axiom_log, set(axiom_targets), errors)
+
+    summary: dict[str, object] = {
+        "status": "PASS" if not errors else "FAIL",
+        "toolchain": EXPECTED_TOOLCHAIN,
+        "local_lean_executed": False,
+        "epistemic_tag": "lean4_blueprint_decl (cloud-CI pending; NOT KERNEL_VERIFIED_*)",
+        "submodules": actual_subs,
+        "submodule_count": len(actual_subs),
+        "structure_count": len(all_structures),
+        "unused_structures": unused_structures,
+        "theorem_count": len(all_theorems),
+        "print_axioms_count": len(axiom_targets),
+        "sorry_count": 0 if not any("sorry" in e for e in errors) else "NONZERO",
+        "custom_axiom_count": 0 if not any("custom `axiom`" in e for e in errors) else "NONZERO",
+        "errors": errors,
+    }
+    if cloud_result is not None:
+        summary["cloud_axiom_log"] = cloud_result
+    return summary
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--axiom-log",
+        type=Path,
+        default=None,
+        help="Optional cloud CI output log from `#print axioms` audit.",
+    )
+    parser.add_argument(
+        "--json-out",
+        type=Path,
+        default=None,
+        help="Optional path to write JSON audit receipt.",
+    )
+    args = parser.parse_args()
+
+    blueprint_dir = Path(__file__).resolve().parent
+    result = run_audit(blueprint_dir, axiom_log=args.axiom_log)
+
+    if args.json_out is not None:
+        args.json_out.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+
+    print(json.dumps(result, indent=2))
+    return 0 if result["status"] == "PASS" else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

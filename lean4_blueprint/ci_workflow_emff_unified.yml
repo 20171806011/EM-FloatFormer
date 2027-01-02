@@ -1,0 +1,75 @@
+name: EMFFUnified Lean 4.36.0 Cloud Formalization CI
+
+on:
+  push:
+    paths:
+      - 'lean4_blueprint/**'
+      - '.github/workflows/emff-unified-lean4-ci.yml'
+  pull_request:
+    paths:
+      - 'lean4_blueprint/**'
+      - '.github/workflows/emff-unified-lean4-ci.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-emff-unified-lean4:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: lean4_blueprint
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Static Lean hygiene, zero-sorry, zero-axiom, Removal-Test & PII audit
+        shell: bash
+        run: |
+          python3 -B audit_gut_lean_hygiene.py
+
+      - name: Install elan and Lean v4.36.0
+        shell: bash
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.36.0
+          "$HOME/.elan/bin/elan" show
+
+      - name: Cache Mathlib .lake artifacts
+        uses: actions/cache@v4
+        with:
+          path: |
+            lean4_blueprint/.lake
+          key: ${{ runner.os }}-emff-unified-lean-v4.36.0-${{ hashFiles('lean4_blueprint/lean-toolchain', 'lean4_blueprint/lakefile.toml') }}
+          restore-keys: |
+            ${{ runner.os }}-emff-unified-lean-v4.36.0-
+
+      - name: Fetch Mathlib olean cache (with fallback)
+        shell: bash
+        run: |
+          if [ ! -f lake-manifest.json ]; then
+            lake update mathlib || true
+          fi
+          lake exe cache get || true
+
+      - name: Build EMFFUnified library (0 errors, 0 warnings)
+        shell: bash
+        run: |
+          lake build EMFFUnified | tee lake_build_output.log
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          log = Path('lake_build_output.log').read_text(encoding='utf-8')
+          warns = [l for l in log.splitlines() if re.match(r'^\s*warning:', l) or re.search(r':\d+:\d+:\s*warning:', l)]
+          assert not warns, 'Warnings in lake build EMFFUnified:\n' + '\n'.join(warns)
+          print('lake build EMFFUnified: 0 errors, 0 warnings.')
+          PY
+
+      - name: Kernel axiom audit via lake env lean EMFFUnified.lean
+        shell: bash
+        run: |
+          lake env lean EMFFUnified.lean | tee lean_axiom_output.log
+          python3 -B audit_gut_lean_hygiene.py --axiom-log lean_axiom_output.log
