@@ -226,7 +226,11 @@ def scan_lean_file(path: Path, text: str, errors: list[str]) -> dict[str, object
         if re.search(r"\bprivate\b", prefix):
             continue
         name = m.group(1)
-        fq = f"{namespace}.{name}" if namespace and "." not in name else name
+        fq = (
+            f"{namespace}.{name}"
+            if (namespace and not name.startswith(f"{namespace}.") and not name.startswith("_root_."))
+            else name.removeprefix("_root_.")
+        )
         theorems.append(fq)
 
     structs: list[str] = []

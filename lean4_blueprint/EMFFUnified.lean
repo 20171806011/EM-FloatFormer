@@ -235,11 +235,11 @@ namespace EMFFUnified
 #print axioms EMFFUnified.PeelingConservation.cochannel_correlated_phase_boundary
 
 -- CoChannelIdentifiability (22 theorems)
-#print axioms Mat2.mul_assoc
-#print axioms Mat2.mul_one
-#print axioms Mat2.one_mul
-#print axioms Mat2.det_mul
-#print axioms Mat2.transpose_mul
+#print axioms EMFFUnified.CoChannelIdentifiability.Mat2.mul_assoc
+#print axioms EMFFUnified.CoChannelIdentifiability.Mat2.mul_one
+#print axioms EMFFUnified.CoChannelIdentifiability.Mat2.one_mul
+#print axioms EMFFUnified.CoChannelIdentifiability.Mat2.det_mul
+#print axioms EMFFUnified.CoChannelIdentifiability.Mat2.transpose_mul
 #print axioms EMFFUnified.CoChannelIdentifiability.kruskal_two_slice_unique_monomial
 #print axioms EMFFUnified.CoChannelIdentifiability.rotSO2_mul_transpose
 #print axioms EMFFUnified.CoChannelIdentifiability.rotSO2_transpose_mul
