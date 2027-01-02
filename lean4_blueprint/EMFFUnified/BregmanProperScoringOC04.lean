@@ -76,6 +76,7 @@ namespace EMFFUnified.BregmanProperScoringOC04
 open scoped BigOperators
 open EMFFUnified.MasterObject
 open EMFFUnified.AdaptiveTransferOC04
+open EMFFUnified.TheoryBB4621
 open EMFFUnified.StoppingTransferB4621
 
 /-! ## Core Divergence & Scoring Definitions (Strictly in **nats**) -/
@@ -399,14 +400,14 @@ end BrierMaster
 
 section SphericalMaster
 
-private lemma coord_le_vecL2Norm {q : ℕ} (x : Fin q → ℝ) (hx : ∀ i, 0 ≤ x i) (i : Fin q) :
+private lemma coord_le_vecL2Norm {q : ℕ} (x : Fin q → ℝ) (_hx : ∀ i, 0 ≤ x i) (i : Fin q) :
     x i ≤ vecL2Norm x := by
   have hsq : (x i) ^ 2 ≤ ∑ k : Fin q, (x k) ^ 2 :=
     Finset.single_le_sum (fun k _ => sq_nonneg (x k)) (Finset.mem_univ i)
   have hsum_nn : 0 ≤ ∑ k : Fin q, (x k) ^ 2 := Finset.sum_nonneg (fun k _ => sq_nonneg (x k))
   have hnorm_sq : (vecL2Norm x) ^ 2 = ∑ k : Fin q, (x k) ^ 2 := Real.sq_sqrt hsum_nn
   have hnorm_nn : 0 ≤ vecL2Norm x := Real.sqrt_nonneg _
-  nlinarith [hx i]
+  nlinarith
 
 private lemma max_zero_eq_half_abs_add (t : ℝ) :
     max (0 : ℝ) t = (1 / 2 : ℝ) * (|t| + t) := by
@@ -1290,20 +1291,20 @@ theorem fourColLookahead_refutes_three_quarters_and_witnesses :
 
 /-- **Theorem 14 (`fourColOffsetAmp_exact_witness_and_asymptote`)**:
 Exact 4-column optimal-stopping offset amplification geometry:
-1. Exact decomposition `fourColOffsetAmp L - 4 / 3 = (2L² + 7L + 3) / (3(3L² + 7L + 3)(L - 1))`;
+1. Exact decomposition `fourColOffsetAmp L - 4 / 3 = (11L² + 31L + 15) / (3(3L² + 7L + 3)(L - 1))`;
 2. Strict floor `4 / 3 < fourColOffsetAmp L` for all `L > 1` and algebraic `ε`-asymptote
-   `fourColOffsetAmp L < 4 / 3 + ε` for `L > 1 + 1 / ε`;
+   `fourColOffsetAmp L < 4 / 3 + ε` for `L > 1 + 2 / ε`;
 3. Exact rational witness `fourColOffsetAmp 2 = 79 / 29`. -/
 theorem fourColOffsetAmp_exact_witness_and_asymptote :
     (∀ L : ℝ, 1 < L →
       fourColOffsetAmp L - 4 / 3 =
-        (2 * L ^ 2 + 7 * L + 3) / (3 * (3 * L ^ 2 + 7 * L + 3) * (L - 1)) ∧
+        (11 * L ^ 2 + 31 * L + 15) / (3 * (3 * L ^ 2 + 7 * L + 3) * (L - 1)) ∧
       (4 / 3 : ℝ) < fourColOffsetAmp L) ∧
-    (∀ ε : ℝ, 0 < ε → ∀ L : ℝ, 1 + 1 / ε < L → fourColOffsetAmp L < 4 / 3 + ε) ∧
+    (∀ ε : ℝ, 0 < ε → ∀ L : ℝ, 1 + 2 / ε < L → fourColOffsetAmp L < 4 / 3 + ε) ∧
     fourColOffsetAmp 2 = 79 / 29 := by
   have hdecomp : ∀ L : ℝ, 1 < L →
       fourColOffsetAmp L - 4 / 3 =
-        (2 * L ^ 2 + 7 * L + 3) / (3 * (3 * L ^ 2 + 7 * L + 3) * (L - 1)) ∧
+        (11 * L ^ 2 + 31 * L + 15) / (3 * (3 * L ^ 2 + 7 * L + 3) * (L - 1)) ∧
       (4 / 3 : ℝ) < fourColOffsetAmp L := by
     intro L hL
     have hq_pos : 0 < 3 * L ^ 2 + 7 * L + 3 := by nlinarith
@@ -1312,12 +1313,12 @@ theorem fourColOffsetAmp_exact_witness_and_asymptote :
     have hden_pos : 0 < 3 * (3 * L ^ 2 + 7 * L + 3) * (L - 1) := by positivity
     have hsub :
         fourColOffsetAmp L - 4 / 3 =
-          (2 * L ^ 2 + 7 * L + 3) / (3 * (3 * L ^ 2 + 7 * L + 3) * (L - 1)) := by
+          (11 * L ^ 2 + 31 * L + 15) / (3 * (3 * L ^ 2 + 7 * L + 3) * (L - 1)) := by
       unfold fourColOffsetAmp
       have hsc_eq :
           ((4 * L ^ 3 + 9 * L ^ 2 + 5 * L + 1) / ((3 * L ^ 2 + 7 * L + 3) * (L - 1)) - 4 / 3) *
               (3 * (3 * L ^ 2 + 7 * L + 3) * (L - 1)) =
-            ((2 * L ^ 2 + 7 * L + 3) / (3 * (3 * L ^ 2 + 7 * L + 3) * (L - 1))) *
+            ((11 * L ^ 2 + 31 * L + 15) / (3 * (3 * L ^ 2 + 7 * L + 3) * (L - 1))) *
               (3 * (3 * L ^ 2 + 7 * L + 3) * (L - 1)) := by
         have hre :
             ((4 * L ^ 3 + 9 * L ^ 2 + 5 * L + 1) / ((3 * L ^ 2 + 7 * L + 3) * (L - 1))) *
@@ -1328,40 +1329,42 @@ theorem fourColOffsetAmp_exact_witness_and_asymptote :
           div_mul_cancel₀ _ (ne_of_gt hden_pos)]
         ring
       exact mul_right_cancel₀ (ne_of_gt hden_pos) hsc_eq
-    have hnum_pos : 0 < 2 * L ^ 2 + 7 * L + 3 := by nlinarith
+    have hnum_pos : 0 < 11 * L ^ 2 + 31 * L + 15 := by nlinarith
     have hgt : (4 / 3 : ℝ) < fourColOffsetAmp L := by
-      have hpos : 0 < (2 * L ^ 2 + 7 * L + 3) / (3 * (3 * L ^ 2 + 7 * L + 3) * (L - 1)) :=
+      have hpos : 0 < (11 * L ^ 2 + 31 * L + 15) / (3 * (3 * L ^ 2 + 7 * L + 3) * (L - 1)) :=
         div_pos hnum_pos hden_pos
       linarith
     exact ⟨hsub, hgt⟩
-  have hasym : ∀ ε : ℝ, 0 < ε → ∀ L : ℝ, 1 + 1 / ε < L → fourColOffsetAmp L < 4 / 3 + ε := by
+  have hasym : ∀ ε : ℝ, 0 < ε → ∀ L : ℝ, 1 + 2 / ε < L → fourColOffsetAmp L < 4 / 3 + ε := by
     intro ε hε L hL
     have hL1 : 1 < L := by
-      have hpos : 0 < 1 / ε := div_pos one_pos hε
+      have hpos : 0 < 2 / ε := div_pos (by norm_num) hε
       linarith
     have hq_pos : 0 < 3 * L ^ 2 + 7 * L + 3 := by nlinarith
     have hLm1_pos : 0 < L - 1 := by linarith
     have hden_pos : 0 < 3 * (3 * L ^ 2 + 7 * L + 3) * (L - 1) := by positivity
     have hsub := (hdecomp L hL1).1
-    have hnum_lt : 2 * L ^ 2 + 7 * L + 3 < 3 * L ^ 2 + 7 * L + 3 := by nlinarith
+    have hnum_lt : 11 * L ^ 2 + 31 * L + 15 < 5 * (3 * L ^ 2 + 7 * L + 3) := by nlinarith
     have hstep1 :
-        (2 * L ^ 2 + 7 * L + 3) / (3 * (3 * L ^ 2 + 7 * L + 3) * (L - 1)) <
-          (3 * L ^ 2 + 7 * L + 3) / (3 * (3 * L ^ 2 + 7 * L + 3) * (L - 1)) :=
+        (11 * L ^ 2 + 31 * L + 15) / (3 * (3 * L ^ 2 + 7 * L + 3) * (L - 1)) <
+          (5 * (3 * L ^ 2 + 7 * L + 3)) / (3 * (3 * L ^ 2 + 7 * L + 3) * (L - 1)) :=
       div_lt_div_of_pos_right hnum_lt hden_pos
     have hstep2 :
-        (3 * L ^ 2 + 7 * L + 3) / (3 * (3 * L ^ 2 + 7 * L + 3) * (L - 1)) =
-          1 / (3 * (L - 1)) := by
-      have hne : 3 * L ^ 2 + 7 * L + 3 ≠ 0 := ne_of_gt hq_pos
-      calc
-        (3 * L ^ 2 + 7 * L + 3) / (3 * (3 * L ^ 2 + 7 * L + 3) * (L - 1))
-            = (1 / (3 * (L - 1))) * ((3 * L ^ 2 + 7 * L + 3) / (3 * L ^ 2 + 7 * L + 3)) := by
-              ring
-        _ = 1 / (3 * (L - 1)) := by rw [div_self hne, mul_one]
-    have hinv_lt : 1 / (3 * (L - 1)) < ε := by
+        (5 * (3 * L ^ 2 + 7 * L + 3)) / (3 * (3 * L ^ 2 + 7 * L + 3) * (L - 1)) =
+          5 / (3 * (L - 1)) := by
+      have h3Lm1_ne : 3 * (L - 1) ≠ 0 := by linarith
+      have hden_ne : 3 * (3 * L ^ 2 + 7 * L + 3) * (L - 1) ≠ 0 := ne_of_gt hden_pos
+      apply mul_right_cancel₀ hden_ne
+      rw [div_mul_cancel₀ _ hden_ne]
+      have hre :
+          (5 / (3 * (L - 1))) * (3 * (3 * L ^ 2 + 7 * L + 3) * (L - 1)) =
+            (5 / (3 * (L - 1)) * (3 * (L - 1))) * (3 * L ^ 2 + 7 * L + 3) := by ring
+      rw [hre, div_mul_cancel₀ _ h3Lm1_ne]
+    have hinv_lt : 5 / (3 * (L - 1)) < ε := by
       rw [div_lt_iff₀ (by linarith : 0 < 3 * (L - 1))]
-      have h1 : 1 / ε < L - 1 := by linarith
-      have h2 : 1 < ε * (L - 1) := (div_lt_iff₀ hε).mp h1
-      have h3 : ε * (3 * (L - 1)) = 3 * (ε * (L - 1)) := by ring
+      have h1 : 2 / ε < L - 1 := by linarith
+      have h2 : 2 < (L - 1) * ε := (div_lt_iff₀ hε).mp h1
+      have h3 : ε * (3 * (L - 1)) = 3 * ((L - 1) * ε) := by ring
       linarith
     linarith
   have hw2 : fourColOffsetAmp 2 = 79 / 29 := by
@@ -1473,10 +1476,16 @@ noncomputable def canonicalBrierSphericalProfile : ProperScoringTransferProfile 
   deltaI := 1 / 8
   pPost := binVec (3 / 4) (1 / 4)
   rArch := binVec (1 / 2) (1 / 2)
-  hp_nn :=
-    forall_fin2 (by rw [binVec_zero]; norm_num) (by rw [binVec_one]; norm_num)
-  hr_pos :=
-    forall_fin2 (by rw [binVec_zero]; norm_num) (by rw [binVec_one]; norm_num)
+  hp_nn := by
+    intro i
+    match i with
+    | ⟨0, _⟩ => unfold binVec; dsimp only; norm_num
+    | ⟨1, _⟩ => unfold binVec; dsimp only; norm_num
+  hr_pos := by
+    intro i
+    match i with
+    | ⟨0, _⟩ => unfold binVec; dsimp only; norm_num
+    | ⟨1, _⟩ => unfold binVec; dsimp only; norm_num
   hp_sum := by
     rw [sum_fin2, binVec_zero, binVec_one]
     norm_num

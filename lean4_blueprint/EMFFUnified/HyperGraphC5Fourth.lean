@@ -148,9 +148,9 @@ theorem m_cand_01a_c5_sq_ten_attained :
     ∀ p : Fin 5 × Fin 5,
       (∃ x : Fin 5, c5SqTileCovers (s5Anchor x) p) ∨
       (∃ u : Fin 5, c5SqTileCovers (u5Vertex u) p) := by
-  intro p
-  have h := c5SqS5Plus5_decide p.1 p.2
-  simp only [Bool.or_eq_true, c5SqCoversB_eq_true_iff] at h
+  rintro ⟨v0, v1⟩
+  have h := c5SqS5Plus5_decide v0 v1
+  simp only [Bool.or_eq_true, c5SqCoversB_eq_true_iff, or_assoc] at h
   rcases h with h0 | h1 | h2 | h3 | h4 | h5 | h6 | h7 | h8 | h9
   · exact Or.inl ⟨⟨0, by omega⟩, h0⟩
   · exact Or.inl ⟨⟨1, by omega⟩, h1⟩
@@ -417,6 +417,7 @@ theorem c5_hyper_fifty_cover_rigid_slices_and_anchors
         · have heq := congrArg Fin.val (Finset.mem_filter.mp h1).2
           exact Or.inl heq.symm
         · have heq := congrArg Fin.val (Finset.mem_filter.mp h2).2
+          dsimp only at heq
           have hr5 : r.1 < 5 := r.2
           have ht5 : (tiles t).1.1 < 5 := (tiles t).1.2
           right

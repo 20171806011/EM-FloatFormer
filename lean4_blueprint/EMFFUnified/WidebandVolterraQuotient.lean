@@ -158,7 +158,7 @@ theorem even_symmetric_wideband_ssb_cancellation (α β pPos pNeg : ℝ)
     (α * β * pPos) / ((1 / 2 : ℝ) * (α ^ 2 + β ^ 2) * pPos) =
       2 * α * β / (α ^ 2 + β ^ 2) := by
   have hden : 0 < α ^ 2 + β ^ 2 := by linarith [sq_pos_of_pos hα, sq_nonneg β]
-  have hhalf : ((1 / 2 : ℝ))⁻¹ = 2 := by norm_num
+  have hhalf : (1 * (2 : ℝ)⁻¹)⁻¹ = 2 := by norm_num
   have hP_ne : pPos + pNeg ≠ 0 := ne_of_gt hpSum
   have hp_ne : pPos ≠ 0 := ne_of_gt hpPos
   have hgen :

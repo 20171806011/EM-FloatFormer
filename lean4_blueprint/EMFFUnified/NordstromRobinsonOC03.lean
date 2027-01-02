@@ -135,8 +135,7 @@ private lemma falling_cube_nat (n : ℕ) (hn : 2 ≤ n) :
   set k : ℕ := n - 2
   have hn0 : n = k + 2 := by omega
   have hn1 : n - 1 = k + 1 := by omega
-  have hn2 : n - 2 = k := rfl
-  rw [hn1, hn2, hn0]
+  rw [hn1, hn0]
   ring
 
 /-- **Sub-Saturation Regime (`n ≤ 7`)**:
@@ -487,7 +486,8 @@ def extEven (v : Finset (Fin 14)) : Finset (Fin 15) :=
 
 private lemma embed14_inj : Function.Injective embed14 := by
   intro i j hij
-  exact Fin.ext (congrArg Fin.val hij)
+  have hv : (embed14 i).val = (embed14 j).val := congrArg Fin.val hij
+  exact Fin.ext hv
 
 private lemma embed14_ne_parity (i : Fin 14) : embed14 i ≠ parityIdx := by
   intro h
@@ -506,7 +506,6 @@ private lemma mem_extEven_embed (v : Finset (Fin 14)) (i : Fin 14) :
   have hpar : v.card % 2 = 0 ∨ v.card % 2 = 1 := by omega
   rcases hpar with h0 | h1
   · rw [h0]
-    dsimp only
     simp only [Finset.mem_image]
     constructor
     · rintro ⟨j, hj, hij⟩
@@ -515,7 +514,6 @@ private lemma mem_extEven_embed (v : Finset (Fin 14)) (i : Fin 14) :
     · intro hi
       exact ⟨i, hi, rfl⟩
   · rw [h1]
-    dsimp only
     simp only [Finset.mem_insert, Finset.mem_image]
     constructor
     · rintro (heq | ⟨j, hj, hij⟩)
@@ -531,14 +529,12 @@ private lemma mem_extEven_parity (v : Finset (Fin 14)) :
   have hpar : v.card % 2 = 0 ∨ v.card % 2 = 1 := by omega
   rcases hpar with h0 | h1
   · rw [h0]
-    dsimp only
     constructor
     · intro h
       exact False.elim (parity_notMem_image v h)
     · intro h
       omega
   · rw [h1]
-    dsimp only
     constructor
     · intro _
       rfl
@@ -579,11 +575,9 @@ private lemma extEven_card (v : Finset (Fin 14)) :
   have hpar : v.card % 2 = 0 ∨ v.card % 2 = 1 := by omega
   rcases hpar with h0 | h1
   · rw [h0]
-    dsimp only
     rw [himg]
     omega
   · rw [h1]
-    dsimp only
     rw [card_insert_coord parityIdx (v.image embed14) (parity_notMem_image v), himg]
 
 private lemma extEven_xorSet (u v : Finset (Fin 14)) :
@@ -796,7 +790,7 @@ private lemma exists_subset_of_card {m : ℕ} (U : Finset (Fin m)) :
         refine ⟨insert x D, ?_, ?_⟩
         · intro i hi
           rcases Finset.mem_insert.mp hi with rfl | hiD
-          · exact Finset.mem_insert_self x s
+          · exact Finset.mem_insert_self i s
           · exact Finset.mem_insert_of_mem (hDs hiD)
         · rw [card_insert_coord x D hxD, hDc]
           omega
@@ -939,7 +933,9 @@ theorem no_binary_linear_14_7_5 (C : Finset (Finset (Fin 14)))
       · intro hv
         exact ⟨res v, Finset.mem_image.mpr ⟨v, hv, rfl⟩, hv, rfl⟩
     have hsum : C'.card = ∑ a ∈ R, (C'.filter (fun v => res v = a)).card := by
-      rw [← hbi, Finset.card_biUnion hpw]
+      calc
+        C'.card = (R.biUnion (fun a => C'.filter (fun v => res v = a))).card := by rw [hbi]
+        _ = ∑ a ∈ R, (C'.filter (fun v => res v = a)).card := Finset.card_biUnion hpw
     have hsum2 : ∑ a ∈ R, (C'.filter (fun v => res v = a)).card = ∑ _a ∈ R, 2 :=
       Finset.sum_congr rfl fun a ha => hfib_card a ha
     rw [hsum2, Finset.sum_const, smul_eq_mul, hcard'] at hsum
@@ -1018,6 +1014,7 @@ theorem no_binary_linear_14_7_5 (C : Finset (Finset (Fin 14)))
         simp at hmem
       have hinj : Set.InjOn (fun i : Fin 15 => xorSet a {i}) (U : Set _) := by
         intro i _ j _ hij
+        dsimp only at hij
         have heq : ({i} : Finset (Fin 15)) = {j} := by
           calc
             ({i} : Finset (Fin 15)) = xorSet a (xorSet a {i}) := by

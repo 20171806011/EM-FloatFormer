@@ -523,9 +523,9 @@ theorem xt5_indep_model_minus2_law2 :
     have hle : Real.sqrt (4 * Real.log 2) ≤ 166 / 100 := not_lt.mp h
     have hnn : 0 ≤ Real.sqrt (4 * Real.log 2) := Real.sqrt_nonneg _
     have hsq : Real.sqrt (4 * Real.log 2) ^ 2 ≤ (166 / 100 : ℝ) ^ 2 := by nlinarith
-    norm_num at hsq
     have h4ln_nn : 0 ≤ 4 * Real.log 2 := by linarith
     rw [Real.sq_sqrt h4ln_nn] at hsq
+    norm_num at hsq
     linarith
   have hetaTrue_eq : fiveLawEtaEff modelMinus2 = 1 / 4 + Real.sqrt (4 * Real.log 2) := by
     unfold fiveLawEtaEff fiveLawDeltaI modelMinus2
@@ -539,6 +539,7 @@ theorem xt5_indep_model_minus2_law2 :
     linarith
   have htrue_eq : fiveLawRiskTrue .L2 modelMinus2 = modelMinus2.d0 := by
     unfold fiveLawRiskTrue dualFaceRisk
+    dsimp only
     rw [radialConjugate_eq_zero_of_nonpos modelMinus2.hrBall_pos.le (by linarith)]
     have hdF0 : modelMinus2.deltaF0Law1 = 0 := rfl
     rw [hdF0, add_zero, sub_zero, max_eq_right modelMinus2.hd0_pos.le]
@@ -601,6 +602,7 @@ theorem xt5_indep_model_minus3_law3 :
     linarith
   have htrue_eq : fiveLawRiskTrue .L3 modelMinus3 = modelMinus3.d0 := by
     unfold fiveLawRiskTrue dualFaceRisk
+    dsimp only
     rw [radialConjugate_eq_zero_of_nonpos modelMinus3.hrBall_pos.le (by linarith)]
     have hdF0 : modelMinus3.deltaF0Law1 = 0 := rfl
     rw [hdF0, add_zero, sub_zero, max_eq_right modelMinus3.hd0_pos.le]
@@ -662,6 +664,7 @@ theorem xt5_indep_model_minus4_law4 :
     linarith
   have htrue_eq : fiveLawRiskTrue .L4 modelMinus4 = modelMinus4.d0 := by
     unfold fiveLawRiskTrue dualFaceRisk
+    dsimp only
     rw [radialConjugate_eq_zero_of_nonpos modelMinus4.hrBall_pos.le (by linarith)]
     have hdF0 : modelMinus4.deltaF0Law1 = 0 := rfl
     rw [hdF0, add_zero, sub_zero, max_eq_right modelMinus4.hd0_pos.le]
@@ -726,8 +729,9 @@ theorem xt5_indep_model_minus5_law5 :
   have hphi_pos : 0 < radialConjugate modelMinus5.rBall modelMinus5.lLip
       (modelMinus5.etaCritFull - fiveLawEtaEff modelMinus5) := by
     rw [heta_eq]
+    have hfull : modelMinus5.etaCritFull = Real.sqrt (265 / 73) := rfl
     exact radialConjugate_pos_of_pos modelMinus5.hrBall_pos modelMinus5.hlLip_pos
-      (by linarith [hsep.2])
+      (by linarith [hsep.2, hfull])
   have hdrop_lt : fiveLawRiskDropped .L5 modelMinus5 < modelMinus5.d0 := by
     unfold fiveLawRiskDropped dualFaceRisk
     have hdF0 : modelMinus5.deltaF0Law1 = 0 := rfl
