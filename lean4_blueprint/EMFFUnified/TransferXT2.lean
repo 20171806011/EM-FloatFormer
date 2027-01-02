@@ -320,10 +320,15 @@ theorem radialConjugate_ge_eval {rBall lLip s ρ : ℝ}
   set sp : ℝ := max 0 s
   rcases le_total (sp / lLip) rBall with hle | hge
   · rw [min_eq_right hle]
+    have hmulL : lLip * (sp / lLip) = sp := mul_div_cancel₀ sp hL.ne'
     have hid :
         (sp * (sp / lLip) - (lLip / 2) * (sp / lLip) ^ 2) - (sp * ρ - (lLip / 2) * ρ ^ 2) =
           (lLip / 2) * (ρ - sp / lLip) ^ 2 := by
-      field_simp [hL.ne']
+      have h1 : (lLip / 2) * (ρ - sp / lLip) ^ 2 =
+          (lLip / 2) * ρ ^ 2 - (lLip * (sp / lLip)) * ρ + (lLip / 2) * (sp / lLip) ^ 2 := by ring
+      have h2 : (lLip / 2) * (sp / lLip) ^ 2 =
+          (1 / 2) * (lLip * (sp / lLip)) * (sp / lLip) := by ring
+      rw [h1, h2, hmulL]
       ring
     have hnn : 0 ≤ (lLip / 2) * (ρ - sp / lLip) ^ 2 := by positivity
     linarith

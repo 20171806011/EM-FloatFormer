@@ -137,9 +137,10 @@ theorem barvinokPatakiRank_tri_transition (k : ℕ) (hk : 1 ≤ k) :
   · omega
   · have htm := two_mul_triNum m
     have htm1 := two_mul_triNum (m + 1)
-    have htm2 := two_mul_triNum (m + 2)
+    have htm2 := two_mul_triNum (m + 1 + 1)
     have hdiff1 : m * (m + 1) + 2 * (m + 1) = (m + 1) * (m + 1 + 1) := by ring
-    have hdiff2 : (m + 1) * (m + 1 + 1) + 2 * (m + 2) = (m + 2) * (m + 2 + 1) := by ring
+    have hdiff2 : (m + 1) * (m + 1 + 1) + 2 * (m + 1 + 1) =
+        (m + 1 + 1) * (m + 1 + 1 + 1) := by ring
     have hm1_sub : m + 1 - 1 = m := by omega
     rw [hm1_sub]
     refine ⟨?_, ?_⟩
@@ -179,7 +180,7 @@ def det2 (A : Mat2) : ℝ :=
   A.a11 * A.a22 - A.a12 * A.a21
 
 /-- Determinant of the symmetric part `H(Y) = (Y + Yᵀ) / 2` on `Mat2`. -/
-def symDet2 (Y : Mat2) : ℝ :=
+noncomputable def symDet2 (Y : Mat2) : ℝ :=
   Y.a11 * Y.a22 - ((Y.a12 + Y.a21) / 2) ^ 2
 
 /-- General rank-`≤ 1` real `2 × 2` matrix `u vᵀ` with `u = (u1, u2)`, `v = (v1, v2)`. -/
@@ -221,7 +222,7 @@ def witnessE2 : Mat2 := ⟨-1, 6, 6, 5⟩
 def witnessE3 : Mat2 := ⟨-1, -6, -6, 5⟩
 
 /-- Convex nuclear-norm unit-ball feasible point `X* = (1/2) I₂` (`‖X*‖_* = 1`). -/
-def halfEye2 : Mat2 := ⟨1 / 2, 0, 0, 1 / 2⟩
+noncomputable def halfEye2 : Mat2 := ⟨1 / 2, 0, 0, 1 / 2⟩
 
 /-- **Theorem B09-2 Pure One-Sided Inequality Witness (`pure_ineq_integer_witness_infeasible_rank1`)**:
 With zero equalities and zero non-leakage constraints (`m_obj = 1, m_prot = 2`):
@@ -410,6 +411,7 @@ theorem cold_start_skew_identity_rank1_impossible (eps : ℝ) (heps : 0 < eps) :
     rw [h11, h22, hskew]
     ring
   have hnonpos := (rankOneMat2_symDet_nonpos u1 u2 v1 v2).2
+  change symDet2 X ≤ 0 at hnonpos
   nlinarith [sq_pos_of_pos heps]
 
 /-- **Theorem B09-5(1) Pythagorean Rank-Doubling Escape (`theta0_anchored_pythagorean_escape`)**:
@@ -439,16 +441,22 @@ theorem theta0_anchored_phase_boundary_iff (sigma0 eps : ℝ) (hsig : 0 < sigma0
   constructor
   · rintro ⟨c, hc⟩
     unfold det2 at hc
+    have hring :
+        (c + sigma0 / 2) ^ 2 + eps ^ 2 - (sigma0 / 2) ^ 2 =
+          eps * eps - (sigma0 + c) * (-c) := by ring
     have hsq : (c + sigma0 / 2) ^ 2 + eps ^ 2 = (sigma0 / 2) ^ 2 := by linarith
     have hle : eps ^ 2 ≤ (sigma0 / 2) ^ 2 := by nlinarith [sq_nonneg (c + sigma0 / 2)]
     nlinarith
   · intro hle
     have hdisc : 0 ≤ (sigma0 / 2) ^ 2 - eps ^ 2 := by nlinarith
-    refine ⟨-(sigma0 / 2) + Real.sqrt ((sigma0 / 2) ^ 2 - eps ^ 2), ?_⟩
+    set s : ℝ := Real.sqrt ((sigma0 / 2) ^ 2 - eps ^ 2)
+    refine ⟨-(sigma0 / 2) + s, ?_⟩
     unfold det2
-    have hsq : (Real.sqrt ((sigma0 / 2) ^ 2 - eps ^ 2)) ^ 2 = (sigma0 / 2) ^ 2 - eps ^ 2 :=
-      Real.sq_sqrt hdisc
-    nlinarith
+    have hsq : s ^ 2 = (sigma0 / 2) ^ 2 - eps ^ 2 := Real.sq_sqrt hdisc
+    have hring2 :
+        eps * eps - (sigma0 + (-(sigma0 / 2) + s)) * -(-(sigma0 / 2) + s) =
+          eps ^ 2 - (sigma0 / 2) ^ 2 + s ^ 2 := by ring
+    linarith
 
 /-- Squared Euclidean norm on finite vectors `Fin n → ℝ` (for general `d₁ × d₂` flattened weights). -/
 def vecSq {n : ℕ} (x : Fin n → ℝ) : ℝ :=
@@ -501,9 +509,9 @@ theorem unanchored_shrinkage_lower_bound {n : ℕ} (w0 w : Fin n → ℝ) (cCap 
     calc
       ∑ i : Fin n, (w i - w0 i) * (-w0 i)
           = ∑ i : Fin n, ((w0 i) ^ 2 - w i * w0 i) := by
-            refine Finset.sum_congr rfl (fun i _ => by ring)
+            exact Finset.sum_congr rfl (fun i _ => by ring)
       _ = (∑ i : Fin n, (w0 i) ^ 2) - ∑ i : Fin n, w i * w0 i :=
-            Finset.sum_sub_distrib
+            Finset.sum_sub_distrib (fun i => (w0 i) ^ 2) (fun i => w i * w0 i)
   have hcs_w : vecInner w w0 ≤ vecNorm w * vecNorm w0 := vecInner_le_mul_norm w w0
   have hsq0 : vecSq w0 = vecNorm w0 * vecNorm w0 := by
     unfold vecNorm
@@ -512,6 +520,9 @@ theorem unanchored_shrinkage_lower_bound {n : ℕ} (w0 w : Fin n → ℝ) (cCap 
     rw [hinner_id, hsq0]
     have hmul : vecNorm w * vecNorm w0 ≤ cCap * vecNorm w0 :=
       mul_le_mul_of_nonneg_right hcap hnn0
+    have hexp :
+        vecNorm w0 * (vecNorm w0 - cCap) = vecNorm w0 * vecNorm w0 - cCap * vecNorm w0 := by
+      ring
     linarith
   have htri : vecNorm w0 ≤ vecNorm w + vecNorm dw := by
     have hsum_sq : vecSq w0 = vecSq w + vecSq dw + 2 * vecInner w (fun i => -dw i) := by
@@ -519,7 +530,7 @@ theorem unanchored_shrinkage_lower_bound {n : ℕ} (w0 w : Fin n → ℝ) (cCap 
       calc
         ∑ i : Fin n, (w0 i) ^ 2
             = ∑ i : Fin n, (((w i) ^ 2 + (w i - w0 i) ^ 2) + 2 * (w i * -(w i - w0 i))) := by
-              refine Finset.sum_congr rfl (fun i _ => by ring)
+              exact Finset.sum_congr rfl (fun i _ => by ring)
         _ = (∑ i : Fin n, ((w i) ^ 2 + (w i - w0 i) ^ 2)) +
               ∑ i : Fin n, 2 * (w i * -(w i - w0 i)) := Finset.sum_add_distrib
         _ = ((∑ i : Fin n, (w i) ^ 2) + ∑ i : Fin n, (w i - w0 i) ^ 2) +
@@ -530,7 +541,7 @@ theorem unanchored_shrinkage_lower_bound {n : ℕ} (w0 w : Fin n → ℝ) (cCap 
     have hneg_norm : vecNorm (fun i => -dw i) = vecNorm dw := by
       unfold vecNorm vecSq
       congr 1
-      refine Finset.sum_congr rfl (fun i _ => by ring)
+      exact Finset.sum_congr rfl (fun i _ => by ring)
     rw [hneg_norm] at hcs_wd
     have hsq_le : (vecNorm w0) ^ 2 ≤ (vecNorm w + vecNorm dw) ^ 2 := by
       have hw_sq : vecSq w = (vecNorm w) ^ 2 := (Real.sq_sqrt (vecSq_nonneg w)).symm
@@ -588,27 +599,40 @@ theorem depth3_relu_mask_interlocking_rank1_impossible :
     unfold coupledDeltaM subMat2 mulMat2 addMat2 eye2 maskD2
     norm_num
   · intro dW1 dW2 hdet1 hdet2 mProt hp11 hp12 hp21 ha11
-    dsimp only [mProt] at hp11 hp12 hp21
-    unfold coupledDeltaM subMat2 mulMat2 addMat2 eye2 maskD2 at hp11 hp12 hp21 ⊢
-    simp only [zero_add, mul_zero, add_zero, mul_one, zero_mul, sub_zero] at hp11 hp12 hp21 ⊢
-    unfold det2 at hdet1 hdet2
+    have hp11_eq : mProt.a11 = (1 + dW2.a11) * (1 + dW1.a11) - 1 := by
+      dsimp only [mProt, coupledDeltaM, subMat2, mulMat2, addMat2, eye2, maskD2]
+      ring
+    have hp12_eq : mProt.a12 = (1 + dW2.a11) * dW1.a12 := by
+      dsimp only [mProt, coupledDeltaM, subMat2, mulMat2, addMat2, eye2, maskD2]
+      ring
+    have hp21_eq : mProt.a21 = dW2.a21 * (1 + dW1.a11) := by
+      dsimp only [mProt, coupledDeltaM, subMat2, mulMat2, addMat2, eye2, maskD2]
+      ring
+    have hdet1_eq : det2 dW1 = dW1.a11 * dW1.a22 - dW1.a12 * dW1.a21 := rfl
+    have hdet2_eq : det2 dW2 = dW2.a11 * dW2.a22 - dW2.a12 * dW2.a21 := rfl
     have hb11 : dW2.a11 = 1 := by
-      rw [ha11] at hp11
+      have h1 : (1 + dW2.a11) * (1 + (-1 / 2 : ℝ)) - 1 = (dW2.a11 - 1) / 2 := by ring
+      rw [hp11_eq, ha11] at hp11
       linarith
     have ha12 : dW1.a12 = 0 := by
-      rw [hb11] at hp12
+      have h2 : (1 + (1 : ℝ)) * dW1.a12 = 2 * dW1.a12 := by ring
+      rw [hp12_eq, hb11] at hp12
       linarith
     have hb21 : dW2.a21 = 0 := by
-      rw [ha11] at hp21
+      have h3 : dW2.a21 * (1 + (-1 / 2 : ℝ)) = dW2.a21 / 2 := by ring
+      rw [hp21_eq, ha11] at hp21
       linarith
     have ha22 : dW1.a22 = 0 := by
-      rw [ha11, ha12] at hdet1
+      have h4 : (-1 / 2 : ℝ) * dW1.a22 - 0 * dW1.a21 = -(dW1.a22 / 2) := by ring
+      rw [hdet1_eq, ha11, ha12] at hdet1
       linarith
     have hb22 : dW2.a22 = 0 := by
-      rw [hb11, hb21] at hdet2
+      have h5 : (1 : ℝ) * dW2.a22 - dW2.a12 * 0 = dW2.a22 := by ring
+      rw [hdet2_eq, hb11, hb21] at hdet2
       linarith
+    dsimp only [coupledDeltaM, subMat2, mulMat2, addMat2, eye2]
     rw [ha12, hb21, ha22, hb22]
-    norm_num
+    ring
 
 /-- **Museum Exhibit `M-035B` (`m035b_bp_frobenius_ball_ejection`)**:
 Even at `m_eff = 2`, `r = 1 = barvinokPatakiRank 2`, nuclear-norm facial rank reduction can eject

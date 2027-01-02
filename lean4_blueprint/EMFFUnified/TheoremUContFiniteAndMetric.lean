@@ -175,7 +175,7 @@ theorem metric_archive_iff_ext_ball_cover {Θ A : Type*}
     exact ⟨dec, fun θ => ⟨enc θ, hle θ⟩⟩
   · rintro ⟨centers, hcov⟩
     classical
-    refine ⟨fun θ => (hcov θ).choose, centers, fun θ => (hcov θ).choose_spec⟩
+    exact ⟨fun θ => (hcov θ).choose, centers, fun θ => (hcov θ).choose_spec⟩
 
 /-- Minimum feasible archive cardinality `M*_arc(r, 0)` for a metric target space. -/
 noncomputable def minMetricArchiveCard {Θ A : Type*}
@@ -360,6 +360,7 @@ theorem unitInterval_exists_finite_cover (r : ℝ) (hr : 0 < r) :
     have h2r_ne : (2 * r : ℝ) ≠ 0 := by positivity
     exact one_div_mul_cancel h2r_ne
   rw [hlhs] at hmul
+  have hcomm : r * (2 * ((n + 1 : ℕ) : ℝ)) = ((n + 1 : ℕ) : ℝ) * (2 * r) := by ring
   linarith
 
 end MetricCoveringSharpness

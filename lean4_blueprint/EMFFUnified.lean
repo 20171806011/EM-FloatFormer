@@ -7,60 +7,48 @@ module
 
 public import EMFFUnified.MasterObject
 public import EMFFUnified.TheoremUContFiniteAndMetric
+public import EMFFUnified.DynamicExpCategory
+public import EMFFUnified.NoncompactGauge
+public import EMFFUnified.HardwareGaugeExt
+public import EMFFUnified.VariationalDuality
 public import EMFFUnified.PeelingConservation
+public import EMFFUnified.CoChannelIdentifiability
 public import EMFFUnified.AxiomSlotTheoryB
 public import EMFFUnified.BridgeB08TieMargin
+public import EMFFUnified.RationalEntropyOC03
+public import EMFFUnified.AdaptiveTransferOC04
 public import EMFFUnified.LowRankLoRAGap
+public import EMFFUnified.StiefelLoRA
 public import EMFFUnified.TransferXT2
+public import EMFFUnified.ConformalCalibration
+public import EMFFUnified.MuseumCounterexamples
 public import EMFFUnified.PillarBridges
+public import EMFFUnified.AdaptiveRecoveryOC01
+public import EMFFUnified.ConformalTopKRescue
+public import EMFFUnified.StreamingConformalACI
 
 /-!
-# EM-FloatFormer Grand Unified Theory — Cloud-CI Lean 4.36.0 Root Module (`EMFFUnified.lean`)
+# EM-FloatFormer Grand Unified Theory — Unified Lean 4.36.0 + Mathlib4 Kernel Root
 
-Aggregates all eight unified kernel modules (`113` exported theorems, `17` consumed structures):
-1. `EMFFUnified.MasterObject` (`23` theorems, GUT-17/GUT-01) — Minimal core
-   `StatisticalExperiment`, `ExpMorphism`, five strictly typed extension structures
-   (`SymModule`, `ArcModule`, `AcqModule`, `IntModule`, `CalModule`), finite **Theorem U**,
-   `THM-U-CONT` metric-net and subcover kernels, necessity counterexamples (`CE-U1`, `CE-U4`),
-   and strict minimax quantifier-order separation.
-2. `EMFFUnified.TheoremUContFiniteAndMetric` (`18` theorems, GUT-01 extension) — `ExpMorphism`
-   category laws, exact metric covering-number sharpness (`M*_arc(r, 0) = ⌈1/(2r)⌉`),
-   right-continuity of antitone `ℕ`-valued step functions, and all five necessity
-   counterexamples `CE-U1`..`CE-U5`.
-3. `EMFFUnified.PeelingConservation` (`22` theorems, GUT-12 extension) — Adaptive
-   conditional-TC peeling conservation, supermartingale decay, `1 : 1/2 : 3/8` circle
-   discretization constants, shifted Bernoulli-2 `L^1 = 1/16` Peano kernel, `M-023` quartic
-   Voronoi bracket, `M-026` Markov-on-`TV^2` & `W_2^2` high-prob guards, and co-channel MIMO
-   capacity–defect conservation.
-4. `EMFFUnified.AxiomSlotTheoryB` (`7` theorems, GUT-17/GUT-06) — Minimal 3-atomic-axiom
-   pluggable `structure AxiomSlotTheoryB` (`abbrev AxiomSlot_TheoryB`, ZERO custom `axiom`s!),
-   concrete non-empty `Theory B-1780` witness (`theoryB1780_verified_fragment`),
-   `B08TieMarginGuard`, `residualHistoryTC_guards`, and zero-axiom Derived Theorems `D1`–`D3`.
-5. `EMFFUnified.BridgeB08TieMargin` (`10` theorems, GUT-06 extension) — Bridge B-08 abstract
-   and cyclic `C_M` Haar tie-margin invariance, boundary sharpness, sharp posterior TV kernel,
-   and exact rational Witness 1 (`161/800` bits collapse & `3/4` family).
-6. `EMFFUnified.LowRankLoRAGap` (`13` theorems, GUT-09 extension) — Barvinok–Pataki arithmetic
-   rank threshold, `2 × 2` symmetric-part inertia & pure-inequality impossibility, convex-hull
-   separation, 3-level Theorem 1C breakdown (`0 < √2 - 1 < 1`), `θ₀`-anchored escape,
-   `M-035b` Frobenius-ball ejection, and Depth-3 ReLU-mask interlocking barrier.
-7. `EMFFUnified.TransferXT2` (`13` theorems, GUT-17/GUT-10) — Five-Law coupled
-   **Theorem XT-2** (`NoncompactGaugeBudget`, `M-023` cosine sign guard, `XT2Budget`,
-   `etaEff`, exact closed-form `radialConjugate`, `betaRisk`, `betaRankRisk`, monotonicity,
-   Law IV slot transfer, exact IFF & rank-`r` spectral cutoffs, strict 5/5 Removal Tests,
-   and acyclic `COR-XT2-CAL`).
-8. `EMFFUnified.PillarBridges` (`7` theorems, GUT-17) — Cloud-CI provenance registry (`886`
-   audited declarations across the 5 existing green branches) and cross-pillar adapter theorems.
+Root aggregation module importing all `21` submodules of `EMFFUnified`
+and executing a 100% `#print axioms` verification footer over every exported theorem
+declaration across the blueprint.
 
-**Epistemic Notice**: This root module is a cloud-CI-ready Lean 4.36.0 blueprint
-(`lean4_blueprint_decl`); it is NOT tagged `KERNEL_VERIFIED_*` until compiled and audited
-exclusively on GitHub Actions `ubuntu-latest` (`ci_workflow_emff_unified.yml`).
+- **Toolchain Pin:** `leanprover/lean4:v4.36.0` + Mathlib `rev = "v4.36.0"`.
+- **Foundations Policy:** Zero `sorry`, zero `admit`, zero `native_decide`, zero custom
+  `axiom`, zero `opaque`; pending Law IV Theory B constants live strictly inside
+  `structure AxiomSlotTheoryB` (`abbrev AxiomSlot_TheoryB`).
+- **Epistemic Discipline:** Strictly tagged `lean4_blueprint_decl` until compiled and
+  axiom-audited on GitHub Actions `ubuntu-latest`.
 -/
 
 @[expose] public section
 
-/-! ## Full Kernel Axiom Audit Footer (`#print axioms` — 113 Exported Theorems) -/
+namespace EMFFUnified
 
--- EMFFUnified.MasterObject (23 audited theorems)
+/-! ## 100% Automated `#print axioms` Audit Footer -/
+
+-- MasterObject (23 theorems)
 #print axioms EMFFUnified.MasterObject.finDist_prob_le_one
 #print axioms EMFFUnified.MasterObject.finDist_expect_nonneg
 #print axioms EMFFUnified.MasterObject.feasibleSet_mono
@@ -85,7 +73,7 @@ exclusively on GitHub Actions `ubuntu-latest` (`ci_workflow_emff_unified.yml`).
 #print axioms EMFFUnified.MasterObject.minimax_finset_sup_inf_le_inf_sup
 #print axioms EMFFUnified.MasterObject.minimax_quantifier_order_strict_separation
 
--- EMFFUnified.TheoremUCont (18 audited theorems)
+-- TheoremUContFiniteAndMetric (18 theorems)
 #print axioms EMFFUnified.TheoremUCont.expMorphism_id_comp
 #print axioms EMFFUnified.TheoremUCont.expMorphism_comp_id
 #print axioms EMFFUnified.TheoremUCont.expMorphism_comp_assoc
@@ -105,7 +93,66 @@ exclusively on GitHub Actions `ubuntu-latest` (`ci_workflow_emff_unified.yml`).
 #print axioms EMFFUnified.TheoremUCont.ce_u4_compact_unit_interval_usc_failure
 #print axioms EMFFUnified.TheoremUCont.ce_u5_compact_theta_noncompact_query_split
 
--- EMFFUnified.PeelingConservation (22 audited theorems)
+-- DynamicExpCategory (13 theorems)
+#print axioms EMFFUnified.DynamicExp.causalMorphism2_id_comp
+#print axioms EMFFUnified.DynamicExp.causalMorphism2_comp_id
+#print axioms EMFFUnified.DynamicExp.causalMorphism2_comp_assoc
+#print axioms EMFFUnified.DynamicExp.thm_dyn_monotone_adapted_risk_pullback
+#print axioms EMFFUnified.DynamicExp.thm_dyn_monotone_bsc_exact_witness
+#print axioms EMFFUnified.DynamicExp.ce_dyn1_markov_floor
+#print axioms EMFFUnified.DynamicExp.ce_dyn1_non_markov_leak_violation
+#print axioms EMFFUnified.DynamicExp.ce_dyn2_anticipatory_reverses_dynamic_risk
+#print axioms EMFFUnified.DynamicExp.v60_zoom_ddc_full_system_achievable
+#print axioms EMFFUnified.DynamicExp.v60_rt1_drop_zoom_sensor_wideband_infeasible
+#print axioms EMFFUnified.DynamicExp.v60_rt1_drop_zoom_sensor_1d_singularity_infeasible
+#print axioms EMFFUnified.DynamicExp.v60_rt2_drop_stream_arc_m2_strict_failure
+#print axioms EMFFUnified.DynamicExp.v60_rt3_drop_causal_acq_blind_zoom_failure
+
+-- NoncompactGauge (14 theorems)
+#print axioms EMFFUnified.NoncompactGauge.phiOrth_bounds_on_unit_interval
+#print axioms EMFFUnified.NoncompactGauge.phiOrth_strict_gt_sqrt
+#print axioms EMFFUnified.NoncompactGauge.m027_exact_rational_orthogonal_tail_refutation
+#print axioms EMFFUnified.NoncompactGauge.phiNorm_sharp_unit_interval_bounds
+#print axioms EMFFUnified.NoncompactGauge.phiNorm_global_safe_envelope
+#print axioms EMFFUnified.NoncompactGauge.phiNorm_refutes_sqrt2_at_eleven_tenths
+#print axioms EMFFUnified.NoncompactGauge.phiNorm_unit_sphere_sharp_attainment
+#print axioms EMFFUnified.NoncompactGauge.haar_nonperiodic_deriv_mismatch_ratio_eight_thirds
+#print axioms EMFFUnified.NoncompactGauge.haar_c01_vs_c11_rate_separation
+#print axioms EMFFUnified.NoncompactGauge.affPlus_group_laws
+#print axioms EMFFUnified.NoncompactGauge.affPlus_modular_homomorphism_and_nonunimodular
+#print axioms EMFFUnified.NoncompactGauge.hw_compact_pulse_folner_collapse
+#print axioms EMFFUnified.NoncompactGauge.iq_imbalance_singular_values_and_cond
+#print axioms EMFFUnified.NoncompactGauge.iq_imbalance_s6_triplet_rational_breakdown
+
+-- HardwareGaugeExt (8 theorems)
+#print axioms EMFFUnified.HardwareGaugeExt.pa_constant_envelope_reduces_to_scale_phase
+#print axioms EMFFUnified.HardwareGaugeExt.pa_cubic_clipping_rational_gaussian_flip
+#print axioms EMFFUnified.HardwareGaugeExt.pa_saleh_strictly_positive_gaussian_flip
+#print axioms EMFFUnified.HardwareGaugeExt.improper_pythagorean_345_blind_whitening_collapse
+#print axioms EMFFUnified.HardwareGaugeExt.affHWCarnot_group_laws
+#print axioms EMFFUnified.HardwareGaugeExt.affHWCarnot_nonunimodular_homomorphism
+#print axioms EMFFUnified.HardwareGaugeExt.affHWSymp_group_laws_and_exact_unimodularity
+#print axioms EMFFUnified.HardwareGaugeExt.ofdm_vs_chirp_sfo_scaling_laws
+
+-- VariationalDuality (16 theorems)
+#print axioms EMFFUnified.VariationalDuality.five_tier_quantifier_diamond
+#print axioms EMFFUnified.VariationalDuality.five_tier_total_chain_of_collapse
+#print axioms EMFFUnified.VariationalDuality.jensen_rand_infsup_lt_det_supinf_witness
+#print axioms EMFFUnified.VariationalDuality.lecam_bec_to_bsc_exact_duality
+#print axioms EMFFUnified.VariationalDuality.lecam_bsc_to_bec_exact_duality
+#print axioms EMFFUnified.VariationalDuality.c5_fractional_cover_exact_duality
+#print axioms EMFFUnified.VariationalDuality.c5_integral_cover_strict_gap_and_k1_drop
+#print axioms EMFFUnified.VariationalDuality.m008_positive_slack_not_cone
+#print axioms EMFFUnified.VariationalDuality.m009_nonconvex_union_duality_gap
+#print axioms EMFFUnified.VariationalDuality.m033a_pure_ineq_dual_ball_strict_separation
+#print axioms EMFFUnified.VariationalDuality.radialConj_neg_convex_and_antitone_in_R
+#print axioms EMFFUnified.VariationalDuality.exact_iff_zero_edit_spectral_cutoff
+#print axioms EMFFUnified.VariationalDuality.m_prot_positive_beta_strict_nonconcavity
+#print axioms EMFFUnified.VariationalDuality.saturated_manifold_indefinite_hessian_det_neg_one
+#print axioms EMFFUnified.VariationalDuality.bellman_martingale_duality_finite
+#print axioms EMFFUnified.VariationalDuality.xor_synergy_random_stopping_vs_hard_cap
+
+-- PeelingConservation (22 theorems)
 #print axioms EMFFUnified.PeelingConservation.peeling_telescope_deterministic
 #print axioms EMFFUnified.PeelingConservation.peeling_supermartingale_antitone
 #print axioms EMFFUnified.PeelingConservation.peeling_sum_le_initial
@@ -119,8 +166,8 @@ exclusively on GitHub Actions `ubuntu-latest` (`ci_workflow_emff_unified.yml`).
 #print axioms EMFFUnified.PeelingConservation.shiftedBernoulli2_factor
 #print axioms EMFFUnified.PeelingConservation.shiftedBernoulli2_sign_regions
 #print axioms EMFFUnified.PeelingConservation.shiftedBernoulli2_l1_eq_one_sixteenth
-#print axioms EMFFUnified.PeelingConservation.median_shift_strictly_improves_peano_constant
 #print axioms EMFFUnified.PeelingConservation.peano_from_shifted_l1_constant
+#print axioms EMFFUnified.PeelingConservation.median_shift_strictly_improves_peano_constant
 #print axioms EMFFUnified.PeelingConservation.voronoi_m023_quartic_bracket
 #print axioms EMFFUnified.PeelingConservation.finDist_markov_nonneg
 #print axioms EMFFUnified.PeelingConservation.m026_markov_tv_sq_high_prob_guard
@@ -129,7 +176,31 @@ exclusively on GitHub Actions `ubuntu-latest` (`ci_workflow_emff_unified.yml`).
 #print axioms EMFFUnified.PeelingConservation.cochannel_mimo_capacity_defect_conservation
 #print axioms EMFFUnified.PeelingConservation.cochannel_correlated_phase_boundary
 
--- EMFFUnified.TheoryB (7 audited theorems)
+-- CoChannelIdentifiability (22 theorems)
+#print axioms Mat2.mul_assoc
+#print axioms Mat2.mul_one
+#print axioms Mat2.one_mul
+#print axioms Mat2.det_mul
+#print axioms Mat2.transpose_mul
+#print axioms EMFFUnified.CoChannelIdentifiability.kruskal_two_slice_unique_monomial
+#print axioms EMFFUnified.CoChannelIdentifiability.rotSO2_mul_transpose
+#print axioms EMFFUnified.CoChannelIdentifiability.rotSO2_transpose_mul
+#print axioms EMFFUnified.CoChannelIdentifiability.rotSO2_det
+#print axioms EMFFUnified.CoChannelIdentifiability.so2_mixing_invariance
+#print axioms EMFFUnified.CoChannelIdentifiability.so2_preserves_isotropic_caf_slices
+#print axioms EMFFUnified.CoChannelIdentifiability.constellation_fourth_cumulants
+#print axioms EMFFUnified.CoChannelIdentifiability.pythagorean_so2_non_monomial_witness
+#print axioms EMFFUnified.CoChannelIdentifiability.coherenceCap_zero
+#print axioms EMFFUnified.CoChannelIdentifiability.coherenceCap_nonneg
+#print axioms EMFFUnified.CoChannelIdentifiability.coherenceCap_strictMono
+#print axioms EMFFUnified.CoChannelIdentifiability.coherenceCap_mono
+#print axioms EMFFUnified.CoChannelIdentifiability.hann_beats_dirichlet_envelope
+#print axioms EMFFUnified.CoChannelIdentifiability.hann_exact_factor_at_five_halves
+#print axioms EMFFUnified.CoChannelIdentifiability.stiefel2_preserves_norm_sq
+#print axioms EMFFUnified.CoChannelIdentifiability.complex_scalar_mul_comm_u1
+#print axioms EMFFUnified.CoChannelIdentifiability.spectral_bin_filter_u1_equivariant
+
+-- AxiomSlotTheoryB (7 theorems)
 #print axioms EMFFUnified.TheoryB.b08_tie_margin_blocks_haar_flip
 #print axioms EMFFUnified.TheoryB.residualHistoryTC_guards
 #print axioms EMFFUnified.TheoryB.theoryB1780_fragment_nonvacuous
@@ -138,7 +209,7 @@ exclusively on GitHub Actions `ubuntu-latest` (`ci_workflow_emff_unified.yml`).
 #print axioms EMFFUnified.TheoryB.theoryB_d3_xt2_deficit_transfer
 #print axioms EMFFUnified.TheoryB.theoryB_d3_deficit_mono
 
--- EMFFUnified.BridgeB08 (10 audited theorems)
+-- BridgeB08TieMargin (10 theorems)
 #print axioms EMFFUnified.BridgeB08.b08_abstract_step_argmax_invariant
 #print axioms EMFFUnified.BridgeB08.b08_multistep_greedy_path_invariant
 #print axioms EMFFUnified.BridgeB08.b08_cm_haar_step_argmax_invariant
@@ -150,7 +221,42 @@ exclusively on GitHub Actions `ubuntu-latest` (`ci_workflow_emff_unified.yml`).
 #print axioms EMFFUnified.BridgeB08.b08_witness1_nats_positive_drop
 #print axioms EMFFUnified.BridgeB08.b08_bec_limit_ratio_three_quarters
 
--- EMFFUnified.LowRankLoRA (13 audited theorems)
+-- RationalEntropyOC03 (13 theorems)
+#print axioms EMFFUnified.RationalEntropyOC03.nat_two_pow_mul_odd
+#print axioms EMFFUnified.RationalEntropyOC03.rational_entropy_diophantine_impossible
+#print axioms EMFFUnified.RationalEntropyOC03.binaryEntropyNats_ne_rat_mul_log_two
+#print axioms EMFFUnified.RationalEntropyOC03.r304_root_d_irrational_form
+#print axioms EMFFUnified.RationalEntropyOC03.singleBankErr_ge_card_sub_one
+#print axioms EMFFUnified.RationalEntropyOC03.dualBank_cell_err_sum_ge_two_mul_card_sub_one
+#print axioms EMFFUnified.RationalEntropyOC03.dualBank_partition_err_sum_ge
+#print axioms EMFFUnified.RationalEntropyOC03.dualBank_n1_rand_opt_and_gap
+#print axioms EMFFUnified.RationalEntropyOC03.dualBank_n2_rand_opt_and_gap
+#print axioms EMFFUnified.RationalEntropyOC03.kco_riesz_exponent_real_part_pos
+#print axioms EMFFUnified.RationalEntropyOC03.kco_quadratic_coercivity
+#print axioms EMFFUnified.RationalEntropyOC03.kco_quadratic_gain_ceiling
+#print axioms EMFFUnified.RationalEntropyOC03.klo_kco_two_component_gap_identity
+
+-- AdaptiveTransferOC04 (18 theorems)
+#print axioms EMFFUnified.AdaptiveTransferOC04.oc04_t1_logloss_gap_and_capacity_floor
+#print axioms EMFFUnified.AdaptiveTransferOC04.oc04_t1_dual_tc_mi_coupling
+#print axioms EMFFUnified.AdaptiveTransferOC04.oc04_t1_coord_vs_joint_logloss_peeling
+#print axioms EMFFUnified.AdaptiveTransferOC04.oc04_t1_single_tree_path_kl_conservation
+#print axioms EMFFUnified.AdaptiveTransferOC04.sum_sq_le_sq_sum_nonneg
+#print axioms EMFFUnified.AdaptiveTransferOC04.oc04_t2_brier_l2_le_half_l1_sq
+#print axioms EMFFUnified.AdaptiveTransferOC04.oc04_t2_brier_le_kl_from_pinsker
+#print axioms EMFFUnified.AdaptiveTransferOC04.log_le_sub_one
+#print axioms EMFFUnified.AdaptiveTransferOC04.klBer_nonneg
+#print axioms EMFFUnified.AdaptiveTransferOC04.oc04_t4_klBer_flip_identity
+#print axioms EMFFUnified.AdaptiveTransferOC04.oc04_t4_margin_linear_pointwise_sharp
+#print axioms EMFFUnified.AdaptiveTransferOC04.oc04_t4_margin_linear_endpoint_one
+#print axioms EMFFUnified.AdaptiveTransferOC04.oc04_w2_bec_beats_bsc_mi_yet_loses_bit_error
+#print axioms EMFFUnified.AdaptiveTransferOC04.oc04_w2_qary_vertex_exact_formula
+#print axioms EMFFUnified.AdaptiveTransferOC04.oc04_w2_exact_barriers_q2_q3_q4_q7
+#print axioms EMFFUnified.AdaptiveTransferOC04.oc04_w2_q7_lec2_vs_qsc_inversion
+#print axioms EMFFUnified.AdaptiveTransferOC04.oc04_t6_unconditional_archive_greedy_transfer
+#print axioms EMFFUnified.AdaptiveTransferOC04.oc04_t6_slot_coupled_greedy_transfer
+
+-- LowRankLoRAGap (13 theorems)
 #print axioms EMFFUnified.LowRankLoRA.barvinokPatakiRank_spec
 #print axioms EMFFUnified.LowRankLoRA.barvinokPatakiRank_eq_of_bounds
 #print axioms EMFFUnified.LowRankLoRA.barvinokPatakiRank_tri_transition
@@ -165,7 +271,20 @@ exclusively on GitHub Actions `ubuntu-latest` (`ci_workflow_emff_unified.yml`).
 #print axioms EMFFUnified.LowRankLoRA.depth3_relu_mask_interlocking_rank1_impossible
 #print axioms EMFFUnified.LowRankLoRA.m035b_bp_frobenius_ball_ejection
 
--- EMFFUnified.TransferXT2 (13 audited theorems)
+-- StiefelLoRA (11 theorems)
+#print axioms EMFFUnified.StiefelLoRA.cayley2_solves_cayley_equation
+#print axioms EMFFUnified.StiefelLoRA.cayley2_exact_orthogonality
+#print axioms EMFFUnified.StiefelLoRA.cayley2_preserves_stiefel_frame
+#print axioms EMFFUnified.StiefelLoRA.cayley2_exact_curvature_residual_bound
+#print axioms EMFFUnified.StiefelLoRA.euclidean_tangent_step_gram_drift
+#print axioms EMFFUnified.StiefelLoRA.complex_cayley1_unitary
+#print axioms EMFFUnified.StiefelLoRA.prefix_latched_text_branch_zero_drift
+#print axioms EMFFUnified.StiefelLoRA.attention_tied_qk_rank1_det_nonpos
+#print axioms EMFFUnified.StiefelLoRA.attention_bottleneck_impossible
+#print axioms EMFFUnified.StiefelLoRA.attention_anchored_untied_escape
+#print axioms EMFFUnified.StiefelLoRA.attention_anchored_untied_escape_rational_half
+
+-- TransferXT2 (13 theorems)
 #print axioms EMFFUnified.TransferXT2.epsHaar_nonneg_and_mono
 #print axioms EMFFUnified.TransferXT2.law1_m023_cosine_strictly_below_geodesic
 #print axioms EMFFUnified.TransferXT2.radialConjugate_ge_eval
@@ -180,7 +299,42 @@ exclusively on GitHub Actions `ubuntu-latest` (`ci_workflow_emff_unified.yml`).
 #print axioms EMFFUnified.TransferXT2.xt2_five_law_removal_tests
 #print axioms EMFFUnified.TransferXT2.cor_xt2_cal_acyclic_safety
 
--- EMFFUnified.PillarBridges (7 audited theorems)
+-- ConformalCalibration (20 theorems)
+#print axioms EMFFUnified.ConformalCalibration.conformal_resolvability_iff
+#print axioms EMFFUnified.ConformalCalibration.conformal_concrete_resolvability_thresholds
+#print axioms EMFFUnified.ConformalCalibration.barber_weighted_pvalue_norm
+#print axioms EMFFUnified.ConformalCalibration.barber_w3_unmonotone_weight_inflation
+#print axioms EMFFUnified.ConformalCalibration.depth3_bonferroni_budget_audit
+#print axioms EMFFUnified.ConformalCalibration.by_simes_padded_single_node_iff
+#print axioms EMFFUnified.ConformalCalibration.xt_cal_selective_safety_mixture_and_prior_free
+#print axioms EMFFUnified.ConformalCalibration.m036_conditional_acting_amplification
+#print axioms EMFFUnified.ConformalCalibration.m036_exact_rational_sharp_witness_w1
+#print axioms EMFFUnified.ConformalCalibration.rt3_top1_argmax_unsafe_witness
+#print axioms EMFFUnified.ConformalCalibration.m037a_step_score_refutes_universal_tv_lipschitz
+#print axioms EMFFUnified.ConformalCalibration.cor_xt_cal_xt2_branch_b2_distribution_free_inflation
+#print axioms EMFFUnified.ConformalCalibration.cor_xt_cal_xt2_branch_b1_acyclic_safety
+#print axioms EMFFUnified.ConformalCalibration.tension_t04_exact_rational_anchors
+#print axioms EMFFUnified.ConformalCalibration.m037b_quantifier_gap_forces_abstain
+#print axioms EMFFUnified.ConformalCalibration.tree_dp_calibration_sample_totals
+#print axioms EMFFUnified.ConformalCalibration.w2_swap_tv_sharp_3pt
+#print axioms EMFFUnified.ConformalCalibration.w2_barber_resolvability_drift_uncertainty
+#print axioms EMFFUnified.ConformalCalibration.w2_aci_projected_telescoping_step_and_thaw
+#print axioms EMFFUnified.ConformalCalibration.w2_ssqpc_necessary_tv_and_gate_a_caps
+
+-- MuseumCounterexamples (11 theorems)
+#print axioms EMFFUnified.MuseumCounterexamples.m023_sin_strictly_above_cubic
+#print axioms EMFFUnified.MuseumCounterexamples.m023_all_bit_budgets_cosine_strictly_below_geodesic
+#print axioms EMFFUnified.MuseumCounterexamples.m023_b1_exact_closed_form_witness
+#print axioms EMFFUnified.MuseumCounterexamples.m023_valid_uniform_two_sided_bracket
+#print axioms EMFFUnified.MuseumCounterexamples.m024_bit_nat_omission_strict_negative_entropy
+#print axioms EMFFUnified.MuseumCounterexamples.m024_capacity_inflation_exceeds_44_percent
+#print axioms EMFFUnified.MuseumCounterexamples.m024_exponential_collapse_factor
+#print axioms EMFFUnified.MuseumCounterexamples.m025_pointwise_fixed_shift_vanishes
+#print axioms EMFFUnified.MuseumCounterexamples.m025_uniform_quantifier_swap_exact_separation
+#print axioms EMFFUnified.MuseumCounterexamples.m026_expectation_vs_worst_history_cutoff_inversion
+#print axioms EMFFUnified.MuseumCounterexamples.m026_markov_tv_sq_repair_restores_cutoff_soundness
+
+-- PillarBridges (7 theorems)
 #print axioms EMFFUnified.PillarBridges.five_green_pillars_audit_summary
 #print axioms EMFFUnified.PillarBridges.bridge_law1_umt3_haar_dyadic_quarter
 #print axioms EMFFUnified.PillarBridges.bridge_law2_umt2_cover_hierarchy_to_nats
@@ -188,3 +342,50 @@ exclusively on GitHub Actions `ubuntu-latest` (`ci_workflow_emff_unified.yml`).
 #print axioms EMFFUnified.PillarBridges.bridge_law4_umt1_zero_info_abstention
 #print axioms EMFFUnified.PillarBridges.bridge_law5_m01v2_lora_schur_identity
 #print axioms EMFFUnified.PillarBridges.bridge_xt2_specializes_to_xt1
+
+-- AdaptiveRecoveryOC01 (14 theorems)
+#print axioms EMFFUnified.AdaptiveRecoveryOC01.discrepancy_nine_state_identity
+#print axioms EMFFUnified.AdaptiveRecoveryOC01.bridge_sixteen_state_identities
+#print axioms EMFFUnified.AdaptiveRecoveryOC01.oc01_t2_active_bridge_closure
+#print axioms EMFFUnified.AdaptiveRecoveryOC01.oc01_w2_t1_two_channel_bridge_closure
+#print axioms EMFFUnified.AdaptiveRecoveryOC01.oc01_w2_constant_damping_zero_survival_closure
+#print axioms EMFFUnified.AdaptiveRecoveryOC01.oc01_t3_star_forest_hall_transport_one
+#print axioms EMFFUnified.AdaptiveRecoveryOC01.oc01_t3_same_target_amplification_vs_disjoint_transport
+#print axioms EMFFUnified.AdaptiveRecoveryOC01.oc01_t3_forest_edge_peeling_nonneg
+#print axioms EMFFUnified.AdaptiveRecoveryOC01.m040_product_zero_mean_single_coord
+#print axioms EMFFUnified.AdaptiveRecoveryOC01.m040_pivotal_zero_mean_sum
+#print axioms EMFFUnified.AdaptiveRecoveryOC01.m040_log_le_two_sqrt
+#print axioms EMFFUnified.AdaptiveRecoveryOC01.m040_blowup_ratio_exceeds_any_constant
+#print axioms EMFFUnified.AdaptiveRecoveryOC01.oc01_t1c_hub_information_ceiling
+#print axioms EMFFUnified.AdaptiveRecoveryOC01.oc01_t4_additive_menu_hub_absorption
+
+-- ConformalTopKRescue (13 theorems)
+#print axioms EMFFUnified.ConformalTopKRescue.conformal_set_k_zero_error_collapse_on_lec
+#print axioms EMFFUnified.ConformalTopKRescue.conformal_set_k_monotone_reduction_on_lec
+#print axioms EMFFUnified.ConformalTopKRescue.conformal_set_k_beats_top1_on_profile
+#print axioms EMFFUnified.ConformalTopKRescue.chow_abstention_strictly_beats_top1_on_lec
+#print axioms EMFFUnified.ConformalTopKRescue.chow_abstention_phase_transition_iff_on_lec
+#print axioms EMFFUnified.ConformalTopKRescue.chow_subhalf_cost_dominates_all_lec
+#print axioms EMFFUnified.ConformalTopKRescue.chow_risk_uniform_upper_cap
+#print axioms EMFFUnified.ConformalTopKRescue.chow_anomaly_le_cost
+#print axioms EMFFUnified.ConformalTopKRescue.fanoTopK_specializes_top1
+#print axioms EMFFUnified.ConformalTopKRescue.fanoTopK_endpoints
+#print axioms EMFFUnified.ConformalTopKRescue.topk_kovalevskij_k2_skips_l3_and_l4
+#print axioms EMFFUnified.ConformalTopKRescue.qwen_q7_lec2_lec3_conformal_and_chow_rescue
+#print axioms EMFFUnified.ConformalTopKRescue.openset_q100_lec6_conformal_and_chow_rescue
+
+-- StreamingConformalACI (12 theorems)
+#print axioms EMFFUnified.StreamingConformalACI.swap_tv_sharp_3pt_vs_2pt
+#print axioms EMFFUnified.StreamingConformalACI.sliding_window_drift_coeff_eq_W
+#print axioms EMFFUnified.StreamingConformalACI.barber_resolvability_drift_uncertainty
+#print axioms EMFFUnified.StreamingConformalACI.barber_vs_window_concrete_2to1_ratios
+#print axioms EMFFUnified.StreamingConformalACI.aci_thaw_equals_m_min_symmetry
+#print axioms EMFFUnified.StreamingConformalACI.aci_empty_set_runaway_trap
+#print axioms EMFFUnified.StreamingConformalACI.aci_delayed_finite_horizon_selective_safety
+#print axioms EMFFUnified.StreamingConformalACI.aci_burst_m036_exact_witness
+#print axioms EMFFUnified.StreamingConformalACI.ssqpc_necessary_tv_and_gate_a_floors
+#print axioms EMFFUnified.StreamingConformalACI.ssqpc_dual_gate_dominates_single_gate
+#print axioms EMFFUnified.StreamingConformalACI.multi_round_quadratic_subadditivity_3step
+#print axioms EMFFUnified.StreamingConformalACI.cor_xt_cal_xt3_exact_rational_trajectory
+
+end EMFFUnified

@@ -31,14 +31,64 @@ EXPECTED_TOOLCHAIN = "leanprover/lean4:v4.36.0"
 EXPECTED_SUBMODULES = [
     "MasterObject",
     "TheoremUContFiniteAndMetric",
+    "DynamicExpCategory",
+    "NoncompactGauge",
+    "HardwareGaugeExt",
+    "VariationalDuality",
     "PeelingConservation",
+    "CoChannelIdentifiability",
     "AxiomSlotTheoryB",
     "BridgeB08TieMargin",
+    "RationalEntropyOC03",
+    "AdaptiveTransferOC04",
+    "ConformalTopKRescue",
     "LowRankLoRAGap",
+    "StiefelLoRA",
     "TransferXT2",
+    "ConformalCalibration",
+    "StreamingConformalACI",
+    "MuseumCounterexamples",
     "PillarBridges",
 ]
 ALLOWED_STD_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
+VERIFIED_GREEN_MATHLIB_IMPORTS = {
+    "Mathlib.Algebra.BigOperators.Field",
+    "Mathlib.Algebra.BigOperators.Fin",
+    "Mathlib.Algebra.BigOperators.Intervals",
+    "Mathlib.Algebra.Order.Archimedean.Real.Basic",
+    "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+    "Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset",
+    "Mathlib.Algebra.Order.BigOperators.Ring.Finset",
+    "Mathlib.Analysis.Calculus.Deriv.MeanValue",
+    "Mathlib.Analysis.Complex.Exponential",
+    "Mathlib.Analysis.Real.Pi.Bounds",
+    "Mathlib.Analysis.Real.Sqrt",
+    "Mathlib.Analysis.SpecialFunctions.ExpDeriv",
+    "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+    "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+    "Mathlib.Analysis.SpecialFunctions.Sqrt",
+    "Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic",
+    "Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv",
+    "Mathlib.Basic.Complex.BigOperators",
+    "Mathlib.Basic.Real.Basic",
+    "Mathlib.Data.Finset.Max",
+    "Mathlib.Data.Finset.Sort",
+    "Mathlib.Data.Fintype.BigOperators",
+    "Mathlib.Data.Fintype.Card",
+    "Mathlib.Data.Fintype.Order",
+    "Mathlib.Data.Fintype.Perm",
+    "Mathlib.Data.Fintype.Pi",
+    "Mathlib.Data.Fintype.Powerset",
+    "Mathlib.Data.Fintype.Prod",
+    "Mathlib.Data.Fintype.Sum",
+    "Mathlib.Data.Rat.Cast.Order",
+    "Mathlib.Tactic.FieldSimp",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.NormNum",
+    "Mathlib.Tactic.Positivity",
+    "Mathlib.Tactic.Ring",
+    "Mathlib.Topology.Order.Real",
+}
 
 
 def build_privacy_regex() -> re.Pattern[str]:
@@ -154,10 +204,14 @@ def scan_lean_file(path: Path, text: str, errors: list[str]) -> dict[str, object
 
     theorems: list[str] = []
     thm_pat = re.compile(
-        r"(?m)^\s*(?:@\[[^\]]*\]\s*)*(?:(?:public|private|protected|noncomputable|scoped)\s+)*"
+        r"(?m)^\s*(?:@\[[^\]]*\]\s*)*(?:(?:public|protected|noncomputable|scoped)\s+)*"
         r"theorem\s+([A-Za-z_][A-Za-z0-9_.']*)"
     )
     for m in thm_pat.finditer(stripped):
+        line_start = stripped.rfind("\n", 0, m.start()) + 1
+        prefix = stripped[line_start:m.start()]
+        if re.search(r"\bprivate\b", prefix):
+            continue
         name = m.group(1)
         fq = f"{namespace}.{name}" if namespace and "." not in name else name
         theorems.append(fq)
@@ -170,11 +224,32 @@ def scan_lean_file(path: Path, text: str, errors: list[str]) -> dict[str, object
     for m in struct_pat.finditer(stripped):
         structs.append(m.group(1))
 
+    mathlib_imports = re.findall(
+        r"(?m)^\s*(?:public\s+)?import\s+(Mathlib\.[A-Za-z0-9_.]+)", stripped
+    )
+    unverified_imports = [
+        imp for imp in mathlib_imports if imp not in VERIFIED_GREEN_MATHLIB_IMPORTS
+    ]
+    advisories: list[str] = []
+    for imp in unverified_imports:
+        advisories.append(f"{path.name}: unverified Mathlib import '{imp}'")
+    if re.search(r"\bdif_pos\b", stripped):
+        advisories.append(f"{path.name}: uses 'dif_pos' (0 hits in 5 green v4.36.0 repos)")
+    if re.search(r"\bif_pos\b|\bif_neg\b", stripped):
+        advisories.append(f"{path.name}: uses deprecated 'if_pos'/'if_neg' (breaks 0-warning CI)")
+    stripped_lines = stripped.splitlines()
+    for idx, ln in enumerate(stripped_lines, 1):
+        if re.search(r"\brefine\b", ln):
+            window = "\n".join(stripped_lines[idx - 1 : min(len(stripped_lines), idx + 4)])
+            if "?_" not in window:
+                advisories.append(f"{path.name}:L{idx}: possible zero-hole refine (style.refine)")
+
     return {
         "namespace": namespace,
         "theorems": theorems,
         "structures": structs,
         "stripped": stripped,
+        "advisories": advisories,
     }
 
 
@@ -254,6 +329,7 @@ def run_audit(blueprint_dir: Path, axiom_log: Path | None = None) -> dict[str, o
     all_theorems: list[str] = []
     all_structures: dict[str, str] = {}
     all_stripped_concat: list[str] = []
+    all_advisories: list[str] = []
 
     for sub in actual_subs:
         p = sub_dir / f"{sub}.lean"
@@ -261,6 +337,7 @@ def run_audit(blueprint_dir: Path, axiom_log: Path | None = None) -> dict[str, o
         info = scan_lean_file(p, txt, errors)
         sub_infos[sub] = info
         all_theorems.extend(info["theorems"])  # type: ignore[arg-type]
+        all_advisories.extend(info["advisories"])  # type: ignore[arg-type]
         for st in info["structures"]:  # type: ignore[union-attr]
             all_structures[st] = sub
         all_stripped_concat.append(str(info["stripped"]))
@@ -330,6 +407,8 @@ def run_audit(blueprint_dir: Path, axiom_log: Path | None = None) -> dict[str, o
         "print_axioms_count": len(axiom_targets),
         "sorry_count": 0 if not any("sorry" in e for e in errors) else "NONZERO",
         "custom_axiom_count": 0 if not any("custom `axiom`" in e for e in errors) else "NONZERO",
+        "compiler_advisories_count": len(all_advisories),
+        "compiler_advisories": all_advisories,
         "errors": errors,
     }
     if cloud_result is not None:

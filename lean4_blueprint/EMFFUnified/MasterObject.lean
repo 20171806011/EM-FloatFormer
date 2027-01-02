@@ -487,6 +487,8 @@ theorem theorem_u_finite_iff {X S H Q A : Type*} [Fintype X] [Fintype S] [hA : N
     rw [dite_eq_left hr]
     exact (hinter (arc.enc x) (acq.transcript x q) q hr).choose_spec x ⟨rfl, rfl⟩
 
+open Classical
+
 /-- Feasibility predicate asserting existence of an `M`-state archive and depth-`≤ k` acquisition
 module satisfying the Theorem U compatible-fiber intersection condition at tolerance `D`. -/
 def HasFeasibleArchiveOfCard {X Q A : Type} [Fintype X]
@@ -588,7 +590,7 @@ embedding `ι : N → Θ` and projection `proj : Θ → N` (`dist θ (ι (proj �
 `L_loss`-Lipschitz in `θ`, then any finite Theorem U feasible archive/acquisition pair `(arc, acq)`
 on `N` at tolerance `D` extends to a global decoder on all of `Θ` with worst-case loss at most
 `D + L_loss * δ`. -/
-theorem theorem_u_cont_net_extension {Θ N S H Q A : Type*} [Fintype N] [Fintype S] [hA : Nonempty A]
+theorem theorem_u_cont_net_extension {Θ N S H Q A : Type*} [Fintype S] [hA : Nonempty A]
     (loss : Θ → Q → A → ℝ)
     (distTheta : Θ → Θ → ℝ)
     (iota : N → Θ) (proj : Θ → N)
@@ -662,13 +664,13 @@ theorem ce_u1_a_lsc_failure :
   · intro eps heps
     refine ⟨min eps 1, le_min heps.le zero_le_one, min_le_right eps 1, ?_⟩
     have hpos : 0 < min eps 1 := lt_min heps zero_lt_one
-    rw [if_neg hpos.ne']
+    simp only [hpos.ne', ↓reduceIte]
     exact min_le_left eps 1
   · intro a ha0 _ha1 hle
     by_cases h0 : a = 0
-    · rw [if_pos h0] at hle
+    · simp only [h0, ↓reduceIte] at hle
       linarith
-    · rw [if_neg h0] at hle
+    · simp only [h0, ↓reduceIte] at hle
       have hlt : 0 < a := lt_of_le_of_ne ha0 (Ne.symm h0)
       linarith
 
@@ -702,9 +704,9 @@ theorem ce_u4_theta_usc_failure (mArc : ℕ) (enc : ℕ → Fin mArc) (dec : Fin
       have hj : j.1 ≠ dec (enc j.1) := by
         rw [← heq, ← hi]
         exact hval_ne.symm
-      rw [if_neg hj]
+      simp only [hj, ↓reduceIte]
     · refine ⟨i.1, ?_⟩
-      rw [if_neg hi]
+      simp only [hi, ↓reduceIte]
 
 /-- **Weak Minimax Quantifier Ordering (`minimax_sup_inf_le_inf_sup`)**:
 Strictly separates the adaptive/realized order `sup_F inf_u` (used in Law V Theorem 1C & XT-2)
@@ -727,7 +729,7 @@ theorem minimax_finset_sup_inf_le_inf_sup {F U : Type*}
     S.sup' hS (fun f => T.inf' hT (fun u => Phi f u)) ≤
       T.inf' hT (fun u => S.sup' hS (fun f => Phi f u)) := by
   refine Finset.sup'_le hS _ (fun f hf => Finset.le_inf' hT _ (fun u hu => ?_))
-  exact le_trans (Finset.inf'_le _ hu) (Finset.le_sup' _ hf)
+  exact le_trans (Finset.inf'_le (fun u => Phi f u) hu) (Finset.le_sup' (fun f => Phi f u) hf)
 
 /-- **Strict Quantifier-Order Separation Witness (`minimax_quantifier_order_strict_separation`)**:
 Concrete `2 × 2` game proving `sup_F inf_u = 0 < 1 = inf_u sup_F`, establishing mechanically

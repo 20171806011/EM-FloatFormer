@@ -15,7 +15,6 @@ public import Mathlib.Algebra.BigOperators.Fin
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.Tactic.Ring
 public import Mathlib.Tactic.Linarith
-public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.NormNum
 public import EMFFUnified.AxiomSlotTheoryB
@@ -153,7 +152,7 @@ theorem b08_multistep_greedy_path_invariant
     (score scoreHat : Hist → Idx → ℝ)
     (pickTrue pickHat : Hist → Idx)
     (h0 : Hist) (k : ℕ) (γ ε : ℝ)
-    (hε_nn : 0 ≤ ε)
+    (_hε_nn : 0 ≤ ε)
     (hγ : 2 * ε < γ)
     (hhat_legal : ∀ h, pickHat h ∈ argmaxSet (unread h) (scoreHat h))
     (hpath_margin : ∀ t < k,
@@ -387,12 +386,29 @@ theorem b08_posterior_tv_binary_sharp (ρ : ℝ) (hρ : 1 ≤ ρ) :
     have hdiff_eq :
         (s - 1) / (s + 1) - (ρ * p / (ρ * p + (1 - p)) - p) =
           (s - 1) * ((s + 1) * p - 1) ^ 2 / ((s + 1) * (ρ * p + (1 - p))) := by
-      rw [← hs_sq]
-      have hden_ne : s ^ 2 * p + (1 - p) ≠ 0 := by
-        rw [hs_sq]
-        exact hden_pos.ne'
-      field_simp [hs1_pos.ne', hden_ne]
-      ring
+      have hprod_ne : (s + 1) * (ρ * p + (1 - p)) ≠ 0 :=
+        mul_ne_zero hs1_pos.ne' hden_pos.ne'
+      apply mul_right_cancel₀ hprod_ne
+      have ha : ((s - 1) / (s + 1)) * (s + 1) = s - 1 := div_mul_cancel₀ _ hs1_pos.ne'
+      have hb : (ρ * p / (ρ * p + (1 - p))) * (ρ * p + (1 - p)) = ρ * p :=
+        div_mul_cancel₀ _ hden_pos.ne'
+      have hc :
+          ((s - 1) * ((s + 1) * p - 1) ^ 2 / ((s + 1) * (ρ * p + (1 - p)))) *
+            ((s + 1) * (ρ * p + (1 - p))) = (s - 1) * ((s + 1) * p - 1) ^ 2 :=
+        div_mul_cancel₀ _ hprod_ne
+      calc
+        ((s - 1) / (s + 1) - (ρ * p / (ρ * p + (1 - p)) - p)) *
+            ((s + 1) * (ρ * p + (1 - p)))
+            = (((s - 1) / (s + 1)) * (s + 1)) * (ρ * p + (1 - p)) -
+              ((ρ * p / (ρ * p + (1 - p))) * (ρ * p + (1 - p))) * (s + 1) +
+              p * ((s + 1) * (ρ * p + (1 - p))) := by ring
+        _ = (s - 1) * (ρ * p + (1 - p)) - (ρ * p) * (s + 1) +
+              p * ((s + 1) * (ρ * p + (1 - p))) := by rw [ha, hb]
+        _ = (s - 1) * (s ^ 2 * p + (1 - p)) - (s ^ 2 * p) * (s + 1) +
+              p * ((s + 1) * (s ^ 2 * p + (1 - p))) := by rw [← hs_sq]
+        _ = (s - 1) * ((s + 1) * p - 1) ^ 2 := by ring
+        _ = ((s - 1) * ((s + 1) * p - 1) ^ 2 / ((s + 1) * (ρ * p + (1 - p)))) *
+              ((s + 1) * (ρ * p + (1 - p))) := hc.symm
     have hnum_nn : 0 ≤ (s - 1) * ((s + 1) * p - 1) ^ 2 :=
       mul_nonneg (sub_nonneg.mpr hs_ge_one) (sq_nonneg _)
     have hden_tot_pos : 0 < (s + 1) * (ρ * p + (1 - p)) := mul_pos hs1_pos hden_pos
@@ -406,14 +422,34 @@ theorem b08_posterior_tv_binary_sharp (ρ : ℝ) (hρ : 1 ≤ ρ) :
       rw [div_le_one hs1_pos]
       linarith
     have hden_val : ρ * (1 / (s + 1)) + (1 - 1 / (s + 1)) = s := by
-      rw [← hs_sq]
-      field_simp [hs1_pos.ne']
-      ring
+      apply mul_right_cancel₀ hs1_pos.ne'
+      have h1 : (1 / (s + 1)) * (s + 1) = 1 := div_mul_cancel₀ 1 hs1_pos.ne'
+      calc
+        (ρ * (1 / (s + 1)) + (1 - 1 / (s + 1))) * (s + 1)
+            = ρ * ((1 / (s + 1)) * (s + 1)) + (s + 1) - (1 / (s + 1)) * (s + 1) := by ring
+        _ = ρ * 1 + (s + 1) - 1 := by rw [h1]
+        _ = s ^ 2 + s := by rw [← hs_sq]; ring
+        _ = s * (s + 1) := by ring
     have heq : ρ * (1 / (s + 1)) / (ρ * (1 / (s + 1)) + (1 - 1 / (s + 1))) - 1 / (s + 1) =
         (s - 1) / (s + 1) := by
-      rw [hden_val, ← hs_sq]
-      field_simp [hs_pos.ne', hs1_pos.ne']
-      ring
+      rw [hden_val]
+      apply mul_right_cancel₀ hs1_pos.ne'
+      have h1 : (1 / (s + 1)) * (s + 1) = 1 := div_mul_cancel₀ 1 hs1_pos.ne'
+      have h2 : ((s - 1) / (s + 1)) * (s + 1) = s - 1 := div_mul_cancel₀ (s - 1) hs1_pos.ne'
+      have h3 : (ρ * (1 / (s + 1)) / s) * (s + 1) = s := by
+        apply mul_right_cancel₀ hs_pos.ne'
+        calc
+          (ρ * (1 / (s + 1)) / s) * (s + 1) * s
+              = ((ρ * (1 / (s + 1)) / s) * s) * (s + 1) := by ring
+          _ = (ρ * (1 / (s + 1))) * (s + 1) := by rw [div_mul_cancel₀ _ hs_pos.ne']
+          _ = ρ * ((1 / (s + 1)) * (s + 1)) := by ring
+          _ = ρ * 1 := by rw [h1]
+          _ = s * s := by rw [← hs_sq]; ring
+      calc
+        (ρ * (1 / (s + 1)) / s - 1 / (s + 1)) * (s + 1)
+            = (ρ * (1 / (s + 1)) / s) * (s + 1) - (1 / (s + 1)) * (s + 1) := by ring
+        _ = s - 1 := by rw [h3, h1]
+        _ = ((s - 1) / (s + 1)) * (s + 1) := h2.symm
     exact ⟨hp_pos, hp_le, heq⟩
 
 end PosteriorTVKernel
@@ -422,21 +458,34 @@ end PosteriorTVKernel
 
 section ExactRationalWitness1
 
-/-- Exact rational parameters of Bridge B-08 Witness 1 (`m = 4, n_col = 3, k_read = 2, δ_0 = 0`):
-independent erasure probabilities `e_1 = 7/20`, `e_{2a} = e_{2b} = 27/40`, `e_3 = 9/25`. -/
+/-- Exact rational erasure probability `e_1 = 7/20` for Column 1 of Witness 1 (`δ_0 = 0`). -/
 def w1_e1 : ℚ := 7 / 20
+
+/-- Exact rational erasure probability `e_{2a} = 27/40` on bit `A` for Column 2 of Witness 1. -/
 def w1_e2a : ℚ := 27 / 40
+
+/-- Exact rational erasure probability `e_{2b} = 27/40` on bit `B` for Column 2 of Witness 1. -/
 def w1_e2b : ℚ := 27 / 40
+
+/-- Exact rational erasure probability `e_3 = 9/25` for Column 3 of Witness 1. -/
 def w1_e3 : ℚ := 9 / 25
 
-/-- Exact single-column mutual informations (in bits, i.e., multiples of `ln 2` nats). -/
+/-- Exact single-column mutual information `I(T; Z_1)` in bits (multiples of `ln 2` nats). -/
 def w1_I1 : ℚ := 1 - w1_e1
+
+/-- Exact single-column mutual information `I(T; Z_2)` in bits (exact root tie with `w1_I1`). -/
 def w1_I2 : ℚ := (1 - w1_e2a) + (1 - w1_e2b)
+
+/-- Exact single-column mutual information `I(T; Z_3)` in bits (strictly below `w1_I1`). -/
 def w1_I3 : ℚ := 1 - w1_e3
 
-/-- Exact two-column joint mutual informations under `δ_0 = 0` independent erasures (in bits). -/
+/-- Exact two-column joint mutual information `I(T; Z_1, Z_3)` under `δ_0 = 0` (in bits). -/
 def w1_I13 : ℚ := (1 - w1_e1) + (1 - w1_e3)
+
+/-- Exact two-column joint mutual information `I(T; Z_1, Z_2)` under `δ_0 = 0` (in bits). -/
 def w1_I12 : ℚ := (1 - w1_e1 * w1_e2a) + (1 - w1_e2b)
+
+/-- Exact two-column joint mutual information `I(T; Z_2, Z_3)` under `δ_0 = 0` (in bits). -/
 def w1_I23 : ℚ := (1 - w1_e2a) + (1 - w1_e2b * w1_e3)
 
 /-- Exact two-step greedy gain when Step 1 picks Column 1 (`U(1)` optimal branch). -/

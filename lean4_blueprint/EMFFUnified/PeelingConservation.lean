@@ -281,14 +281,14 @@ theorem circle_discretization_ratios (m : ℝ) :
   unfold voronoiLeadConst peanoFavardConst w2SqCircle
   by_cases hm : m = 0
   · simp [hm]
-  · constructor <;> (field_simp; ring)
+  · constructor <;> (field_simp <;> ring)
 
 /-- Second Bernoulli polynomial `B_2(u) = u^2 - u + 1/6` on `[0, 1]`. -/
-def bernoulli2 (u : ℝ) : ℝ :=
+noncomputable def bernoulli2 (u : ℝ) : ℝ :=
   u ^ 2 - u + 1 / 6
 
 /-- Median-shifted periodic Peano kernel `B_2(u) - c*` at optimal median `c* = -1/48`. -/
-def shiftedBernoulli2 (u : ℝ) : ℝ :=
+noncomputable def shiftedBernoulli2 (u : ℝ) : ℝ :=
   bernoulli2 u + 1 / 48
 
 /-- Exact factorization `B_2(u) + 1/48 = (u - 1/4)(u - 3/4)`. -/
@@ -307,12 +307,12 @@ theorem shiftedBernoulli2_sign_regions (u : ℝ) :
   refine ⟨?_, ?_, ?_⟩ <;> intro ⟨h1, h2⟩ <;> nlinarith
 
 /-- Exact antiderivative `F(u) = u^3/3 - u^2/2 + (3/16) u` of `shiftedBernoulli2 u`. -/
-def bernoulli2Antideriv (u : ℝ) : ℝ :=
+noncomputable def bernoulli2Antideriv (u : ℝ) : ℝ :=
   u ^ 3 / 3 - u ^ 2 / 2 + (3 / 16) * u
 
 /-- Piecewise exact `L^1` integral `∫_0^1 |B_2(u) + 1/48| du` evaluated across the three sign
 intervals `[0, 1/4]`, `[1/4, 3/4]`, `[3/4, 1]`. -/
-def shiftedBernoulli2L1Exact : ℝ :=
+noncomputable def shiftedBernoulli2L1Exact : ℝ :=
   (bernoulli2Antideriv (1 / 4) - bernoulli2Antideriv 0)
     - (bernoulli2Antideriv (3 / 4) - bernoulli2Antideriv (1 / 4))
     + (bernoulli2Antideriv 1 - bernoulli2Antideriv (3 / 4))
@@ -331,8 +331,7 @@ theorem peano_from_shifted_l1_constant (m : ℝ) :
   unfold peanoFavardConst
   by_cases hm : m = 0
   · simp [hm]
-  · field_simp
-    ring
+  · field_simp <;> ring
 
 /-- The median-shifted constant `1/16` strictly beats the unshifted `∫_0^1 |B_2(u)| du = 1/(9√3)`. -/
 theorem median_shift_strictly_improves_peano_constant :
@@ -349,9 +348,9 @@ theorem median_shift_strictly_improves_peano_constant :
       1 / (9 * Real.sqrt 3) * (16 * (9 * Real.sqrt 3)) := by
     have h1 : (1 : ℝ) / 16 * (16 * (9 * Real.sqrt 3)) = 9 * Real.sqrt 3 := by ring
     have h2 : 1 / (9 * Real.sqrt 3) * (16 * (9 * Real.sqrt 3)) = 16 := by
-      field_simp [hden1_ne]
+      field_simp [hden1_ne] <;> ring
     linarith
-  nlinarith
+  exact lt_of_mul_lt_mul_right hmul (by positivity)
 
 /-- **`M-023` Sign-Corrected Circular Voronoi Quartic Bracket**:
 For every `m ≥ 2` (`m = 2^{b_bits}`, `b_bits ≥ 1`), the 4th-order lower bound
@@ -370,8 +369,7 @@ theorem voronoi_m023_quartic_bracket {m : ℝ} (hm : 2 ≤ m) (hpi_ub : Real.pi 
   have hdiff :
       Real.pi ^ 2 / (6 * m ^ 2) - Real.pi ^ 4 / (120 * m ^ 4) =
         Real.pi ^ 2 * (20 * m ^ 2 - Real.pi ^ 2) / (120 * m ^ 4) := by
-    field_simp [hm_ne]
-    ring
+    field_simp [hm_ne] <;> ring
   rw [hdiff]
   refine ⟨?_, ?_⟩
   · have hnum : 0 < Real.pi ^ 2 * (20 * m ^ 2 - Real.pi ^ 2) := by nlinarith
@@ -404,7 +402,7 @@ theorem finDist_markov_nonneg {Ω : Type*} [Fintype Ω]
   have h3 : a * (∑ ω ∈ Bad, p.prob ω) ≤ M := le_trans (le_trans h1 h2) hE
   have h4 : a * (∑ ω ∈ Bad, p.prob ω) ≤ a * (M / a) := by
     have hne : a ≠ 0 := ne_of_gt ha
-    have hcancel : a * (M / a) = M := by field_simp [hne]
+    have hcancel : a * (M / a) = M := by field_simp [hne] <;> ring
     linarith
   nlinarith
 
@@ -413,7 +411,7 @@ If `0 ≤ tv ω` and expected squared total variation satisfies `E[TV^2] ≤ Del
 pointwise Pinsker in **nats**), then for every failure tolerance `ζ > 0`,
 `P(TV ≤ sqrt(Delta_I / (2 * ζ))) ≥ 1 - ζ`. -/
 theorem m026_markov_tv_sq_high_prob_guard {Ω : Type*} [Fintype Ω]
-    (p : FinDist Ω) (tv : Ω → ℝ) (htv : ∀ ω, 0 ≤ tv ω)
+    (p : FinDist Ω) (tv : Ω → ℝ) (_htv : ∀ ω, 0 ≤ tv ω)
     {deltaI zeta : ℝ} (hD : 0 ≤ deltaI) (hzeta : 0 < zeta)
     (hpinsker : ∑ ω : Ω, p.prob ω * (tv ω) ^ 2 ≤ deltaI / 2) :
     1 - zeta ≤
@@ -468,7 +466,7 @@ theorem m026_markov_tv_sq_high_prob_guard {Ω : Type*} [Fintype Ω]
             (2 * zeta) * (deltaI / 2) := mul_le_mul_of_nonneg_left h3 (by positivity)
         have hl : (2 * zeta) * ((deltaI / (2 * zeta)) * (∑ ω ∈ Bad, p.prob ω)) =
             deltaI * (∑ ω ∈ Bad, p.prob ω) := by
-          field_simp [hne]
+          field_simp [hne] <;> ring
         have hr : (2 * zeta) * (deltaI / 2) = deltaI * zeta := by ring
         linarith
       nlinarith
@@ -525,7 +523,7 @@ theorem strong_log_concave_w2_high_prob_guard {Ω : Type*} [Fintype Ω]
       have hP_ne : peeledTC ≠ 0 := ne_of_gt hP_pos
       have hzeta_ne : zeta ≠ 0 := ne_of_gt hzeta
       have hsimp : peeledTC / (peeledTC / zeta) = zeta := by
-        field_simp [hP_ne, hzeta_ne]
+        field_simp [hP_ne, hzeta_ne] <;> ring
       linarith
   linarith
 
@@ -576,7 +574,7 @@ theorem cochannel_two_emitter_xi_properties {g1 g2 : ℝ} (hg1 : 0 ≤ g1) (hg2 
       have h2 : (g1 * g2) / (1 + g1 + g2) ≤ g2 * (1 + g1 + g2) / (1 + g1 + g2) :=
         div_le_div_of_nonneg_right h1 (le_of_lt hden)
       have hne : 1 + g1 + g2 ≠ 0 := ne_of_gt hden
-      have hcancel : g2 * (1 + g1 + g2) / (1 + g1 + g2) = g2 := by field_simp [hne]
+      have hcancel : g2 * (1 + g1 + g2) / (1 + g1 + g2) = g2 := by field_simp [hne] <;> ring
       linarith
     exact le_trans hlog_le hfrac_le
 
@@ -601,49 +599,56 @@ theorem cochannel_mimo_capacity_defect_conservation {gamma mu : ℝ}
   have h1g : 0 < 1 + gamma := by linarith
   have hmu2_lt : mu ^ 2 < 1 := by nlinarith
   have h1m : 0 < 1 - mu ^ 2 := by linarith
-  have hden_pos : 0 < (1 + gamma) ^ 2 - gamma ^ 2 * mu ^ 2 := by nlinarith
+  have hsq_pos : 0 ≤ gamma ^ 2 * (1 - mu ^ 2) := mul_nonneg (sq_nonneg gamma) (le_of_lt h1m)
+  have hid0 : (1 + gamma) ^ 2 - gamma ^ 2 * mu ^ 2 = 1 + 2 * gamma + gamma ^ 2 * (1 - mu ^ 2) := by
+    ring
+  have hden_pos : 0 < (1 + gamma) ^ 2 - gamma ^ 2 * mu ^ 2 := by linarith
   have h1g_ne : 1 + gamma ≠ 0 := ne_of_gt h1g
   have hden_ne : (1 + gamma) ^ 2 - gamma ^ 2 * mu ^ 2 ≠ 0 := ne_of_gt hden_pos
   have h1m_ne : 1 - mu ^ 2 ≠ 0 := ne_of_gt h1m
   have hsinr_eq : 1 + sinrMMSE gamma mu = ((1 + gamma) ^ 2 - gamma ^ 2 * mu ^ 2) / (1 + gamma) := by
     unfold sinrMMSE
-    field_simp [h1g_ne]
-    ring
+    field_simp [h1g_ne] <;> ring
   have hsinr_pos : 0 < 1 + sinrMMSE gamma mu := by
     rw [hsinr_eq]
     positivity
   have harg_pos : 0 < (1 + gamma) ^ 2 / ((1 + gamma) ^ 2 - gamma ^ 2 * mu ^ 2) := by positivity
   have harg_ge1 : 1 ≤ (1 + gamma) ^ 2 / ((1 + gamma) ^ 2 - gamma ^ 2 * mu ^ 2) := by
-    have hle : (1 + gamma) ^ 2 - gamma ^ 2 * mu ^ 2 ≤ (1 + gamma) ^ 2 := by nlinarith
+    have hgm : 0 ≤ gamma ^ 2 * mu ^ 2 := by positivity
+    have hle : (1 + gamma) ^ 2 - gamma ^ 2 * mu ^ 2 ≤ (1 + gamma) ^ 2 := by linarith
     have hdiv := div_le_div_of_nonneg_right hle (le_of_lt hden_pos)
     have hone : ((1 + gamma) ^ 2 - gamma ^ 2 * mu ^ 2) / ((1 + gamma) ^ 2 - gamma ^ 2 * mu ^ 2) = 1 := by
-      field_simp [hden_ne]
+      field_simp [hden_ne] <;> ring
     linarith
   have hcons : Real.log (1 + sinrMMSE gamma mu) + xiMIMO gamma mu = Real.log (1 + gamma) := by
     unfold xiMIMO
     rw [← Real.log_mul (ne_of_gt hsinr_pos) (ne_of_gt harg_pos)]
     congr 1
     rw [hsinr_eq]
-    field_simp [h1g_ne, hden_ne]
-    ring
+    field_simp [h1g_ne, hden_ne] <;> ring
   have hcap : xiMIMO gamma mu ≤ - Real.log (1 - mu ^ 2) := by
     unfold xiMIMO
     rw [← Real.log_inv]
     apply Real.log_le_log harg_pos
+    have hpos3 : 0 ≤ (1 + 2 * gamma) * mu ^ 2 := by positivity
+    have hid3 :
+        ((1 + gamma) ^ 2 - gamma ^ 2 * mu ^ 2) - (1 + gamma) ^ 2 * (1 - mu ^ 2) =
+          (1 + 2 * gamma) * mu ^ 2 := by
+      ring
     have hbound : (1 + gamma) ^ 2 * (1 - mu ^ 2) ≤ (1 + gamma) ^ 2 - gamma ^ 2 * mu ^ 2 := by
-      nlinarith
+      linarith
     have h1 : (1 + gamma) ^ 2 / ((1 + gamma) ^ 2 - gamma ^ 2 * mu ^ 2) * (1 - mu ^ 2) ≤ 1 := by
       have hdiv := div_le_div_of_nonneg_right hbound (le_of_lt hden_pos)
       have hone : ((1 + gamma) ^ 2 - gamma ^ 2 * mu ^ 2) / ((1 + gamma) ^ 2 - gamma ^ 2 * mu ^ 2) = 1 := by
-        field_simp [hden_ne]
+        field_simp [hden_ne] <;> ring
       have hl : (1 + gamma) ^ 2 * (1 - mu ^ 2) / ((1 + gamma) ^ 2 - gamma ^ 2 * mu ^ 2) =
           (1 + gamma) ^ 2 / ((1 + gamma) ^ 2 - gamma ^ 2 * mu ^ 2) * (1 - mu ^ 2) := by ring
       linarith
     have h2 : (1 + gamma) ^ 2 / ((1 + gamma) ^ 2 - gamma ^ 2 * mu ^ 2) * (1 - mu ^ 2) ≤
         (1 - mu ^ 2)⁻¹ * (1 - mu ^ 2) := by
-      have hinv : (1 - mu ^ 2)⁻¹ * (1 - mu ^ 2) = 1 := by field_simp [h1m_ne]
+      have hinv : (1 - mu ^ 2)⁻¹ * (1 - mu ^ 2) = 1 := by field_simp [h1m_ne] <;> ring
       linarith
-    nlinarith
+    exact le_of_mul_le_mul_right h2 h1m
   exact ⟨hcons, Real.log_nonneg harg_ge1, hcap⟩
 
 /-- Posterior correlation `ρ_post(r, γ) = (r - γ(1 - r^2)) / (1 + γ(1 - r^2))` for two prior-correlated
@@ -668,13 +673,11 @@ theorem cochannel_correlated_phase_boundary {r : ℝ} (hr0 : 0 < r) (hr1 : r < 1
   unfold rhoPostCoChannel
   constructor
   · have hnum : r - r / (1 - r ^ 2) * (1 - r ^ 2) = 0 := by
-      field_simp [h1mr2_ne]
-      ring
+      field_simp [h1mr2_ne] <;> ring
     rw [hnum, zero_div]
   · have hden_pos : 0 < 1 + 2 * r / ((1 - r) ^ 2 * (1 + r)) * (1 - r ^ 2) := by positivity
     have hden_ne : 1 + 2 * r / ((1 - r) ^ 2 * (1 + r)) * (1 - r ^ 2) ≠ 0 := ne_of_gt hden_pos
-    field_simp [h1mr_ne, h1pr_ne, hden_ne]
-    ring
+    field_simp [h1mr_ne, h1pr_ne, hden_ne] <;> ring
 
 end CoChannelNonLocalPeeling
 

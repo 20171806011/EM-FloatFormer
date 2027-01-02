@@ -167,7 +167,8 @@ theorem bridge_law1_umt3_haar_dyadic_quarter {G Θ X A : Type*} [Group G]
   have hm_pos : (0 : ℝ) < (sym.mHaar : ℝ) := Nat.cast_pos.mpr (by omega)
   unfold epsHaar
   rw [Nat.cast_mul, Nat.cast_ofNat]
-  field_simp [hm_pos.ne']
+  have hden : 8 * (2 * (sym.mHaar : ℝ)) ^ 2 = 8 * (sym.mHaar : ℝ) ^ 2 * 4 := by ring
+  rw [hden, ← div_div]
   ring
 
 /-- **Law II Adapter (`UMT2` $\to$ `ArcModule`)**:

@@ -231,7 +231,7 @@ structure TheoryB1780VerifiedConstants where
   hsec55 : sec55B2 < sec55BSmallFloor
 
 /-- Concrete verified `Theory B-1780` constant record. -/
-def theoryB1780VerifiedConstants : TheoryB1780VerifiedConstants where
+noncomputable def theoryB1780VerifiedConstants : TheoryB1780VerifiedConstants where
   d2 := 1 / 2
   d3 := 1 / 3
   k46Threshold := 46
@@ -374,7 +374,7 @@ theorem theoryB_d1_pole_divergence (slot : AxiomSlotTheoryB) (α : ℝ)
       have h1 := (le_div_iff₀ h2H).mp hsmall
       have h2 : Δ * (2 * H) = 2 * Δ * H := by ring
       linarith
-    exact (div_le_iff₀ hc_pos).mpr (by rw [mul_comm]; exact hmul)
+    exact (div_le_iff₀ hc_pos).mpr (by rw [mul_comm (Real.sqrt slot.deltaCrit) c]; exact hmul)
   have hδ_le : δ ≤ slot.deltaCrit := by
     have hsq : s ^ 2 ≤ (Real.sqrt slot.deltaCrit) ^ 2 := by nlinarith [hs_pos, hs_le]
     rwa [Real.sq_sqrt hδcrit.le] at hsq
@@ -383,8 +383,7 @@ theorem theoryB_d1_pole_divergence (slot : AxiomSlotTheoryB) (α : ℝ)
   rw [hsqrt_δ] at hax3
   have hcs : c * s = 2 * Δ * H := by
     dsimp only [s]
-    field_simp [hc_pos.ne']
-    ring
+    exact mul_div_cancel₀ (2 * Δ * H) hc_pos.ne'
   rw [hcs] at hax3
   have hR_le_one : slot.rCrit ≤ 1 := (rCrit_pos_and_le_one slot).2
   have hshift := (slot.ax1_ratio_and_envelope.2.2.2.2.1 α slot.rCrit δ hα0 hαlt.le hR_le_one hδ_pos.le).2
@@ -397,8 +396,7 @@ theorem theoryB_d1_pole_divergence (slot : AxiomSlotTheoryB) (α : ℝ)
   rw [div_le_iff₀ h4HΔ]
   have hid : δ * c ^ 2 = (4 * H * Δ) * (Δ * H) := by
     dsimp only [δ, s]
-    field_simp [hc_pos.ne']
-    ring
+    field_simp [hc_pos.ne'] <;> ring
   have hmul_c2 : (Δ * H) * c ^ 2 ≤ (slot.bLin α * (4 * H * Δ)) * (Δ * H) := by
     have h1 := mul_le_mul_of_nonneg_right hΔH_le (sq_nonneg c)
     calc
@@ -457,7 +455,7 @@ theorem theoryB_d2_simple_pole_to_sqrt_upper (slot : AxiomSlotTheoryB) (cPole : 
           calc
             (x * H) ^ 2 = x ^ 2 * H ^ 2 := by ring
             _ = (cPole * δ / H) * H ^ 2 := by rw [hx2]
-            _ = H * cPole * δ := by field_simp [hH.ne']; ring
+            _ = H * cPole * δ := by field_simp [hH.ne']
             _ = S ^ 2 := hS2.symm
         have h1 := congr_arg Real.sqrt hsq_eq
         rwa [Real.sqrt_sq (by positivity), Real.sqrt_sq hS_pos.le] at h1
@@ -465,8 +463,8 @@ theorem theoryB_d2_simple_pole_to_sqrt_upper (slot : AxiomSlotTheoryB) (cPole : 
         have hx2 : x ^ 2 = cPole * δ / H := Real.sq_sqrt (by positivity)
         have hmulx : ((cPole / x) * δ) * x = S * x := by
           calc
-            ((cPole / x) * δ) * x = cPole * δ := by field_simp [hx_pos.ne']; ring
-            _ = (cPole * δ / H) * H := by field_simp [hH.ne']; ring
+            ((cPole / x) * δ) * x = cPole * δ := by field_simp [hx_pos.ne']
+            _ = (cPole * δ / H) * H := (div_mul_cancel₀ (cPole * δ) hH.ne').symm
             _ = x ^ 2 * H := by rw [hx2]
             _ = (x * H) * x := by ring
             _ = S * x := by rw [hxH_eq]
