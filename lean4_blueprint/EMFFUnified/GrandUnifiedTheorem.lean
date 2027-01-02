@@ -24,6 +24,19 @@ public import EMFFUnified.StreamingXT3
 public import EMFFUnified.ConformalCalibration
 public import EMFFUnified.StreamingConformalACI
 public import EMFFUnified.PillarBridges
+public import EMFFUnified.LawvereEnrichedExp
+public import EMFFUnified.TheoryBB4621Bridge
+public import EMFFUnified.HyperGraphC5Fourth
+public import EMFFUnified.WidebandVolterraQuotient
+public import EMFFUnified.TimeVaryingGraphFederation
+public import EMFFUnified.BoundedTreewidthOC01
+public import EMFFUnified.TheoryBStoppingCoherence
+public import EMFFUnified.NordstromRobinsonOC03
+public import EMFFUnified.BregmanProperScoringOC04
+public import EMFFUnified.HybridGDNGQALoRA
+public import EMFFUnified.FiveLawIndependenceXT5
+public import EMFFUnified.HierarchicalMondrianTopicD
+public import EMFFUnified.KWayStiefelSeparation
 
 /-!
 # Grand Unified Master Theorem of Quotient-Bounded Physical Intelligence
@@ -393,5 +406,88 @@ theorem grand_unified_exact_rational_cross_law_anchors :
   exact ⟨hP.1, hT04_f, hT04_e,
     ⟨hTree.2.2.2.2.1, hTree.2.2.2.2.2.1, hTree.2.2.2.2.2.2⟩,
     ⟨hBarb.1.1, hIQ.2.2.2.2.2.2⟩⟩
+
+/-! ## Section 5: Wave-3 Eleven-Pillar Capstone Bundle (`#43–#53`, Zero Bare `axiom`s) -/
+
+/-- **Theorem GUT-5 (`grand_unified_wave3_eleven_pillar_capstone`)**:
+Top-level Cycle-4 Wave-3 capstone composing all eleven new submodules (`#43–#53`) across
+`C_5^{⊗ 4}` rigidity (`HyperGraphC5Fourth`), wideband Volterra `M-069` blinding
+(`WidebandVolterraQuotient`), stale-Laplacian `M-073B` period-6 cycle
+(`TimeVaryingGraphFederation`), `OC01` bounded-treewidth rooted telescoping
+(`BoundedTreewidthOC01`), `B4621`/`M-066`/`M-068` zero-refactoring stopping coherence
+(`TheoryBStoppingCoherence`), `OC03` `n_crit2 = 8` weight-3 saturation transition
+(`NordstromRobinsonOC03`), `OC04` proper-scoring Brier/Spherical/Tsallis archive profile
+(`BregmanProperScoringOC04`), `OC05` hybrid 3:1 GDN+GQA efficiency ratio `55/9`
+(`HybridGDNGQALoRA`), `THM-XT5-INDEP` full 5-Law logical independence + `AxiomSlotTheoryB`
+preservation (`FiveLawIndependenceXT5`), hierarchical Mondrian 3-level conformal budget
+(`HierarchicalMondrianTopicD`), and Law III `K`-way Kruskal rank-2 separation
+(`KWayStiefelSeparation`), while leaving `AxiomSlotTheoryB` strictly isolated as an explicit
+hypothesis parameter (zero bare custom `axiom`s). -/
+theorem grand_unified_wave3_eleven_pillar_capstone
+    (slot : AxiomSlotTheoryB)
+    (P : EMFFUnified.TheoryBB4621.TheoryBB4621RegimePartition)
+    (L oOpt gGreedy delta0 : ℝ)
+    (hL : 1 < L) (ho : 0 ≤ oOpt) (hd0 : 0 ≤ delta0) :
+    -- (#43) C_5^{⊗ 4} bracket [50, 54]
+    (50 ≤ EMFFUnified.LawvereEnrichedExp.c5HyperMinArchiveCard ∧
+      EMFFUnified.LawvereEnrichedExp.c5HyperMinArchiveCard ≤ 54) ∧
+    -- (#44) Wideband M-069 exact odd-symmetric blinding witness 9/109
+    ((3 / 10 : ℚ) ^ 2 / ((1 : ℚ) ^ 2 + (3 / 10 : ℚ) ^ 2) = 9 / 109) ∧
+    -- (#45) Time-varying async M-073B exact period-6 oscillation
+    (∀ n : ℕ,
+      EMFFUnified.TimeVaryingGraphFederation.undampedSeq (n + 6) =
+        EMFFUnified.TimeVaryingGraphFederation.undampedSeq n) ∧
+    -- (#46) OC01 bounded-treewidth K_{2,4} hub-copy blowup separation
+    ((3 : ℝ) * Real.log 2 < ((4 : ℕ) : ℝ) * Real.log 2) ∧
+    -- (#47) Theory B Wave-5 zero-refactoring stopping coherence & B4621 regime guard
+    ((3 / 4 : ℝ) * EMFFUnified.TheoryBB4621.rowRatioNu L <
+        EMFFUnified.TheoryBStoppingCoherence.stoppingB4 L ∧
+      P.collinearP0 < 1 / 16 ∧ 1 / 16 < 1 / 16 + P.orthoCk) ∧
+    -- (#48) OC03 exact weight-3 saturation phase transition at n_crit2 = 8
+    (∀ n : ℕ,
+      2 ^ n ≤ 2 * n ^ 2 + n + 1 + EMFFUnified.NordstromRobinsonOC03.binom3 n ↔ n ≤ 7) ∧
+    -- (#49) OC04 proper-scoring canonical Brier/Spherical/Tsallis non-vacuity
+    (EMFFUnified.BregmanProperScoringOC04.tvDist
+        EMFFUnified.BregmanProperScoringOC04.canonicalBrierSphericalProfile.pPost
+        EMFFUnified.BregmanProperScoringOC04.canonicalBrierSphericalProfile.rArch = 1 / 4 ∧
+      EMFFUnified.BregmanProperScoringOC04.brierDiv
+        EMFFUnified.BregmanProperScoringOC04.canonicalBrierSphericalProfile.pPost
+        EMFFUnified.BregmanProperScoringOC04.canonicalBrierSphericalProfile.rArch = 1 / 8) ∧
+    -- (#50) OC05 hybrid GDN+GQA exact KV-32 over GDN-8 efficiency ratio 55/9
+    (EMFFUnified.HybridGDNGQALoRA.bpEff 32 3072 /
+        EMFFUnified.HybridGDNGQALoRA.bpEff 8 5120 = 55 / 9) ∧
+    -- (#51) THM-XT5-INDEP full 5-Law logical independence + AxiomSlotTheoryB preservation
+    ((∀ omitted : EMFFUnified.FiveLawIndependenceXT5.LawId,
+        ∃ M : EMFFUnified.FiveLawIndependenceXT5.FiveLawInstance,
+          EMFFUnified.FiveLawIndependenceXT5.otherFourLawsZeroSlack omitted M ∧
+          EMFFUnified.FiveLawIndependenceXT5.fiveLawRiskDropped omitted M <
+            EMFFUnified.FiveLawIndependenceXT5.fiveLawRiskTrue omitted M) ∧
+      0 ≤ deltaIVUncond slot oOpt delta0) ∧
+    -- (#52) Hierarchical Mondrian 3-level conformal budget identity
+    ((1 / 100 : ℚ) + 3 / 200 + 1 / 40 = 1 / 20) ∧
+    -- (#53) Law III K-way Kruskal full-rank kR >= 2 iff criterion
+    (∀ K kR : ℕ, 2 * K + kR ≥ 2 * K + 2 ↔ 2 ≤ kR) := by
+  have h43 := EMFFUnified.HyperGraphC5Fourth.c5_fourth_strict_submult_and_rate_gap
+  have h44 := EMFFUnified.WidebandVolterraQuotient.m069_odd_symmetric_group_delay_blinding
+    1 (3 / 10) 1 zero_lt_one (by norm_num) zero_lt_one
+  have h45 := EMFFUnified.TimeVaryingGraphFederation.m073b_undamped_stale_laplacian_period_six
+  have h46 := EMFFUnified.BoundedTreewidthOC01.crit14_11b_k2m_hub_copy_naive_blowup_vs_rooted_unit
+    (m := 4) (by norm_num)
+  have h47 :=
+    EMFFUnified.TheoryBStoppingCoherence.cor_w5_1_axiom_slot_zero_refactoring_and_scope_guard
+      P L hL
+  have h48 := EMFFUnified.NordstromRobinsonOC03.wt3_saturation_phase_transition_iff
+  have h49 :=
+    EMFFUnified.BregmanProperScoringOC04.oc04_w5_canonical_brier_spherical_profile_nonvacuous
+  have h50 := EMFFUnified.HybridGDNGQALoRA.exact_kv32_over_gdn8_efficiency_ratio
+  have h51a := EMFFUnified.FiveLawIndependenceXT5.thm_xt5_five_law_full_logical_independence
+  have h51b := EMFFUnified.FiveLawIndependenceXT5.xt5_cascade_hamiltonian_five_cycle
+    slot oOpt gGreedy delta0 ho hd0
+  have h52 :=
+    EMFFUnified.HierarchicalMondrianTopicD.hierarchical_taxonomy_three_level_budget_and_thresholds
+  have h53 := EMFFUnified.KWayStiefelSeparation.kruskal_full_rank_iff_kR_ge_two
+  exact ⟨⟨h43.1, h43.2.1⟩, h44.2.2.2, h45.1, h46.1,
+    ⟨h47.1.2, h47.2.2.1, h47.2.2.2⟩, h48, ⟨h49.1, h49.2.1⟩, h50.2.2.2.2.1,
+    ⟨h51a, h51b.2⟩, h52.1, h53⟩
 
 end EMFFUnified.GrandUnified

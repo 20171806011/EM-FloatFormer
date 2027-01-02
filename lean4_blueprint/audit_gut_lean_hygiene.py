@@ -72,6 +72,18 @@ EXPECTED_SUBMODULES = [
     "TransferTrilogyB4621",
     "BanditConformalPareto",
     "WidebandMultipathStiefel",
+    # Cycle-4 Wave-3 Expansion (#43-#53)
+    "HyperGraphC5Fourth",
+    "WidebandVolterraQuotient",
+    "TimeVaryingGraphFederation",
+    "BoundedTreewidthOC01",
+    "TheoryBStoppingCoherence",
+    "NordstromRobinsonOC03",
+    "BregmanProperScoringOC04",
+    "HybridGDNGQALoRA",
+    "FiveLawIndependenceXT5",
+    "HierarchicalMondrianTopicD",
+    "KWayStiefelSeparation",
 ]
 ALLOWED_STD_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 VERIFIED_GREEN_MATHLIB_IMPORTS = {
@@ -313,6 +325,33 @@ def scan_lean_file(path: Path, text: str, errors: list[str]) -> dict[str, object
                     f"{path.name}:L{idx}: compound constant denominator `x / (a * (b / c))` directly in `by linarith` "
                     f"(Runs #4-#6 pitfall: normalize denominator via `show ... by norm_num` + `div_inv_eq_mul` first)"
                 )
+        # Wave-3 Detector H: unimported tactics/notations (`push_neg`, `fin_cases`, `![`)
+        if re.search(r"\bpush_neg\b", ln) and "Mathlib.Tactic.PushNeg" not in mathlib_imports:
+            advisories.append(
+                f"{path.name}:L{idx}: uses `push_neg` without importing `Mathlib.Tactic.PushNeg` "
+                f"(use `le_of_not_gt` / direct contradiction)"
+            )
+        if re.search(r"\bfin_cases\b", ln) and "Mathlib.Tactic.FinCases" not in mathlib_imports:
+            advisories.append(
+                f"{path.name}:L{idx}: uses `fin_cases` without importing `Mathlib.Tactic.FinCases` "
+                f"(use `match i with | ⟨0, _⟩ => ... | ⟨1, _⟩ => ...`)"
+            )
+        if "![" in ln and "Mathlib.Data.Matrix.Notation" not in mathlib_imports:
+            advisories.append(
+                f"{path.name}:L{idx}: uses `![...]` Matrix notation without importing `Mathlib.Data.Matrix.Notation` "
+                f"(define a 1-line `Fin 2 → ℝ` helper instead)"
+            )
+        # Wave-3 Detector I: unseen `Finset.sum_le_univ_sum_of_nonneg` (0 hits in 42 GREEN)
+        if re.search(r"\bFinset\.sum_le_univ_sum_of_nonneg\b", ln):
+            advisories.append(
+                f"{path.name}:L{idx}: uses unseen `Finset.sum_le_univ_sum_of_nonneg` "
+                f"(use verified `Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _)`)"
+            )
+        # Wave-3 Detector J: embedded `#print axioms` inside a submodule (belongs only in root EMFFUnified.lean)
+        if path.name != "EMFFUnified.lean" and re.match(r"^\s*#print\s+axioms\b", ln):
+            errors.append(
+                f"{path.name}:L{idx}: embedded `#print axioms` inside submodule (move exclusively to root EMFFUnified.lean)"
+            )
 
     # Runs #4-#6 Trap B: unused `[DecidableEq T]` in theorem/lemma signatures
     decl_splits = list(
@@ -343,6 +382,39 @@ def scan_lean_file(path: Path, text: str, errors: list[str]) -> dict[str, object
                     f"{path.name}:L{line_no}: potentially unused `[DecidableEq {dec_m.group(1)}]` in `{dm.group(1)}` "
                     f"(Runs #4-#6 pitfall: breaks 0-warning linter.unusedVariables)"
                 )
+        # Runs #8-#9 Detector E: unused named hypothesis binder `(hname : ...)` when proof has no implicit consumer
+        implicit_consumers_re = re.compile(
+            r"\b(?:linarith|nlinarith|omega|positivity|simp|aesop|tauto|assumption|contradiction)\b"
+        )
+        if not implicit_consumers_re.search(rest):
+            for hm in re.finditer(r"\(\s*(h[A-Za-z0-9_']*)\s*:", sig):
+                hname = hm.group(1)
+                after = sig[hm.end() :] + "\n" + rest
+                if not re.search(rf"(?<![A-Za-z0-9_']){re.escape(hname)}(?![A-Za-z0-9_'])", after):
+                    line_no = stripped.count("\n", 0, start) + 1
+                    advisories.append(
+                        f"{path.name}:L{line_no}: unused hypothesis `{hname}` in `{dm.group(1)}` "
+                        f"(Run #8 pitfall: rename `_{hname}` or drop to satisfy 0-warning linter.unusedVariables)"
+                    )
+        # Runs #8-#9 Detector F: bare `pow_succ` in `rw [...]` when local block has multiple powers (`^ 2`/`^ 3`/`^ 4`)
+        for pm in re.finditer(r"\brw\s*\[([^\]]*)\]", rest):
+            rw_inside = pm.group(1)
+            if re.search(r"(?<![A-Za-z0-9_.])pow_succ(?=\s*[,\]])", rw_inside):
+                local_start = max(0, rest.rfind("have ", 0, pm.start()))
+                local_ctx = rest[local_start : pm.end()]
+                if re.search(r"\^\s*[234]\b", local_ctx):
+                    line_no = stripped.count("\n", 0, start + (sig_end if sig_end != -1 else 0) + pm.start()) + 1
+                    advisories.append(
+                        f"{path.name}:L{line_no}: bare `pow_succ` inside `{pm.group(0)}` with nearby `^ 2/3/4` "
+                        f"(Run #8 pitfall: pass explicit args `rw [pow_succ base exp]`)"
+                    )
+        # Runs #8-#9 Detector G: unannotated `have h := ... div_le_div ...` (missing explicit `: ...`)
+        for gm in re.finditer(r"\bhave\s+([A-Za-z_][A-Za-z0-9_']*)\s*:=\s*[^\n]*\bdiv_le_div\b", rest):
+            line_no = stripped.count("\n", 0, start + (sig_end if sig_end != -1 else 0) + gm.start()) + 1
+            advisories.append(
+                f"{path.name}:L{line_no}: unannotated `have {gm.group(1)} := ... div_le_div ...` "
+                f"(Run #8 pitfall: add explicit type annotation `have {gm.group(1)} : ... :=` or use `div_le_div_of_nonneg_right`)"
+            )
 
     # Runs #4-#6 Trap D: missing `noncomputable def` on Real division/transcendental/min/max
     has_nc_section = bool(re.search(r"(?m)^\s*noncomputable\s+section\b", stripped))
