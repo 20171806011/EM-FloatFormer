@@ -575,9 +575,11 @@ private lemma extEven_card (v : Finset (Fin 14)) :
   have hpar : v.card % 2 = 0 ∨ v.card % 2 = 1 := by omega
   rcases hpar with h0 | h1
   · rw [h0]
+    change (v.image embed14).card = v.card + 0
     rw [himg]
     omega
   · rw [h1]
+    change (insert parityIdx (v.image embed14)).card = v.card + 1
     rw [card_insert_coord parityIdx (v.image embed14) (parity_notMem_image v), himg]
 
 private lemma extEven_xorSet (u v : Finset (Fin 14)) :

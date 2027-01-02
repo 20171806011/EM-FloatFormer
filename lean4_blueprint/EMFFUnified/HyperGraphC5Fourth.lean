@@ -161,7 +161,7 @@ theorem m_cand_01a_c5_sq_ten_attained :
   · exact Or.inr ⟨⟨1, by omega⟩, h6⟩
   · exact Or.inr ⟨⟨2, by omega⟩, h7⟩
   · exact Or.inr ⟨⟨3, by omega⟩, h8⟩
-  · exact Or.inr ⟨⟨4, by omega⟩, h9⟩
+  · exact Or.inr ⟨⟨4, by omega⟩, (c5SqCoversB_eq_true_iff _ _).mp (of_decide_eq_true h9)⟩
 
 end ComputableShannon5
 
@@ -416,8 +416,8 @@ theorem c5_hyper_fifty_cover_rigid_slices_and_anchors
         rcases Finset.mem_union.mp ht with h1 | h2
         · have heq := congrArg Fin.val (Finset.mem_filter.mp h1).2
           exact Or.inl heq.symm
-        · have heq := congrArg Fin.val (Finset.mem_filter.mp h2).2
-          dsimp only at heq
+        · have heq : (tiles t).1.1 = (r.1 + 4) % 5 :=
+            congrArg Fin.val (Finset.mem_filter.mp h2).2
           have hr5 : r.1 < 5 := r.2
           have ht5 : (tiles t).1.1 < 5 := (tiles t).1.2
           right

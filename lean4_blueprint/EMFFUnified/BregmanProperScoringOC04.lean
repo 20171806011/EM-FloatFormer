@@ -1494,7 +1494,6 @@ noncomputable def canonicalBrierSphericalProfile : ProperScoringTransferProfile 
     norm_num
   hbBits_nn := by norm_num
   hiArchive_le := by
-    change Real.log 2 ≤ 1 * Real.log 2
     linarith
   hchain := by ring
   hdeltaI_nn := by norm_num
