@@ -88,7 +88,7 @@ theorem pa_constant_envelope_reduces_to_scale_phase {T : Type*} (pa : Memoryless
   · intro t
     rw [hconst t]
     unfold paEffectiveGain
-    field_simp [hc.ne']; try ring
+    field_simp [hc.ne']
   · intro t
     rw [hconst t]
     exact div_self hgc_pos.ne'
@@ -167,11 +167,13 @@ theorem improper_pythagorean_345_blind_whitening_collapse :
   dsimp only
   have hrho : ((4 : ℝ) - 1) / (4 + 1) = 3 / 5 := by norm_num
   have hsq : (1 : ℝ) - (3 / 5 : ℝ) ^ 2 = (4 / 5 : ℝ) ^ 2 := by norm_num
+  have hrt_s : Real.sqrt ((1 : ℝ) - (3 / 5 : ℝ) ^ 2) = 4 / 5 := by
+    rw [hsq, Real.sqrt_sq (by norm_num : (0 : ℝ) ≤ 4 / 5)]
   have hrt : Real.sqrt ((1 : ℝ) - (((4 : ℝ) - 1) / (4 + 1)) ^ 2) = 4 / 5 := by
-    rw [hrho, hsq, Real.sqrt_sq (by norm_num : (0 : ℝ) ≤ 4 / 5)]
+    rw [hrho, hrt_s]
   have hkf : (((4 : ℝ) - 1) / (4 + 1)) / (1 + Real.sqrt (1 - (((4 : ℝ) - 1) / (4 + 1)) ^ 2)) =
       1 / 3 := by
-    rw [hrho, hrt]
+    rw [hrho, hrt_s]
     norm_num
   refine ⟨hrho, hrt, hkf, ?_, ?_, ?_, ?_, ?_⟩
   · rw [hkf]; norm_num
@@ -253,17 +255,17 @@ theorem affHWCarnot_group_laws (g h k : AffHWCarnot) :
       simp only [affCarnotMul, affCarnotInv, affCarnotOne, AffHWCarnot.mk.injEq]
       have hne : gl ≠ 0 := hgl.ne'
       refine ⟨inv_mul_cancel₀ hne, ?_, ?_, ?_⟩
-      · field_simp [hne]; try ring
-      · field_simp [hne]; try ring
-      · field_simp [hne]; try ring
+      · field_simp [hne]; ring
+      · field_simp [hne]; ring
+      · field_simp [hne]; ring
   · cases g with
     | mk gl gs gn gp hgl =>
       simp only [affCarnotMul, affCarnotInv, affCarnotOne, AffHWCarnot.mk.injEq]
       have hne : gl ≠ 0 := hgl.ne'
       refine ⟨mul_inv_cancel₀ hne, ?_, ?_, ?_⟩
-      · field_simp [hne]; try ring
-      · field_simp [hne]; try ring
-      · field_simp [hne]; try ring
+      · field_simp [hne]; ring
+      · field_simp [hne]; ring
+      · field_simp [hne]; ring
 
 /-- **Theorem 6 (`affHWCarnot_nonunimodular_homomorphism`)**:
 The 4-parameter affine Heisenberg–Weyl group `AffHWCarnot` is **strictly non-unimodular**:
@@ -278,12 +280,12 @@ theorem affHWCarnot_nonunimodular_homomorphism (g h : AffHWCarnot) :
   · unfold affCarnotModular affCarnotMul
     have h1 : g.lam ≠ 0 := g.hlam.ne'
     have h2 : h.lam ≠ 0 := h.hlam.ne'
-    field_simp [h1, h2]; try ring
+    field_simp [h1, h2]
   · unfold affCarnotModular affCarnotOne
     norm_num
   · unfold affCarnotRightJac affCarnotLeftJac affCarnotModular
     have h1 : g.lam ≠ 0 := g.hlam.ne'
-    field_simp [h1]; try ring
+    field_simp [h1]
   · refine ⟨⟨2, 1, 1, 0, by norm_num⟩, ?_, ?_⟩
     · unfold affCarnotModular; norm_num
     · unfold affCarnotModular; norm_num
@@ -350,14 +352,22 @@ theorem affHWSymp_group_laws_and_exact_unimodularity (g h k : AffHWSymp) :
   · cases g with
     | mk gl1 gs1 gn1 gp1 hgl1 =>
       cases h with
-      | mk gl2 gs2 gn2 gp2 hgl2 =>
+      | mk gl2 gs2 gn2 gp2 _hgl2 =>
         cases k with
-        | mk gl3 gs3 gn3 gp3 hgl3 =>
+        | mk gl3 gs3 gn3 gp3 _hgl3 =>
           simp only [affSympMul, AffHWSymp.mk.injEq]
           have h1 : gl1 ≠ 0 := hgl1.ne'
-          have h2 : gl2 ≠ 0 := hgl2.ne'
-          refine ⟨by ring, ?_, by ring, by ring⟩
-          field_simp [h1, h2]; try ring
+          refine ⟨by ring, ?_, by ring, ?_⟩
+          · rw [mul_inv gl1 gl2]
+            ring
+          · have hcancel : gl1 * gl1⁻¹ = 1 := mul_inv_cancel₀ h1
+            calc
+              gp1 + gp2 - gl1 * gn2 * gs1 + gp3 - gl1 * gl2 * gn3 * (gs1 + gl1⁻¹ * gs2)
+                  = gp1 + gp2 - gl1 * gn2 * gs1 + gp3 - gl1 * gl2 * gn3 * gs1 -
+                    (gl1 * gl1⁻¹) * (gl2 * gn3 * gs2) := by ring
+              _ = gp1 + gp2 - gl1 * gn2 * gs1 + gp3 - gl1 * gl2 * gn3 * gs1 -
+                    1 * (gl2 * gn3 * gs2) := by rw [hcancel]
+              _ = gp1 + (gp2 + gp3 - gl2 * gn3 * gs2) - gl1 * (gn2 + gl2 * gn3) * gs1 := by ring
   · cases g
     simp only [affSympMul, affSympOne, AffHWSymp.mk.injEq]
     refine ⟨by ring, ?_, by ring, by ring⟩
@@ -366,16 +376,19 @@ theorem affHWSymp_group_laws_and_exact_unimodularity (g h k : AffHWSymp) :
     | mk gl gs gn gp hgl =>
       simp only [affSympMul, affSympInv, affSympOne, AffHWSymp.mk.injEq]
       have hne : gl ≠ 0 := hgl.ne'
-      refine ⟨inv_mul_cancel₀ hne, ?_, ?_, ?_⟩
-      · field_simp [hne]; try ring
-      · field_simp [hne]; try ring
-      · field_simp [hne]; try ring
+      refine ⟨inv_mul_cancel₀ hne, ?_, by ring, ?_⟩
+      · rw [inv_inv]
+        ring
+      · have hcancel : gl⁻¹ * gl = 1 := inv_mul_cancel₀ hne
+        calc
+          -(gp + gn * gs) + gp - gl⁻¹ * gn * -(gl * gs)
+              = (gl⁻¹ * gl) * (gn * gs) - gn * gs := by ring
+          _ = 1 * (gn * gs) - gn * gs := by rw [hcancel]
+          _ = 0 := by ring
   · unfold affSympLeftJac
-    have hne : g.lam ≠ 0 := g.hlam.ne'
-    field_simp [hne]; try ring
+    rw [mul_inv_cancel₀ g.hlam.ne', one_mul]
   · unfold affSympRightJac affSympLeftJac
-    have hne : g.lam ≠ 0 := g.hlam.ne'
-    field_simp [hne]; try ring
+    rw [mul_inv_cancel₀ g.hlam.ne', one_mul, div_self g.hlam.ne']
 
 /-! ## Section 4: OFDM Subcarrier vs. Chirp/CSS Quadratic SFO Scaling Identities -/
 

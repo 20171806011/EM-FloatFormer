@@ -32,23 +32,34 @@ EXPECTED_SUBMODULES = [
     "MasterObject",
     "TheoremUContFiniteAndMetric",
     "DynamicExpCategory",
+    "MonoidalExp",
     "NoncompactGauge",
     "HardwareGaugeExt",
+    "PhaseNoisePolarimetric",
     "VariationalDuality",
     "PeelingConservation",
     "CoChannelIdentifiability",
     "AxiomSlotTheoryB",
     "BridgeB08TieMargin",
+    "OC02TensorScaling",
+    "AdaptiveRecoveryOC01",
     "RationalEntropyOC03",
+    "MacroCoveringOC03",
     "AdaptiveTransferOC04",
     "ConformalTopKRescue",
     "LowRankLoRAGap",
     "StiefelLoRA",
     "TransferXT2",
+    "StreamingXT3",
+    "DistributedXT4",
     "ConformalCalibration",
     "StreamingConformalACI",
     "MuseumCounterexamples",
+    "MuseumCounterexamplesExt",
+    "MuseumLaws123",
+    "DistributedBellmanDuality",
     "PillarBridges",
+    "GrandUnifiedTheorem",
 ]
 ALLOWED_STD_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 VERIFIED_GREEN_MATHLIB_IMPORTS = {
@@ -60,6 +71,7 @@ VERIFIED_GREEN_MATHLIB_IMPORTS = {
     "Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset",
     "Mathlib.Algebra.Order.BigOperators.Ring.Finset",
     "Mathlib.Analysis.Calculus.Deriv.MeanValue",
+    "Mathlib.Analysis.Calculus.Deriv.Pow",
     "Mathlib.Analysis.Complex.Exponential",
     "Mathlib.Analysis.Real.Pi.Bounds",
     "Mathlib.Analysis.Real.Sqrt",
@@ -237,8 +249,27 @@ def scan_lean_file(path: Path, text: str, errors: list[str]) -> dict[str, object
         advisories.append(f"{path.name}: uses 'dif_pos' (0 hits in 5 green v4.36.0 repos)")
     if re.search(r"\bif_pos\b|\bif_neg\b", stripped):
         advisories.append(f"{path.name}: uses deprecated 'if_pos'/'if_neg' (breaks 0-warning CI)")
+    if re.search(r"\beq_self_iff_true\b", stripped):
+        advisories.append(f"{path.name}: uses removed Lean 3 lemma 'eq_self_iff_true' (use 'eq_self')")
+    if re.search(r"\bSet\.mem_setOf_eq\b", stripped):
+        advisories.append(f"{path.name}: uses deprecated 'Set.mem_setOf_eq' (use 'Set.mem_ofPred_eq')")
     stripped_lines = stripped.splitlines()
     for idx, ln in enumerate(stripped_lines, 1):
+        if re.search(r"\btry\s+(?:ring|norm_num|linarith|nlinarith|simp|omega|positivity|field_simp)\b", ln):
+            advisories.append(
+                f"{path.name}:L{idx}: uses 'try <tactic>' (breaks Run-2 linter.unusedTactic under mathlibStandardSet)"
+            )
+        if re.search(r"\bfield_simp\b[^\n]*<;>\s*ring\b", ln):
+            advisories.append(
+                f"{path.name}:L{idx}: uses 'field_simp ... <;> ring' (breaks Run-2 linter.unnecessarySeqFocus/unusedTactic; use '; ring' or drop 'ring')"
+            )
+        elif re.search(r"<;>\s*ring\b", ln) and not re.search(
+            r"\b(?:constructor|cases|rcases|split_ifs|induction|by_cases|fin_cases|interval_cases|obtain|ext|congr)\b",
+            ln,
+        ):
+            advisories.append(
+                f"{path.name}:L{idx}: suspicious single-goal '<;> ring' (check Run-2 linter.unnecessarySeqFocus)"
+            )
         if re.search(r"\brefine\b", ln):
             window = "\n".join(stripped_lines[idx - 1 : min(len(stripped_lines), idx + 4)])
             if "?_" not in window:

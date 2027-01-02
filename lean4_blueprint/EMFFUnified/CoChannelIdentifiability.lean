@@ -300,7 +300,7 @@ theorem pythagorean_so2_non_monomial_witness (r : ℝ) :
       ¬ rotPythagorean.IsMonomial := by
   refine ⟨?_, ?_, ?_, ?_⟩
   · ext <;> simp [rotPythagorean, Mat2.mul, Mat2.transpose, Mat2.one] <;> norm_num
-  · simp [rotPythagorean, Mat2.det] <;> norm_num
+  · simp [rotPythagorean, Mat2.det]; norm_num
   · ext <;> simp [rotPythagorean, Mat2.mul, Mat2.transpose, Mat2.scalar] <;> ring
   · intro hmon
     rcases hmon with ⟨hb, _, _, _⟩ | ⟨ha, _, _, _⟩
@@ -358,17 +358,16 @@ For every normalized cyclic-frequency offset `x = N * Δα ≥ 2`, the `O(x^{-3}
 `1 / (π x (x^2 - 1))` strictly beats the `O(x^{-1})` rectangular Dirichlet envelope `1 / (π x)`. -/
 theorem hann_beats_dirichlet_envelope {x : ℝ} (hx : 2 ≤ x) :
     1 / (Real.pi * x * (x ^ 2 - 1)) < 1 / (Real.pi * x) := by
-  have hpi : 0 < Real.pi := Real.pi_pos
   have hx_pos : 0 < x := by linarith
   have hx2 : 1 < x ^ 2 - 1 := by nlinarith
-  have hden1 : 0 < Real.pi * x := by positivity
+  have hden1 : 0 < Real.pi * x := mul_pos Real.pi_pos hx_pos
   have hden2 : 0 < Real.pi * x * (x ^ 2 - 1) := mul_pos hden1 (by linarith)
   have hden1_ne : Real.pi * x ≠ 0 := ne_of_gt hden1
   have hden2_ne : Real.pi * x * (x ^ 2 - 1) ≠ 0 := ne_of_gt hden2
-  have hl : 1 / (Real.pi * x * (x ^ 2 - 1)) * (Real.pi * x * (x ^ 2 - 1)) = 1 := by
-    field_simp [hden2_ne] <;> ring
+  have hl : 1 / (Real.pi * x * (x ^ 2 - 1)) * (Real.pi * x * (x ^ 2 - 1)) = 1 :=
+    one_div_mul_cancel hden2_ne
   have hr : 1 / (Real.pi * x) * (Real.pi * x * (x ^ 2 - 1)) = x ^ 2 - 1 := by
-    field_simp [hden1_ne] <;> ring
+    rw [← mul_assoc, one_div_mul_cancel hden1_ne, one_mul]
   have hmul :
       1 / (Real.pi * x * (x ^ 2 - 1)) * (Real.pi * x * (x ^ 2 - 1)) <
         1 / (Real.pi * x) * (Real.pi * x * (x ^ 2 - 1)) := by
@@ -378,8 +377,21 @@ theorem hann_beats_dirichlet_envelope {x : ℝ} (hx : 2 ≤ x) :
 /-- Exact `4/21` (`5.25x` contraction) Hann-to-Dirichlet envelope ratio at `x = 5/2 = 2.5`. -/
 theorem hann_exact_factor_at_five_halves :
     1 / (Real.pi * (5 / 2) * ((5 / 2) ^ 2 - 1)) = (4 / 21) * (1 / (Real.pi * (5 / 2))) := by
-  have hpi_ne : Real.pi ≠ 0 := ne_of_gt Real.pi_pos
-  field_simp [hpi_ne] <;> ring
+  have hden1 : 0 < Real.pi * (5 / 2) * ((5 / 2) ^ 2 - 1) := by
+    have h1 : (0 : ℝ) < Real.pi * (5 / 2) := mul_pos Real.pi_pos (by norm_num)
+    exact mul_pos h1 (by norm_num)
+  have hden2 : 0 < Real.pi * (5 / 2) := mul_pos Real.pi_pos (by norm_num)
+  have hmul :
+      1 / (Real.pi * (5 / 2) * ((5 / 2) ^ 2 - 1)) * (Real.pi * (5 / 2) * ((5 / 2) ^ 2 - 1)) =
+        (4 / 21) * (1 / (Real.pi * (5 / 2))) * (Real.pi * (5 / 2) * ((5 / 2) ^ 2 - 1)) := by
+    rw [one_div_mul_cancel (ne_of_gt hden1)]
+    have hstep :
+        (4 / 21 : ℝ) * (1 / (Real.pi * (5 / 2))) * (Real.pi * (5 / 2) * ((5 / 2) ^ 2 - 1)) =
+          (4 / 21) * ((1 / (Real.pi * (5 / 2))) * (Real.pi * (5 / 2))) * ((5 / 2) ^ 2 - 1) := by
+      ring
+    rw [hstep, one_div_mul_cancel (ne_of_gt hden2)]
+    norm_num
+  exact mul_right_cancel₀ (ne_of_gt hden1) hmul
 
 end CoherenceCapAndHann
 

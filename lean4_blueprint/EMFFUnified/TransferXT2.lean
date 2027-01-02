@@ -314,7 +314,7 @@ lemma radialConjugate_nonneg {rBall lLip s : ℝ}
 /-- Variational maximality of `radialConjugate`: `s_+ ρ - (L_lip/2) ρ^2 ≤ Φ_R(s)` for all
 `ρ ∈ [0, R]`. -/
 theorem radialConjugate_ge_eval {rBall lLip s ρ : ℝ}
-    (hL : 0 < lLip) (hρ0 : 0 ≤ ρ) (hρR : ρ ≤ rBall) :
+    (hL : 0 < lLip) (_hρ0 : 0 ≤ ρ) (hρR : ρ ≤ rBall) :
     max 0 s * ρ - (lLip / 2) * ρ ^ 2 ≤ radialConjugate rBall lLip s := by
   unfold radialConjugate optRadius
   set sp : ℝ := max 0 s
@@ -461,8 +461,12 @@ theorem xt2_etaEff_mono (B₁ B₂ : XT2Budget)
   have hinfo12 : etaInfo B₁.aObs (deltaIGreedy B₁) B₁.zetaFail ≤
       etaInfo B₂.aObs (deltaIGreedy B₂) B₂.zetaFail := by
     unfold etaInfo
-    have hstep1 := mul_le_mul_of_nonneg_left hsqrt B₁.haObs_nn
-    have hstep2 := mul_le_mul_of_nonneg_right haObs (Real.sqrt_nonneg _)
+    have hstep1 : B₁.aObs * Real.sqrt (deltaIGreedy B₁ / (2 * B₁.zetaFail)) ≤
+        B₁.aObs * Real.sqrt (deltaIGreedy B₂ / (2 * B₂.zetaFail)) :=
+      mul_le_mul_of_nonneg_left hsqrt B₁.haObs_nn
+    have hstep2 : B₁.aObs * Real.sqrt (deltaIGreedy B₂ / (2 * B₂.zetaFail)) ≤
+        B₂.aObs * Real.sqrt (deltaIGreedy B₂ / (2 * B₂.zetaFail)) :=
+      mul_le_mul_of_nonneg_right haObs (Real.sqrt_nonneg (deltaIGreedy B₂ / (2 * B₂.zetaFail)))
     exact le_trans hstep1 hstep2
   have hnn : 0 ≤ etaEff B₁ := by
     unfold etaEff
@@ -584,7 +588,9 @@ theorem xt2_exact_iff_cutoff {Λ : Type*} (Lam : Finset Λ) (hLam : Lam.Nonempty
           distZero + deltaF0Val := by
         unfold dualFaceRisk
         rw [hlam0_proj, hphi0, sub_zero, max_eq_right hpos_sum.le]
-      linarith
+      unfold betaRisk
+      rw [← hval0]
+      exact h0
 
 /-- **Stage A/B — Rank-`r` LoRA Early Freeze & Complete Spectral Cutoff Chain
 (`xt2_rank_r_zero_edit_cutoff`)**:
@@ -744,7 +750,7 @@ Non-circular 2-stage composition of Law V trust-region editing with GUT-11 confo
 theorem cor_xt2_cal_acyclic_safety (B : XT2Budget)
     (lTV uNorm piOod alphaEff deltaEff alphaNov deltaShiftOod : ℝ)
     (hlTV : 0 ≤ lTV) (hu0 : 0 ≤ uNorm) (huR : uNorm ≤ B.rBall)
-    (hpi0 : 0 ≤ piOod) (hpi1 : piOod ≤ 1) :
+    (_hpi0 : 0 ≤ piOod) (hpi1 : piOod ≤ 1) :
     let deltaFR := deltaF0 B + (B.opNormJ + etaEff B) * B.rBall + (B.lLip / 2) * B.rBall ^ 2
     let shiftU :=
       min 1 (lTV * (deltaF0 B + (B.opNormJ + etaEff B) * uNorm + (B.lLip / 2) * uNorm ^ 2))

@@ -46,15 +46,19 @@ Cloud-CI-ready Lean 4.36.0 + Mathlib v4.36.0 formalization aligned 1:1 with GUT-
      assumptions;
    - Exact rational transient `M-036` mimicking-OOD burst spike (`aci_burst_m036_exact_witness`:
      `K_shut = 11`, `12 / 30 = 2 / 5 ≤ 83 / 200`, conditional failure given action `= 1`).
-3. **Section 3 (`THM-XT-CAL-SSQPC` & `COR-XT-CAL-XT3` — Dual-Gate SS-QPC & Multi-Round Edits)**:
+3. **Section 3 (`THM-XT-CAL-SSQPC` & `COR-XT-CAL-XT3` — Dual-Gate SS-QPC `M-044` & `M-043` Conservation)**:
    - Exact distribution-free necessary TV floors (`ρ_rej - β_max ≤ d_TV(Q_sib, P_known)`,
      `1 - α_nov - β_max ≤ d_TV(P_known, Q_0)`) and sufficient Gate-A shift ceiling
      (`Δ_shift^+ ≤ 1 - α_nov - ρ_rej`), instantiated to `v6.0 P-V6-4` (`2/5`, `9/10`, `1/2`);
-   - Dual-Gate SS-QPC dominance escaping the Background Over-Separation Trap
-     (`ssqpc_dual_gate_dominates_single_gate`);
-   - Strict multi-round quadratic subadditivity (`multi_round_quadratic_subadditivity_3step`) and
-     exact rational `T = 3` trajectory anchors (`cor_xt_cal_xt3_exact_rational_trajectory`:
-     `961 / 3600 < 27 / 100`, Branch B1 `36839 / 40000 > 9117 / 10000`, Branch B2 `189 / 200`).
+   - Dual-Gate SS-QPC dominance escaping the Background Over-Separation Trap paired with Museum
+     `M-044` known-class miss overflow witnesses (`39/400`, `1/10`) and Bonferroni split conservation
+     (`1/40 + 1/40 = 1/20`, `ssqpc_dual_gate_dominates_single_gate`);
+   - Exact Museum `M-043` cross-step Jacobian-drift curvature conservation
+     `(L/2)(r1^2+r2^2+r3^2) + L(r1 r2 + (r1+r2) r3) = (L/2)(r1+r2+r3)^2`
+     (`multi_round_quadratic_subadditivity_3step`) and bit-exact `T = 3` trajectory separating
+     unconditional `C^{1,1}` Regime A (`27/100`, `9207/10000 - ζ_tot`), `M-043` refutation witness
+     (`11/3600`, `T=100` fallacy `5301/20000`), and re-measured Regime B (`961/3600`, `36839/40000`,
+     `cor_xt_cal_xt3_exact_rational_trajectory`).
 
 Zero `sorry`, zero `admit`, zero `native_decide`, zero `opaque`, and zero custom axioms
 (`lean4_blueprint_decl`; NOT tagged `KERNEL_VERIFIED_*` until cloud CI green).
@@ -86,10 +90,12 @@ theorem swap_tv_sharp_3pt_vs_2pt (δ : ℝ) (h0 : 0 ≤ δ) (h1 : δ ≤ 1) :
       (2 * (1 / 4 : ℚ) - (1 / 4) ^ 2 = 7 / 16) ∧
       (2 * (1 / 2 : ℚ) - (1 / 2) ^ 2 = 3 / 4) ∧
       (2 * (4 / 5 : ℚ) - (4 / 5) ^ 2 = 24 / 25)) := by
-  refine ⟨by ring, ?_, ?_, ?_, by norm_num⟩
-  · nlinarith
-  · nlinarith
-  · nlinarith
+  have hex : 0 ≤ δ * (1 - δ) := mul_nonneg h0 (by linarith)
+  have hsq : 0 ≤ δ ^ 2 := sq_nonneg δ
+  have h1m : 0 ≤ (1 - δ) ^ 2 := sq_nonneg (1 - δ)
+  have hid1 : (2 * δ - δ ^ 2) - δ = δ * (1 - δ) := by ring
+  have hid2 : 1 - (2 * δ - δ ^ 2) = (1 - δ) ^ 2 := by ring
+  exact ⟨by ring, by linarith, by linarith, by linarith, by norm_num⟩
 
 /-- Auxiliary exact triangular sum identity `2 * ∑_{k < W} (k + 1) = W * (W + 1)` in `ℝ`. -/
 lemma sliding_window_sum_nat (W : ℕ) :
@@ -98,9 +104,9 @@ lemma sliding_window_sum_nat (W : ℕ) :
   | zero =>
       simp
   | succ n ih =>
-      rw [Finset.sum_range_succ]
+      rw [Finset.sum_range_succ, mul_add, ih]
       push_cast
-      linarith
+      ring
 
 /-- **Theorem 2 (`sliding_window_drift_coeff_eq_W`)** (`LEM-L11W2-1`):
 Exact sliding-window double-sum cancellation: for every window length `W : ℕ`, the normalized
@@ -130,7 +136,8 @@ theorem barber_resolvability_drift_uncertainty (α ρ : ℝ)
   have h1mα : 0 < 1 - α := by linarith
   refine ⟨?_, by positivity⟩
   rw [div_lt_div_iff₀ hα0 h1mρ]
-  nlinarith
+  have hdiff : 2 * ρ * α - 2 * (1 - α) * (1 - ρ) = 2 * (ρ - (1 - α)) := by ring
+  linarith
 
 /-- **Theorem 4 (`barber_vs_window_concrete_2to1_ratios`)**:
 Exact rational `2:1` comparison across the four canonical AGY-1 / Gate A significance levels
@@ -219,7 +226,7 @@ theorem aci_thaw_equals_m_min_symmetry (spec : DelayedACISpec) (k : ℕ) :
 
 /-- Unprojected error-driven ACI trajectory once empty-set abstention sets `err_t ≡ 0`:
 `α_n = α_1 + n * γ * α_tgt`. -/
-def unprojectedEmptySetTraj (α₁ γ αTgt : ℝ) (n : ℕ) : ℝ :=
+noncomputable def unprojectedEmptySetTraj (α₁ γ αTgt : ℝ) (n : ℕ) : ℝ :=
   α₁ + (n : ℝ) * (γ * αTgt)
 
 /-- **Theorem 6 (`aci_empty_set_runaway_trap`)** (`Suite W2-3b`):
@@ -239,6 +246,9 @@ theorem aci_empty_set_runaway_trap (α₁ γ αTgt : ℝ) (n : ℕ)
     linarith
   · unfold unprojectedEmptySetTraj
     push_cast
+    have hdiff :
+        (α₁ + ((n : ℝ) + 1) * (γ * αTgt)) - (α₁ + (n : ℝ) * (γ * αTgt)) = γ * αTgt := by
+      ring
     linarith
 
 /-- Auxiliary telescoping sum for any projected delayed-feedback ACI trajectory over `m` feedback
@@ -258,6 +268,9 @@ lemma aci_projected_telescoping_sum (spec : DelayedACISpec)
       rw [Nat.add_sub_cancel_left] at hstep
       have hidx : spec.dLag + (k + 1) = spec.dLag + k + 1 := by
         rw [Nat.add_assoc]
+      have hneg :
+          spec.gamma * (err k - spec.alphaTgt) = -(spec.gamma * (spec.alphaTgt - err k)) := by
+        ring
       rw [hidx]
       linarith
 
@@ -312,11 +325,16 @@ theorem aci_delayed_finite_horizon_selective_safety (spec : DelayedACISpec)
       ∑ s ∈ Finset.range T, (err s - spec.alphaTgt) =
         (∑ s ∈ Finset.range m, (err s - spec.alphaTgt)) +
           (∑ j ∈ Finset.range spec.dLag, (err (m + j) - spec.alphaTgt)) := by
-    rw [← hT_eq, Finset.sum_range_add]
+    rw [← hT_eq]
+    exact Finset.sum_range_add (fun s => err s - spec.alphaTgt) m spec.dLag
   have hsum_diff :
       ∑ s ∈ Finset.range T, (err s - spec.alphaTgt) =
         (∑ s ∈ Finset.range T, err s) - (T : ℝ) * spec.alphaTgt := by
     rw [Finset.sum_sub_distrib, Finset.sum_const, Finset.card_range, nsmul_eq_mul]
+  have hcomb :
+      ((spec.dLag : ℝ) + 1) * (1 - spec.alphaTgt) + (spec.dLag : ℝ) * (1 - spec.alphaTgt) =
+        (2 * (spec.dLag : ℝ) + 1) * (1 - spec.alphaTgt) := by
+    ring
   linarith
 
 /-- **Theorem 8 (`aci_burst_m036_exact_witness`)** (`Suite W2-3d` Transient `M-036` Spike):
@@ -363,49 +381,82 @@ theorem ssqpc_necessary_tv_and_gate_a_floors
     (hsib : ρRej ≤ pRejSib)
     (hq0 : 1 - αNov ≤ pRejQ0)
     (htv1 : pRejSib - pRejKnown ≤ dTvSibKnown)
-    (htv2 : pRejQ0 - pRejKnown ≤ dTvKnownQ0)
-    (hgateA : 1 - pRejSib ≤ αNov + deltaPlus) :
+    (htv2 : pRejQ0 - pRejKnown ≤ dTvKnownQ0) :
     ρRej - βMax ≤ dTvSibKnown ∧
     1 - αNov - βMax ≤ dTvKnownQ0 ∧
-    (deltaPlus ≤ 1 - αNov - ρRej → ρRej ≤ pRejSib) ∧
+    (∀ pGateA : ℝ, 1 - pGateA ≤ αNov + deltaPlus → deltaPlus ≤ 1 - αNov - ρRej → ρRej ≤ pGateA) ∧
     (((9 / 20 : ℚ) - 1 / 20 = 2 / 5) ∧
       ((1 : ℚ) - 1 / 20 - 1 / 20 = 9 / 10) ∧
       ((1 : ℚ) - 1 / 20 - 9 / 20 = 1 / 2) ∧
       (2 * ((2 / 5 : ℚ) ^ 2) = 8 / 25 ∧ (8 / 25 : ℚ) < 688 / 1000)) := by
-  refine ⟨by linarith, by linarith, fun hcap => by linarith, by norm_num⟩
+  exact ⟨by linarith, by linarith, fun _ hgateA hcap => by linarith, by norm_num⟩
 
-/-- **Theorem 10 (`ssqpc_dual_gate_dominates_single_gate`)** (Background Over-Separation Rescue):
-Whenever Dual-Gate SS-QPC rejects on the disjunction of Gate A1 (known upper-tail predictive
-residual, rejection probability `pKnownTail`) and Gate A2 (background `Q_0` lower-tail,
-rejection probability `pSingle`), its rejection probability `pDual` obeys `max pSingle pKnownTail ≤ pDual`,
-guaranteeing `ρRej ≤ pDual` whenever `ρRej ≤ pKnownTail` — completely independent of how small
-`pSingle` collapses under an over-separated background `Q_0`. -/
+/-- **Theorem 10 (`ssqpc_dual_gate_dominates_single_gate`)** (Background Over-Separation Rescue &
+Museum `M-044` Known-Class Miss Bonferroni Guard):
+1. Whenever Dual-Gate SS-QPC rejects on the disjunction of Gate A1 (known upper-tail predictive
+   residual, rejection probability `pKnownTail`) and Gate A2 (background `Q_0` lower-tail,
+   rejection probability `pSingle`), its rejection probability `pDual` obeys
+   `max pSingle pKnownTail ≤ pDual`, guaranteeing `ρRej ≤ pDual` whenever `ρRej ≤ pKnownTail`;
+2. **Museum `M-044` Guard (`CRIT-15-08` W23-2):** Without a nesting guarantee (`R_A2 ⊆ R_A1`),
+   spending full `β_max = 1/20` on two separate scores overflows known-class miss to `39/400`
+   (independent, excess `19/400`) or `1/10` (disjoint); enforcing a Bonferroni split
+   `β_A1 + β_A2 ≤ β_max` (e.g. `1/40 + 1/40 = 1/20`) strictly preserves `pMissDual ≤ β_max`. -/
 theorem ssqpc_dual_gate_dominates_single_gate (pSingle pKnownTail pDual ρRej : ℝ)
     (h1 : pSingle ≤ pDual) (h2 : pKnownTail ≤ pDual) (htarget : ρRej ≤ pKnownTail) :
     max pSingle pKnownTail ≤ pDual ∧
-    ρRej ≤ pDual := by
-  exact ⟨max_le h1 h2, le_trans htarget h2⟩
+    ρRej ≤ pDual ∧
+    (∀ pMissDual pMissA1 pMissA2 βA1 βA2 βMax : ℝ,
+      pMissDual ≤ pMissA1 + pMissA2 → pMissA1 ≤ βA1 → pMissA2 ≤ βA2 → βA1 + βA2 ≤ βMax →
+      pMissDual ≤ βMax) ∧
+    (((1 : ℚ) - (1 - 1 / 20) ^ 2 = 39 / 400 ∧ (1 / 20 : ℚ) < 39 / 400) ∧
+      ((39 / 400 : ℚ) - 1 / 20 = 19 / 400) ∧
+      ((2 : ℚ) * (1 / 20) = 1 / 10) ∧
+      ((1 / 40 : ℚ) + 1 / 40 = 1 / 20)) := by
+  exact ⟨max_le h1 h2, le_trans htarget h2, fun _ _ _ _ _ _ hu hA1 hA2 hsum => by linarith,
+    by norm_num⟩
 
-/-- **Theorem 11 (`multi_round_quadratic_subadditivity_3step`)** (`COR-XT-CAL-XT3` Subadditivity):
-Splitting a fixed total Law V trust radius `R_tot = r1 + r2 + r3` into three strictly positive
-step radii `r1, r2, r3 > 0` strictly reduces the second-order Lipschitz curvature penalty:
-`(L_lip / 2) * (r1^2 + r2^2 + r3^2) < (L_lip / 2) * (r1 + r2 + r3)^2`. -/
+/-- **Theorem 11 (`multi_round_quadratic_subadditivity_3step`)** (Museum `M-043` Exact `C^{1,1}`
+Cross-Step Jacobian-Drift Conservation vs. Local-Remeasured Quadratic Sum):
+For any curvature constant `L_lip > 0` and three step radii `r1, r2, r3 > 0`:
+1. The un-drifted local quadratic sum strictly undershoots the single-step curvature:
+   `(L_lip / 2) * (r1^2 + r2^2 + r3^2) < (L_lip / 2) * (r1 + r2 + r3)^2`;
+2. **Museum `M-043` Exact Conservation Identity (`CRIT-15-08` W23-1):** Restoring the mandatory
+   cross-step `C^{1,1}` Jacobian drift `L_lip * (r1 * r2 + (r1 + r2) * r3) > 0` recovers the exact
+   single-step curvature identically — proving there is NO free subdivision lunch in general
+   `C^{1,1}(L_lip)` without fresh per-step Jacobian re-measurement! -/
 theorem multi_round_quadratic_subadditivity_3step (lLip r1 r2 r3 : ℝ)
     (hL : 0 < lLip) (hr1 : 0 < r1) (hr2 : 0 < r2) (hr3 : 0 < r3) :
     r1 ^ 2 + r2 ^ 2 + r3 ^ 2 < (r1 + r2 + r3) ^ 2 ∧
-    (lLip / 2) * (r1 ^ 2 + r2 ^ 2 + r3 ^ 2) < (lLip / 2) * (r1 + r2 + r3) ^ 2 := by
+    (lLip / 2) * (r1 ^ 2 + r2 ^ 2 + r3 ^ 2) < (lLip / 2) * (r1 + r2 + r3) ^ 2 ∧
+    0 < lLip * (r1 * r2 + (r1 + r2) * r3) ∧
+    (lLip / 2) * (r1 ^ 2 + r2 ^ 2 + r3 ^ 2) + lLip * (r1 * r2 + (r1 + r2) * r3) =
+      (lLip / 2) * (r1 + r2 + r3) ^ 2 := by
+  have hexp :
+      (r1 + r2 + r3) ^ 2 - (r1 ^ 2 + r2 ^ 2 + r3 ^ 2) = 2 * (r1 * r2 + r2 * r3 + r3 * r1) := by
+    ring
+  have hpos : 0 < r1 * r2 + r2 * r3 + r3 * r1 := by positivity
   have hsq : r1 ^ 2 + r2 ^ 2 + r3 ^ 2 < (r1 + r2 + r3) ^ 2 := by
-    nlinarith
+    linarith
   have hL2 : 0 < lLip / 2 := by linarith
-  exact ⟨hsq, mul_lt_mul_of_pos_left hsq hL2⟩
+  have hcross : 0 < lLip * (r1 * r2 + (r1 + r2) * r3) := by positivity
+  exact ⟨hsq, mul_lt_mul_of_pos_left hsq hL2, hcross, by ring⟩
 
-/-- **Theorem 12 (`cor_xt_cal_xt3_exact_rational_trajectory`)** (`Suite W2-5` Exact Rational Anchor):
-Bit-exact 3-round persistent-edit trajectory at `R = (1/20, 1/30, 1/60)` (`∑ R_s = 1/10`),
-`‖J‖_op = 2`, `η_eff = 13/20`, `L_lip = 1`, `L_tv = 1/10`, `α_eff = 1/20`, `π_ood = 1/10`,
-`α_nov = 1/20`, `Δ_shift^+ = 1/20`:
-1. Cumulative displacement `961 / 3600 < 27 / 100` (strictly beating single-step Tension T-04!);
-2. Branch B1 frozen-Gate-A selective safety `= 36839 / 40000 > 9117 / 10000`;
-3. Distribution-free Branch B2 margin-inflated selective safety holds flat at `189 / 200`. -/
+/-- **Theorem 12 (`cor_xt_cal_xt3_exact_rational_trajectory`)** (`Suite W2-5` Post-`M-043` Exact
+Rational Anchors & Explicit `ζ_tot` Accounting):
+Bit-exact `T = 3` trajectory at `R = (1/20, 1/30, 1/60)` (`∑ R_s = 1/10`), `‖J_0‖_op = 2`,
+`η_eff = 13/20`, `L_lip = 1`, `L_tv = 1/10`, `α_eff = 1/20`, `π_ood = 1/10`, `α_nov = 1/20`,
+`Δ_shift^+ = 1/20`:
+1. **Regime A (General `C^{1,1}`, unconditional — `M-043` Conservation):** Including mandatory
+   cross-step Jacobian drift `11/3600` restores `961/3600 + 11/3600 = 27/100` identically;
+   frozen-Gate-A Branch B1 safety LB (`Δ_env = 0`) is `9207/10000 - ζ_tot` (`9117/10000 - ζ_tot`
+   at T-04 `Δ_env = 1/100`), and Branch B2 is `189/200 - ζ_tot` (`9107/10000` and `187/200` at
+   `ζ_tot = 1/100`);
+2. **Museum `M-043` Counterexample Witness:** `F(u) = (53/20) u + (1/2) u^2 ∈ C^{1,1}(1)` attains
+   `F(1/10) - F(0) = 27/100 = 972/3600 > 961/3600` (violation `11/3600`), and `T = 100` equal
+   un-drifted subdivision falsely drops to `5301/20000 < 27/100`;
+3. **Regime B (Conditional ONLY on fresh per-step Jacobian re-measurement `‖DF(θ_{s-1})‖ ≤ 53/20`):**
+   local sum equals `961/3600` and Branch B1 (`Δ_env = 0, ζ_tot = 0`) equals `36839/40000`
+   (excess `11/40000` over `9207/10000`). -/
 theorem cor_xt_cal_xt3_exact_rational_trajectory :
     let jOp : ℚ := 2
     let etaEffQ : ℚ := 13 / 20
@@ -417,22 +468,32 @@ theorem cor_xt_cal_xt3_exact_rational_trajectory :
     let dF1 : ℚ := (jOp + etaEffQ) * r1 + (lLipQ / 2) * r1 ^ 2
     let dF2 : ℚ := (jOp + etaEffQ) * r2 + (lLipQ / 2) * r2 ^ 2
     let dF3 : ℚ := (jOp + etaEffQ) * r3 + (lLipQ / 2) * r3 ^ 2
-    let cumDF : ℚ := dF1 + dF2 + dF3
+    let cumLocal : ℚ := dF1 + dF2 + dF3
+    let crossDrift : ℚ := lLipQ * (r1 * r2 + (r1 + r2) * r3)
+    let cumGeneralC11 : ℚ := cumLocal + crossDrift
     let singleDF : ℚ := (jOp + etaEffQ) * (1 / 10) + (lLipQ / 2) * (1 / 10) ^ 2
-    let shB1 : ℚ := lTvQ * cumDF
-    let lbB1 : ℚ := 1 - (9 / 10) * (1 / 20 + shB1) - (1 / 10) * (1 / 20 + 1 / 20)
-    let lbB2 : ℚ := 1 - (9 / 10) * (1 / 20) - (1 / 10) * (1 / 20 + 1 / 20)
+    let fM043AtTenth : ℚ := (53 / 20) * (1 / 10) + (1 / 2) * (1 / 10) ^ 2
+    let undriftedT100 : ℚ := 100 * ((jOp + etaEffQ) * (1 / 1000) + (lLipQ / 2) * (1 / 1000) ^ 2)
+    let lbB1GeneralZ0 : ℚ := 1 - (9 / 10) * (1 / 20 + lTvQ * cumGeneralC11) - (1 / 10) * (1 / 20 + 1 / 20)
+    let lbB1GeneralT04 : ℚ := lbB1GeneralZ0 - (9 / 10) * (1 / 100)
+    let lbB1RemeasZ0 : ℚ := 1 - (9 / 10) * (1 / 20 + lTvQ * cumLocal) - (1 / 10) * (1 / 20 + 1 / 20)
+    let lbB2Z0 : ℚ := 1 - (9 / 10) * (1 / 20) - (1 / 10) * (1 / 20 + 1 / 20)
     r1 + r2 + r3 = 1 / 10 ∧
-    dF1 = 107 / 800 ∧
-    dF2 = 4 / 45 ∧
-    dF3 = 319 / 7200 ∧
-    cumDF = 961 / 3600 ∧
-    singleDF = 27 / 100 ∧
-    cumDF < singleDF ∧
-    lbB1 = 36839 / 40000 ∧
-    (9117 / 10000 : ℚ) < lbB1 ∧
-    lbB2 = 189 / 200 ∧
-    lbB1 < lbB2 := by
+    cumLocal = 961 / 3600 ∧
+    crossDrift = 11 / 3600 ∧
+    cumGeneralC11 = 27 / 100 ∧
+    cumGeneralC11 = singleDF ∧
+    fM043AtTenth = 27 / 100 ∧
+    fM043AtTenth - cumLocal = 11 / 3600 ∧
+    undriftedT100 = 5301 / 20000 ∧
+    undriftedT100 < singleDF ∧
+    lbB1GeneralZ0 = 9207 / 10000 ∧
+    lbB1GeneralT04 = 9117 / 10000 ∧
+    lbB1RemeasZ0 = 36839 / 40000 ∧
+    lbB1RemeasZ0 - lbB1GeneralZ0 = 11 / 40000 ∧
+    lbB2Z0 = 189 / 200 ∧
+    lbB1GeneralZ0 - (1 / 100 : ℚ) = 9107 / 10000 ∧
+    lbB2Z0 - (1 / 100 : ℚ) = 187 / 200 := by
   dsimp only
   norm_num
 

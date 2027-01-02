@@ -321,7 +321,7 @@ section CounterexampleDyn1
 
 /-- Exact 0–1 Bayes prediction risk of a static Markov decoder `dec : Bool → Bool × Bool`
 observing only bit 1 (`θ.1`) on uniform `Θ = Bool × Bool` (4 equiprobable states). -/
-def ceDyn1MarkovRisk (dec : Bool → Bool × Bool) : ℝ :=
+noncomputable def ceDyn1MarkovRisk (dec : Bool → Bool × Bool) : ℝ :=
   (1 / 4 : ℝ) *
     ((if dec false = (false, false) then (0 : ℝ) else 1) +
      (if dec false = (false, true)  then (0 : ℝ) else 1) +
@@ -333,9 +333,10 @@ Every deterministic decoder depending solely on `X = θ.1` incurs exact Bayes 0�
 theorem ce_dyn1_markov_floor (dec : Bool → Bool × Bool) :
     (1 / 2 : ℝ) ≤ ceDyn1MarkovRisk dec := by
   unfold ceDyn1MarkovRisk
-  rcases h0 : dec false with ⟨a0, b0⟩
-  rcases h1 : dec true with ⟨a1, b1⟩
-  rw [h0, h1]
+  generalize dec false = p0
+  generalize dec true = p1
+  rcases p0 with ⟨a0, b0⟩
+  rcases p1 with ⟨a1, b1⟩
   cases a0 <;> cases b0 <;> cases a1 <;> cases b1 <;> norm_num
 
 /-- **`CE-DYN-1` (Part 2 — Non-Markovian Side-Channel Leak Breaks Static Floor `1/2 → (1 - λ)/2`)**:
@@ -360,13 +361,13 @@ section CounterexampleDyn2
 
 /-- Exact 0–1 Bayes risk on delayed-reveal experiment `D₁` (`Y₁ = ()`, `Y₂ = θ`) for any
 `F₁^(1)`-adapted control `u₂ : Unit → Bool`. -/
-def ceDyn2RiskD1 (u2 : Unit → Bool) : ℝ :=
+noncomputable def ceDyn2RiskD1 (u2 : Unit → Bool) : ℝ :=
   (1 / 2 : ℝ) * ((if u2 () = false then (0 : ℝ) else 1) +
                  (if u2 () = true  then (0 : ℝ) else 1))
 
 /-- Exact 0–1 Bayes risk on early-reveal experiment `D₂` (`Y₁ = θ`, `Y₂ = θ`) for any
 `F₁^(2)`-adapted control `u₂ : Bool → Bool`. -/
-def ceDyn2RiskD2 (u2 : Bool → Bool) : ℝ :=
+noncomputable def ceDyn2RiskD2 (u2 : Bool → Bool) : ℝ :=
   (1 / 2 : ℝ) * ((if u2 false = false then (0 : ℝ) else 1) +
                  (if u2 true  = true  then (0 : ℝ) else 1))
 
@@ -392,7 +393,8 @@ theorem ce_dyn2_anticipatory_reverses_dynamic_risk :
     exact (Prod.mk.inj h).1
   · intro u2
     unfold ceDyn2RiskD1
-    cases u2 () <;> norm_num
+    generalize u2 () = b
+    cases b <;> norm_num
   · refine ⟨id, ?_⟩
     unfold ceDyn2RiskD2
     norm_num
@@ -402,6 +404,8 @@ end CounterexampleDyn2
 /-! ## Section 4: Machine-Checked `Qwen3.5-4B-EM v6.0` 2D `zoom_ddc` 3/3 Dynamic Removal Tests -/
 
 section V60ZoomDdcRemovalTests
+
+open Classical
 
 /-- Exact 1D noisy observational-fiber cover predicate (`THM-U-CONT` Case A2 / `v6.0 zoom_ddc`):
 an `mArc`-symbol encoder `enc : ℝ → Fin mArc` and decoder `dec : Fin mArc → UnitInterval`
@@ -416,7 +420,6 @@ Explicit 3-cell threshold encoder (`x ≤ 9/25`, `9/25 < x ≤ 16/25`, `x > 16/2
 centers `(1/5, 1/2, 4/5)` certify exact feasibility `HasNoisyFiberCover (1 / 25) (1 / 5) 3`. -/
 theorem v60_zoom_ddc_full_system_achievable :
     HasNoisyFiberCover (1 / 25 : ℝ) (1 / 5 : ℝ) 3 := by
-  classical
   let enc : ℝ → Fin 3 := fun x =>
     if x ≤ (9 / 25 : ℝ) then ⟨0, by omega⟩
     else if x ≤ (16 / 25 : ℝ) then ⟨1, by omega⟩
@@ -432,17 +435,17 @@ theorem v60_zoom_ddc_full_system_achievable :
   have hθ1 : θ.1 ≤ 1 := θ.2.2
   dsimp only [enc]
   by_cases h1 : x ≤ (9 / 25 : ℝ)
-  · rw [if_pos h1]
+  · simp only [h1, ↓reduceIte]
     change |θ.1 - (1 / 5 : ℝ)| ≤ 1 / 5
     rw [abs_le]
     constructor <;> linarith
-  · rw [if_neg h1]
+  · simp only [h1, ↓reduceIte]
     by_cases h2 : x ≤ (16 / 25 : ℝ)
-    · rw [if_pos h2]
+    · simp only [h2, ↓reduceIte]
       change |θ.1 - (1 / 2 : ℝ)| ≤ 1 / 5
       rw [abs_le]
       constructor <;> linarith
-    · rw [if_neg h2]
+    · simp only [h2, ↓reduceIte]
       change |θ.1 - (4 / 5 : ℝ)| ≤ 1 / 5
       rw [abs_le]
       constructor <;> linarith
@@ -469,9 +472,8 @@ exact Case A2 singularity `r = rho`, where NO finite archive of any cardinality 
 theorem v60_rt1_drop_zoom_sensor_1d_singularity_infeasible (mArc : ℕ) :
     ¬ HasNoisyFiberCover (1 / 5 : ℝ) (1 / 5 : ℝ) mArc := by
   rintro ⟨enc, dec, hcov⟩
-  by_cases hm : mArc = 0
-  · subst hm
-    exact Fin.elim0 (enc 0)
+  rcases Nat.eq_zero_or_pos mArc with rfl | _hm
+  · exact Fin.elim0 (enc 0)
   · have hden_pos : (0 : ℝ) < (mArc : ℝ) + 1 := by positivity
     let xs : Fin (mArc + 1) → ℝ := fun i =>
       (1 / 5 : ℝ) + (3 / 5 : ℝ) * ((i.1 : ℝ) / ((mArc : ℝ) + 1))
@@ -480,7 +482,6 @@ theorem v60_rt1_drop_zoom_sensor_1d_singularity_infeasible (mArc : ℕ) :
       have hle := Fintype.card_le_of_injective (fun i : Fin (mArc + 1) => enc (xs i)) hinj
       simp only [Fintype.card_fin] at hle
       omega
-    classical
     have hpair : ∃ i j : Fin (mArc + 1), enc (xs i) = enc (xs j) ∧ i ≠ j := by
       by_contra hnone
       apply hnotinj
@@ -541,21 +542,24 @@ theorem v60_rt2_drop_stream_arc_m2_strict_failure (r : ℝ) (hr : r < 27 / 100) 
   let x₂ : ℝ := 24 / 25
   -- By Fin 2 pigeonhole, at least two of {x₀, x₁, x₂} share an archive symbol
   have hcoll : enc x₀ = enc x₁ ∨ enc x₁ = enc x₂ ∨ enc x₀ = enc x₂ := by
-    rcases h0 : enc x₀ with ⟨v0, hv0⟩
-    rcases h1 : enc x₁ with ⟨v1, hv1⟩
-    rcases h2 : enc x₂ with ⟨v2, hv2⟩
+    generalize enc x₀ = e0
+    generalize enc x₁ = e1
+    generalize enc x₂ = e2
+    rcases e0 with ⟨v0, hv0⟩
+    rcases e1 with ⟨v1, hv1⟩
+    rcases e2 with ⟨v2, hv2⟩
     have hv0' : v0 = 0 ∨ v0 = 1 := by omega
     have hv1' : v1 = 0 ∨ v1 = 1 := by omega
     have hv2' : v2 = 0 ∨ v2 = 1 := by omega
     rcases hv0' with rfl | rfl <;> rcases hv1' with rfl | rfl <;> rcases hv2' with rfl | rfl
-    · exact Or.inl (h0.trans h1.symm)
-    · exact Or.inl (h0.trans h1.symm)
-    · exact Or.inr (Or.inr (h0.trans h2.symm))
-    · exact Or.inr (Or.inl (h1.trans h2.symm))
-    · exact Or.inr (Or.inl (h1.trans h2.symm))
-    · exact Or.inr (Or.inr (h0.trans h2.symm))
-    · exact Or.inl (h0.trans h1.symm)
-    · exact Or.inl (h0.trans h1.symm)
+    · exact Or.inl rfl
+    · exact Or.inl rfl
+    · exact Or.inr (Or.inr rfl)
+    · exact Or.inr (Or.inl rfl)
+    · exact Or.inr (Or.inl rfl)
+    · exact Or.inr (Or.inr rfl)
+    · exact Or.inl rfl
+    · exact Or.inl rfl
   rcases hcoll with h01 | h12 | h02
   · -- Collision enc x₀ = enc x₁: θ_a = 0 visible from x₀, θ_b = 27/50 visible from x₁
     let θa : UnitInterval := ⟨0, by norm_num, by norm_num⟩

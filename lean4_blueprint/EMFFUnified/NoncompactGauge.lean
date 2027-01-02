@@ -184,7 +184,7 @@ theorem phiNorm_global_safe_envelope (ε : ℝ) (h0 : 0 ≤ ε) :
     subst hε0
     unfold phiNorm
     simp only [le_refl, ↓reduceIte, mul_zero]
-    exact ⟨le_refl 0, le_min (by norm_num) (le_refl 0)⟩
+    exact ⟨trivial, le_min (by norm_num) (le_refl 0)⟩
   · by_cases hle1 : ε ≤ 1
     · have hunit := phiNorm_sharp_unit_interval_bounds ε h0 hle1
       have hnn : 0 ≤ phiNorm ε := le_trans h0 hunit.2.1
@@ -247,7 +247,7 @@ theorem phiNorm_unit_sphere_sharp_attainment (ε : ℝ) (h0 : 0 < ε) (h1 : ε <
     have hss : s * s = s ^ 2 := by ring
     linarith [hs_sq, hss]
   have huy : ε * s / s = ε := by
-    field_simp [hs_pos.ne']; try ring
+    field_simp [hs_pos.ne']
   have hnorm1 : ((1 + -(ε ^ 2)) / s) ^ 2 + (ε * s / s) ^ 2 = 1 := by
     rw [hux, huy, hs_sq]
     ring
@@ -296,7 +296,7 @@ theorem haar_nonperiodic_deriv_mismatch_ratio_eight_thirds (mHaar : ℕ) (lTheta
   have hrat :
       epsHaarNonPeriodicC11 mHaar lTheta2 / epsHaarPeriodicC11 mHaar lTheta2 = 8 / 3 := by
     unfold epsHaarNonPeriodicC11 epsHaarPeriodicC11
-    field_simp [hm_pos.ne', hpi_pos.ne', hl.ne']; try ring
+    field_simp [hm_pos.ne', hpi_pos.ne', hl.ne']
   have hlt : epsHaarPeriodicC11 mHaar lTheta2 < epsHaarNonPeriodicC11 mHaar lTheta2 := by
     have hmul : epsHaarNonPeriodicC11 mHaar lTheta2 =
         (8 / 3 : ℝ) * epsHaarPeriodicC11 mHaar lTheta2 := by
@@ -324,7 +324,7 @@ theorem haar_c01_vs_c11_rate_separation (mHaar : ℕ) (lTheta1 lTheta2 : ℝ)
       (Real.pi / (2 * (mHaar : ℝ))) * lTheta1 -
         (Real.pi ^ 2 / (8 * (mHaar : ℝ) ^ 2)) * lTheta2 =
         Real.pi * (4 * lTheta1 * (mHaar : ℝ) - Real.pi * lTheta2) / (8 * (mHaar : ℝ) ^ 2) := by
-    field_simp [hm_pos.ne']; try ring
+    field_simp [hm_pos.ne']; ring
   have hnum_pos : 0 < Real.pi * (4 * lTheta1 * (mHaar : ℝ) - Real.pi * lTheta2) :=
     mul_pos hpi_pos (sub_pos.mpr hmul)
   have hpos : 0 < (Real.pi / (2 * (mHaar : ℝ))) * lTheta1 -
@@ -395,12 +395,12 @@ theorem affPlus_group_laws (g h k : AffPlusElem) :
     | mk ga gb hga =>
       simp only [affMul, affInv, affOne, AffPlusElem.mk.injEq]
       refine ⟨inv_mul_cancel₀ hga.ne', ?_⟩
-      field_simp [hga.ne']; try ring
+      field_simp [hga.ne']; ring
   · cases g with
     | mk ga gb hga =>
       simp only [affMul, affInv, affOne, AffPlusElem.mk.injEq]
       refine ⟨mul_inv_cancel₀ hga.ne', ?_⟩
-      field_simp [hga.ne']; try ring
+      field_simp [hga.ne']; ring
 
 /-- **Theorem 11 (`affPlus_modular_homomorphism_and_nonunimodular`)**:
 The modular function `Δ(a, b) = a⁻¹` on `Aff_+(ℝ)` satisfies:
@@ -420,7 +420,7 @@ theorem affPlus_modular_homomorphism_and_nonunimodular (g h : AffPlusElem) :
     exact inv_one
   · unfold affRightJac affLeftJac affModular
     have ha : g.a ≠ 0 := g.ha.ne'
-    field_simp [ha]; try ring
+    field_simp [ha]
   · refine ⟨⟨2, 3, by norm_num⟩, ?_, ?_⟩
     · unfold affModular; norm_num
     · unfold affModular; norm_num
@@ -497,10 +497,10 @@ theorem iq_imbalance_singular_values_and_cond (p : IQImbalanceParam) :
   have hcond : iqSigmaMax p / iqSigmaMin p = (1 + kappaIQ p) / (1 - kappaIQ p) := by
     unfold iqSigmaMax iqSigmaMin kappaIQ
     have h1mk : 1 - p.betaMag / p.alphaMag ≠ 0 := h1mk_pos.ne'
-    field_simp [ha.ne', hsmin.ne', h1mk]; try ring
+    field_simp [ha.ne', hsmin.ne', h1mk]
   have hosc : iqSigmaMax p / iqSigmaMin p - 1 = 2 * kappaIQ p / (1 - kappaIQ p) := by
     rw [hcond]
-    field_simp [h1mk_pos.ne']; try ring
+    field_simp [h1mk_pos.ne']; ring
   refine ⟨hk_nn, hk_lt1, hsmin, hdet, hcond, hosc, ?_⟩
   intro hb_pos
   rw [hosc]

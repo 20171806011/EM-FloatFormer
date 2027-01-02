@@ -206,15 +206,15 @@ def rKnown (b : ConformalHierarchyBudget) : ℝ :=
   depth3Bonferroni b + b.deltaHier
 
 /-- Honest OOD leakage ceiling `min(1, α_nov + Δ_shift^+)` respecting Museum `M-013`. -/
-def oodLeakageCap (b : ConformalHierarchyBudget) : ℝ :=
+noncomputable def oodLeakageCap (b : ConformalHierarchyBudget) : ℝ :=
   min 1 (b.alphaNov + b.deltaShiftOod)
 
 /-- Mixture total selective risk ceiling `R_tot = (1 - π_ood) R_known + π_ood OOD_bar`. -/
-def rTot (b : ConformalHierarchyBudget) : ℝ :=
+noncomputable def rTot (b : ConformalHierarchyBudget) : ℝ :=
   (1 - b.piOod) * rKnown b + b.piOod * oodLeakageCap b
 
 /-- Unconditional selective safety lower bound `1 - R_tot`. -/
-def selectiveSafetyLB (b : ConformalHierarchyBudget) : ℝ :=
+noncomputable def selectiveSafetyLB (b : ConformalHierarchyBudget) : ℝ :=
   1 - rTot b
 
 /-- **Theorem 5 (`depth3_bonferroni_budget_audit`)**:

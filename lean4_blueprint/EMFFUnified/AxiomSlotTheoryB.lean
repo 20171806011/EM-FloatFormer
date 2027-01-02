@@ -396,7 +396,8 @@ theorem theoryB_d1_pole_divergence (slot : AxiomSlotTheoryB) (α : ℝ)
   rw [div_le_iff₀ h4HΔ]
   have hid : δ * c ^ 2 = (4 * H * Δ) * (Δ * H) := by
     dsimp only [δ, s]
-    field_simp [hc_pos.ne'] <;> ring
+    field_simp [hc_pos.ne']
+    ring
   have hmul_c2 : (Δ * H) * c ^ 2 ≤ (slot.bLin α * (4 * H * Δ)) * (Δ * H) := by
     have h1 := mul_le_mul_of_nonneg_right hΔH_le (sq_nonneg c)
     calc

@@ -147,6 +147,8 @@ end ExpCategory
 
 section MetricCoveringSharpness
 
+open Classical
+
 /-- Metric-distortion operational target `(Θ, A, d)` where `d : Θ → A → ℝ` measures distortion
 between a source state `θ ∈ Θ` and an external reconstruction action `a ∈ A`. -/
 structure MetricTargetSpace (Θ A : Type*) where
@@ -174,7 +176,6 @@ theorem metric_archive_iff_ext_ball_cover {Θ A : Type*}
   · rintro ⟨enc, dec, hle⟩
     exact ⟨dec, fun θ => ⟨enc θ, hle θ⟩⟩
   · rintro ⟨centers, hcov⟩
-    classical
     exact ⟨fun θ => (hcov θ).choose, centers, fun θ => (hcov θ).choose_spec⟩
 
 /-- Minimum feasible archive cardinality `M*_arc(r, 0)` for a metric target space. -/
@@ -225,7 +226,7 @@ theorem extCoveringNumber_antitone {Θ A : Type*} (M : MetricTargetSpace Θ A)
 abbrev UnitInterval : Type := { θ : ℝ // 0 ≤ θ ∧ θ ≤ 1 }
 
 /-- Canonical 1D compact metric target space `([0, 1], [0, 1], |θ - a|)`. -/
-def unitIntervalMetric : MetricTargetSpace UnitInterval UnitInterval where
+noncomputable def unitIntervalMetric : MetricTargetSpace UnitInterval UnitInterval where
   dist := fun θ a => |θ.1 - a.1|
   dist_nonneg := fun _ _ => abs_nonneg _
 
@@ -247,8 +248,8 @@ private lemma exists_nat_bin_le {n : ℕ} (hn : 1 ≤ n) (x : ℝ) (hx0 : 0 ≤ 
         exact ⟨k, by omega, hkx, hxk⟩
       · refine ⟨m' + 1, by omega, ?_, ?_⟩
         · linarith
-        · rw [Nat.cast_add, Nat.cast_one] at hxn ⊢
-          linarith
+        · rw [Nat.cast_add, Nat.cast_one] at hxn
+          exact hxn
 
 /-- **1D Exact Achievability (`unitInterval_exact_cover_achievable`)**:
 For any `m ≥ 1` and radius `r ≥ 1 / (2 * m)`, the compact unit interval `[0, 1]` admits an exact
@@ -262,7 +263,7 @@ theorem unitInterval_exact_cover_achievable (m : ℕ) (hm : 1 ≤ m) (r : ℝ)
       constructor
       · positivity
       · rw [div_le_one (by positivity)]
-        have hk : (k.1 : ℝ) + 1 ≤ (m : ℝ) := by exact_mod_cast k.2
+        have hk : (k.1 : ℝ) + 1 ≤ (m : ℝ) := by exact_mod_cast (Nat.succ_le_iff.mpr k.2)
         linarith⟩
   refine ⟨centers, fun θ => ?_⟩
   have hxm : θ.1 * (m : ℝ) ≤ (m : ℝ) := by
@@ -299,7 +300,6 @@ theorem unitInterval_exact_cover_converse (m : ℕ) (hm : 1 ≤ m) (r : ℝ)
       · positivity
       · rw [div_le_one hm_pos]
         exact_mod_cast (Nat.lt_succ_iff.mp i.2)⟩
-  classical
   let assign : Fin (m + 1) → Fin m := fun i => (hcov (pts i)).choose
   have hnotinj : ¬ Function.Injective assign := by
     intro hinj
@@ -325,7 +325,7 @@ theorem unitInterval_exact_cover_converse (m : ℕ) (hm : 1 ≤ m) (r : ℝ)
   have hsep : 1 / (m : ℝ) ≤ |(pts i).1 - (pts j).1| := by
     change 1 / (m : ℝ) ≤ |(i.1 : ℝ) / (m : ℝ) - (j.1 : ℝ) / (m : ℝ)|
     rcases lt_or_gt_of_ne hval_ne with hij | hji
-    · have hge : (i.1 : ℝ) + 1 ≤ (j.1 : ℝ) := by exact_mod_cast hij
+    · have hge : (i.1 : ℝ) + 1 ≤ (j.1 : ℝ) := by exact_mod_cast (Nat.succ_le_iff.mpr hij)
       have hneg : (i.1 : ℝ) / (m : ℝ) - (j.1 : ℝ) / (m : ℝ) ≤ -(1 / (m : ℝ)) := by
         rw [← sub_div]
         have : -1 / (m : ℝ) = -(1 / (m : ℝ)) := by ring
@@ -333,7 +333,7 @@ theorem unitInterval_exact_cover_converse (m : ℕ) (hm : 1 ≤ m) (r : ℝ)
         exact div_le_div_of_nonneg_right (by linarith) hm_pos.le
       have habs := neg_le_abs ((i.1 : ℝ) / (m : ℝ) - (j.1 : ℝ) / (m : ℝ))
       linarith
-    · have hge : (j.1 : ℝ) + 1 ≤ (i.1 : ℝ) := by exact_mod_cast hji
+    · have hge : (j.1 : ℝ) + 1 ≤ (i.1 : ℝ) := by exact_mod_cast (Nat.succ_le_iff.mpr hji)
       have hpos : 1 / (m : ℝ) ≤ (i.1 : ℝ) / (m : ℝ) - (j.1 : ℝ) / (m : ℝ) := by
         rw [← sub_div]
         exact div_le_div_of_nonneg_right (by linarith) hm_pos.le
@@ -341,7 +341,6 @@ theorem unitInterval_exact_cover_converse (m : ℕ) (hm : 1 ≤ m) (r : ℝ)
   have h2r : 2 * r < 1 / (m : ℝ) := by
     have : 2 * (1 / (2 * (m : ℝ))) = 1 / (m : ℝ) := by
       field_simp [hm_pos.ne']
-      ring
     linarith
   linarith
 
@@ -368,6 +367,8 @@ end MetricCoveringSharpness
 /-! ## Section 3: Exact Right-Continuity of Monotone `ℕ`-Valued Functions (`THM-U-CONT` Part III-b) -/
 
 section RightContinuity
+
+open Classical
 
 /-- Elementary finite-ceiling maximizer lemma on `ℕ`: any nonempty bounded predicate `P : ℕ → Prop`
 attains a maximum `m₀ ≤ B`. -/
@@ -424,17 +425,14 @@ theorem minCard_right_continuous_of_closed_limit
     (hclosed : ∀ M : ℕ, (∀ eps : ℝ, 0 < eps → Feasible (D + eps) M) → Feasible D M)
     (hEx : ∀ r : ℝ, D ≤ r → ∃ M : ℕ, Feasible r M) :
     ∃ eps₀ : ℝ, 0 < eps₀ ∧
-      ∀ eps : ℝ, 0 < eps → eps ≤ eps₀ →
+      ∀ (eps : ℝ) (heps : 0 < eps), eps ≤ eps₀ →
         Nat.find (hEx (D + eps) (by linarith)) = Nat.find (hEx D (le_refl D)) := by
-  classical
   let f : ℝ → ℕ := fun r =>
     if hr : D ≤ r then Nat.find (hEx r hr) else 0
   have hf_eq : ∀ r (hr : D ≤ r), f r = Nat.find (hEx r hr) := by
     intro r hr
-    change (if hr' : D ≤ r then Nat.find (hEx r hr') else 0) = Nat.find (hEx r hr)
-    split_ifs with hr'
-    · rfl
-    · exact absurd hr hr'
+    dsimp only [f]
+    rw [dite_eq_left hr]
   have hanti : ∀ x y : ℝ, D < x → x ≤ y → f y ≤ f x := by
     intro x y hx hxy
     have hx' : D ≤ x := hx.le
@@ -477,10 +475,10 @@ every `0 < ε < 1/4` (right-continuous), whereas `extCoveringNumber(1/4 - ε) = 
 theorem unitInterval_right_continuity_and_left_jump_at_quarter :
     (extCoveringNumber unitIntervalMetric (1 / 4 : ℝ)
       (unitInterval_exists_finite_cover (1 / 4 : ℝ) (by norm_num)) = 2) ∧
-    (∀ eps : ℝ, 0 < eps → eps < 1 / 4 →
+    (∀ (eps : ℝ) (heps : 0 < eps), eps < 1 / 4 →
       extCoveringNumber unitIntervalMetric (1 / 4 + eps)
         (unitInterval_exists_finite_cover (1 / 4 + eps) (by linarith)) = 2) ∧
-    (∀ eps : ℝ, 0 < eps → eps < 1 / 12 →
+    (∀ (eps : ℝ), 0 < eps → ∀ (hlt : eps < 1 / 12),
       extCoveringNumber unitIntervalMetric (1 / 4 - eps)
         (unitInterval_exists_finite_cover (1 / 4 - eps) (by linarith)) = 3) := by
   refine ⟨?_, ?_, ?_⟩
@@ -500,14 +498,14 @@ theorem unitInterval_right_continuity_and_left_jump_at_quarter :
       | 1 =>
         rw [hm] at hspec
         exact unitInterval_exact_cover_converse 1 (by omega) (1 / 4) (by norm_num) hspec
-      | k + 2 =>
+      | _ + 2 =>
         omega
   · intro eps heps1 heps2
     have hEx := unitInterval_exists_finite_cover (1 / 4 + eps) (by linarith)
     change Nat.find hEx = 2
     apply le_antisymm
     · exact Nat.find_min' hEx
-        (unitInterval_exact_cover_achievable 2 (by omega) (1 / 4 + eps) (by norm_num; linarith))
+        (unitInterval_exact_cover_achievable 2 (by omega) (1 / 4 + eps) (by push_cast; linarith))
     · have hspec : HasExtBallCover unitIntervalMetric (1 / 4 + eps) (Nat.find hEx) := Nat.find_spec hEx
       by_contra hlt
       have hlt' : Nat.find hEx < 2 := Nat.lt_of_not_ge hlt
@@ -520,15 +518,15 @@ theorem unitInterval_right_continuity_and_left_jump_at_quarter :
       | 1 =>
         rw [hm] at hspec
         exact unitInterval_exact_cover_converse 1 (by omega) (1 / 4 + eps)
-          (by norm_num; linarith) hspec
-      | k + 2 =>
+          (by push_cast; linarith) hspec
+      | _ + 2 =>
         omega
   · intro eps heps1 heps2
     have hEx := unitInterval_exists_finite_cover (1 / 4 - eps) (by linarith)
     change Nat.find hEx = 3
     apply le_antisymm
     · exact Nat.find_min' hEx
-        (unitInterval_exact_cover_achievable 3 (by omega) (1 / 4 - eps) (by norm_num; linarith))
+        (unitInterval_exact_cover_achievable 3 (by omega) (1 / 4 - eps) (by push_cast; linarith))
     · have hspec : HasExtBallCover unitIntervalMetric (1 / 4 - eps) (Nat.find hEx) := Nat.find_spec hEx
       by_contra hlt
       have hlt' : Nat.find hEx < 3 := Nat.lt_of_not_ge hlt
@@ -541,12 +539,12 @@ theorem unitInterval_right_continuity_and_left_jump_at_quarter :
       | 1 =>
         rw [hm] at hspec
         exact unitInterval_exact_cover_converse 1 (by omega) (1 / 4 - eps)
-          (by norm_num; linarith) hspec
+          (by push_cast; linarith) hspec
       | 2 =>
         rw [hm] at hspec
         exact unitInterval_exact_cover_converse 2 (by omega) (1 / 4 - eps)
-          (by norm_num; linarith) hspec
-      | k + 3 =>
+          (by push_cast; linarith) hspec
+      | _ + 3 =>
         omega
 
 end RightContinuity
@@ -554,6 +552,8 @@ end RightContinuity
 /-! ## Section 4: Machine-Checked Necessity Counterexamples (`CE-U1` through `CE-U5`) -/
 
 section NecessityCounterexamples
+
+open Classical
 
 /-- **Necessity Counterexample `CE-U1` (`ce_u1_a_lsc_failure_compact`)**:
 Dropping lower semicontinuity in `a` on compact `Θ = Unit`, `A = [0, 1]` yields
@@ -567,13 +567,13 @@ theorem ce_u1_a_lsc_failure_compact :
   · intro eps heps
     refine ⟨⟨min eps 1, le_min heps.le zero_le_one, min_le_right eps 1⟩, ?_⟩
     have hpos : 0 < min eps 1 := lt_min heps zero_lt_one
-    simp only [if_neg hpos.ne']
+    simp only [hpos.ne', ↓reduceIte]
     exact min_le_left eps 1
   · intro a hle
     by_cases h0 : a.1 = 0
-    · simp only [if_pos h0] at hle
+    · simp only [h0, ↓reduceIte] at hle
       linarith
-    · simp only [if_neg h0] at hle
+    · simp only [h0, ↓reduceIte] at hle
       have hpos : 0 < a.1 := lt_of_le_of_ne a.2.1 (Ne.symm h0)
       linarith
 
@@ -608,9 +608,8 @@ and arbitrary loss cap `B : ℝ`, there exists `θ : ℝ` with `B < |θ - dec (e
 theorem ce_u3_theta_noncompact_failure (mArc : ℕ) (enc : ℝ → Fin mArc) (dec : Fin mArc → ℝ)
     (B : ℝ) :
     ∃ θ : ℝ, B < |θ - dec (enc θ)| := by
-  by_cases hm : mArc = 0
-  · subst hm
-    exact Fin.elim0 (enc 0)
+  rcases Nat.eq_zero_or_pos mArc with rfl | _hm
+  · exact Fin.elim0 (enc 0)
   · let S : ℝ := max 1 (2 * |B| + 2)
     have hS_pos : 0 < S := lt_of_lt_of_le zero_lt_one (le_max_left 1 _)
     have hS_ge : 2 * |B| + 2 ≤ S := le_max_right 1 _
@@ -620,7 +619,6 @@ theorem ce_u3_theta_noncompact_failure (mArc : ℕ) (enc : ℝ → Fin mArc) (de
       have hle := Fintype.card_le_of_injective (fun i : Fin (mArc + 1) => enc (pts i)) hinj
       simp only [Fintype.card_fin] at hle
       omega
-    classical
     have hpair : ∃ i j : Fin (mArc + 1), enc (pts i) = enc (pts j) ∧ i ≠ j := by
       by_contra hnone
       apply hnotinj
@@ -631,13 +629,13 @@ theorem ce_u3_theta_noncompact_failure (mArc : ℕ) (enc : ℝ → Fin mArc) (de
     have hval_ne : i.1 ≠ j.1 := fun h => hne (Fin.ext h)
     have hsep : S ≤ |pts i - pts j| := by
       rcases lt_or_gt_of_ne hval_ne with hij | hji
-      · have hge : (i.1 : ℝ) + 1 ≤ (j.1 : ℝ) := by exact_mod_cast hij
+      · have hge : (i.1 : ℝ) + 1 ≤ (j.1 : ℝ) := by exact_mod_cast (Nat.succ_le_iff.mpr hij)
         have hdiff : pts i - pts j ≤ -S := by
           change (i.1 : ℝ) * S - (j.1 : ℝ) * S ≤ -S
           nlinarith
         have := neg_le_abs (pts i - pts j)
         linarith
-      · have hge : (j.1 : ℝ) + 1 ≤ (i.1 : ℝ) := by exact_mod_cast hji
+      · have hge : (j.1 : ℝ) + 1 ≤ (i.1 : ℝ) := by exact_mod_cast (Nat.succ_le_iff.mpr hji)
         have hdiff : S ≤ pts i - pts j := by
           change S ≤ (i.1 : ℝ) * S - (j.1 : ℝ) * S
           nlinarith
@@ -653,7 +651,6 @@ theorem ce_u3_theta_noncompact_failure (mArc : ℕ) (enc : ℝ → Fin mArc) (de
     by_cases hi : B < |pts i - a|
     · exact ⟨pts i, hi⟩
     · refine ⟨pts j, ?_⟩
-      change B < |pts j - dec (enc (pts j))|
       rw [← heq]
       linarith
 
@@ -667,9 +664,8 @@ theorem ce_u4_compact_unit_interval_usc_failure (mArc : ℕ)
     (∀ θ : UnitInterval, (if θ.1 = θ.1 then (0 : ℝ) else 1) = 0) ∧
     (∃ θ : UnitInterval, (if θ.1 = (dec (enc θ)).1 then (0 : ℝ) else 1) = 1) := by
   refine ⟨fun _ => by simp only [ite_true], ?_⟩
-  by_cases hm : mArc = 0
-  · subst hm
-    exact Fin.elim0 (enc ⟨0, le_refl 0, zero_le_one⟩)
+  rcases Nat.eq_zero_or_pos mArc with rfl | _hm
+  · exact Fin.elim0 (enc ⟨0, le_refl 0, zero_le_one⟩)
   · have hden_pos : (0 : ℝ) < (mArc : ℝ) + 1 := by positivity
     let pts : Fin (mArc + 1) → UnitInterval := fun i =>
       ⟨(i.1 : ℝ) / ((mArc : ℝ) + 1), by
@@ -683,7 +679,6 @@ theorem ce_u4_compact_unit_interval_usc_failure (mArc : ℕ)
       have hle := Fintype.card_le_of_injective (fun i : Fin (mArc + 1) => enc (pts i)) hinj
       simp only [Fintype.card_fin] at hle
       omega
-    classical
     have hpair : ∃ i j : Fin (mArc + 1), enc (pts i) = enc (pts j) ∧ i ≠ j := by
       by_contra hnone
       apply hnotinj
@@ -695,7 +690,6 @@ theorem ce_u4_compact_unit_interval_usc_failure (mArc : ℕ)
       intro hEq
       change (i.1 : ℝ) / ((mArc : ℝ) + 1) = (j.1 : ℝ) / ((mArc : ℝ) + 1) at hEq
       have hmul := congrArg (fun t : ℝ => t * ((mArc : ℝ) + 1)) hEq
-      dsimp only at hmul
       rw [div_mul_cancel₀ _ hden_pos.ne', div_mul_cancel₀ _ hden_pos.ne'] at hmul
       have hnat : i.1 = j.1 := Nat.cast_injective hmul
       exact hne (Fin.ext hnat)
@@ -704,9 +698,9 @@ theorem ce_u4_compact_unit_interval_usc_failure (mArc : ℕ)
       have hj : (pts j).1 ≠ (dec (enc (pts j))).1 := by
         rw [← heq, ← hi]
         exact hpts_ne.symm
-      rw [if_neg hj]
+      simp only [hj, ↓reduceIte]
     · refine ⟨pts i, ?_⟩
-      rw [if_neg hi]
+      simp only [hi, ↓reduceIte]
 
 /-- Continuous noncompact ramp-query space `Q = {(c, η) ∈ ℝ × ℝ | 0 < η}` for `CE-U5`. -/
 abbrev RampQuery : Type := { p : ℝ × ℝ // 0 < p.2 }
@@ -779,9 +773,8 @@ theorem ce_u5_compact_theta_noncompact_query_split :
       (div_le_iff₀ q.2).mpr hdist
     exact le_trans hlip hdiv
   · intro mArc enc dec
-    by_cases hm : mArc = 0
-    · subst hm
-      exact Fin.elim0 (enc ⟨0, le_refl 0, zero_le_one⟩)
+    rcases Nat.eq_zero_or_pos mArc with rfl | _hm
+    · exact Fin.elim0 (enc ⟨0, le_refl 0, zero_le_one⟩)
     · have hden_pos : (0 : ℝ) < (mArc : ℝ) + 1 := by positivity
       let pts : Fin (mArc + 1) → UnitInterval := fun i =>
         ⟨(i.1 : ℝ) / ((mArc : ℝ) + 1), by
@@ -795,7 +788,6 @@ theorem ce_u5_compact_theta_noncompact_query_split :
         have hle := Fintype.card_le_of_injective (fun i : Fin (mArc + 1) => enc (pts i)) hinj
         simp only [Fintype.card_fin] at hle
         omega
-      classical
       have hpair : ∃ i j : Fin (mArc + 1), enc (pts i) = enc (pts j) ∧ i ≠ j := by
         by_contra hnone
         apply hnotinj
@@ -825,7 +817,6 @@ theorem ce_u5_compact_theta_noncompact_query_split :
         norm_num
       let a : ℝ := (dec (enc θ₁) qStar).1
       have ha0 : 0 ≤ a := (dec (enc θ₁) qStar).2.1
-      have ha1 : a ≤ 1 := (dec (enc θ₁) qStar).2.2
       by_cases ha : (1 / 2 : ℝ) ≤ a
       · refine ⟨qStar, θ₁, ?_⟩
         rw [hg1]
@@ -836,7 +827,6 @@ theorem ce_u5_compact_theta_noncompact_query_split :
         exact ha
       · refine ⟨qStar, θ₂, ?_⟩
         rw [hg2]
-        change 1 / 2 ≤ |1 - (dec (enc θ₂) qStar).1|
         rw [← hsame]
         have habs : |1 - a| = 1 - a := abs_of_nonneg (by linarith)
         rw [habs]

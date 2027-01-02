@@ -104,14 +104,15 @@ theorem b08_abstract_step_argmax_invariant
     linarith
   have hargmax_true : argmaxSet U score = {iStar} := by
     ext x
-    simp only [argmaxSet, Set.mem_setOf_eq, Set.mem_singleton_iff]
+    simp only [argmaxSet, Set.mem_ofPred_eq, Set.mem_singleton_iff]
     constructor
     · rintro ⟨hxU, hxmax⟩
       by_contra hne
       have hsep : score x + γ ≤ score iStar := hmargin.2 x hxU hne
       have hge : score iStar ≤ score x := hxmax iStar hiU
       linarith
-    · rintro rfl
+    · intro hx
+      rw [hx]
       refine ⟨hiU, fun j hjU => ?_⟩
       by_cases hji : j = iStar
       · subst hji; exact le_refl _
@@ -119,14 +120,15 @@ theorem b08_abstract_step_argmax_invariant
         linarith
   have hargmax_hat : argmaxSet U scoreHat = {iStar} := by
     ext x
-    simp only [argmaxSet, Set.mem_setOf_eq, Set.mem_singleton_iff]
+    simp only [argmaxSet, Set.mem_ofPred_eq, Set.mem_singleton_iff]
     constructor
     · rintro ⟨hxU, hxmax⟩
       by_contra hne
       have hlt : scoreHat x < scoreHat iStar := hstrict_hat x hxU hne
       have hge : scoreHat iStar ≤ scoreHat x := hxmax iStar hiU
       linarith
-    · rintro rfl
+    · intro hx
+      rw [hx]
       refine ⟨hiU, fun j hjU => ?_⟩
       by_cases hji : j = iStar
       · subst hji; exact le_refl _

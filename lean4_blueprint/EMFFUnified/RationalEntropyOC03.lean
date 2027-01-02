@@ -14,7 +14,6 @@ public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 public import Mathlib.Tactic.Ring
 public import Mathlib.Tactic.Linarith
-public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.NormNum
 
@@ -91,7 +90,7 @@ theorem nat_two_pow_mul_odd :
     ∀ q : ℕ, 0 < q → ∃ k m : ℕ, m % 2 = 1 ∧ q = 2 ^ k * m := by
   intro q
   induction q using Nat.strong_induction_on with
-  | h q ih =>
+  | ind q ih =>
     intro hq
     by_cases hodd : q % 2 = 1
     · exact ⟨0, q, hodd, by simp⟩
@@ -181,9 +180,9 @@ theorem rational_entropy_diophantine_impossible
       rw [hk] at hq_eq
       omega
     have h2q : 2 ∣ q := by
-      refine ⟨2 ^ (k - 1), ?_⟩
-      have hks : k = (k - 1) + 1 := by omega
-      rw [hq_eq, hks, Nat.pow_succ]
+      obtain ⟨k', hk'⟩ : ∃ k', k = k' + 1 := ⟨k - 1, by omega⟩
+      refine ⟨2 ^ k', ?_⟩
+      rw [hq_eq, hk', Nat.pow_succ]
       ring
     have hp_odd : p % 2 = 1 := by
       by_contra hp_ne
@@ -256,8 +255,7 @@ theorem binaryEntropyNats_ne_rat_mul_log_two
   have hv_pos : (0 : ℝ) < (v : ℝ) := Nat.cast_pos.mpr hv0
   have hqp_pos : (0 : ℝ) < ((q - p : ℕ) : ℝ) := Nat.cast_pos.mpr hqp0
   have h1sub : (1 : ℝ) - (p : ℝ) / (q : ℝ) = ((q - p : ℕ) : ℝ) / (q : ℝ) := by
-    rw [Nat.cast_sub (le_of_lt hpq)]
-    field_simp
+    rw [Nat.cast_sub (le_of_lt hpq), sub_div, div_self (ne_of_gt hq_pos)]
   unfold binaryEntropyNats at heq
   rw [h1sub, Real.log_div (ne_of_gt hp_pos) (ne_of_gt hq_pos),
       Real.log_div (ne_of_gt hqp_pos) (ne_of_gt hq_pos)] at heq
@@ -273,15 +271,28 @@ theorem binaryEntropyNats_ne_rat_mul_log_two
   have hv_ne : (v : ℝ) ≠ 0 := ne_of_gt hv_pos
   have ht1 : ((v : ℝ) * (q : ℝ)) * (((p : ℝ) / (q : ℝ)) * (Real.log (p : ℝ) - Real.log (q : ℝ))) =
       (v : ℝ) * (p : ℝ) * (Real.log (p : ℝ) - Real.log (q : ℝ)) := by
-    field_simp [hq_ne]
+    calc
+      ((v : ℝ) * (q : ℝ)) * (((p : ℝ) / (q : ℝ)) * (Real.log (p : ℝ) - Real.log (q : ℝ)))
+          = (v : ℝ) * ((q : ℝ) * ((p : ℝ) / (q : ℝ))) * (Real.log (p : ℝ) - Real.log (q : ℝ)) := by ring
+      _ = (v : ℝ) * (p : ℝ) * (Real.log (p : ℝ) - Real.log (q : ℝ)) := by
+            rw [mul_div_cancel₀ _ hq_ne]
   have ht2 : ((v : ℝ) * (q : ℝ)) *
       ((((q - p : ℕ) : ℝ) / (q : ℝ)) * (Real.log ((q - p : ℕ) : ℝ) - Real.log (q : ℝ))) =
       (v : ℝ) * ((q - p : ℕ) : ℝ) * (Real.log ((q - p : ℕ) : ℝ) - Real.log (q : ℝ)) := by
-    field_simp [hq_ne]
+    calc
+      ((v : ℝ) * (q : ℝ)) *
+          ((((q - p : ℕ) : ℝ) / (q : ℝ)) * (Real.log ((q - p : ℕ) : ℝ) - Real.log (q : ℝ)))
+          = (v : ℝ) * ((q : ℝ) * (((q - p : ℕ) : ℝ) / (q : ℝ))) *
+              (Real.log ((q - p : ℕ) : ℝ) - Real.log (q : ℝ)) := by ring
+      _ = (v : ℝ) * ((q - p : ℕ) : ℝ) * (Real.log ((q - p : ℕ) : ℝ) - Real.log (q : ℝ)) := by
+            rw [mul_div_cancel₀ _ hq_ne]
   have hrhs : ((v : ℝ) * (q : ℝ)) * (((u : ℝ) / (v : ℝ)) * Real.log (2 : ℝ)) =
       (u : ℝ) * (q : ℝ) * Real.log (2 : ℝ) := by
-    field_simp [hv_ne]
-    try ring
+    calc
+      ((v : ℝ) * (q : ℝ)) * (((u : ℝ) / (v : ℝ)) * Real.log (2 : ℝ))
+          = ((v : ℝ) * ((u : ℝ) / (v : ℝ))) * (q : ℝ) * Real.log (2 : ℝ) := by ring
+      _ = (u : ℝ) * (q : ℝ) * Real.log (2 : ℝ) := by
+            rw [mul_div_cancel₀ _ hv_ne]
   have hlhs_simp :
       ((v : ℝ) * (q : ℝ)) *
         (-(((p : ℝ) / (q : ℝ)) * (Real.log (p : ℝ) - Real.log (q : ℝ)) +
@@ -406,7 +417,7 @@ private lemma bitMinCount_union_ge {α : Type*} {A B : Finset α} (hAB : Disjoin
   rw [hc0, hc1]
   omega
 
-private lemma card_filter_image_of_injOn {α β : Type*} (S : Finset α) (g : α → β)
+private lemma card_filter_image_of_injOn {α β : Type*} [DecidableEq β] (S : Finset α) (g : α → β)
     (hinj : Set.InjOn g (S : Set α)) (f : α → Bool) (f' : β → Bool)
     (hcompat : ∀ x ∈ S, f' (g x) = f x) (b : Bool) :
     ((S.image g).filter (fun y => f' y = b)).card = (S.filter (fun x => f x = b)).card := by
@@ -421,7 +432,7 @@ private lemma card_filter_image_of_injOn {α β : Type*} (S : Finset α) (g : α
   rw [heq]
   exact Finset.card_image_of_injOn (hinj.mono fun x hx => (Finset.mem_filter.mp hx).1)
 
-private lemma bitMinCount_image_of_injOn {α β : Type*} (S : Finset α) (g : α → β)
+private lemma bitMinCount_image_of_injOn {α β : Type*} [DecidableEq β] (S : Finset α) (g : α → β)
     (hinj : Set.InjOn g (S : Set α)) (f : α → Bool) (f' : β → Bool)
     (hcompat : ∀ x ∈ S, f' (g x) = f x) :
     bitMinCount (S.image g) f' = bitMinCount S f := by
@@ -477,9 +488,9 @@ theorem singleBankErr_ge_card_sub_one :
           ∑ j : Fin n, bitMinCount S (fun x => x j.succ) := by
         rw [← Finset.sum_add_distrib]
         refine Finset.sum_le_sum fun j _ => ?_
-        rw [bitMinCount_image_of_injOn S₀ tail htail0 (fun x => x j.succ) (fun y => y j) (fun _ _ => rfl),
-            bitMinCount_image_of_injOn S₁ tail htail1 (fun x => x j.succ) (fun y => y j) (fun _ _ => rfl),
-            ← hunion]
+        have h0 := bitMinCount_image_of_injOn S₀ tail htail0 (fun x => x j.succ) (fun y => y j) (fun _ _ => rfl)
+        have h1 := bitMinCount_image_of_injOn S₁ tail htail1 (fun x => x j.succ) (fun y => y j) (fun _ _ => rfl)
+        rw [h0, h1, ← hunion]
         exact bitMinCount_union_ge hdisj (fun x => x j.succ)
       have h0_eq : bitMinCount S (fun x => x 0) = min S₀.card S₁.card := rfl
       omega
@@ -498,15 +509,18 @@ private lemma dualBank_one_way_X_ge {n : ℕ}
   · set T : Finset (Fin n → Bool) := S.image Prod.fst
     have hT_pos : 0 < T.card := (hne.image Prod.fst).card_pos
     have hT_le : T.card ≤ S.card := Finset.card_image_le
-    -- Select one representative pair in S for each distinct x ∈ T
-    let rep : (Fin n → Bool) → (Fin n → Bool) × (Fin n → Bool) := fun x =>
-      if hx : ∃ p ∈ S, p.1 = x then Classical.choose hx else (x, x)
-    have hrep_spec : ∀ x ∈ T, rep x ∈ S ∧ (rep x).1 = x := by
-      intro x hx
-      have hex : ∃ p ∈ S, p.1 = x := Finset.mem_image.mp hx
-      have hval : rep x = Classical.choose hex := by simp [rep, hex]
-      rw [hval]
-      exact Classical.choose_spec hex
+    -- Select one representative pair in S for each distinct x ∈ T (zero `dite`/`simp` risk)
+    have hex_all : ∀ x : Fin n → Bool, ∃ p : (Fin n → Bool) × (Fin n → Bool),
+        x ∈ T → p ∈ S ∧ p.1 = x := by
+      intro x
+      by_cases hx : x ∈ T
+      · rcases Finset.mem_image.mp hx with ⟨p, hpS, hpx⟩
+        exact ⟨p, fun _ => ⟨hpS, hpx⟩⟩
+      · exact ⟨(x, x), fun h => absurd h hx⟩
+    let rep : (Fin n → Bool) → (Fin n → Bool) × (Fin n → Bool) :=
+      fun x => Classical.choose (hex_all x)
+    have hrep_spec : ∀ x ∈ T, rep x ∈ S ∧ (rep x).1 = x :=
+      fun x hx => Classical.choose_spec (hex_all x) hx
     set R : Finset ((Fin n → Bool) × (Fin n → Bool)) := T.image rep
     have hRS : R ⊆ S := by
       intro p hp
@@ -532,8 +546,8 @@ private lemma dualBank_one_way_X_ge {n : ℕ}
       have h1 : singleBankErr T ≤ dualBankZeroErrX S := by
         unfold singleBankErr dualBankZeroErrX
         refine Finset.sum_le_sum fun i _ => ?_
-        rw [← hR_img,
-            bitMinCount_image_of_injOn R Prod.fst hfst_inj (fun p => p.1 i) (fun x => x i) (fun _ _ => rfl)]
+        have hEq := bitMinCount_image_of_injOn R Prod.fst hfst_inj (fun p => p.1 i) (fun x => x i) (fun _ _ => rfl)
+        rw [← hR_img, hEq]
         exact bitMinCount_mono hRS (fun p => p.1 i)
       exact le_trans (singleBankErr_ge_card_sub_one n T) h1
     -- Sum single-bank bounds over all X-fibers
@@ -594,14 +608,17 @@ private lemma dualBank_one_way_Y_ge {n : ℕ}
   · set T : Finset (Fin n → Bool) := S.image Prod.snd
     have hT_pos : 0 < T.card := (hne.image Prod.snd).card_pos
     have hT_le : T.card ≤ S.card := Finset.card_image_le
-    let rep : (Fin n → Bool) → (Fin n → Bool) × (Fin n → Bool) := fun y =>
-      if hy : ∃ p ∈ S, p.2 = y then Classical.choose hy else (y, y)
-    have hrep_spec : ∀ y ∈ T, rep y ∈ S ∧ (rep y).2 = y := by
-      intro y hy
-      have hex : ∃ p ∈ S, p.2 = y := Finset.mem_image.mp hy
-      have hval : rep y = Classical.choose hex := by simp [rep, hex]
-      rw [hval]
-      exact Classical.choose_spec hex
+    have hex_all : ∀ y : Fin n → Bool, ∃ p : (Fin n → Bool) × (Fin n → Bool),
+        y ∈ T → p ∈ S ∧ p.2 = y := by
+      intro y
+      by_cases hy : y ∈ T
+      · rcases Finset.mem_image.mp hy with ⟨p, hpS, hpy⟩
+        exact ⟨p, fun _ => ⟨hpS, hpy⟩⟩
+      · exact ⟨(y, y), fun h => absurd h hy⟩
+    let rep : (Fin n → Bool) → (Fin n → Bool) × (Fin n → Bool) :=
+      fun y => Classical.choose (hex_all y)
+    have hrep_spec : ∀ y ∈ T, rep y ∈ S ∧ (rep y).2 = y :=
+      fun y hy => Classical.choose_spec (hex_all y) hy
     set R : Finset ((Fin n → Bool) × (Fin n → Bool)) := T.image rep
     have hRS : R ⊆ S := by
       intro p hp
@@ -627,8 +644,8 @@ private lemma dualBank_one_way_Y_ge {n : ℕ}
       have h1 : singleBankErr T ≤ dualBankZeroErrY S := by
         unfold singleBankErr dualBankZeroErrY
         refine Finset.sum_le_sum fun i _ => ?_
-        rw [← hR_img,
-            bitMinCount_image_of_injOn R Prod.snd hsnd_inj (fun p => p.2 i) (fun y => y i) (fun _ _ => rfl)]
+        have hEq := bitMinCount_image_of_injOn R Prod.snd hsnd_inj (fun p => p.2 i) (fun y => y i) (fun _ _ => rfl)
+        rw [← hR_img, hEq]
         exact bitMinCount_mono hRS (fun p => p.2 i)
       exact le_trans (singleBankErr_ge_card_sub_one n T) h1
     have hfib_sum : ∑ y ∈ T, (S.filter (fun p => p.2 = y)).card = S.card := by
@@ -846,6 +863,7 @@ theorem kco_quadratic_coercivity (g1Sq Vh Chh : ℝ)
   refine ⟨by linarith, ?_⟩
   have hmul : (g1Sq / 2) * Chh ≤ (g1Sq / 2) * Vh :=
     mul_le_mul_of_nonneg_left hChh (by linarith)
+  have hexp : (1 / 8 - g1Sq / 2) * Vh = (1 / 8) * Vh - (g1Sq / 2) * Vh := by ring
   linarith
 
 /-- **Theorem OC03-B.4 Quadratic Ceiling Bound (`kco_quadratic_gain_ceiling`)**:

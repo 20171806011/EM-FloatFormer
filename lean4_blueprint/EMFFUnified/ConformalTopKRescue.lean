@@ -41,7 +41,9 @@ and GUT-13 (`Qwen3.5-4B-EM` v5.0 `q = 7` super-families & v6.0 `q = 100` open-se
      and uniform equal-MI anomaly cap `|R_chow1 - R_chow2| ≤ c` (`chow_anomaly_le_cost`).
 3. **Generalized Top-`k` Fano Upper Curve & Kovalevskij First-Tangent Geometry (`Section 3`)**:
    - Exact generalized Top-`k` Fano endpoints `fanoTopK q k 0 = ln k` and
-     `fanoTopK q k (1 - k/q) = ln q` (`fanoTopK_endpoints`), plus exact `k = 1` specialization;
+     `fanoTopK q k (1 - k/q) = ln q` (`fanoTopK_endpoints`), exact `k = 1` specialization
+     (`fanoTopK_specializes_top1`), and the exact block-scaling shift identity
+     `fanoTopK (k * m) k r = ln k + fanoEnt m r` (`fanoTopK_block_scaling_identity`);
    - Zero-float proof (`topk_kovalevskij_k2_skips_l3_and_l4`) that for size-`2` prediction sets,
      the first Kovalevskij tangent vertex from `(0, 0)` strictly skips `ℓ = 3, 4` and lands at
      `ℓ₀ = 5` (`5^5 < 4^6`, `5^5 < 3^9`, and `5^10 < 6^9`).
@@ -117,8 +119,8 @@ theorem conformal_set_k_zero_error_collapse_on_lec (m k : ℕ) (hm : 2 ≤ m) (h
   have htopK_zero : lecTopKRisk m k = 0 := by
     unfold lecTopKRisk
     exact max_eq_left (by linarith)
-  have hinv_le_half : 1 / (m : ℝ) ≤ 1 / 2 := by
-    exact one_div_le_one_div_of_le (by norm_num : (0 : ℝ) < 2) hm_r
+  have hinv_le_half : 1 / (m : ℝ) ≤ 1 / 2 :=
+    div_le_div_of_nonneg_left (by norm_num : (0 : ℝ) ≤ 1) (by norm_num : (0 : ℝ) < 2) hm_r
   have htop1_ge_half : (1 / 2 : ℝ) ≤ lecTop1Risk m := by
     unfold lecTop1Risk
     linarith
@@ -187,8 +189,14 @@ theorem chow_abstention_strictly_beats_top1_on_lec (m : ℕ) (c : ℝ)
     lecChowRisk m c = c ∧
     lecChowRisk m c < lecTop1Risk m ∧
     lecTop1Risk m - lecChowRisk m c = (1 - 1 / (m : ℝ)) - c ∧
+    (1 / 2 : ℝ) ≤ lecTop1Risk m ∧
     0 < lecTop1Risk m - lecChowRisk m c := by
-  have _ : (2 : ℝ) ≤ (m : ℝ) := by exact_mod_cast hm
+  have hm_r : (2 : ℝ) ≤ (m : ℝ) := by exact_mod_cast hm
+  have hinv_le_half : 1 / (m : ℝ) ≤ 1 / 2 :=
+    div_le_div_of_nonneg_left (by norm_num : (0 : ℝ) ≤ 1) (by norm_num : (0 : ℝ) < 2) hm_r
+  have htop1_ge_half : (1 / 2 : ℝ) ≤ lecTop1Risk m := by
+    unfold lecTop1Risk
+    linarith
   have hchow_eq : lecChowRisk m c = c := by
     unfold lecChowRisk
     exact min_eq_left hc.le
@@ -199,7 +207,7 @@ theorem chow_abstention_strictly_beats_top1_on_lec (m : ℕ) (c : ℝ)
     rw [hchow_eq]
     unfold lecTop1Risk
     rfl
-  exact ⟨hchow_eq, hstrict, hgain, by linarith⟩
+  exact ⟨hchow_eq, hstrict, hgain, htop1_ge_half, by linarith⟩
 
 /-- **Theorem 2b (`chow_abstention_phase_transition_iff_on_lec`)**:
 Exact Chow abstention phase boundary at `c_m* = 1 - 1/m`: abstention strictly improves over
@@ -225,7 +233,7 @@ theorem chow_subhalf_cost_dominates_all_lec (c : ℝ) (hc : c < 1 / 2) :
   intro m hm
   have hm_r : (2 : ℝ) ≤ (m : ℝ) := by exact_mod_cast hm
   have hinv : 1 / (m : ℝ) ≤ 1 / 2 :=
-    one_div_le_one_div_of_le (by norm_num : (0 : ℝ) < 2) hm_r
+    div_le_div_of_nonneg_left (by norm_num : (0 : ℝ) ≤ 1) (by norm_num : (0 : ℝ) < 2) hm_r
   have hc_lt : c < 1 - 1 / (m : ℝ) := by linarith
   have hdom := chow_abstention_strictly_beats_top1_on_lec m c hm hc_lt
   exact ⟨hdom.1, hdom.2.1, by linarith [hdom.2.2.1]⟩
@@ -282,7 +290,8 @@ Exact boundary values of the Top-`k` Fano upper curve for `1 ≤ k < q`:
 theorem fanoTopK_endpoints (q k : ℕ) (hk : 1 ≤ k) (hkq : k < q) :
     fanoTopK q k 0 = Real.log (k : ℝ) ∧
     fanoTopK q k (1 - (k : ℝ) / (q : ℝ)) = Real.log (q : ℝ) := by
-  have hk_pos : (0 : ℝ) < (k : ℝ) := Nat.cast_pos.mpr (by omega)
+  have hk_r : (1 : ℝ) ≤ (k : ℝ) := by exact_mod_cast hk
+  have hk_pos : (0 : ℝ) < (k : ℝ) := by linarith
   have hkq_r : (k : ℝ) < (q : ℝ) := by exact_mod_cast hkq
   have hq_pos : (0 : ℝ) < (q : ℝ) := by linarith
   have hqmk_pos : (0 : ℝ) < (q : ℝ) - (k : ℝ) := by linarith
@@ -309,7 +318,25 @@ theorem fanoTopK_endpoints (q k : ℕ) (hk : 1 ≤ k) (hkq : k < q) :
             (k : ℝ) / (q : ℝ) * Real.log (q : ℝ) := by ring
       _ = Real.log (q : ℝ) := hlq
 
-/-- **Theorem 3c (`topk_kovalevskij_k2_skips_l3_and_l4`)**:
+/-- **Theorem 3c (`fanoTopK_block_scaling_identity`)**:
+Exact vertical block-scaling shift law for generalized Top-`k` Fano entropy:
+`F_{k*m, k}(r) = ln k + F_m(r)` for all `m ≥ 2`, `k ≥ 1`. This explains why the `q = 100, k = 2`
+conformal M-004 barrier (`2.132449 nats`) and equal-MI anomaly (`0.535024`) coincide identically
+with the `q = 50, k = 1` top-1 values wherever the extremizer lands at an integer-block vertex. -/
+theorem fanoTopK_block_scaling_identity (m k : ℕ) (hm : 2 ≤ m) (hk : 1 ≤ k) (r : ℝ) :
+    fanoTopK (k * m) k r = Real.log (k : ℝ) + fanoEnt m r := by
+  have hm_r : (2 : ℝ) ≤ (m : ℝ) := by exact_mod_cast hm
+  have hk_r : (1 : ℝ) ≤ (k : ℝ) := by exact_mod_cast hk
+  have hk_pos : (0 : ℝ) < (k : ℝ) := by linarith
+  have hmm1_pos : (0 : ℝ) < (m : ℝ) - 1 := by linarith
+  have hkm : ((k * m : ℕ) : ℝ) - (k : ℝ) = (k : ℝ) * ((m : ℝ) - 1) := by
+    rw [Nat.cast_mul]
+    ring
+  unfold fanoTopK fanoEnt
+  rw [hkm, Real.log_mul hk_pos.ne' hmm1_pos.ne']
+  ring
+
+/-- **Theorem 3d (`topk_kovalevskij_k2_skips_l3_and_l4`)**:
 Zero-float proof of the Wave 3 size-`2` Kovalevskij lower-hull jump: the chord slope
 `σ₂(5) = (5/3) ln 5` from `(0, 0)` to `LEC₅` is strictly smaller than the chord slopes
 to `LEC₃` (`3 ln 3`), `LEC₄` (`2 ln 4`), and `LEC₆` (`(3/2) ln 6`). Hence `ℓ = 3` and `ℓ = 4`

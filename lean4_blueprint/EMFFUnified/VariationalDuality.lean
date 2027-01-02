@@ -457,7 +457,7 @@ theorem c5_integral_cover_strict_gap_and_k1_drop :
     intro x y henc hq
     rcases x with ⟨xv, hxv⟩
     rcases y with ⟨yv, hyv⟩
-    dsimp only at henc hq
+    dsimp only at henc hq ⊢
     by_cases hxy : xv = yv
     · left
       exact Fin.ext hxy
@@ -544,7 +544,7 @@ lemma radialConj_spec (R L s : ℝ) (hR : 0 ≤ R) (hL : 0 < L) (hs : 0 ≤ s) :
     · have hdiff : s ^ 2 / (2 * L) - (s * r - L / 2 * r ^ 2) =
           (s - L * r) ^ 2 / (2 * L) := by
         field_simp [hLne]
-        try ring
+        ring
       have hnn : 0 ≤ (s - L * r) ^ 2 / (2 * L) := div_nonneg (sq_nonneg _) h2L.le
       linarith
     · have hgt : L * R < s := not_le.mp hle
@@ -562,7 +562,7 @@ lemma radialConj_spec (R L s : ℝ) (hR : 0 ≤ R) (hL : 0 < L) (hs : 0 ≤ s) :
         min_eq_right ((div_le_iff₀ hL).mpr (by rw [mul_comm]; linarith))
       rw [hmin]
       field_simp [hLne]
-      try ring
+      ring
     · have hgt : L * R < s := not_le.mp hle
       have hmin : min R (s / L) = R :=
         min_eq_left ((le_div_iff₀ hL).mpr (by rw [mul_comm]; linarith))
@@ -617,7 +617,11 @@ theorem radialConj_neg_convex_and_antitone_in_R (L s : ℝ) (hL : 0 < L) (hs : 0
         mul_nonneg (mul_nonneg (mul_nonneg (by linarith) ht0) (by linarith)) (sq_nonneg _)
       linarith
     have hle_rt := hst rt hrt0 hrtR
-    linarith [hs1.2.2, hs2.2.2]
+    rw [hs1.2.2, hs2.2.2] at hquad_conc
+    have hneg :
+        t * (-radialConj R₁ L s) + (1 - t) * (-radialConj R₂ L s) =
+          -(t * radialConj R₁ L s + (1 - t) * radialConj R₂ L s) := by ring
+    linarith
 
 /-- **Theorem 4.1 (`exact_iff_zero_edit_spectral_cutoff` — `LEM-L03-5`)**:
 For any `d0 > 0`, unique zero-edit normal `λ₀ ∈ K¹`, `R > 0`, `L > 0`, and `η ≥ 0`,
@@ -666,9 +670,8 @@ theorem exact_iff_zero_edit_spectral_cutoff {Λ : Type*}
     have hphi0 : radialConj R L 0 = 0 := by
       unfold radialConj
       have h0le : (0 : ℝ) ≤ L * R := mul_nonneg hL.le hR.le
-      split_ifs with h
-      · ring
-      · exact absurd h0le h
+      split_ifs
+      ring
     have hge : d0 ≤ betaVal := by
       have h0 := hbeta_ub lam0
       rw [hb0, hmax0, hphi0] at h0

@@ -127,8 +127,8 @@ theorem cayley2_solves_cayley_equation (ω : ℝ) :
   have hden : 1 + ω ^ 2 ≠ 0 := (one_add_sq_pos ω).ne'
   dsimp only [mul2, sub2, add2, id2, skew2, cayley2]
   refine ⟨?_, ?_⟩
-  · congr 1 <;> (field_simp [hden] <;> ring)
-  · congr 1 <;> (field_simp [hden] <;> ring)
+  · congr 1 <;> (field_simp [hden]; ring)
+  · congr 1 <;> (field_simp [hden]; ring)
 
 /-- **Theorem W3-1 Core (`cayley2_exact_orthogonality`)**:
 For every `ω : ℝ`, the Cayley retraction `Q(ω)` satisfies exact orthogonality
@@ -140,9 +140,9 @@ theorem cayley2_exact_orthogonality (ω : ℝ) :
   have hden : 1 + ω ^ 2 ≠ 0 := (one_add_sq_pos ω).ne'
   dsimp only [mul2, trans2, cayley2, id2, detM2]
   refine ⟨?_, ?_, ?_⟩
-  · congr 1 <;> (field_simp [hden] <;> ring)
-  · congr 1 <;> (field_simp [hden] <;> ring)
-  · field_simp [hden] <;> ring
+  · congr 1 <;> (field_simp [hden]; ring)
+  · congr 1 <;> (field_simp [hden]; ring)
+  · field_simp [hden]; ring
 
 /-- Left identity law `I₂ W = W` on `M2`. -/
 lemma mul2_id_left (W : M2) : mul2 id2 W = W := by
@@ -171,7 +171,7 @@ theorem cayley2_preserves_stiefel_frame (ω : ℝ) (W : M2)
   · rw [mul2_trans_mul, (cayley2_exact_orthogonality ω).1, mul2_id_left, hW]
   · rw [← hw]
     dsimp only [cayley2]
-    field_simp [hden] <;> ring
+    field_simp [hden]; ring
 
 /-- **Theorem W3-1 Exact Global Curvature Bound (`cayley2_exact_curvature_residual_bound`)**:
 Let `Δ = 2 S(ω)` be the tangent step at `I₂` (`‖Δ‖_F² = 8 ω²`) and
@@ -195,7 +195,7 @@ theorem cayley2_exact_curvature_residual_bound (ω : ℝ) :
         (ω ^ 2 / (1 + ω ^ 2)) * frobSqM2 (smul2 2 (skew2 ω)) := by
     rw [hDelta]
     dsimp only [frobSqM2, sub2, add2, smul2, cayley2, id2, skew2]
-    field_simp [hden] <;> ring
+    field_simp [hden]; ring
   refine ⟨hDelta, hExact, ?_⟩
   rw [hExact, hDelta]
   have hfrac : ω ^ 2 / (1 + ω ^ 2) ≤ ω ^ 2 := by
@@ -242,7 +242,7 @@ lies identically on the unit circle `U(1)` for every `ω : ℝ`. -/
 theorem complex_cayley1_unitary (ω : ℝ) :
     ((1 - ω ^ 2) / (1 + ω ^ 2)) ^ 2 + ((2 * ω) / (1 + ω ^ 2)) ^ 2 = 1 := by
   have hden : 1 + ω ^ 2 ≠ 0 := (one_add_sq_pos ω).ne'
-  field_simp [hden] <;> ring
+  field_simp [hden]; ring
 
 end CayleyStiefel
 
@@ -417,5 +417,152 @@ theorem attention_anchored_untied_escape_rational_half :
   norm_num
 
 end AttentionBilinearBottleneck
+
+/-! ## Section 4: Sharp Stiefel Constant `c_St* = 1/√3` & Multi-Head `M-045A` Subspace Trap -/
+
+section SharpStiefelAndM045A
+
+/-- **Theorem W3-1 Sharp Löwner–Schur Spectral Threshold (`stiefel_sharp_cst_one_third_iff`)**:
+The scalar Schur-complement inequality `b² + (μ - 1) b + μ² ≥ 0` holds uniformly for all
+`b ∈ [0, 1]` (driving `λ I - A_WY† A_WY ⪰ 0` with `λ = 1 + μ` across all real and complex
+Stiefel manifolds `St(d, p)`) **if and only if** `μ ≥ 1 / 3` (`λ ≥ 4 / 3`, i.e.
+`c_St* = (1 / 2) √(4 / 3) = 1 / √3`). -/
+theorem stiefel_sharp_cst_one_third_iff (mu : ℝ) (hmu : 0 < mu) :
+    (∀ b : ℝ, 0 ≤ b → b ≤ 1 → 0 ≤ b ^ 2 + (mu - 1) * b + mu ^ 2) ↔ 1 / 3 ≤ mu := by
+  constructor
+  · intro h
+    have hb := h (1 / 3) (by norm_num) (by norm_num)
+    have hfac : (1 / 3 : ℝ) ^ 2 + (mu - 1) * (1 / 3) + mu ^ 2 =
+        (mu - 1 / 3) * (mu + 2 / 3) := by ring
+    rw [hfac] at hb
+    have hpos : 0 < mu + 2 / 3 := by linarith
+    nlinarith
+  · intro hge b _ _
+    have hid : b ^ 2 + (mu - 1) * b + mu ^ 2 =
+        (b + (mu - 1) / 2) ^ 2 + (3 * mu - 1) * (mu + 1) / 4 := by ring
+    rw [hid]
+    have hprod : 0 ≤ (3 * mu - 1) * (mu + 1) := mul_nonneg (by linarith) (by linarith)
+    linarith [sq_nonneg (b + (mu - 1) / 2)]
+
+/-- **Theorem W3-1 Sharp `St(4, 2)` Extremizer (`stiefel_sharp_cst_extremizer_st42`)**:
+For any normalized tangent block `Ω = α J₂, K = β I₂` with `α² + β² = 1` (`‖Δ‖₂ = 1`):
+1. The reduced Wen–Yin quadratic form satisfies `u² + 2 α β u v + β² v² ≤ (4 / 3) (u² + v²)`
+   universally for all `(u, v) ∈ ℝ²` (`‖S‖₂² = (1 / 4) ‖A_WY‖₂² ≤ 1 / 3`);
+2. At `α² = 1 / 3, β² = 2 / 3` along `u = 3 α β v`, exact attainment holds:
+   `(1 / 4) (u² + 2 α β u v + β² v²) = (1 / 3) (u² + v²)` (attaining `c_St* = 1 / √3`). -/
+theorem stiefel_sharp_cst_extremizer_st42 (α β : ℝ) (hunit : α ^ 2 + β ^ 2 = 1) :
+    (∀ u v : ℝ,
+      u ^ 2 + 2 * α * β * u * v + β ^ 2 * v ^ 2 ≤ (4 / 3 : ℝ) * (u ^ 2 + v ^ 2)) ∧
+    (α ^ 2 = 1 / 3 → β ^ 2 = 2 / 3 →
+      ∀ v : ℝ,
+        let u : ℝ := 3 * α * β * v
+        (1 / 4 : ℝ) * (u ^ 2 + 2 * α * β * u * v + β ^ 2 * v ^ 2) =
+          (1 / 3 : ℝ) * (u ^ 2 + v ^ 2)) := by
+  refine ⟨?_, ?_⟩
+  · intro u v
+    have hzero : α ^ 2 + β ^ 2 - 1 = 0 := by linarith
+    have hdiff :
+        (4 / 3 : ℝ) * (u ^ 2 + v ^ 2) - (u ^ 2 + 2 * α * β * u * v + β ^ 2 * v ^ 2) =
+          (1 / 3 : ℝ) * (u - 3 * α * β * v) ^ 2 + (1 / 3 : ℝ) * ((3 * β ^ 2 - 2) * v) ^ 2 -
+            3 * (α ^ 2 + β ^ 2 - 1) * β ^ 2 * v ^ 2 := by ring
+    have hdiff' :
+        (4 / 3 : ℝ) * (u ^ 2 + v ^ 2) - (u ^ 2 + 2 * α * β * u * v + β ^ 2 * v ^ 2) =
+          (1 / 3 : ℝ) * (u - 3 * α * β * v) ^ 2 + (1 / 3 : ℝ) * ((3 * β ^ 2 - 2) * v) ^ 2 := by
+      rw [hdiff, hzero]
+      ring
+    linarith [sq_nonneg (u - 3 * α * β * v), sq_nonneg ((3 * β ^ 2 - 2) * v)]
+  · intro hα hβ v
+    dsimp only
+    have hab2 : (3 * α * β) ^ 2 = 2 := by
+      have h1 : (3 * α * β) ^ 2 = 9 * α ^ 2 * β ^ 2 := by ring
+      rw [h1, hα, hβ]
+      norm_num
+    have hlhs :
+        (1 / 4 : ℝ) * ((3 * α * β * v) ^ 2 + 2 * α * β * (3 * α * β * v) * v + β ^ 2 * v ^ 2) =
+          (1 / 4 : ℝ) * ((3 * α * β) ^ 2 + 6 * α ^ 2 * β ^ 2 + β ^ 2) * v ^ 2 := by ring
+    have hrhs :
+        (1 / 3 : ℝ) * ((3 * α * β * v) ^ 2 + v ^ 2) =
+          (1 / 3 : ℝ) * ((3 * α * β) ^ 2 + 1) * v ^ 2 := by ring
+    rw [hlhs, hrhs, hab2, hα, hβ]
+    ring
+
+/-- Explicit `1 × 3` row vector in `ℝ^{1 × 3}` for multi-head (`d_h = 1 < d_model = 3`) witness. -/
+structure Vec3 where
+  /-- Coordinate 1 (aligned with anchor `e₁`). -/
+  x1 : ℝ
+  /-- Coordinate 2 (orthogonal complement `V^⊥`). -/
+  x2 : ℝ
+  /-- Coordinate 3 (orthogonal complement `V^⊥`). -/
+  x3 : ℝ
+
+/-- Anchor row vector `e₁ = (1, 0, 0) ∈ ℝ^{1 × 3}`. -/
+def anchorE1 : Vec3 := ⟨1, 0, 0⟩
+
+/-- First-order linearized logit block `L_QK = W_{Q,0}ᵀ ΔW_K + ΔW_Qᵀ W_{K,0}` restricted to
+the `2 × 2` orthogonal-complement block `{2, 3} × {2, 3}` for `d_h = 1, d_model = 3`. -/
+def attnLinOrthBlock3 (wq0 wk0 dWq dWk : Vec3) : M2 :=
+  ⟨wq0.x2 * dWk.x2 + dWq.x2 * wk0.x2,
+   wq0.x2 * dWk.x3 + dWq.x2 * wk0.x3,
+   wq0.x3 * dWk.x2 + dWq.x3 * wk0.x2,
+   wq0.x3 * dWk.x3 + dWq.x3 * wk0.x3⟩
+
+/-- Exact nonlinear logit increment `ΔM = (W_{Q,0} + ΔW_Q)ᵀ (W_{K,0} + ΔW_K) - W_{Q,0}ᵀ W_{K,0}`
+restricted to the `2 × 2` orthogonal-complement block `{2, 3} × {2, 3}`. -/
+def attnDeltaOrthBlock3 (wq0 wk0 dWq dWk : Vec3) : M2 :=
+  ⟨(wq0.x2 + dWq.x2) * (wk0.x2 + dWk.x2) - wq0.x2 * wk0.x2,
+   (wq0.x2 + dWq.x2) * (wk0.x3 + dWk.x3) - wq0.x2 * wk0.x3,
+   (wq0.x3 + dWq.x3) * (wk0.x2 + dWk.x2) - wq0.x3 * wk0.x2,
+   (wq0.x3 + dWq.x3) * (wk0.x3 + dWk.x3) - wq0.x3 * wk0.x3⟩
+
+/-- **Museum Exhibit `M-045A` (`m045a_multihead_orth_complement_trap`)**:
+In multi-head attention with `d_h = 1 < d_model = 3`, `r = 1`, and full-row-rank anchors
+`W_{Q,0} = W_{K,0} = (1, 0, 0)`, for arbitrary untied rank-1 updates `dWq, dWk : Vec3`:
+1. The first-order tangent logit block `L_QK` on `V_Q^⊥ × V_K^⊥ = {2, 3} × {2, 3}` vanishes
+   identically (`lOrth = 0`);
+2. The exact nonlinear logit block on `V_Q^⊥ × V_K^⊥` equals `rank1M2 dWq.x2 dWq.x3 dWk.x2 dWk.x3`,
+   satisfying `detM2 = 0` and `symDetM2 ≤ 0` identically;
+3. Consequently, for every `ε > 0` (including the nuclear-unit-ball target `(1/2) I₂`),
+   no untied rank-1 update can realize `ε I₂` on `V_Q^⊥ × V_K^⊥` (scoping the `T(2r)` lift
+   strictly to the anchor tangent subspace `T_QK` and locking `V_Q^⊥ × V_K^⊥` at `T(min(r, d_h))`). -/
+theorem m045a_multihead_orth_complement_trap (dWq dWk : Vec3) :
+    let lOrth : M2 := attnLinOrthBlock3 anchorE1 anchorE1 dWq dWk
+    let dMOrth : M2 := attnDeltaOrthBlock3 anchorE1 anchorE1 dWq dWk
+    lOrth = zero2 ∧
+    dMOrth = rank1M2 dWq.x2 dWq.x3 dWk.x2 dWk.x3 ∧
+    detM2 dMOrth = 0 ∧
+    symDetM2 dMOrth ≤ 0 ∧
+    (∀ eps : ℝ, 0 < eps →
+      ¬ (dMOrth.a11 = eps ∧ dMOrth.a22 = eps ∧ dMOrth.a12 + dMOrth.a21 = 0)) := by
+  dsimp only
+  have hlin : attnLinOrthBlock3 anchorE1 anchorE1 dWq dWk = zero2 := by
+    dsimp only [attnLinOrthBlock3, anchorE1, zero2]
+    congr 1 <;> ring
+  have hnl :
+      attnDeltaOrthBlock3 anchorE1 anchorE1 dWq dWk =
+        rank1M2 dWq.x2 dWq.x3 dWk.x2 dWk.x3 := by
+    dsimp only [attnDeltaOrthBlock3, anchorE1, rank1M2]
+    congr 1 <;> ring
+  have hdet : detM2 (attnDeltaOrthBlock3 anchorE1 anchorE1 dWq dWk) = 0 := by
+    rw [hnl]
+    dsimp only [detM2, rank1M2]
+    ring
+  have hsym : symDetM2 (attnDeltaOrthBlock3 anchorE1 anchorE1 dWq dWk) ≤ 0 := by
+    rw [hnl]
+    have hid :
+        symDetM2 (rank1M2 dWq.x2 dWq.x3 dWk.x2 dWk.x3) =
+          -(1 / 4 : ℝ) * (dWq.x2 * dWk.x3 - dWq.x3 * dWk.x2) ^ 2 := by
+      dsimp only [symDetM2, rank1M2]
+      ring
+    rw [hid]
+    nlinarith [sq_nonneg (dWq.x2 * dWk.x3 - dWq.x3 * dWk.x2)]
+  refine ⟨hlin, hnl, hdet, hsym, ?_⟩
+  intro eps heps ⟨h11, h22, hskew⟩
+  have hpos : symDetM2 (attnDeltaOrthBlock3 anchorE1 anchorE1 dWq dWk) = eps ^ 2 := by
+    dsimp only [symDetM2]
+    rw [h11, h22, hskew]
+    ring
+  linarith [sq_pos_of_pos heps]
+
+end SharpStiefelAndM045A
 
 end EMFFUnified.StiefelLoRA

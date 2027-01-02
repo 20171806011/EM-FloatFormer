@@ -138,9 +138,10 @@ theorem barvinokPatakiRank_tri_transition (k : ℕ) (hk : 1 ≤ k) :
   · have htm := two_mul_triNum m
     have htm1 := two_mul_triNum (m + 1)
     have htm2 := two_mul_triNum (m + 1 + 1)
-    have hdiff1 : m * (m + 1) + 2 * (m + 1) = (m + 1) * (m + 1 + 1) := by ring
-    have hdiff2 : (m + 1) * (m + 1 + 1) + 2 * (m + 1 + 1) =
-        (m + 1 + 1) * (m + 1 + 1 + 1) := by ring
+    have hstep1 : 2 * triNum m + 2 * (m + 1) = 2 * triNum (m + 1) := by
+      rw [htm, htm1]; ring
+    have hstep2 : 2 * triNum (m + 1) + 2 * (m + 1 + 1) = 2 * triNum (m + 1 + 1) := by
+      rw [htm1, htm2]; ring
     have hm1_sub : m + 1 - 1 = m := by omega
     rw [hm1_sub]
     refine ⟨?_, ?_⟩

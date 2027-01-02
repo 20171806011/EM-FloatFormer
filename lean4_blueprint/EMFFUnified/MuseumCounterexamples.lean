@@ -11,6 +11,7 @@ public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+public import Mathlib.Analysis.Calculus.Deriv.Pow
 public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Tactic.Ring
 public import Mathlib.Tactic.Linarith
@@ -100,14 +101,12 @@ private lemma sin_le_self_nonneg {x : ℝ} (hx : 0 ≤ x) : Real.sin x ≤ x := 
 private lemma cos_ge_taylor2_nonneg {x : ℝ} (hx : 0 ≤ x) :
     1 - x ^ 2 / 2 ≤ Real.cos x := by
   have h := nonneg_of_hasDerivAt_nonneg
-    (f := fun t => Real.cos t - (1 - t ^ 2 / 2)) (f' := fun t => t - Real.sin t)
+    (f := fun t => Real.cos t - (1 - (1 / 2 : ℝ) * t ^ 2)) (f' := fun t => t - Real.sin t)
     (by norm_num [Real.cos_zero])
     (fun t => hasDerivAt_of_eq
       ((Real.hasDerivAt_cos t).sub
         ((hasDerivAt_const t (1 : ℝ)).sub ((hasDerivAt_pow 2 t).const_mul (1 / 2 : ℝ))))
-      (fun u => by
-        change Real.cos u - (1 - u ^ 2 / 2) = Real.cos u - (1 - 1 / 2 * u ^ 2)
-        ring)
+      (fun _ => rfl)
       (by norm_num; ring))
     (fun t ht => by linarith only [sin_le_self_nonneg ht]) hx
   linarith only [h]
@@ -115,15 +114,13 @@ private lemma cos_ge_taylor2_nonneg {x : ℝ} (hx : 0 ≤ x) :
 private lemma sin_ge_taylor3_nonneg {x : ℝ} (hx : 0 ≤ x) :
     x - x ^ 3 / 6 ≤ Real.sin x := by
   have h := nonneg_of_hasDerivAt_nonneg
-    (f := fun t => Real.sin t - (t - t ^ 3 / 6))
+    (f := fun t => Real.sin t - (t - (1 / 6 : ℝ) * t ^ 3))
     (f' := fun t => Real.cos t - (1 - t ^ 2 / 2))
     (by norm_num [Real.sin_zero])
     (fun t => hasDerivAt_of_eq
       ((Real.hasDerivAt_sin t).sub
         ((hasDerivAt_id t).sub ((hasDerivAt_pow 3 t).const_mul (1 / 6 : ℝ))))
-      (fun u => by
-        change Real.sin u - (u - u ^ 3 / 6) = Real.sin u - (u - 1 / 6 * u ^ 3)
-        ring)
+      (fun _ => rfl)
       (by norm_num; ring))
     (fun t ht => by linarith only [cos_ge_taylor2_nonneg ht]) hx
   linarith only [h]
@@ -131,16 +128,13 @@ private lemma sin_ge_taylor3_nonneg {x : ℝ} (hx : 0 ≤ x) :
 private lemma cos_le_taylor4_nonneg {x : ℝ} (hx : 0 ≤ x) :
     Real.cos x ≤ 1 - x ^ 2 / 2 + x ^ 4 / 24 := by
   have h := nonneg_of_hasDerivAt_nonneg
-    (f := fun t => (1 - t ^ 2 / 2 + t ^ 4 / 24) - Real.cos t)
+    (f := fun t => (1 - (1 / 2 : ℝ) * t ^ 2 + (1 / 24 : ℝ) * t ^ 4) - Real.cos t)
     (f' := fun t => Real.sin t - (t - t ^ 3 / 6))
     (by norm_num [Real.cos_zero])
     (fun t => hasDerivAt_of_eq
       ((((hasDerivAt_const t (1 : ℝ)).sub ((hasDerivAt_pow 2 t).const_mul (1 / 2 : ℝ))).add
         ((hasDerivAt_pow 4 t).const_mul (1 / 24 : ℝ))).sub (Real.hasDerivAt_cos t))
-      (fun u => by
-        change (1 - u ^ 2 / 2 + u ^ 4 / 24) - Real.cos u =
-          (1 - 1 / 2 * u ^ 2 + 1 / 24 * u ^ 4) - Real.cos u
-        ring)
+      (fun _ => rfl)
       (by norm_num; ring))
     (fun t ht => by linarith only [sin_ge_taylor3_nonneg ht]) hx
   linarith only [h]
@@ -148,16 +142,13 @@ private lemma cos_le_taylor4_nonneg {x : ℝ} (hx : 0 ≤ x) :
 private lemma sin_le_taylor5_nonneg {x : ℝ} (hx : 0 ≤ x) :
     Real.sin x ≤ x - x ^ 3 / 6 + x ^ 5 / 120 := by
   have h := nonneg_of_hasDerivAt_nonneg
-    (f := fun t => (t - t ^ 3 / 6 + t ^ 5 / 120) - Real.sin t)
+    (f := fun t => (t - (1 / 6 : ℝ) * t ^ 3 + (1 / 120 : ℝ) * t ^ 5) - Real.sin t)
     (f' := fun t => (1 - t ^ 2 / 2 + t ^ 4 / 24) - Real.cos t)
     (by norm_num [Real.sin_zero])
     (fun t => hasDerivAt_of_eq
       ((((hasDerivAt_id t).sub ((hasDerivAt_pow 3 t).const_mul (1 / 6 : ℝ))).add
         ((hasDerivAt_pow 5 t).const_mul (1 / 120 : ℝ))).sub (Real.hasDerivAt_sin t))
-      (fun u => by
-        change (u - u ^ 3 / 6 + u ^ 5 / 120) - Real.sin u =
-          (u - 1 / 6 * u ^ 3 + 1 / 120 * u ^ 5) - Real.sin u
-        ring)
+      (fun _ => rfl)
       (by norm_num; ring))
     (fun t ht => by linarith only [cos_le_taylor4_nonneg ht]) hx
   linarith only [h]
@@ -165,7 +156,8 @@ private lemma sin_le_taylor5_nonneg {x : ℝ} (hx : 0 ≤ x) :
 private lemma cos_ge_taylor6_nonneg {x : ℝ} (hx : 0 ≤ x) :
     1 - x ^ 2 / 2 + x ^ 4 / 24 - x ^ 6 / 720 ≤ Real.cos x := by
   have h := nonneg_of_hasDerivAt_nonneg
-    (f := fun t => Real.cos t - (1 - t ^ 2 / 2 + t ^ 4 / 24 - t ^ 6 / 720))
+    (f := fun t =>
+      Real.cos t - (1 - (1 / 2 : ℝ) * t ^ 2 + (1 / 24 : ℝ) * t ^ 4 - (1 / 720 : ℝ) * t ^ 6))
     (f' := fun t => (t - t ^ 3 / 6 + t ^ 5 / 120) - Real.sin t)
     (by norm_num [Real.cos_zero])
     (fun t => hasDerivAt_of_eq
@@ -173,10 +165,7 @@ private lemma cos_ge_taylor6_nonneg {x : ℝ} (hx : 0 ≤ x) :
         ((((hasDerivAt_const t (1 : ℝ)).sub ((hasDerivAt_pow 2 t).const_mul (1 / 2 : ℝ))).add
           ((hasDerivAt_pow 4 t).const_mul (1 / 24 : ℝ))).sub
           ((hasDerivAt_pow 6 t).const_mul (1 / 720 : ℝ))))
-      (fun u => by
-        change Real.cos u - (1 - u ^ 2 / 2 + u ^ 4 / 24 - u ^ 6 / 720) =
-          Real.cos u - (1 - 1 / 2 * u ^ 2 + 1 / 24 * u ^ 4 - 1 / 720 * u ^ 6)
-        ring)
+      (fun _ => rfl)
       (by norm_num; ring))
     (fun t ht => by linarith only [sin_le_taylor5_nonneg ht]) hx
   linarith only [h]
@@ -184,7 +173,8 @@ private lemma cos_ge_taylor6_nonneg {x : ℝ} (hx : 0 ≤ x) :
 private lemma sin_ge_taylor7_nonneg {x : ℝ} (hx : 0 ≤ x) :
     x - x ^ 3 / 6 + x ^ 5 / 120 - x ^ 7 / 5040 ≤ Real.sin x := by
   have h := nonneg_of_hasDerivAt_nonneg
-    (f := fun t => Real.sin t - (t - t ^ 3 / 6 + t ^ 5 / 120 - t ^ 7 / 5040))
+    (f := fun t =>
+      Real.sin t - (t - (1 / 6 : ℝ) * t ^ 3 + (1 / 120 : ℝ) * t ^ 5 - (1 / 5040 : ℝ) * t ^ 7))
     (f' := fun t => Real.cos t - (1 - t ^ 2 / 2 + t ^ 4 / 24 - t ^ 6 / 720))
     (by norm_num [Real.sin_zero])
     (fun t => hasDerivAt_of_eq
@@ -192,10 +182,7 @@ private lemma sin_ge_taylor7_nonneg {x : ℝ} (hx : 0 ≤ x) :
         ((((hasDerivAt_id t).sub ((hasDerivAt_pow 3 t).const_mul (1 / 6 : ℝ))).add
           ((hasDerivAt_pow 5 t).const_mul (1 / 120 : ℝ))).sub
           ((hasDerivAt_pow 7 t).const_mul (1 / 5040 : ℝ))))
-      (fun u => by
-        change Real.sin u - (u - u ^ 3 / 6 + u ^ 5 / 120 - u ^ 7 / 5040) =
-          Real.sin u - (u - 1 / 6 * u ^ 3 + 1 / 120 * u ^ 5 - 1 / 5040 * u ^ 7)
-        ring)
+      (fun _ => rfl)
       (by norm_num; ring))
     (fun t ht => by linarith only [cos_ge_taylor6_nonneg ht]) hx
   linarith only [h]
@@ -203,16 +190,14 @@ private lemma sin_ge_taylor7_nonneg {x : ℝ} (hx : 0 ≤ x) :
 private lemma exp_ge_taylor2_nonneg {x : ℝ} (hx : 0 ≤ x) :
     1 + x + x ^ 2 / 2 ≤ Real.exp x := by
   have h := nonneg_of_hasDerivAt_nonneg
-    (f := fun t => Real.exp t - (1 + t + t ^ 2 / 2))
+    (f := fun t => Real.exp t - (1 + t + (1 / 2 : ℝ) * t ^ 2))
     (f' := fun t => Real.exp t - (1 + t))
     (by norm_num [Real.exp_zero])
     (fun t => hasDerivAt_of_eq
       ((Real.hasDerivAt_exp t).sub
         (((hasDerivAt_const t (1 : ℝ)).add (hasDerivAt_id t)).add
           ((hasDerivAt_pow 2 t).const_mul (1 / 2 : ℝ))))
-      (fun u => by
-        change Real.exp u - (1 + u + u ^ 2 / 2) = Real.exp u - (1 + u + 1 / 2 * u ^ 2)
-        ring)
+      (fun _ => rfl)
       (by norm_num; ring))
     (fun t _ => by linarith only [Real.add_one_le_exp t]) hx
   linarith only [h]
@@ -220,7 +205,7 @@ private lemma exp_ge_taylor2_nonneg {x : ℝ} (hx : 0 ≤ x) :
 private lemma exp_ge_taylor3_nonneg {x : ℝ} (hx : 0 ≤ x) :
     1 + x + x ^ 2 / 2 + x ^ 3 / 6 ≤ Real.exp x := by
   have h := nonneg_of_hasDerivAt_nonneg
-    (f := fun t => Real.exp t - (1 + t + t ^ 2 / 2 + t ^ 3 / 6))
+    (f := fun t => Real.exp t - (1 + t + (1 / 2 : ℝ) * t ^ 2 + (1 / 6 : ℝ) * t ^ 3))
     (f' := fun t => Real.exp t - (1 + t + t ^ 2 / 2))
     (by norm_num [Real.exp_zero])
     (fun t => hasDerivAt_of_eq
@@ -228,10 +213,7 @@ private lemma exp_ge_taylor3_nonneg {x : ℝ} (hx : 0 ≤ x) :
         ((((hasDerivAt_const t (1 : ℝ)).add (hasDerivAt_id t)).add
           ((hasDerivAt_pow 2 t).const_mul (1 / 2 : ℝ))).add
           ((hasDerivAt_pow 3 t).const_mul (1 / 6 : ℝ))))
-      (fun u => by
-        change Real.exp u - (1 + u + u ^ 2 / 2 + u ^ 3 / 6) =
-          Real.exp u - (1 + u + 1 / 2 * u ^ 2 + 1 / 6 * u ^ 3)
-        ring)
+      (fun _ => rfl)
       (by norm_num; ring))
     (fun t ht => by linarith only [exp_ge_taylor2_nonneg ht]) hx
   linarith only [h]
@@ -239,7 +221,8 @@ private lemma exp_ge_taylor3_nonneg {x : ℝ} (hx : 0 ≤ x) :
 private lemma exp_ge_taylor4_nonneg {x : ℝ} (hx : 0 ≤ x) :
     1 + x + x ^ 2 / 2 + x ^ 3 / 6 + x ^ 4 / 24 ≤ Real.exp x := by
   have h := nonneg_of_hasDerivAt_nonneg
-    (f := fun t => Real.exp t - (1 + t + t ^ 2 / 2 + t ^ 3 / 6 + t ^ 4 / 24))
+    (f := fun t =>
+      Real.exp t - (1 + t + (1 / 2 : ℝ) * t ^ 2 + (1 / 6 : ℝ) * t ^ 3 + (1 / 24 : ℝ) * t ^ 4))
     (f' := fun t => Real.exp t - (1 + t + t ^ 2 / 2 + t ^ 3 / 6))
     (by norm_num [Real.exp_zero])
     (fun t => hasDerivAt_of_eq
@@ -248,10 +231,7 @@ private lemma exp_ge_taylor4_nonneg {x : ℝ} (hx : 0 ≤ x) :
           ((hasDerivAt_pow 2 t).const_mul (1 / 2 : ℝ))).add
           ((hasDerivAt_pow 3 t).const_mul (1 / 6 : ℝ))).add
           ((hasDerivAt_pow 4 t).const_mul (1 / 24 : ℝ))))
-      (fun u => by
-        change Real.exp u - (1 + u + u ^ 2 / 2 + u ^ 3 / 6 + u ^ 4 / 24) =
-          Real.exp u - (1 + u + 1 / 2 * u ^ 2 + 1 / 6 * u ^ 3 + 1 / 24 * u ^ 4)
-        ring)
+      (fun _ => rfl)
       (by norm_num; ring))
     (fun t ht => by linarith only [exp_ge_taylor3_nonneg ht]) hx
   linarith only [h]
@@ -259,7 +239,10 @@ private lemma exp_ge_taylor4_nonneg {x : ℝ} (hx : 0 ≤ x) :
 private lemma exp_ge_taylor5_nonneg {x : ℝ} (hx : 0 ≤ x) :
     1 + x + x ^ 2 / 2 + x ^ 3 / 6 + x ^ 4 / 24 + x ^ 5 / 120 ≤ Real.exp x := by
   have h := nonneg_of_hasDerivAt_nonneg
-    (f := fun t => Real.exp t - (1 + t + t ^ 2 / 2 + t ^ 3 / 6 + t ^ 4 / 24 + t ^ 5 / 120))
+    (f := fun t =>
+      Real.exp t -
+        (1 + t + (1 / 2 : ℝ) * t ^ 2 + (1 / 6 : ℝ) * t ^ 3 + (1 / 24 : ℝ) * t ^ 4 +
+          (1 / 120 : ℝ) * t ^ 5))
     (f' := fun t => Real.exp t - (1 + t + t ^ 2 / 2 + t ^ 3 / 6 + t ^ 4 / 24))
     (by norm_num [Real.exp_zero])
     (fun t => hasDerivAt_of_eq
@@ -269,11 +252,7 @@ private lemma exp_ge_taylor5_nonneg {x : ℝ} (hx : 0 ≤ x) :
           ((hasDerivAt_pow 3 t).const_mul (1 / 6 : ℝ))).add
           ((hasDerivAt_pow 4 t).const_mul (1 / 24 : ℝ))).add
           ((hasDerivAt_pow 5 t).const_mul (1 / 120 : ℝ))))
-      (fun u => by
-        change Real.exp u - (1 + u + u ^ 2 / 2 + u ^ 3 / 6 + u ^ 4 / 24 + u ^ 5 / 120) =
-          Real.exp u -
-            (1 + u + 1 / 2 * u ^ 2 + 1 / 6 * u ^ 3 + 1 / 24 * u ^ 4 + 1 / 120 * u ^ 5)
-        ring)
+      (fun _ => rfl)
       (by norm_num; ring))
     (fun t ht => by linarith only [exp_ge_taylor4_nonneg ht]) hx
   linarith only [h]
@@ -399,7 +378,6 @@ theorem m023_b1_exact_closed_form_witness :
     unfold cosineQuantDist
     rw [pow_one, Real.sin_pi_div_two]
     field_simp [Real.pi_pos.ne']
-    try ring
   have hgeo1 : geodesicHalfVar 1 = Real.pi ^ 2 / 24 := by
     unfold geodesicHalfVar
     have hpow2 : (2 : ℝ) ^ (2 * 1 : ℕ) = 4 := by norm_num
@@ -509,17 +487,15 @@ private lemma clip01_sub_le_of_le {x y : ℝ} (hxy : x ≤ y) :
   have h2 : min 1 y ≤ max 0 (min 1 x) + (y - x) := by
     by_cases hx1 : x ≤ 1
     · have hminx : min 1 x = x := min_eq_right hx1
-      have hmx : x ≤ max 0 (min 1 x) := by
-        rw [← hminx]
-        exact le_max_right _ _
-      have hmy : min 1 y ≤ y := min_le_right _ _
+      have hmx : x ≤ max 0 (min 1 x) :=
+        le_trans (le_of_eq hminx.symm) (le_max_right (0 : ℝ) (min 1 x))
+      have hmy : min 1 y ≤ y := min_le_right 1 y
       linarith
     · have hx1' : 1 ≤ x := le_of_not_ge hx1
       have hminx : min 1 x = 1 := min_eq_left hx1'
-      have hmx : (1 : ℝ) ≤ max 0 (min 1 x) := by
-        rw [← hminx]
-        exact le_max_right _ _
-      have hmy : min 1 y ≤ 1 := min_le_left _ _
+      have hmx : (1 : ℝ) ≤ max 0 (min 1 x) :=
+        le_trans (le_of_eq hminx.symm) (le_max_right (0 : ℝ) (min 1 x))
+      have hmy : min 1 y ≤ 1 := min_le_left 1 y
       linarith
   have hmax : max 0 (min 1 y) ≤ max 0 (min 1 x) + (y - x) := max_le h1 h2
   linarith
