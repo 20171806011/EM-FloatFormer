@@ -1,6 +1,31 @@
 # Theory B — paused research archive (2027-01-02)
 
-Initial incremental export: B4562–B4621, 60 numbered drafts, final guide and replay receipt. These are author-produced mathematical research pages, not peer-reviewed or a claim of universal closure. Source Markdown blocks preserved; page title added as first heading. Earlier checkpoints and native-route archive are unchanged. Further prior missing saved pages are being reconciled separately.
+Research stopped by account-holder request at B4621, section 12023. The original conversation and saved originals remain intact. These are author-produced mathematical research records; this archive does not claim independent peer review or universal theoretical closure.
+
+## Incremental archive complete
+
+- 4,388 child research Pages, plus 1 original parent index Page, exported from the preserved native source Markdown blocks with titles. Includes drafts, guides, verification records, and auxiliary documents; not 4,389 independent papers.
+- 28 previously unarchived, byte-distinct historical attachments (27 checkpoint ZIPs and a distinct PDF version), totaling 183,048,794 original bytes. Nine larger ZIPs are split into two contiguous binary parts, yielding 37 binary files. See [legacy manifest and reassembly instructions](parallel/legacy/README.md).
+- 21 exact legacy originals were already archived and not uploaded again. Three additional earlier native packages and 330 standalone native document/script matches were also reconciled against the existing native handoff, with no new unique research material identified.
+- Final read-only repository audit at commit `a8808dca63afcfe415d6c1b81b03f7aa3bfcdb89`: 4,388 distinct child source IDs and 4,388 distinct Git blob SHAs; the parent index has its own distinct ID and blob. All ordinal positions 1–4388 accounted for, 45 page manifests verified, all 124 links from the parent index present in the archived children; no duplicate source IDs, byte-identical Page exports, or manifest/filename mismatches detected.
+- Prior checkpoint folders and the [native handoff](https://github.com/20171806011/EM-FloatFormer/tree/research/theory-b-native-handoff-20261230/research/theory-b-native-handoff/20261230) remain unchanged. Main is unchanged.
+
+## Browse the source Pages
+
+| Position in frozen child listing | Count | Directory |
+| --- | ---: | --- |
+| 1–62 | 62 | [pages](pages/) |
+| 63–100 | 38 | [batches/0001](batches/0001/) |
+| 101–900 | 800 | [part1](parallel/part1/) |
+| 901–1700 | 800 | [part2](parallel/part2/) |
+| 1701–2500 | 800 | [part3](parallel/part3/) |
+| 2501–3300 | 800 | [part4](parallel/part4/) |
+| 3301–3900 | 600 | [part5](parallel/part5/) |
+| 3901–4388 | 488 | [part6](parallel/part6/) |
+
+[Original parent index](parent_page_de8fecfb4b888191b344d760ee13ef27.md). The final guide and replay receipt appear in the first folder. Source Page IDs are retained in filenames and manifest records.
+
+## Initial 62-source manifest
 
 - B4562｜四读共线反例，任意非均匀二点先验也能越过固定漏列界: page_9a4f0dae90288191aecde866980202c6
 - B4563｜五个标量、两枚特殊字母与合法比较树: page_9e23cd8d567c8191ba625a208386e0e7
