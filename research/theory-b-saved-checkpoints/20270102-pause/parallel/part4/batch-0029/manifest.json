@@ -1,0 +1,810 @@
+{
+  "range": [
+    2801,
+    2900
+  ],
+  "pages": [
+    {
+      "id": "page_0060e79bd5dc8191a807ca5f0c678ab2",
+      "title": "导读 R1872｜全段猜想反例与饱和第三位严格小于 35%",
+      "hash": "2adde0218f081e058a349abe2fc11306d87a7c6423af15514f9badfdc54015df",
+      "rawHash": "247815e472e590ed139ca89e0d0be68daca6aef53348c5b0b7db636bb759e519",
+      "created": "2026-12-31T11:47:23.148053Z",
+      "updated": "2026-12-31T11:47:23.734377Z"
+    },
+    {
+      "id": "page_006bbb21918c8191876767a6f59e393f",
+      "title": "B1856｜同一组内积约束均值和第三位方差，消去逐字母正速率",
+      "hash": "341ecd35e73b909a360fc0789fe23ddf32e2d7eaec283a9ab07ccc4936edb292",
+      "rawHash": "a3e5b84881880b642d76e346945d0a405523fee523f323adb89bc82dc8e989ba",
+      "created": "2026-12-31T11:12:21.213972Z",
+      "updated": "2026-12-31T11:12:22.070757Z"
+    },
+    {
+      "id": "page_00d1f2c5373c8191962c1fb4fed3bc08",
+      "title": "B1853｜不限制两强输入字母数时，精确保根协方差的双侧损失算法",
+      "hash": "6200ddd1370fd92c3ce2e55ca1608682bdb362ca618a66d42d8c2d6a1d123cad",
+      "rawHash": "c10b8f39b41ec85d8c3a403f67519aa2fc075d48328b1b215a6beac3618aa909",
+      "created": "2026-12-31T11:04:44.985161Z",
+      "updated": "2026-12-31T11:04:45.480195Z"
+    },
+    {
+      "id": "page_01bdc3fc234481918e4090ea8d06d8fa",
+      "title": "B1846｜同号格的两段乘子、片均值与有理多项式证书",
+      "hash": "8f6c005fde8f2e106220ad69eb8187feaafdfa5f374b65c3b477750f6bbd8c23",
+      "rawHash": "c9c7db15d34d483be69c30b18016b9e9a74d731ac6f256afbe7b9613ac178848",
+      "created": "2026-12-31T10:53:32.627469Z",
+      "updated": "2026-12-31T10:53:33.181033Z"
+    },
+    {
+      "id": "page_0379773b8c348191a5b66e9ced71c324",
+      "title": "B1870｜35% 严格界的整数证书 2/3",
+      "hash": "defbd4a9dfb1d65a1e274ddff7412770fc27671a1ed48662635ce95b9110c665",
+      "rawHash": "6039ee76ad6c94794105809598fe24b99ecd76214f88d74434b482625b9e8711",
+      "created": "2026-12-31T11:44:10.190630Z",
+      "updated": "2026-12-31T11:44:10.772244Z"
+    },
+    {
+      "id": "page_06522c4f11d48191b6ec3e6395f77041",
+      "title": "B1834｜固定目标数的全部速度，有限价格公式与三个极限区间",
+      "hash": "55a3d37be77eda04715c502f67e951e0f93a2bf36d77efba55a9835e00e3a1f8",
+      "rawHash": "004a13b856c91949367791f30b490ac15bd933135c53f98c97def3c5c567df12",
+      "created": "2026-12-31T10:27:20.429190Z",
+      "updated": "2026-12-31T10:27:21.025600Z"
+    },
+    {
+      "id": "page_06f2f56b8764819183d118ebc0bc201a",
+      "title": "B1907｜共同首读的有向对约束与五列四读的完全自由比较树",
+      "hash": "26cba45120e414d3e8a5da2fa7f36daf6ccf12abde0bf61e4da1a5cd9622c941",
+      "rawHash": "14345057d4e986422013def433e37be2d33852cf33b2834905d9822371ce01a8",
+      "created": "2026-12-31T12:39:27.574749Z",
+      "updated": "2026-12-31T12:39:28.360884Z"
+    },
+    {
+      "id": "page_0b76bd698cb88191899e4896fdbe9c1f",
+      "title": "B1902｜后续列仍无界时先压当前标签，保见齐后的整组末次最大及比较终值",
+      "hash": "3f2713617207ec3ef410211d9e7e605028942fd8a9465e148bf38691e40d4edd",
+      "rawHash": "64e9bc1cee9096d4f20b27eba3f52f18a3126aa1914210e17efbe2577a8d222c",
+      "created": "2026-12-31T12:32:29.673427Z",
+      "updated": "2026-12-31T12:32:30.284865Z"
+    },
+    {
+      "id": "page_0ba49bd5d35081918b80f50404fb73ac",
+      "title": "B1866｜逐格投影允许切换配对，保留两侧的共同算子",
+      "hash": "f8f9dcaa01abe3ad25679830ecf565164de6ee90a5259d5972b8c83e3cd35ab0",
+      "rawHash": "5415b8dd995644f3b08b2f825d3d6561bf2eb628d541f89573ab34f53bb0e2d5",
+      "created": "2026-12-31T11:39:11.719673Z",
+      "updated": "2026-12-31T11:39:12.273747Z"
+    },
+    {
+      "id": "page_0bbd1fa1a8e88191a3e5a803d065ea2d",
+      "title": "B1819｜第三位特殊信息上界的三变量多项式与七十五盒整数证书",
+      "hash": "5fbe6bd3eacecb4ed0253c94a33273c1c601552a030e182ee67ed624b2b599e8",
+      "rawHash": "91e58f077cc9869e1a47c49c8b8c4fd0108d9cd7178c2dbb7443c744e7410f32",
+      "created": "2026-12-31T09:59:42.488270Z",
+      "updated": "2026-12-31T09:59:43.014975Z"
+    },
+    {
+      "id": "page_0ccf6be1f554819198cc27cd06d587b7",
+      "title": "B1899｜多对之间的公共标签，为什么选能量门槛时须把外组计入",
+      "hash": "f61255dbd3e2f4cdfdebd6a6503f19af2c11dd1134e3ddaa350ba0465ae0be1a",
+      "rawHash": "5c41a73b5263db1ae6397c098f0b88c79d481bc3318a3579b8eef4b2552c619b",
+      "created": "2026-12-31T12:30:38.825094Z",
+      "updated": "2026-12-31T12:30:39.374383Z"
+    },
+    {
+      "id": "page_11861bc0b72c8191abb94108defefb03",
+      "title": "B1888｜让显现项带多个外部组名，带标记质量的积分与计数界",
+      "hash": "ff1e42808c2fd54482abe555ffcd82cfafd6baf1e37d078e20c8d2d8d7c3a1ca",
+      "rawHash": "177de743f4338eafc3be249aa1454839b46ff4c9476bf86ff8771e077258b850",
+      "created": "2026-12-31T12:16:53.077986Z",
+      "updated": "2026-12-31T12:16:53.630969Z"
+    },
+    {
+      "id": "page_13167a0fa71c819195347899a5d95e4c",
+      "title": "B1868｜所有维数统一严格低于 35%，有理数验证器",
+      "hash": "8fdc58a0c7f4a5fe5f702a22bf1b38a25e37d67ab0fae63e224bc277916f662a",
+      "rawHash": "8d0a8353df31f887a561e05474ec62ac406d66bcbbafc3f7edbc9d6371a31ce1",
+      "created": "2026-12-31T11:43:51.548030Z",
+      "updated": "2026-12-31T11:43:52.203521Z"
+    },
+    {
+      "id": "page_155caa8319808191b915edfd56da1559",
+      "title": "B1913｜任意许可读序最难和最易的单列形状都有有限支撑",
+      "hash": "21923025684c2bea2f93f542da580646cfbadc3550e3eda2f7bf6f50b4b7b922",
+      "rawHash": "e7f456337ebc9954b7b779ca3fd934b60f4d433354ea7d86a7645209db756be2",
+      "created": "2026-12-31T12:45:23.126743Z",
+      "updated": "2026-12-31T12:45:23.704459Z"
+    },
+    {
+      "id": "page_16e881b98c18819181c3ce76aa52647d",
+      "title": "B1821｜两个有限证人的逐向量分数计算和被排除的交叉项错误",
+      "hash": "186801f6c7b25b87934facb3320ef15b675e3fc1b8ee7238a31e931aca74a540",
+      "rawHash": "07a014a9a9eabf78ac3f517c060f34e678ba24c518d13b739eecf7015dfca6be",
+      "created": "2026-12-31T10:03:16.334261Z",
+      "updated": "2026-12-31T10:03:16.807450Z"
+    },
+    {
+      "id": "page_18e24c8ea7f88191a814263d656a5cec",
+      "title": "B1861｜39% 上界的全部整数乘子与复算",
+      "hash": "6a049df9e5d8a87d77ec9aaf0f18d75fecc21a7e379f6e17cc87423893e82d4d",
+      "rawHash": "6fa85fc634dbf8e9d684c44f7e8ba9aaaa97982bdbb92b972bcab7ec7912ee96",
+      "created": "2026-12-31T11:23:37.956702Z",
+      "updated": "2026-12-31T11:23:38.727276Z"
+    },
+    {
+      "id": "page_1a2ce7ec823c8191bf3fc90af3c216c3",
+      "title": "B1876｜任何一侧只留 m 点的精确最坏图，围长大于 2m 充要",
+      "hash": "588002ecee2e70d4e81090685846605a1661514f7921c0c9284f592385061f7d",
+      "rawHash": "b954d732aa118bfbbe5eeea86a145b0a4404b22567f3e0a0bdd69cd91c7bd152",
+      "created": "2026-12-31T12:01:47.136295Z",
+      "updated": "2026-12-31T12:01:48.116679Z"
+    },
+    {
+      "id": "page_1e787de03db48191898007236be414c2",
+      "title": "B1874｜比较树先看两端点，所有重新选择的规定树都要支付双向差额",
+      "hash": "a57b0215efa13027a0f7f709402f73dd763c3795c9a249040537bfc1415abe42",
+      "rawHash": "63415c4bf89469f02ef173f383a2b97720ea04cba91973df1174fc99fbd5c626",
+      "created": "2026-12-31T12:00:40.626973Z",
+      "updated": "2026-12-31T12:00:41.181434Z"
+    },
+    {
+      "id": "page_22abee61b9988191994b0c1c4c16e4bc",
+      "title": "B1852｜维数截断、两符号最优曲线及第一失效点的代数性",
+      "hash": "9829af2eef4c3babe6aac9be8eae36885e0dd50fc65848374b21a441c210eff2",
+      "rawHash": "43594ecbcbd831a72d3872f4c2a53717344aba097318ab4cc752c2ebde00c7a3",
+      "created": "2026-12-31T11:02:18.030528Z",
+      "updated": "2026-12-31T11:02:18.648136Z"
+    },
+    {
+      "id": "page_2ad1cae4ed5481919e6d37f0a7a5fd96",
+      "title": "B1823｜从饱和逼近列提取三类读序，分开第三位二次矩与例外损失",
+      "hash": "9d151fd84ddf0363abda25c2e9fb3d4b6e691eccf75619de6bef484757f3019c",
+      "rawHash": "1ce18ce725f28f4525245f56a95d136601fee2c43ea2d9d937b0977586b0af93",
+      "created": "2026-12-31T10:09:26.470895Z",
+      "updated": "2026-12-31T10:09:27.248680Z"
+    },
+    {
+      "id": "page_2b578f293a208191be16df67f96f6bb4",
+      "title": "B1822｜只限制两强输入字母数，饱和三矩阵的精确有限代数判据",
+      "hash": "6dc5287a34572910927d0b0e7715f5fbae2f4f148ec2e0692863491278a46a18",
+      "rawHash": "2b474ca4b0117e886b7c858a655145f0698718ce369212feafe2bbacf5578914",
+      "created": "2026-12-31T10:08:32.200718Z",
+      "updated": "2026-12-31T10:08:32.999514Z"
+    },
+    {
+      "id": "page_2c64b4def50881919138001cb0012337",
+      "title": "B1878｜嵌套两高度与只留次线性支撑时最坏图的精确极限",
+      "hash": "68276a03f7604c32a9445242f821dbd2f5f75152c15994b92390295198fd6a15",
+      "rawHash": "37ac1253eab19942d5cc7ca8101fd02e356750062a4d7452c2708a96835d957e",
+      "created": "2026-12-31T12:08:23.072683Z",
+      "updated": "2026-12-31T12:08:23.875485Z"
+    },
+    {
+      "id": "page_2d9b2b408b088191966732050050d64d",
+      "title": "B1833｜转折区剩余原子的对数矩价格，三种显式值与二级行达到",
+      "hash": "59a2dd0ca65a09b4f1f30edcf4fe17e01217b14c0724c8bd342b3fd984664946",
+      "rawHash": "376760d52772937f7410f73179f4f821a7f969d73c5a12913db81497b653c5c6",
+      "created": "2026-12-31T10:26:31.373687Z",
+      "updated": "2026-12-31T10:26:31.856692Z"
+    },
+    {
+      "id": "page_376ed22afe54819184070d2e6339af60",
+      "title": "B1854｜删去两个后位中心后，任意支撑的饱和序列有精确有限上界模型",
+      "hash": "26dd09666841ef3feaa0641b7ddae277a21f2303de7c6718554559e710200382",
+      "rawHash": "203ed10bb6747971607cb76ba4b36108e55c700a86c03f4ca2b3b093649d6312",
+      "created": "2026-12-31T11:07:14.488056Z",
+      "updated": "2026-12-31T11:07:15.014422Z"
+    },
+    {
+      "id": "page_37cf0725c20c8191918eec54662ebffd",
+      "title": "B1829｜一般三矩阵的旋转价格界，一维余量与同维先验罚项",
+      "hash": "5b443cd18c673194a8eba3b1e550c79da437a7cb6a6bfe44ef4e88f2e4a9bd78",
+      "rawHash": "52da1965bcb05812859659666ae10e7914679912bbcdedae1cacec2631dd045d",
+      "created": "2026-12-31T10:20:56.146314Z",
+      "updated": "2026-12-31T10:20:56.674064Z"
+    },
+    {
+      "id": "page_3afb2a790ea88191b76d8d1898b4a071",
+      "title": "B1910｜只在刚读列上揭示下一编号的同根达到构造",
+      "hash": "50b82cd78d509313618b8f7e9e5206fdd58bef7399e31233f0845493823cac35",
+      "rawHash": "271df44c0d15642da379b3679ec090fe111d93bf8c649e246aa19c158f3f93c9",
+      "created": "2026-12-31T12:42:25.134515Z",
+      "updated": "2026-12-31T12:42:26.112379Z"
+    },
+    {
+      "id": "page_3b090e1824988191a481c4598edaf318",
+      "title": "B1838｜逐格二阶矩的双重配方，小漏读概率无需截断",
+      "hash": "ce22d6c615dc057f39a8a9da4f95c1dbb84169a538efc4b34b1a6e98d4137a13",
+      "rawHash": "9cdba91c7671acac78ac790bdd2a74fd3a67d124349f0c65e38ec1fcdd615a7a",
+      "created": "2026-12-31T10:38:17.739539Z",
+      "updated": "2026-12-31T10:38:18.263604Z"
+    },
+    {
+      "id": "page_3d1fd39c3a34819192d0135b98242dd6",
+      "title": "B1896｜两端显现、单端早知和余列三组，跨对项的删除及零根实现",
+      "hash": "e509aa52db60f7502e35a4e693795a0803ccf68375742139123293fca7158b7a",
+      "rawHash": "1c3578099b366f240b77177dcbe78ce2d2c9611b51fedb2dde47cdc04dbc4e33",
+      "created": "2026-12-31T12:28:08.731857Z",
+      "updated": "2026-12-31T12:28:09.318491Z"
+    },
+    {
+      "id": "page_3d9cbaaa54348191a3aa35113d4a13bb",
+      "title": "B1865｜从任意饱和序列保住可观测的概率波动",
+      "hash": "bc058b88c1835c8ae507afb780e7d379c65cae2ddba5e23216dc94a8172896ee",
+      "rawHash": "26f6e11bbbff54d387f3991297c26c3bd3d8dafd6b8dbd87dfea1bd7d066887b",
+      "created": "2026-12-31T11:31:55.658202Z",
+      "updated": "2026-12-31T11:31:56.331899Z"
+    },
+    {
+      "id": "page_44ee200bd07c8191832549603d88c2de",
+      "title": "B1898｜有限动作分类与保容量分配，当前对被试齐时不见后续对",
+      "hash": "49cebde3efd0d31ff0bc50c2a6b10704495c4ba1ef628bfd0d62d67512957a0b",
+      "rawHash": "cda444d320f4e19ce5e3e13e0b6d5c65e2d80dc272fd5dc92d6030937e5f73b1",
+      "created": "2026-12-31T12:30:02.980146Z",
+      "updated": "2026-12-31T12:30:03.524148Z"
+    },
+    {
+      "id": "page_4ae5c21277c48191bea18ec486ae4033",
+      "title": "B1860｜全维饱和余量上界降至 39%，纯整数和分数验证器",
+      "hash": "bb7fa18669c65d98e453bc094a66032061a9810e5ad23982dfb4c27dba46e4ce",
+      "rawHash": "c1c9de003f2e7a41deaceebf361a44bc03f8b88aee6d0118177a67b008a2cf2b",
+      "created": "2026-12-31T11:21:16.987933Z",
+      "updated": "2026-12-31T11:21:17.489306Z"
+    },
+    {
+      "id": "page_4dea7912b5488191bb32ed2013b6fd8c",
+      "title": "B1850｜先固定漏读格，再舍入动作并保持每个输入的容量",
+      "hash": "73588ede63ce4703d80d599f23b67930f18fb9452e2abb247647d247bdf5bc46",
+      "rawHash": "3bc40dd6fa84582c89b01ddb419f4bfaa8fa44dfdb8e0e48ad2d3152d7e0e838",
+      "created": "2026-12-31T11:00:20.719438Z",
+      "updated": "2026-12-31T11:00:21.305163Z"
+    },
+    {
+      "id": "page_4ee98bb4b6ac8191b5f6181c451eff97",
+      "title": "B1826｜二元和三元强输入的有限表、逐格有理包围与源码",
+      "hash": "2149d617eb2679969806283387a90508cf086e52e2499ec2cf0bf2421c891eec",
+      "rawHash": "4223a579ae0c0062f79fef01b3b5b5c544585a5fee2b078a5bd8a385a746766b",
+      "created": "2026-12-31T10:15:52.145419Z",
+      "updated": "2026-12-31T10:15:52.896563Z"
+    },
+    {
+      "id": "page_563dd1c5c2b88191a4f7278bdb639309",
+      "title": "B1855｜零损失放松问题的充要刻画，第三位使两类动作反向变化",
+      "hash": "a7564c68255cbfbd2c3bb44dd3f9e0fbb5dfc95eaf6eb96d9b8088f400341fec",
+      "rawHash": "dbce5b2f528b093682599405fe338315a4ee1eeacaed071c8c77e56527d13821",
+      "created": "2026-12-31T11:11:44.247444Z",
+      "updated": "2026-12-31T11:11:44.823443Z"
+    },
+    {
+      "id": "page_582782c5615c8191a159144a22616c37",
+      "title": "B1827｜两根非正交的旋转与任意先验下的统一费用下界",
+      "hash": "a1f43358eada19dac6d790febe3e108bc373daa5928164bc1262e3f822b33491",
+      "rawHash": "b4817213456d16b2ff3d269781a65a0d0a92addf6b7beaaa15d95c3ea78a0e79",
+      "created": "2026-12-31T10:17:26.319583Z",
+      "updated": "2026-12-31T10:17:26.952071Z"
+    },
+    {
+      "id": "page_5c2985642c408191afeec6077687a748",
+      "title": "B1840｜逐字母等长时的全程联合四矩阵，一维不能逼近完全同向端点",
+      "hash": "078089206caa4b9fb025e5adc817ccc7267fd04b57d87d299fd59a36f8c3d980",
+      "rawHash": "6fef8b2c60666eb6d55d237e0f5ab3dbe9622b6aa6a785d742956d961397a207",
+      "created": "2026-12-31T10:41:03.100520Z",
+      "updated": "2026-12-31T10:41:03.628059Z"
+    },
+    {
+      "id": "page_6167a9eeac548191ab4d1cb61effb957",
+      "title": "B1844｜有理区间核验方向导数的变号点和统一二阶界",
+      "hash": "ba52acaac773389ded472e0e93f26f7126bda05e2066ff6f5f9e0d9b94bcdab3",
+      "rawHash": "2a704d5b2eb68425e660801be913b82a6594f6b2a29d4dbee5a7ffa39694e591",
+      "created": "2026-12-31T10:49:52.678365Z",
+      "updated": "2026-12-31T10:49:53.290417Z"
+    },
+    {
+      "id": "page_645b62c3bbb48191801615a2f8368f54",
+      "title": "B1831｜权重任意慢变化时保持核约束，满质量与零坐标的旋转证明",
+      "hash": "e91f04088e0e6b57c33ddaaa49eb9a7d8180ca16721e40b8e606c8a044594834",
+      "rawHash": "810459627788530fd753b8950e39805dce06d8d25f09ce8ea5a45b24996fc59d",
+      "created": "2026-12-31T10:24:13.685935Z",
+      "updated": "2026-12-31T10:24:14.297971Z"
+    },
+    {
+      "id": "page_64bc202ac2948191bb2c1cbf71c6e69f",
+      "title": "B1859｜由三个参数的闭盒角点验证六参数不等式",
+      "hash": "02d2f66f095e48aeb2e2747300cfb3331d74e65e2e45c6663d0dec4b22729777",
+      "rawHash": "f10a7a85be8f4c8614e0ef988cc4dbed3df13bb626d3db0c035be18c75986651",
+      "created": "2026-12-31T11:20:17.337582Z",
+      "updated": "2026-12-31T11:20:17.885029Z"
+    },
+    {
+      "id": "page_657a92eea128819196552cd88f29fc40",
+      "title": "附录 T1872｜稀有分支、共同波动及 35% 上界，回执 1058–1109",
+      "hash": "2201fca5e115252a520d6fc49ae95e345de71aab8276a7fb7482466ca02aa320",
+      "rawHash": "912c3f09f5461cc6febcf753cd3ad1769ffcba0442da08b0a71a599320ded44b",
+      "created": "2026-12-31T11:46:44.860752Z",
+      "updated": "2026-12-31T11:46:45.422609Z"
+    },
+    {
+      "id": "page_6995fc3493fc819185907f53251849fa",
+      "title": "B1845｜允许读完前四位时，保证 Φ 仍精确的一项条件概率界",
+      "hash": "10d4d72660719b42d8226fe6b39d8467327991ef63e643210fdd762295f58ee8",
+      "rawHash": "e8455dc1770d09e409e868124aee690b01746bcbf0b62c4e26650de1e7f3d759",
+      "created": "2026-12-31T10:52:54.172787Z",
+      "updated": "2026-12-31T10:52:54.978291Z"
+    },
+    {
+      "id": "page_6d6bb2bcb8fc81919253b3c53478021f",
+      "title": "B1818｜漏读概率上限、交会代价和第三位特殊信息的统一上界",
+      "hash": "81a5bb4bd194a3c31fa19b65b2d72e242544ea09f7a1ad9da974dec93991a064",
+      "rawHash": "5e8c641bfd68f2f79c23bd238801b35932df57e78fcb101898b12e402b600ba8",
+      "created": "2026-12-31T09:59:15.138002Z",
+      "updated": "2026-12-31T09:59:15.671193Z"
+    },
+    {
+      "id": "page_731faeec70cc81919bf74cde05336f1a",
+      "title": "B1880｜每组抽一次，同组再遇用相同编号，条件投影的无条件均方界",
+      "hash": "fccaddd09972ccc33c2484a45f5d4ff5fc489fd18da2e9711b206633acf86a9f",
+      "rawHash": "b07ab7c81e7897430f22c9d8a9a25155862941f18a405074b70383ae97be092f",
+      "created": "2026-12-31T12:09:52.728881Z",
+      "updated": "2026-12-31T12:09:53.542974Z"
+    },
+    {
+      "id": "page_739b96558d808191999e945032d9bd74",
+      "title": "B1897｜不同对互相作为末次候选，先对外部试读取可积界",
+      "hash": "ce68d86e336d297c58bbca14a91029ba3e097bcc55b4e8e3b3d70318d61a3357",
+      "rawHash": "8b9d78c76f4f16e8714a8e5a8ad8961996b33e16d17f99f3d5d4ac6680442559",
+      "created": "2026-12-31T12:28:52.914808Z",
+      "updated": "2026-12-31T12:28:53.461439Z"
+    },
+    {
+      "id": "page_75c4029f098c81918764bfaf7d2f793d",
+      "title": "B1873｜五列四读，保留旧配对时根强度与单列归一固定四个符号",
+      "hash": "b6b1ce2c2dcd045925d1e87ef97f544795544f0e3e04caa3283884ae989d3589",
+      "rawHash": "cf76c9a6713bde9d9365996a653c0eaf5d0ad002b94c433cece0b953b7b75ffe",
+      "created": "2026-12-31T12:00:05.443244Z",
+      "updated": "2026-12-31T12:00:05.993692Z"
+    },
+    {
+      "id": "page_75e39deb476081919775cbb2c7c8cf05",
+      "title": "B1885｜正整数规模的有限搜索，逐盒取证给总字母上限与误差",
+      "hash": "151ccdb0a4cce6753eba6652997a049b1293b87871b05ccf6b5c313fec38b54b",
+      "rawHash": "ce58f40e3ad1e2a233f85ac663ab5e71ae74bdc8436e290f280ffba3591d8f08",
+      "created": "2026-12-31T12:13:11.196896Z",
+      "updated": "2026-12-31T12:13:11.830693Z"
+    },
+    {
+      "id": "page_76c3b28c9174819186f076e2d060770c",
+      "title": "B1864｜正份额所需的共同波动有统一双侧间隔",
+      "hash": "7f7ac66d6c78856b913bc6bfd3068d0d010db7536811c6b84f55fb890a6006f1",
+      "rawHash": "0ec1b990fba7aa65dc6cfa16ed4a7fb6ffd32cbbed3bec23c6d665cb1a11d971",
+      "created": "2026-12-31T11:31:04.367904Z",
+      "updated": "2026-12-31T11:31:05.023357Z"
+    },
+    {
+      "id": "page_77e839b1e5b081919aa2c140548e7651",
+      "title": "B1911｜单列形状与真实联合表任意许可读序的最小费用首项",
+      "hash": "1e2269f5ac6a2b0d106eba03a713dcf53252c6db6a9c6251a30352f29f4ea274",
+      "rawHash": "122c922fe09315915b8509b133d98ddc417b096bc6016dd148793045260c231a",
+      "created": "2026-12-31T12:44:19.419182Z",
+      "updated": "2026-12-31T12:44:19.914567Z"
+    },
+    {
+      "id": "page_7a80a844fad08191b85dac5d96aa28e8",
+      "title": "B1851｜极小混合模型取到，漏 J 时的方差抵消与完整上图闭包",
+      "hash": "54a79600d128699ab0b1cdbe0488042a7c22b639aadc2139bfb07a7870fbc2e9",
+      "rawHash": "4b2198be2d76541886aac6a10b16a3a5a1041942204b03117d6b1801fd54bed2",
+      "created": "2026-12-31T11:01:17.331025Z",
+      "updated": "2026-12-31T11:01:17.864370Z"
+    },
+    {
+      "id": "page_7f197de4fc3c8191a600f4e4320351a9",
+      "title": "B1889｜标记组随身份显现，普通候选先合并再估误差，显现后逐副本计算",
+      "hash": "9f1476d4267ae13dc1f4375045bf0ca654e1ef40d25f6ea5dfdda5130b2ee519",
+      "rawHash": "c893281746f9b78ecbdc6db1cca0b24a0137a0884b11fc8b8ec2b03d54a465b1",
+      "created": "2026-12-31T12:17:35.538244Z",
+      "updated": "2026-12-31T12:17:36.218500Z"
+    },
+    {
+      "id": "page_82698662332c8191a705a3e7e77e56d5",
+      "title": "B1912｜编号前缀的凸对偶与单列趋于恒行时的精确补点",
+      "hash": "151faf64526a953dca72f2032cf3b659715e652237f1945badd05b037b464d86",
+      "rawHash": "8b09898319ab9eeba56ae2a79c2775a29d6b2f7ce1ba83a00641b3dd120235f5",
+      "created": "2026-12-31T12:44:53.872607Z",
+      "updated": "2026-12-31T12:44:54.526369Z"
+    },
+    {
+      "id": "page_839418259fb48191a49d5134a321b8e1",
+      "title": "B1901｜一端移动搭档字母，另一端移动身份，逆序比较的两条不同证明",
+      "hash": "f35a502275b1150d09f8bff3b93d3b1a8518b7e142e40c73729e4bcefce3ec9f",
+      "rawHash": "e9c9639e57637f3afd12ffb608086001ccf0ae18353f020886a57a0ab88b820a",
+      "created": "2026-12-31T12:31:47.959169Z",
+      "updated": "2026-12-31T12:31:48.730024Z"
+    },
+    {
+      "id": "page_85db19686b8081919919362ac2cc4be9",
+      "title": "B1863｜两根交叉检验，漏读压力与波动代价",
+      "hash": "302516781ba305b4e0ad78d0b37c59e058451be9ae601a5b298bb59b983f89ca",
+      "rawHash": "b6b8c6f19c3655da2392e18cb557cf761009a79098a10efd08e9a438f5a168f8",
+      "created": "2026-12-31T11:30:02.267434Z",
+      "updated": "2026-12-31T11:30:02.801281Z"
+    },
+    {
+      "id": "page_86016fdce1908191ac5ec197fed8c566",
+      "title": "B1858｜把两个未知分组概率化为八个一元四次不等式",
+      "hash": "85a5b76ea4cce8dc20aa1d418d1fdd5ad5b5f3cfe377fec16cfe526710eb1896",
+      "rawHash": "c2b344381cad8ba4cb6f7b7a82092b8fcb916eeefc5317ffabb2ebecd8e68918",
+      "created": "2026-12-31T11:18:33.253009Z",
+      "updated": "2026-12-31T11:18:33.871033Z"
+    },
+    {
+      "id": "page_86c19e7204908191af2b7544f62b4745",
+      "title": "B1862｜共同波动的方向投影与漏读方差的精确拆分",
+      "hash": "13f6b9715338a88caefc8cd0555e12918908d7dfb8b91ee1b04be54cfc37a775",
+      "rawHash": "8e904f520818e54b70eed15baefdf8367b4c00478c9acbb54989a8602bf3cbe6",
+      "created": "2026-12-31T11:26:04.278944Z",
+      "updated": "2026-12-31T11:26:04.845106Z"
+    },
+    {
+      "id": "page_8972b23e6fb88191aff5d4e3c1228035",
+      "title": "B1867｜用配对切换和正交分量得到六个小矩阵",
+      "hash": "b1eb75106a2a232b914b8e7ae9a12ddbcc990d225513c32b5bc48b54e6a97594",
+      "rawHash": "daa83303a376c6b4284c87c35cd39aecabe5feb0caa340f5799ea202af71651f",
+      "created": "2026-12-31T11:41:37.931703Z",
+      "updated": "2026-12-31T11:41:38.463500Z"
+    },
+    {
+      "id": "page_8b82c86d1df48191b6d1c33a37ab6f08",
+      "title": "B1847｜条件概率可波动时，按另一符号组切片补偿方差",
+      "hash": "15a6c0d158ca227d5a681bf19093911d8f4284cd0ebfb5894de8beaac7fec195",
+      "rawHash": "1da8b0dbc511f6dd16c5609b625569d57c555ff6ba50a2a325aa122678171ee8",
+      "created": "2026-12-31T10:54:05.932267Z",
+      "updated": "2026-12-31T10:54:06.494965Z"
+    },
+    {
+      "id": "page_8bcf078370e481918adcf0ee27c52d6c",
+      "title": "B1887｜配对表的分组条件等价于图族超有限性，允许任意外部函数",
+      "hash": "cb71af6c44e211c31e8c61e24d634ba465b5528d572a8b8bbe059cd287562ef7",
+      "rawHash": "ad0ff8dae4095c2859db02fc05f55c0856208716a073eb792e635b7c5b90aa4a",
+      "created": "2026-12-31T12:15:35.790302Z",
+      "updated": "2026-12-31T12:15:36.632014Z"
+    },
+    {
+      "id": "page_911822df9d38819184edbacb9a90ca70",
+      "title": "T1835｜第 6460–6517 节回读、计算证据和计时缺口",
+      "hash": "c62f43fb68141b290bf76fbdec4ad0048a961dd4a238fdfbe57e9db1f9b3bc25",
+      "rawHash": "12c79fbff2377f622ad97f28d51f7f0f43ee40c4f54a0130932f7861d055ca62",
+      "created": "2026-12-31T10:29:47.331380Z",
+      "updated": "2026-12-31T10:29:47.826022Z"
+    },
+    {
+      "id": "page_96b865f75c6c8191b4d417beaf865958",
+      "title": "B1836｜两强输入逐字母等长、脚本恰漏前三位之一的全区间精确损失",
+      "hash": "caf361680984d851853c0c6d9f3145cf71e0e42135719176a553f160b6c1e9bb",
+      "rawHash": "3fc015cd0e7edcc18cb07f8062dd36b7cf8c20660b06d18398b0abbdde325dd3",
+      "created": "2026-12-31T10:36:51.966558Z",
+      "updated": "2026-12-31T10:36:52.534479Z"
+    },
+    {
+      "id": "page_9804d65fccb081918b48ea6e5b31e5f9",
+      "title": "B1872｜35% 证书的第二种整数与分数复算",
+      "hash": "b2347bd50acc37b6d4705bdf6a54ead987f5e5badc471751eba1ffa3a8befad5",
+      "rawHash": "c56f86a863dd59b63cddddfb2a46994357f3e14526c9eaac42e22f0f0cc7f6b6",
+      "created": "2026-12-31T11:45:43.680039Z",
+      "updated": "2026-12-31T11:45:44.268181Z"
+    },
+    {
+      "id": "page_9a7b555aedf881918629ab30626da0fd",
+      "title": "B1871｜35% 严格界的整数证书 3/3",
+      "hash": "3213c878ffad515c1aa59d460594a2f8489d1def2f1299709f88b72d83127ea5",
+      "rawHash": "1627a7a4e1441fb9ccd0162240a2c669b68a21b61606065b981e16230c16e968",
+      "created": "2026-12-31T11:44:15.155799Z",
+      "updated": "2026-12-31T11:44:15.681980Z"
+    },
+    {
+      "id": "page_9aa8ec406bd48191b7d352b0c1e249f5",
+      "title": "B1891｜非均匀三列表逐个展开副本计数与相容投影，精确分数复算",
+      "hash": "af12c32d70e6a5496e2ad3984a900b94369dd6c17ff65e05b3c0fb2592c24bd9",
+      "rawHash": "44458fd366ec859aa906a787f9ec9c83f4d49c1410d41f75048a74fa85b5105c",
+      "created": "2026-12-31T12:19:06.912065Z",
+      "updated": "2026-12-31T12:19:07.517221Z"
+    },
+    {
+      "id": "page_a0ea335491408191b954c93070d5f417",
+      "title": "B1879｜任意预算下共同编号的压缩，允许联合质量在多个已见列上集中",
+      "hash": "a02969b65a2b6002405e18893851099572e72d33b67edee571063a2b803c5f6d",
+      "rawHash": "130b273089899cd33f29163e559e18d0a04cf7919b23d79bf7e776f452e04741",
+      "created": "2026-12-31T12:09:20.688575Z",
+      "updated": "2026-12-31T12:09:21.195999Z"
+    },
+    {
+      "id": "page_a4e8ffeca644819190fc344f241b4390",
+      "title": "B1906｜两对四次序与最优树跳过首列的严格正联合表",
+      "hash": "3d54791b0356d29706335abfa9bafa97f7c49966777c97bde433954edd733532",
+      "rawHash": "da3589bf8fb9265d478fed712e1ad3b922bc7aa140da0c6556fec68f99524b6d",
+      "created": "2026-12-31T12:38:15.343498Z",
+      "updated": "2026-12-31T12:38:16.010086Z"
+    },
+    {
+      "id": "page_a4ee26b459bc8191831bde89a5d8931b",
+      "title": "B1892｜任意硬预算下从多对中自适应选一对，比较树可漏首列的计算定理",
+      "hash": "2dd927c91bd2c834c8047247ab66030b1463184d266ae6ed16c3a64f12968eeb",
+      "rawHash": "9fc49c51f9159f8eebe1f0d7ee743dc196761e3a2c110d397d7fe0cb7e766fd2",
+      "created": "2026-12-31T12:25:44.160726Z",
+      "updated": "2026-12-31T12:25:44.689545Z"
+    },
+    {
+      "id": "page_a7385b4df69881919b7f8d731916528f",
+      "title": "B1835｜单原子的解析最优权与三种剩余价格，有理区间核验",
+      "hash": "cb2eec7e796c72775270abc7b3d0e5a9f1c563a9fab6281be7d98af29b8b72ec",
+      "rawHash": "fee13892541dc3a3d5731b8a9288a231e7beed4f3ef801d2ef12e3d93b8c4e9b",
+      "created": "2026-12-31T10:28:55.980317Z",
+      "updated": "2026-12-31T10:28:56.482776Z"
+    },
+    {
+      "id": "page_ad75b6153070819184e07a783a1b687b",
+      "title": "B1830｜任意稀有结构下统一的饱和极限，有限行比帽无需比例收敛",
+      "hash": "e88e6daa3e5c7b29ee2902d583296d73619ee807aaa6ca9891571fd5a3530edb",
+      "rawHash": "9c06cc8c63793c667e5abc7ca9add9e4ee352ea0f649acb36fbaf06d4f67cbcf",
+      "created": "2026-12-31T10:21:57.241911Z",
+      "updated": "2026-12-31T10:21:58.036397Z"
+    },
+    {
+      "id": "page_adb65d7bbbd08191bf2b145aa75d240f",
+      "title": "B1832｜硬并列极限只需扩展比例收敛，其余原子可在任意中间尺度",
+      "hash": "351c9d9c53da874fe98db2fe8c0542ef935b495f642916d89582ab78bf9d50b0",
+      "rawHash": "9e3aacc471c4b9ac24fe4da90dd57375667e05504c570e1d97d8308560ac5ee7",
+      "created": "2026-12-31T10:25:06.648657Z",
+      "updated": "2026-12-31T10:25:07.579043Z"
+    },
+    {
+      "id": "page_b0164d8c295881919b7f40d5706de8e6",
+      "title": "B1869｜35% 严格界的整数证书 1/3",
+      "hash": "9d81110c384fb97ab95b0998968b4ca6948967a82418576bb9f1604ae2bbd75f",
+      "rawHash": "d30b34ae63df139f0174d2bc03d6a82f8df081b515904c9f7e2378c1e6b25765",
+      "created": "2026-12-31T11:44:06.548208Z",
+      "updated": "2026-12-31T11:44:07.063998Z"
+    },
+    {
+      "id": "page_b3f27b767ce08191ab6d26c236cbb9c2",
+      "title": "B1894｜截断、参照和删除的误差单位，指定候选必须另证",
+      "hash": "fb8d16830dde94d428927ad88a86b3c1c8efa7a7d5b99bc706ad9be0fb8ed1e1",
+      "rawHash": "f9fc96826d41f0933e84c3beb69c583abe800270f672fbf30f313bae303fac22",
+      "created": "2026-12-31T12:27:01.096936Z",
+      "updated": "2026-12-31T12:27:01.765442Z"
+    },
+    {
+      "id": "page_b73e5297eb888191a58b3086a7679ab0",
+      "title": "B1857｜8、2、3、2、3 阶矩阵给出任意维饱和率的统一必要条件",
+      "hash": "c7ae8751c88104f821ae9068847d096d260537bc7ae4cbb5c7d4026d0a760fc6",
+      "rawHash": "a8f49693faedddcb075663d36414dc8c4b94270fc7b87c40a29a5d21de78e34a",
+      "created": "2026-12-31T11:14:16.533233Z",
+      "updated": "2026-12-31T11:14:17.117169Z"
+    },
+    {
+      "id": "page_b8ae243827848191bb9531d08f4b5cdc",
+      "title": "B1841｜允许极少数分支读完前四位时，四次曲线不再全局最优",
+      "hash": "0102c59986b69b64f1355d4baae545e797567ec3e060fe13bc485d4b4aaa0139",
+      "rawHash": "bed443e8c85e213ff86a3d6334e8369852957cffb83bb060096ac26f48a2eaad",
+      "created": "2026-12-31T10:46:24.618513Z",
+      "updated": "2026-12-31T10:46:25.241332Z"
+    },
+    {
+      "id": "page_b9e44c011a3c8191b54fefce35651111",
+      "title": "B1877｜七点图、三边路与新配对的原子投影，逐步最大和比较上界复算",
+      "hash": "f27ce0d5802964d3cb4b86cc7f4405c2506cfcd1ae00ac99500ff3312523076c",
+      "rawHash": "85163ead46d009fb86337b453a2671b16d337bb859a83649f79878f7248a19ed",
+      "created": "2026-12-31T12:02:53.915540Z",
+      "updated": "2026-12-31T12:02:54.593031Z"
+    },
+    {
+      "id": "page_bb28fc3e6a348191908b5d4b619fdad9",
+      "title": "B1820｜两档强度和两种分配同时调节，二维与三维的新饱和下界",
+      "hash": "f0fdc4841a3fa133c097ca91b6b2579158c382b3afe0a032dc51758076dcd3ec",
+      "rawHash": "f55baaaa67b13f02cb57fc864de719253c6ebe540903c88f674bd781bfa4d507",
+      "created": "2026-12-31T10:03:01.720463Z",
+      "updated": "2026-12-31T10:03:02.257334Z"
+    },
+    {
+      "id": "page_c0db3f838bcc819181433c2b92276c4b",
+      "title": "B1843｜在显式同向区间内，有限脚本严格低于 Φ 并有二次余量",
+      "hash": "378c6d64fabfbb994201ce36377f60a99753b6be86984ddaaf065b410994505c",
+      "rawHash": "cabfc41206286d12b635834f97df78cd6768914ecddcbf295eaf0aa5888ced5a",
+      "created": "2026-12-31T10:49:39.177923Z",
+      "updated": "2026-12-31T10:49:39.679334Z"
+    },
+    {
+      "id": "page_c2478ade68548191826e3502fd8864e1",
+      "title": "B1904｜逐对归纳的参数次序、私有核与精确根修复",
+      "hash": "8e8fdc0ffbeddac35cd622fc794fb8bee72aa9974b94b6e2ca1063d664c3ba01",
+      "rawHash": "6a1265a04f932fd352ca7bce96aa03dec810e76bf882bf6df9f81dcb2cdcb091",
+      "created": "2026-12-31T12:33:57.593339Z",
+      "updated": "2026-12-31T12:33:58.122626Z"
+    },
+    {
+      "id": "page_c8df84ae03688191ae9bebc145263616",
+      "title": "B1824｜第四位逐字母中心、稀有项恢复与维数稳定",
+      "hash": "a51cbfe1ab79d8d2f3001246e749852ecde59ef41b652b62bd4cd8532b15ae0c",
+      "rawHash": "51f844cad83db593ce0a623842ee8ea678042936d804a5bc8d184b837a8adb2e",
+      "created": "2026-12-31T10:12:07.617694Z",
+      "updated": "2026-12-31T10:12:08.154332Z"
+    },
+    {
+      "id": "page_c95a1962ad6081918547f37e2341b453",
+      "title": "B1905｜从多对有限表示回到原模型，支撑值两侧误差和比值停止准则",
+      "hash": "349f55bc6c8e282805796c64f2d037849574ae9006e2b680b26f932de557de96",
+      "rawHash": "b6cb45ae4dd7cae721c36478be40f3a2dc7d0c37759c3230a9cd78391dc03874",
+      "created": "2026-12-31T12:34:38.712801Z",
+      "updated": "2026-12-31T12:34:39.321391Z"
+    },
+    {
+      "id": "page_c9d3db1ee3408191aaacba804404a716",
+      "title": "B1881｜给定已见组后的试读积分，外层标量与保留组数同时受控",
+      "hash": "bf5695fa413747a1acbed25f3b644272e72e9b6a4512db8dae9c96defa7f1c1f",
+      "rawHash": "6ea3010091b9876cc7444dbad9b11050bb9d6ea2ac5fb23b7e6335dc92bfa22f",
+      "created": "2026-12-31T12:10:26.894301Z",
+      "updated": "2026-12-31T12:10:27.502019Z"
+    },
+    {
+      "id": "page_cbacf932239481919017a14390ede116",
+      "title": "B1884｜用相容与否两状态压缩任意大编号，消元与恢复整数的统一误差",
+      "hash": "7b6d230eeba9a3ac27479f890419484c40253d9b048222be1ddbd3ec2ac81cb3",
+      "rawHash": "14d46715a912394849c226f4a5f0c679686a57768648ce3c318a61030b82ce44",
+      "created": "2026-12-31T12:12:25.717863Z",
+      "updated": "2026-12-31T12:12:26.374443Z"
+    },
+    {
+      "id": "page_ccaff16ad59c8191a0d6a390ca24b72a",
+      "title": "B1909｜同时停止各列投影、已选抵扣与前缀平均下界",
+      "hash": "50418b3d6a3363dd1c8681cff843ab62c9af159cc976e9f6e4ac54524d207875",
+      "rawHash": "82bec2c471b7809d3b53ca05fa6c4f6664c28801514c5be08c44635aa5ebfbdf",
+      "created": "2026-12-31T12:41:51.664391Z",
+      "updated": "2026-12-31T12:41:52.206118Z"
+    },
+    {
+      "id": "page_d1e22250bb208191940b5e99c4435e3d",
+      "title": "B1908｜任意许可编号序列的精确最低费用与联合凸公式",
+      "hash": "044325f77edb6e1be1e539df37a71794121937fece1f482a0a93e13e4ef9ea19",
+      "rawHash": "a10f96f60c166e90a580121bd8ed6198e840f357d0ec4f195d45826b250cfa37",
+      "created": "2026-12-31T12:41:16.480394Z",
+      "updated": "2026-12-31T12:41:17.118015Z"
+    },
+    {
+      "id": "page_d6f676aa44048191a6748eb53089cbfb",
+      "title": "B1842｜140 个原子和 68 个终态的有理区间复算",
+      "hash": "21561a3d7058551aece07ef4e8f3faf72f2ec9f0de1f98c65c7b270bc4ffb13f",
+      "rawHash": "52d68b9c0c829b8a7c59da4fff4296f33dbaf94b169cb75f9f8d7d708fab94c7",
+      "created": "2026-12-31T10:47:04.445491Z",
+      "updated": "2026-12-31T10:47:05.087105Z"
+    },
+    {
+      "id": "page_d9815a1defb88191bc94a17e67fc786b",
+      "title": "B1882｜允许参照根有误差，不除以最小正根的精确投影修复",
+      "hash": "f458c8562acd25a86faab07a9e6bdb1491dd3abe2a234c2c9786d5a2abbcaa92",
+      "rawHash": "0e94f3646525e342ecb18a3b976c7511da3132e40d2a6e88bda32ef6d64fa039",
+      "created": "2026-12-31T12:11:06.191812Z",
+      "updated": "2026-12-31T12:11:06.897124Z"
+    },
+    {
+      "id": "page_dc1d5349c2008191825a37474516ef51",
+      "title": "B1890｜三种可见状态、标记项整数恢复及严格扩大适用范围的例子",
+      "hash": "318435dde8693e66193c27d2f4ce4dd78ea10bb5982adba9d39c130734daa8f6",
+      "rawHash": "764a80bba572d5093eaf0ee4ae8ee14630c0a23b9d3a633024dccfe6b3765bd0",
+      "created": "2026-12-31T12:18:24.314270Z",
+      "updated": "2026-12-31T12:18:25.202062Z"
+    },
+    {
+      "id": "page_de1787a78350819199b269ea629a24b3",
+      "title": "B1895｜一次压两列的误差控制，先固定公共前段和前段项数",
+      "hash": "5e8fdde533328a3b547ac2992558def3aba78c65d09734fbf06e3f84b4ea4f17",
+      "rawHash": "c1abe8d4b10860e13025c741eb3a10369e03681fd0ccfd5ed761f7e6e85c9340",
+      "created": "2026-12-31T12:27:36.842235Z",
+      "updated": "2026-12-31T12:27:37.843723Z"
+    },
+    {
+      "id": "page_dfa518d3d3888191ba1ecc66359b79c1",
+      "title": "B1828｜任意维数的旋转引理，指定方向及多个标架的模二相遇证明",
+      "hash": "bae027979e00130e2d3b119587d359affd477468d1769f0f44db3d7970993417",
+      "rawHash": "a355b9376146fe51c3e29fd819d9a80d9cfaee04e491da60317316b85ec3b5d5",
+      "created": "2026-12-31T10:19:33.068555Z",
+      "updated": "2026-12-31T10:19:33.786345Z"
+    },
+    {
+      "id": "page_dffdb455e62881919d708d1eee1cba8b",
+      "title": "B1893｜读序补全、比较树补足余款和严格预算，转回真实表",
+      "hash": "bbd1941853553f0792c9524d8f2ed553f862f9a3f5695179bc4cb52f4abc43ca",
+      "rawHash": "9414574b20cf761f56bd2023bc2f900c7f3fda862ae77a8dd4fdb091669d36bc",
+      "created": "2026-12-31T12:26:14.180003Z",
+      "updated": "2026-12-31T12:26:14.747762Z"
+    },
+    {
+      "id": "page_e11e9557c53881918fdeb677c4a1cdfb",
+      "title": "B1886｜每个不同组只乘一次，联合密度超额与逐历史新组尾量等价",
+      "hash": "b536f3c118e4a47bbcff54ee77933cea912a2626514e890c7c79a06f95aa97f0",
+      "rawHash": "061a0abd9abdd1e9800892a13271911b7b98b9248cedf8c19d012eb167aa101a",
+      "created": "2026-12-31T12:14:42.011633Z",
+      "updated": "2026-12-31T12:14:42.680871Z"
+    },
+    {
+      "id": "page_e2327bfdd8a88191abab94810d6c994e",
+      "title": "B1848｜例外分支的二阶矩与删除末次选择的定量界",
+      "hash": "c2128a346ee8e660a14c050b01a60788d2299dd77e01d5f2c6503c093c28a473",
+      "rawHash": "79bd92ee085d06826c138f3c942c7514c9e69ccfe88c8dad606a03993b7ed36e",
+      "created": "2026-12-31T10:55:19.494540Z",
+      "updated": "2026-12-31T10:55:20.304565Z"
+    },
+    {
+      "id": "page_e7080474da5481918a53b08693d19ec6",
+      "title": "B1875｜旧配对下支撑压缩的精确最小比与加性极值，换配对则两字母足够",
+      "hash": "f9a4f8752e3838288eaa4195501009f35505651b8185ca3b894ebf14cf092536",
+      "rawHash": "0154798b991659d492cbb8994a2d257cb3fed930afa8a87c651602f8b238e971",
+      "created": "2026-12-31T12:01:14.236398Z",
+      "updated": "2026-12-31T12:01:14.805186Z"
+    },
+    {
+      "id": "page_e7609962d20c8191923995e5afc94d39",
+      "title": "B1903｜当前两端的全部内层积分、非负秩约束和物理支撑上限",
+      "hash": "329e4519834cefada49d343a1eb10116187f0f632bc95ec7e86895efd40e0f7e",
+      "rawHash": "bd62b832b7722aaa26baa2b602a24f881eed3236df03e57e60f71fbe4e8c3abb",
+      "created": "2026-12-31T12:33:12.482241Z",
+      "updated": "2026-12-31T12:33:13.594653Z"
+    },
+    {
+      "id": "page_ec03ffb451c081918ea0c1280baaa04b",
+      "title": "B1839｜香农信息变分模型的四组消元与全区间密度误差证明",
+      "hash": "8532e52eaeaaa9d54680ba5efbeb1a40070e6b311455f618147a53e710a83fe6",
+      "rawHash": "cf13353be0f72485860405d78f9d418e2d2d29d64758a685eb96c55fe70d645f",
+      "created": "2026-12-31T10:39:05.129853Z",
+      "updated": "2026-12-31T10:39:05.606292Z"
+    },
+    {
+      "id": "page_ec2c36ff6f20819180ad29c0b58a7cf9",
+      "title": "B1825｜改变两组条件均值后，二元对达到 0.12023514，三元对超过 0.16146601",
+      "hash": "507053ad5431ead8e0a32cba1a7a812f7831e7e9d88303f532649f1dd34e563b",
+      "rawHash": "64df1df524610b5719c9944ab58dfc62f650bd8b86a1ad200676ad4aafbb93f8",
+      "created": "2026-12-31T10:15:32.373589Z",
+      "updated": "2026-12-31T10:15:33.243989Z"
+    },
+    {
+      "id": "page_ec2c456956808191ac9b2db3292d3766",
+      "title": "B1900｜补第二端的两种试读、末次最大和双端组位置转移",
+      "hash": "cc37551f75ef5fc59530209855de5a3f2448b8c0a53476ee4a88d4c4d56a98cc",
+      "rawHash": "e0805e4871885c8d97445f577a147c95723dbf04a373a1103debdf5a1b76d481",
+      "created": "2026-12-31T12:31:08.796473Z",
+      "updated": "2026-12-31T12:31:09.536290Z"
+    },
+    {
+      "id": "page_ed2d5e493af88191a0cabb86ecd7c950",
+      "title": "B1883｜统一归一化、修复和真候选增益的误差，不乘显现项个数",
+      "hash": "f2be3a952b4b327b6aaf9e8a24f20667ace3fbb9548ce05912a498671cee89f0",
+      "rawHash": "e5d640360df6eff2ab5358a3ae9acab01d75451b488d0727e3b834ea27dc66d9",
+      "created": "2026-12-31T12:11:42.065497Z",
+      "updated": "2026-12-31T12:11:43.011890Z"
+    },
+    {
+      "id": "page_ee1feb5388908191addfb51db9cf7e19",
+      "title": "导读 R1835｜两强输入的精确有限判据、任意先验的改进与固定维数全部联合速度",
+      "hash": "b0106fb501b07550eaf291e26b2ad5a34ac4e66390b4588ae613e98ff33423e9",
+      "rawHash": "c190280afd8064bafd506c9280b24d4be083818d26e0b683316a4602761d894b",
+      "created": "2026-12-31T10:30:20.072000Z",
+      "updated": "2026-12-31T10:30:21.031660Z"
+    },
+    {
+      "id": "page_f13273ae42e88191abf089e892b1bcbe",
+      "title": "B1849｜给定两强输入、任意损失水平和任意脚本的有限代数判据",
+      "hash": "59523c5597d0ad0fbe5d74282a640ed89ad364f3efaa92e3dcd666e926e7a219",
+      "rawHash": "104c9471203dcd8fc3149d5c5d2d2be468573f0a86edcf2388d0c7c406bb6c66",
+      "created": "2026-12-31T10:59:31.719143Z",
+      "updated": "2026-12-31T10:59:32.307406Z"
+    },
+    {
+      "id": "page_f95f52e90e98819199f6988c1f16007b",
+      "title": "B1837｜从零到完全同向的价格范围及五张有理多项式判据",
+      "hash": "a724ed0db5a7254885a55c54b3079e279ed1e759374af36a3a12e1f2c6e68575",
+      "rawHash": "9a8e68e545a1a82d43ca3b7832c90725d536c65e1e323bed12ef134c75108194",
+      "created": "2026-12-31T10:37:24.134186Z",
+      "updated": "2026-12-31T10:37:24.804380Z"
+    }
+  ],
+  "skips": [],
+  "review_or_read_exceptions": []
+}
