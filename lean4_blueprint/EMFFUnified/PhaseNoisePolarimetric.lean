@@ -184,8 +184,9 @@ theorem stokes_dop_unit_bounds_and_rank1_char (J : Coherency2x2) :
     unfold oneMinusDoPSq
     exact div_nonneg (by linarith) htr2_pos.le
   have h1 : oneMinusDoPSq J ≤ 1 := by
-    unfold oneMinusDoPSq coherencyDet coherencyTrace
+    unfold oneMinusDoPSq
     rw [div_le_one htr2_pos]
+    unfold coherencyDet coherencyTrace
     nlinarith [sq_nonneg (J.jHH - J.jVV), sq_nonneg J.jHVRe, sq_nonneg J.jHVIm]
   have hiff : coherencyDet J = 0 ↔ oneMinusDoPSq J = 0 := by
     constructor
@@ -376,7 +377,7 @@ theorem friis_gain_penalized_peeling_defect_ceiling (c : FriisPolChannel) :
 
 /-- Constructive `CRIT-14-09` Friis pre-LNA witness (`1 - μ_pol^2 = 16 / 25`, `P_DoP(y) = 0`, `κ = 2`),
 proving non-vacuity of `FriisPolChannel`. -/
-def crit1409FriisWitness : FriisPolChannel where
+noncomputable def crit1409FriisWitness : FriisPolChannel where
   oneMinusDoPX := 16 / 25
   oneMinusDoPY := 1
   kappaMax := 2

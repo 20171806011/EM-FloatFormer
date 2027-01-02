@@ -17,6 +17,7 @@ public import EMFFUnified.DistributedBellmanDuality
 public import EMFFUnified.PeelingConservation
 public import EMFFUnified.CoChannelIdentifiability
 public import EMFFUnified.AxiomSlotTheoryB
+public import EMFFUnified.TheoryBB4621Bridge
 public import EMFFUnified.BridgeB08TieMargin
 public import EMFFUnified.OC02TensorScaling
 public import EMFFUnified.AdaptiveRecoveryOC01
@@ -40,7 +41,7 @@ public import EMFFUnified.GrandUnifiedTheorem
 /-!
 # EM-FloatFormer Grand Unified Theory — Unified Lean 4.36.0 + Mathlib4 Kernel Root
 
-Root aggregation module importing all `31` submodules of `EMFFUnified`
+Root aggregation module importing all `32` submodules of `EMFFUnified`
 and executing a 100% `#print axioms` verification footer over every exported theorem
 declaration across the blueprint.
 
@@ -265,6 +266,22 @@ namespace EMFFUnified
 #print axioms EMFFUnified.TheoryB.theoryB_d2_simple_pole_to_sqrt_upper
 #print axioms EMFFUnified.TheoryB.theoryB_d3_xt2_deficit_transfer
 #print axioms EMFFUnified.TheoryB.theoryB_d3_deficit_mono
+
+-- TheoryBB4621Bridge (14 theorems)
+#print axioms EMFFUnified.TheoryBB4621.b4620_contraction_peak_nine_sixteenths
+#print axioms EMFFUnified.TheoryBB4621.b4621_gamma_three_point_exact_certificate
+#print axioms EMFFUnified.TheoryBB4621.b4621_seven_segment_rational_certificate
+#print axioms EMFFUnified.TheoryBB4621.b4615_inv_e_critical_row_ratio_equivalence
+#print axioms EMFFUnified.TheoryBB4621.b4615_stopping_offset_and_oc04_transfer
+#print axioms EMFFUnified.TheoryBB4621.m055_b4569_collinear_4read_exact_rational_refutation
+#print axioms EMFFUnified.TheoryBB4621.m055_b4582_b4583_zero_loss_4read_refutation
+#print axioms EMFFUnified.TheoryBB4621.m056_b4578_collinear_k_ge_5_strict_positivity
+#print axioms EMFFUnified.TheoryBB4621.m056_b4578_k3_delta_asymptotic_quarter_envelope
+#print axioms EMFFUnified.TheoryBB4621.b4593_b4603_avg_orthogonal_ck_closed_form
+#print axioms EMFFUnified.TheoryBB4621.b4603_b4613_fractional_exponent_k3_vs_kge4_split
+#print axioms EMFFUnified.TheoryBB4621.b4621_collinear_vs_avg_orthogonal_dichotomy
+#print axioms EMFFUnified.TheoryBB4621.theoryBB4621Instantiation_nonvacuous
+#print axioms EMFFUnified.TheoryBB4621.theoryB_b4621_slot_transfer_composition
 
 -- BridgeB08TieMargin (10 theorems)
 #print axioms EMFFUnified.BridgeB08.b08_abstract_step_argmax_invariant

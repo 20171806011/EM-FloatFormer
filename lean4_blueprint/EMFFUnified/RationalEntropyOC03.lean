@@ -491,7 +491,7 @@ theorem singleBankErr_ge_card_sub_one :
         have h0 := bitMinCount_image_of_injOn S₀ tail htail0 (fun x => x j.succ) (fun y => y j) (fun _ _ => rfl)
         have h1 := bitMinCount_image_of_injOn S₁ tail htail1 (fun x => x j.succ) (fun y => y j) (fun _ _ => rfl)
         rw [h0, h1, ← hunion]
-        exact bitMinCount_union_ge hdisj (fun x => x j.succ)
+        convert bitMinCount_union_ge hdisj (fun x => x j.succ)
       have h0_eq : bitMinCount S (fun x => x 0) = min S₀.card S₁.card := rfl
       omega
     have ih0 : (S₀.image tail).card - 1 ≤ singleBankErr (S₀.image tail) :=

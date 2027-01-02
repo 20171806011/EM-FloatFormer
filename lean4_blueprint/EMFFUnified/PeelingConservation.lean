@@ -279,9 +279,9 @@ theorem circle_discretization_ratios (m : ℝ) :
     voronoiLeadConst m = (1 / 2) * w2SqCircle m ∧
       peanoFavardConst m = (3 / 8) * w2SqCircle m := by
   unfold voronoiLeadConst peanoFavardConst w2SqCircle
-  by_cases hm : m = 0
-  · simp [hm]
-  · constructor <;> (field_simp; ring)
+  constructor
+  · ring
+  · ring
 
 /-- Second Bernoulli polynomial `B_2(u) = u^2 - u + 1/6` on `[0, 1]`. -/
 noncomputable def bernoulli2 (u : ℝ) : ℝ :=

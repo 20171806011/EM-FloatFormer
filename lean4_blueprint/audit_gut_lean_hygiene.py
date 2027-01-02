@@ -40,6 +40,7 @@ EXPECTED_SUBMODULES = [
     "PeelingConservation",
     "CoChannelIdentifiability",
     "AxiomSlotTheoryB",
+    "TheoryBB4621Bridge",
     "BridgeB08TieMargin",
     "OC02TensorScaling",
     "AdaptiveRecoveryOC01",

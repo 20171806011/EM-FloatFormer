@@ -370,11 +370,11 @@ theorem c5_single_cover_achievable_three : HasC5Cover 3 := by
   refine ⟨tiles3, fun v => ?_⟩
   rcases v with ⟨v, hv⟩
   match v, hv with
-  | 0, _ => exact ⟨⟨0, by omega⟩, by dsimp [c5EdgeCovers, tiles3]; omega⟩
-  | 1, _ => exact ⟨⟨0, by omega⟩, by dsimp [c5EdgeCovers, tiles3]; omega⟩
-  | 2, _ => exact ⟨⟨1, by omega⟩, by dsimp [c5EdgeCovers, tiles3]; omega⟩
-  | 3, _ => exact ⟨⟨1, by omega⟩, by dsimp [c5EdgeCovers, tiles3]; omega⟩
-  | 4, _ => exact ⟨⟨2, by omega⟩, by dsimp [c5EdgeCovers, tiles3]; omega⟩
+  | 0, _ => exact ⟨⟨0, by omega⟩, Or.inl rfl⟩
+  | 1, _ => exact ⟨⟨0, by omega⟩, Or.inr rfl⟩
+  | 2, _ => exact ⟨⟨1, by omega⟩, Or.inl rfl⟩
+  | 3, _ => exact ⟨⟨1, by omega⟩, Or.inr rfl⟩
+  | 4, _ => exact ⟨⟨2, by omega⟩, Or.inl rfl⟩
   | _ + 5, _ => omega
 
 /-- Single-copy `C_5` converse: every edge cover of `C_5` uses at least `3` edges. -/
@@ -404,31 +404,31 @@ theorem c5_sq_eight_tile_cover_achievable : HasC5SqCover 8 := by
   refine ⟨c5SqTiles8, fun p => ?_⟩
   rcases p with ⟨⟨r, hr⟩, ⟨c, hc⟩⟩
   match r, c, hr, hc with
-  | 0, 0, _, _ => exact ⟨⟨0, by omega⟩, by dsimp [c5SqTileCovers, c5EdgeCovers, c5SqTiles8]; omega⟩
-  | 0, 1, _, _ => exact ⟨⟨0, by omega⟩, by dsimp [c5SqTileCovers, c5EdgeCovers, c5SqTiles8]; omega⟩
-  | 0, 2, _, _ => exact ⟨⟨1, by omega⟩, by dsimp [c5SqTileCovers, c5EdgeCovers, c5SqTiles8]; omega⟩
-  | 0, 3, _, _ => exact ⟨⟨1, by omega⟩, by dsimp [c5SqTileCovers, c5EdgeCovers, c5SqTiles8]; omega⟩
-  | 0, 4, _, _ => exact ⟨⟨3, by omega⟩, by dsimp [c5SqTileCovers, c5EdgeCovers, c5SqTiles8]; omega⟩
-  | 1, 0, _, _ => exact ⟨⟨0, by omega⟩, by dsimp [c5SqTileCovers, c5EdgeCovers, c5SqTiles8]; omega⟩
-  | 1, 1, _, _ => exact ⟨⟨0, by omega⟩, by dsimp [c5SqTileCovers, c5EdgeCovers, c5SqTiles8]; omega⟩
-  | 1, 2, _, _ => exact ⟨⟨1, by omega⟩, by dsimp [c5SqTileCovers, c5EdgeCovers, c5SqTiles8]; omega⟩
-  | 1, 3, _, _ => exact ⟨⟨1, by omega⟩, by dsimp [c5SqTileCovers, c5EdgeCovers, c5SqTiles8]; omega⟩
-  | 1, 4, _, _ => exact ⟨⟨2, by omega⟩, by dsimp [c5SqTileCovers, c5EdgeCovers, c5SqTiles8]; omega⟩
-  | 2, 0, _, _ => exact ⟨⟨2, by omega⟩, by dsimp [c5SqTileCovers, c5EdgeCovers, c5SqTiles8]; omega⟩
-  | 2, 1, _, _ => exact ⟨⟨4, by omega⟩, by dsimp [c5SqTileCovers, c5EdgeCovers, c5SqTiles8]; omega⟩
-  | 2, 2, _, _ => exact ⟨⟨4, by omega⟩, by dsimp [c5SqTileCovers, c5EdgeCovers, c5SqTiles8]; omega⟩
-  | 2, 3, _, _ => exact ⟨⟨5, by omega⟩, by dsimp [c5SqTileCovers, c5EdgeCovers, c5SqTiles8]; omega⟩
-  | 2, 4, _, _ => exact ⟨⟨5, by omega⟩, by dsimp [c5SqTileCovers, c5EdgeCovers, c5SqTiles8]; omega⟩
-  | 3, 0, _, _ => exact ⟨⟨6, by omega⟩, by dsimp [c5SqTileCovers, c5EdgeCovers, c5SqTiles8]; omega⟩
-  | 3, 1, _, _ => exact ⟨⟨4, by omega⟩, by dsimp [c5SqTileCovers, c5EdgeCovers, c5SqTiles8]; omega⟩
-  | 3, 2, _, _ => exact ⟨⟨4, by omega⟩, by dsimp [c5SqTileCovers, c5EdgeCovers, c5SqTiles8]; omega⟩
-  | 3, 3, _, _ => exact ⟨⟨5, by omega⟩, by dsimp [c5SqTileCovers, c5EdgeCovers, c5SqTiles8]; omega⟩
-  | 3, 4, _, _ => exact ⟨⟨5, by omega⟩, by dsimp [c5SqTileCovers, c5EdgeCovers, c5SqTiles8]; omega⟩
-  | 4, 0, _, _ => exact ⟨⟨6, by omega⟩, by dsimp [c5SqTileCovers, c5EdgeCovers, c5SqTiles8]; omega⟩
-  | 4, 1, _, _ => exact ⟨⟨6, by omega⟩, by dsimp [c5SqTileCovers, c5EdgeCovers, c5SqTiles8]; omega⟩
-  | 4, 2, _, _ => exact ⟨⟨7, by omega⟩, by dsimp [c5SqTileCovers, c5EdgeCovers, c5SqTiles8]; omega⟩
-  | 4, 3, _, _ => exact ⟨⟨7, by omega⟩, by dsimp [c5SqTileCovers, c5EdgeCovers, c5SqTiles8]; omega⟩
-  | 4, 4, _, _ => exact ⟨⟨3, by omega⟩, by dsimp [c5SqTileCovers, c5EdgeCovers, c5SqTiles8]; omega⟩
+  | 0, 0, _, _ => exact ⟨⟨0, by omega⟩, ⟨Or.inl rfl, Or.inl rfl⟩⟩
+  | 0, 1, _, _ => exact ⟨⟨0, by omega⟩, ⟨Or.inl rfl, Or.inr rfl⟩⟩
+  | 0, 2, _, _ => exact ⟨⟨1, by omega⟩, ⟨Or.inl rfl, Or.inl rfl⟩⟩
+  | 0, 3, _, _ => exact ⟨⟨1, by omega⟩, ⟨Or.inl rfl, Or.inr rfl⟩⟩
+  | 0, 4, _, _ => exact ⟨⟨3, by omega⟩, ⟨Or.inr rfl, Or.inl rfl⟩⟩
+  | 1, 0, _, _ => exact ⟨⟨0, by omega⟩, ⟨Or.inr rfl, Or.inl rfl⟩⟩
+  | 1, 1, _, _ => exact ⟨⟨0, by omega⟩, ⟨Or.inr rfl, Or.inr rfl⟩⟩
+  | 1, 2, _, _ => exact ⟨⟨1, by omega⟩, ⟨Or.inr rfl, Or.inl rfl⟩⟩
+  | 1, 3, _, _ => exact ⟨⟨1, by omega⟩, ⟨Or.inr rfl, Or.inr rfl⟩⟩
+  | 1, 4, _, _ => exact ⟨⟨2, by omega⟩, ⟨Or.inl rfl, Or.inl rfl⟩⟩
+  | 2, 0, _, _ => exact ⟨⟨2, by omega⟩, ⟨Or.inr rfl, Or.inr rfl⟩⟩
+  | 2, 1, _, _ => exact ⟨⟨4, by omega⟩, ⟨Or.inl rfl, Or.inl rfl⟩⟩
+  | 2, 2, _, _ => exact ⟨⟨4, by omega⟩, ⟨Or.inl rfl, Or.inr rfl⟩⟩
+  | 2, 3, _, _ => exact ⟨⟨5, by omega⟩, ⟨Or.inl rfl, Or.inl rfl⟩⟩
+  | 2, 4, _, _ => exact ⟨⟨5, by omega⟩, ⟨Or.inl rfl, Or.inr rfl⟩⟩
+  | 3, 0, _, _ => exact ⟨⟨6, by omega⟩, ⟨Or.inl rfl, Or.inl rfl⟩⟩
+  | 3, 1, _, _ => exact ⟨⟨4, by omega⟩, ⟨Or.inr rfl, Or.inl rfl⟩⟩
+  | 3, 2, _, _ => exact ⟨⟨4, by omega⟩, ⟨Or.inr rfl, Or.inr rfl⟩⟩
+  | 3, 3, _, _ => exact ⟨⟨5, by omega⟩, ⟨Or.inr rfl, Or.inl rfl⟩⟩
+  | 3, 4, _, _ => exact ⟨⟨5, by omega⟩, ⟨Or.inr rfl, Or.inr rfl⟩⟩
+  | 4, 0, _, _ => exact ⟨⟨6, by omega⟩, ⟨Or.inr rfl, Or.inl rfl⟩⟩
+  | 4, 1, _, _ => exact ⟨⟨6, by omega⟩, ⟨Or.inr rfl, Or.inr rfl⟩⟩
+  | 4, 2, _, _ => exact ⟨⟨7, by omega⟩, ⟨Or.inl rfl, Or.inl rfl⟩⟩
+  | 4, 3, _, _ => exact ⟨⟨7, by omega⟩, ⟨Or.inl rfl, Or.inr rfl⟩⟩
+  | 4, 4, _, _ => exact ⟨⟨3, by omega⟩, ⟨Or.inl rfl, Or.inl rfl⟩⟩
   | _ + 5, _, _, _ => omega
   | _, _ + 5, _, _ => omega
 
@@ -501,7 +501,8 @@ theorem c5_sq_strict_joint_compression_advantage :
     · exact Nat.find_min' _ c5_sq_eight_tile_cover_achievable
     · exact c5_sq_cover_ge_eight _ (Nat.find_spec _)
   refine ⟨h1, h2, ?_⟩
-  omega
+  rw [h1, h2]
+  norm_num
 
 /-- **Shannon Dual 5-Codeword Packing on `C_5 ⊠ C_5` (`c5_sq_shannon_five_codewords_packing`)**:
 The 5 diagonal codewords `{(k, 2k mod 5) : k ∈ Fin 5}` are pairwise non-confusable under EVERY
@@ -519,8 +520,11 @@ theorem c5_sq_shannon_five_codewords_packing :
   rcases i with ⟨i, hi⟩
   rcases j with ⟨j, hj⟩
   dsimp only [c5EdgeCovers] at hi1 hi2 hj1 hj2
-  rcases hi1 with hi1 | hi1 <;> rcases hj1 with hj1 | hj1 <;>
-    rcases hi2 with hi2 | hi2 <;> rcases hj2 with hj2 | hj2 <;> omega
+  rcases (by omega : i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 ∨ i = 4) with
+    rfl | rfl | rfl | rfl | rfl <;>
+    rcases (by omega : j = 0 ∨ j = 1 ∨ j = 2 ∨ j = 3 ∨ j = 4) with
+      rfl | rfl | rfl | rfl | rfl <;>
+      omega
 
 end C5MonoidalGap
 
@@ -563,10 +567,10 @@ theorem c4_single_cover_achievable_two : HasC4Cover 2 := by
   refine ⟨tiles2, fun v => ?_⟩
   rcases v with ⟨v, hv⟩
   match v, hv with
-  | 0, _ => exact ⟨⟨0, by omega⟩, by dsimp [c4EdgeCovers, tiles2]; omega⟩
-  | 1, _ => exact ⟨⟨0, by omega⟩, by dsimp [c4EdgeCovers, tiles2]; omega⟩
-  | 2, _ => exact ⟨⟨1, by omega⟩, by dsimp [c4EdgeCovers, tiles2]; omega⟩
-  | 3, _ => exact ⟨⟨1, by omega⟩, by dsimp [c4EdgeCovers, tiles2]; omega⟩
+  | 0, _ => exact ⟨⟨0, by omega⟩, Or.inl rfl⟩
+  | 1, _ => exact ⟨⟨0, by omega⟩, Or.inr rfl⟩
+  | 2, _ => exact ⟨⟨1, by omega⟩, Or.inl rfl⟩
+  | 3, _ => exact ⟨⟨1, by omega⟩, Or.inr rfl⟩
   | _ + 4, _ => omega
 
 /-- Single-copy `C_4` converse: every edge cover of `C_4` requires at least `2` edges. -/
@@ -594,22 +598,22 @@ theorem c4_sq_cover_achievable_four : HasC4SqCover 4 := by
   refine ⟨tiles4, fun p => ?_⟩
   rcases p with ⟨⟨r, hr⟩, ⟨c, hc⟩⟩
   match r, c, hr, hc with
-  | 0, 0, _, _ => exact ⟨⟨0, by omega⟩, by dsimp [c4SqTileCovers, c4EdgeCovers, tiles4]; omega⟩
-  | 0, 1, _, _ => exact ⟨⟨0, by omega⟩, by dsimp [c4SqTileCovers, c4EdgeCovers, tiles4]; omega⟩
-  | 1, 0, _, _ => exact ⟨⟨0, by omega⟩, by dsimp [c4SqTileCovers, c4EdgeCovers, tiles4]; omega⟩
-  | 1, 1, _, _ => exact ⟨⟨0, by omega⟩, by dsimp [c4SqTileCovers, c4EdgeCovers, tiles4]; omega⟩
-  | 0, 2, _, _ => exact ⟨⟨1, by omega⟩, by dsimp [c4SqTileCovers, c4EdgeCovers, tiles4]; omega⟩
-  | 0, 3, _, _ => exact ⟨⟨1, by omega⟩, by dsimp [c4SqTileCovers, c4EdgeCovers, tiles4]; omega⟩
-  | 1, 2, _, _ => exact ⟨⟨1, by omega⟩, by dsimp [c4SqTileCovers, c4EdgeCovers, tiles4]; omega⟩
-  | 1, 3, _, _ => exact ⟨⟨1, by omega⟩, by dsimp [c4SqTileCovers, c4EdgeCovers, tiles4]; omega⟩
-  | 2, 0, _, _ => exact ⟨⟨2, by omega⟩, by dsimp [c4SqTileCovers, c4EdgeCovers, tiles4]; omega⟩
-  | 2, 1, _, _ => exact ⟨⟨2, by omega⟩, by dsimp [c4SqTileCovers, c4EdgeCovers, tiles4]; omega⟩
-  | 3, 0, _, _ => exact ⟨⟨2, by omega⟩, by dsimp [c4SqTileCovers, c4EdgeCovers, tiles4]; omega⟩
-  | 3, 1, _, _ => exact ⟨⟨2, by omega⟩, by dsimp [c4SqTileCovers, c4EdgeCovers, tiles4]; omega⟩
-  | 2, 2, _, _ => exact ⟨⟨3, by omega⟩, by dsimp [c4SqTileCovers, c4EdgeCovers, tiles4]; omega⟩
-  | 2, 3, _, _ => exact ⟨⟨3, by omega⟩, by dsimp [c4SqTileCovers, c4EdgeCovers, tiles4]; omega⟩
-  | 3, 2, _, _ => exact ⟨⟨3, by omega⟩, by dsimp [c4SqTileCovers, c4EdgeCovers, tiles4]; omega⟩
-  | 3, 3, _, _ => exact ⟨⟨3, by omega⟩, by dsimp [c4SqTileCovers, c4EdgeCovers, tiles4]; omega⟩
+  | 0, 0, _, _ => exact ⟨⟨0, by omega⟩, ⟨Or.inl rfl, Or.inl rfl⟩⟩
+  | 0, 1, _, _ => exact ⟨⟨0, by omega⟩, ⟨Or.inl rfl, Or.inr rfl⟩⟩
+  | 1, 0, _, _ => exact ⟨⟨0, by omega⟩, ⟨Or.inr rfl, Or.inl rfl⟩⟩
+  | 1, 1, _, _ => exact ⟨⟨0, by omega⟩, ⟨Or.inr rfl, Or.inr rfl⟩⟩
+  | 0, 2, _, _ => exact ⟨⟨1, by omega⟩, ⟨Or.inl rfl, Or.inl rfl⟩⟩
+  | 0, 3, _, _ => exact ⟨⟨1, by omega⟩, ⟨Or.inl rfl, Or.inr rfl⟩⟩
+  | 1, 2, _, _ => exact ⟨⟨1, by omega⟩, ⟨Or.inr rfl, Or.inl rfl⟩⟩
+  | 1, 3, _, _ => exact ⟨⟨1, by omega⟩, ⟨Or.inr rfl, Or.inr rfl⟩⟩
+  | 2, 0, _, _ => exact ⟨⟨2, by omega⟩, ⟨Or.inl rfl, Or.inl rfl⟩⟩
+  | 2, 1, _, _ => exact ⟨⟨2, by omega⟩, ⟨Or.inl rfl, Or.inr rfl⟩⟩
+  | 3, 0, _, _ => exact ⟨⟨2, by omega⟩, ⟨Or.inr rfl, Or.inl rfl⟩⟩
+  | 3, 1, _, _ => exact ⟨⟨2, by omega⟩, ⟨Or.inr rfl, Or.inr rfl⟩⟩
+  | 2, 2, _, _ => exact ⟨⟨3, by omega⟩, ⟨Or.inl rfl, Or.inl rfl⟩⟩
+  | 2, 3, _, _ => exact ⟨⟨3, by omega⟩, ⟨Or.inl rfl, Or.inr rfl⟩⟩
+  | 3, 2, _, _ => exact ⟨⟨3, by omega⟩, ⟨Or.inr rfl, Or.inl rfl⟩⟩
+  | 3, 3, _, _ => exact ⟨⟨3, by omega⟩, ⟨Or.inr rfl, Or.inr rfl⟩⟩
   | _ + 4, _, _, _ => omega
   | _, _ + 4, _, _ => omega
 
@@ -636,18 +640,18 @@ theorem c4_sq_cover_ge_four (m : ℕ) (h : HasC4SqCover m) : 4 ≤ m := by
     rcases i with ⟨i, hi_lt⟩
     rcases j with ⟨j, hj_lt⟩
     match i, j, hi_lt, hj_lt with
-    | 0, 1, _, _ => exact c4_zero_two_disjoint (tiles (assign ⟨1, by omega⟩)).2 ⟨hi2, hj2⟩
-    | 1, 0, _, _ => exact c4_zero_two_disjoint (tiles (assign ⟨0, by omega⟩)).2 ⟨hj2, hi2⟩
-    | 0, 2, _, _ => exact c4_zero_two_disjoint (tiles (assign ⟨2, by omega⟩)).1 ⟨hi1, hj1⟩
-    | 2, 0, _, _ => exact c4_zero_two_disjoint (tiles (assign ⟨0, by omega⟩)).1 ⟨hj1, hi1⟩
-    | 0, 3, _, _ => exact c4_zero_two_disjoint (tiles (assign ⟨3, by omega⟩)).1 ⟨hi1, hj1⟩
-    | 3, 0, _, _ => exact c4_zero_two_disjoint (tiles (assign ⟨0, by omega⟩)).1 ⟨hj1, hi1⟩
-    | 1, 2, _, _ => exact c4_zero_two_disjoint (tiles (assign ⟨2, by omega⟩)).1 ⟨hi1, hj1⟩
-    | 2, 1, _, _ => exact c4_zero_two_disjoint (tiles (assign ⟨1, by omega⟩)).1 ⟨hj1, hi1⟩
-    | 1, 3, _, _ => exact c4_zero_two_disjoint (tiles (assign ⟨3, by omega⟩)).1 ⟨hi1, hj1⟩
-    | 3, 1, _, _ => exact c4_zero_two_disjoint (tiles (assign ⟨1, by omega⟩)).1 ⟨hj1, hi1⟩
-    | 2, 3, _, _ => exact c4_zero_two_disjoint (tiles (assign ⟨3, by omega⟩)).2 ⟨hi2, hj2⟩
-    | 3, 2, _, _ => exact c4_zero_two_disjoint (tiles (assign ⟨2, by omega⟩)).2 ⟨hj2, hi2⟩
+    | 0, 1, _, _ => exact c4_zero_two_disjoint _ ⟨hi2, hj2⟩
+    | 1, 0, _, _ => exact c4_zero_two_disjoint _ ⟨hj2, hi2⟩
+    | 0, 2, _, _ => exact c4_zero_two_disjoint _ ⟨hi1, hj1⟩
+    | 2, 0, _, _ => exact c4_zero_two_disjoint _ ⟨hj1, hi1⟩
+    | 0, 3, _, _ => exact c4_zero_two_disjoint _ ⟨hi1, hj1⟩
+    | 3, 0, _, _ => exact c4_zero_two_disjoint _ ⟨hj1, hi1⟩
+    | 1, 2, _, _ => exact c4_zero_two_disjoint _ ⟨hi1, hj1⟩
+    | 2, 1, _, _ => exact c4_zero_two_disjoint _ ⟨hj1, hi1⟩
+    | 1, 3, _, _ => exact c4_zero_two_disjoint _ ⟨hi1, hj1⟩
+    | 3, 1, _, _ => exact c4_zero_two_disjoint _ ⟨hj1, hi1⟩
+    | 2, 3, _, _ => exact c4_zero_two_disjoint _ ⟨hi2, hj2⟩
+    | 3, 2, _, _ => exact c4_zero_two_disjoint _ ⟨hj2, hi2⟩
     | 0, 0, _, _ => exact hval rfl
     | 1, 1, _, _ => exact hval rfl
     | 2, 2, _, _ => exact hval rfl
@@ -684,7 +688,7 @@ theorem c4_sq_zero_gap_converse :
     · exact Nat.find_min' _ c4_sq_cover_achievable_four
     · exact c4_sq_cover_ge_four _ (Nat.find_spec _)
   refine ⟨h1, h2, ?_⟩
-  omega
+  rw [h1, h2]
 
 end C4ZeroGapConverse
 

@@ -299,7 +299,9 @@ theorem aci_delayed_finite_horizon_selective_safety (spec : DelayedACISpec)
     exact h1
   have hpart1 : ∑ s ∈ Finset.range m, (err s - spec.alphaTgt) ≤
       spec.alpha1 / spec.gamma + ((spec.dLag : ℝ) + 1) * (1 - spec.alphaTgt) := by
-    have hdiv := (le_div_iff₀ spec.hgamma_pos).mpr (by rw [mul_comm]; exact htele)
+    have hdiv :
+        ∑ s ∈ Finset.range m, (err s - spec.alphaTgt) ≤ (spec.alpha1 - α T) / spec.gamma :=
+      (le_div_iff₀ spec.hgamma_pos).mpr (by rw [mul_comm]; exact htele)
     have hsub : (spec.alpha1 - α T) / spec.gamma ≤
         spec.alpha1 / spec.gamma + ((spec.dLag : ℝ) + 1) * (1 - spec.alphaTgt) := by
       rw [div_le_iff₀ spec.hgamma_pos]
